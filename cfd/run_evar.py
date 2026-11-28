@@ -349,7 +349,7 @@ SIMPLE
     nNonOrthogonalCorrectors 1;
     PREF
     consistent no;
-    residualControl { p 1e-4; U 1e-5; }
+    residualControl { p 1e-5; U 1e-6; }
 }
 relaxationFactors
 {
@@ -543,6 +543,7 @@ def run_design(d: dict, cfg: dict, designs: dict, np_: int, stages: set):
         write_boundary_data(cdir, "inlet", ci, np.array([0.0, 1e6]), [ui[0], ui[0]])
         write_boundary_data(cdir, "outlet", co, np.array([0.0, 1e6]), [uo[0], uo[0]])
         fc.write_schemes(cdir, steady=True)
+        write_fvsolution(cdir, g)          # after write_schemes, which writes its own fvSolution
         write_control(cdir, "simpleFoam", walls, ph.rho, n_iter=600)
         t0 = time.time()
         solve(cdir, "simpleFoam", np_)
@@ -567,6 +568,7 @@ def run_design(d: dict, cfg: dict, designs: dict, np_: int, stages: set):
         write_boundary_data(cdir, "inlet", ci, times, np.concatenate([ui] * ncyc + [ui[:1]]))
         write_boundary_data(cdir, "outlet", co, times, np.concatenate([uo] * ncyc + [uo[:1]]))
         fc.write_schemes(cdir, steady=False)
+        write_fvsolution(cdir, g)
         write_control(cdir, "pimpleFoam", walls, ph.rho, period=T, n_cycles=ncyc,
                       snapshots=cfg["snapshots_per_cycle"], max_co=cfg["max_co"])
         t0 = time.time()
