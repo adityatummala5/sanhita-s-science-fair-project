@@ -324,7 +324,7 @@ def run_micro(args):
 # Macro: whole smooth graft, pulsatile
 # --------------------------------------------------------------------------
 G = eg.Graft()
-MACRO = dict(l_in=40.0, l_out=40.0, bg=0.8, wall_lvl=2, cycles=3, max_co=0.9, snaps=50)
+MACRO = dict(l_in=40.0, l_out=40.0, bg=0.8, wall_lvl=2, cycles=2, max_co=2.5, snaps=50)
 
 
 def lumen_mesh():
@@ -449,6 +449,11 @@ boundaryField
 """)
     fc.write_physics(cdir, PH)
     fc.write_schemes(cdir, steady=False)
+    # Courant numbers above 1: PIMPLE outer iterations keep each step converged
+    fv = os.path.join(cdir, "system/fvSolution")
+    txt = open(fv).read().replace("nOuterCorrectors 1;", "nOuterCorrectors 3;\n    residualControl { U { tolerance 1e-5; relTol 0; } p { tolerance 1e-4; relTol 0; } }")
+    txt = txt.replace("equations { U 0.7; }", "equations { U 0.9; \".*Final\" 1; }")
+    open(fv, "w").write(txt)
     end = PERIOD * MACRO["cycles"]
     fc._w(f"{cdir}/system/controlDict", fc.HEADER.format(cls="dictionary", obj="controlDict") + f"""
 application pimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime {end};
