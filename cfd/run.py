@@ -124,6 +124,9 @@ def build_geometry(design: dict, cfg: dict, win: geo.Window, cache: dict) -> geo
         return cache["bare"]
     if kind == "thick":
         return geo.thickened_sector(cache["bare"], float(design["added_um"]))
+    if kind == "faired":
+        p = geo.FairingParams(**design.get("params", {}))
+        return geo.faired_sector(rel(cfg["stent_stl"]), cache["bare"], p, win)
     if kind == "parametric":
         p = geo.DenticleParams(**design.get("params", {}))
         return geo.denticle_sector(cache["bare"], p, win)

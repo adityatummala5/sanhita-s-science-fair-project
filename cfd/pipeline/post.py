@@ -191,6 +191,17 @@ KEY_METRICS = [
 ]
 
 
+def _num(v: str):
+    if v in ("", None):
+        return None
+    if v in ("True", "False"):
+        return v == "True"
+    try:
+        return float(v)
+    except ValueError:
+        return v
+
+
 def summarise(run_root: str, res_root: str, dom):
     rows = []
     for mpath in sorted(glob.glob(os.path.join(run_root, "*", "metrics.json"))):
@@ -198,8 +209,16 @@ def summarise(run_root: str, res_root: str, dom):
         png = os.path.join(os.path.dirname(mpath), "wss_maps.png")
         if os.path.exists(png):
             shutil.copy(png, os.path.join(res_root, f"wss_maps_{rows[-1]['design']}.png"))
+    # keep rows of designs whose runs/ case is gone (runs/ is not kept in git)
+    old = os.path.join(res_root, "metrics.csv")
+    if os.path.exists(old):
+        have = {r["design"] for r in rows}
+        for r in csv.DictReader(open(old)):
+            if r["design"] not in have:
+                rows.append({k: _num(v) for k, v in r.items()})
     if not rows:
         return
+    rows.sort(key=lambda r: r["design"])
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(os.path.join(res_root, "metrics.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys)

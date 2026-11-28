@@ -1,0 +1,31 @@
+{
+  "design": {
+    "name": "F2_faired",
+    "type": "faired",
+    "params": {
+      "style": "taper",
+      "taper_um": 40.0,
+      "edge_thickness_um": 7.0
+    },
+    "description": "faired strut: same footprint and 100 um centre thickness, cosine taper over 40 um down to flush with the artery wall"
+  },
+  "triangles": 89950,
+  "watertight": true,
+  "volume_mm3": 0.08049588946371038,
+  "area_mm2": 4.931855844611537,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.4999999427844166,
+  "r_max_mm": 1.6006049350860305,
+  "max_protrusion_um": 5.721558338223076e-05,
+  "fairing": {
+    "style": "taper",
+    "radius_um": 25.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "refine_um": 5.0
+  },
+  "volume_change_pct": -40.1652670800826
+}

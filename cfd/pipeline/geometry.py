@@ -266,6 +266,70 @@ def thickened_sector(bare: StentResult, added_um: float) -> StentResult:
     return StentResult(tm, {"strut_thickness_um": 1e3 * t + added_um, "added_um": added_um})
 
 
+@dataclass
+class FairingParams:
+    """Faired (streamlined) strut cross-section. Dimensions in micrometres.
+    The strut footprint and the 100 um thickness at the centreline are unchanged;
+    only the luminal edges are reshaped, so the comparison isolates shape from height.
+      style='round': quarter-circle shoulder of radius `radius_um` on every luminal edge;
+                     the side wall below it stays vertical.
+      style='taper': smooth cosine taper over `taper_um` from the edge to the full
+                     thickness; at the edge the strut is `edge_thickness_um` thick, i.e.
+                     below the artery wall (10 um), so it meets the wall with no step."""
+    style: str = "round"
+    radius_um: float = 25.0
+    taper_um: float = 40.0
+    edge_thickness_um: float = 7.0
+    refine_um: float = 5.0        # surface resolution of the reshaped strut
+
+    def thickness(self, d_mm: np.ndarray, t_full_mm: float) -> np.ndarray:
+        d = np.maximum(d_mm, 0.0)
+        if self.style == "round":
+            rc = self.radius_um / 1e3
+            u = np.minimum(d, rc)
+            return t_full_mm - rc + np.sqrt(np.maximum(rc ** 2 - (rc - u) ** 2, 0.0))
+        if self.style == "taper":
+            L, e = self.taper_um / 1e3, self.edge_thickness_um / 1e3
+            return e + (t_full_mm - e) * 0.5 * (1.0 - np.cos(np.pi * np.minimum(d / L, 1.0)))
+        raise ValueError(f"unknown fairing style {self.style}")
+
+
+def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Window) -> StentResult:
+    """Bare sector with faired struts. Every vertex is moved radially within its own
+    strut column: r = R_ABLUMINAL - xi * T(d), where xi is its original fractional depth
+    (0 = abluminal, 1 = luminal) and T(d) the new local thickness as a function of the
+    in-plane distance d to the strut edge. The abluminal face and footprint are unchanged."""
+    # strut edges from a padded window, so the sector's cut lines are not mistaken for edges
+    pad = Window(win.x0 - 0.3, win.x1 + 0.3, win.theta0_deg - 20.0, win.theta1_deg + 20.0)
+    padded = to_trimesh(load_solid(stent_stl) ^ pad.solid())
+    poly = _luminal_polygon(padded)
+    gs = list(poly.geoms) if poly.geom_type != "Polygon" else [poly]
+    rings = [r for g in gs for r in [g.exterior, *g.interiors]]
+    edge_pts = np.vstack([np.asarray(r.segmentize(2.5e-4).coords) for r in rings])
+    tree = cKDTree(edge_pts)
+    t_full = R_ABLUMINAL - R_LUMINAL
+
+    def warp(v: np.ndarray) -> np.ndarray:
+        v = np.array(v, dtype=np.float64)
+        r = np.hypot(v[:, 1], v[:, 2])
+        th = np.arctan2(v[:, 2], v[:, 1])
+        d, _ = tree.query(np.c_[v[:, 0], R_LUMINAL * th])
+        xi = np.clip((R_ABLUMINAL - r) / t_full, 0.0, 1.0)
+        r_new = R_ABLUMINAL - xi * p.thickness(d, t_full)
+        r_new = np.where(r > R_ABLUMINAL, r, r_new)        # leave the abluminal facets alone
+        v[:, 1] = r_new * np.cos(th)
+        v[:, 2] = r_new * np.sin(th)
+        return v
+
+    m = to_manifold(bare.mesh).refine_to_length(p.refine_um / 1e3)
+    m = m.warp_batch(warp).simplify(2e-4)
+    if m.status() != mf.Error.NoError:
+        raise ValueError(f"faired strut is not a valid solid: {m.status()}")
+    tm = to_trimesh(m)
+    return StentResult(tm, {"fairing": p.__dict__,
+                            "volume_change_pct": 100.0 * (tm.volume / bare.mesh.volume - 1.0)})
+
+
 def denticle_sector(bare: StentResult, p: DenticleParams, win: Window) -> StentResult:
     pl = place_denticles(bare.mesh, p, win)
     dent = build_denticles(pl, p)

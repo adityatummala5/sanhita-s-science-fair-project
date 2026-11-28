@@ -70,6 +70,25 @@
       "description": "CONTROL for D3_short: bare stent, struts 124 um thick (100 + 24.3 um = D3 denticle height)"
     },
     {
+      "name": "F1_rounded",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 25.0
+      },
+      "description": "faired strut: same footprint and 100 um centre thickness, 25 um-radius rounded luminal edges"
+    },
+    {
+      "name": "F2_faired",
+      "type": "faired",
+      "params": {
+        "style": "taper",
+        "taper_um": 40.0,
+        "edge_thickness_um": 7.0
+      },
+      "description": "faired strut: same footprint and 100 um centre thickness, cosine taper over 40 um down to flush with the artery wall"
+    },
+    {
       "name": "student_sector",
       "type": "import",
       "stl": "../cad models/stent with just dermal dentciles {1}/stent_denticle_CFD_sector.zip",

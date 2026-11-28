@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Platelet adhesion/aggregation: denticle-coated stents vs height-matched bare stents.
+"""Platelet adhesion/aggregation: denticle-coated stents vs height-matched bare stents,
+and faired (streamlined) struts vs the bare stent.
 
 Pairs (textured design  vs  bare stent whose struts are as thick as strut + denticle):
     student_sector (42.7 um denticles)  vs  bare_thick143 (143 um struts)
     D4_dense       (41.8 um, dense)     vs  bare_thick143
     D3_short       (24.3 um)            vs  bare_thick124 (124 um struts)
+    F1_rounded, F2_faired (same footprint and 100 um peak)  vs  bare (100 um struts)
 plus the standard 100 um bare stent as a reference.
 
 Every design gets: pulsatile Carreau CFD (coarse mesh, 2 heartbeats) and the same
@@ -34,11 +36,14 @@ sys.path.insert(0, os.path.join(HERE, "pipeline"))
 
 import case as fc        # noqa: E402
 
-PAIRS = [("student_sector", "bare_thick143"), ("D4_dense", "bare_thick143"), ("D3_short", "bare_thick124")]
-DESIGNS = ["bare", "bare_thick124", "bare_thick143", "student_sector", "D3_short", "D4_dense"]   # CFD finishing order
+PAIRS = [("student_sector", "bare_thick143"), ("D4_dense", "bare_thick143"), ("D3_short", "bare_thick124"),
+         ("F1_rounded", "bare"), ("F2_faired", "bare")]          # faired struts: same footprint and peak height as bare
+DESIGNS = ["bare", "bare_thick124", "bare_thick143", "student_sector", "D3_short", "D4_dense",
+           "F1_rounded", "F2_faired"]   # CFD finishing order
 LABEL = {"bare": "bare, 100 µm struts", "bare_thick143": "bare, 143 µm struts", "bare_thick124": "bare, 124 µm struts",
          "student_sector": "Sanhita's denticles (43 µm)", "D4_dense": "D4 dense denticles (42 µm)",
-         "D3_short": "D3 short denticles (24 µm)"}
+         "D3_short": "D3 short denticles (24 µm)",
+         "F1_rounded": "F1 faired: rounded edges (25 µm)", "F2_faired": "F2 faired: full taper"}
 RUN_ROOT = os.path.join(HERE, "runs", "coarse-pulsatile")
 OUT = os.path.join(HERE, "results", "platelet_comparison")
 
@@ -52,7 +57,9 @@ def setup():
 
 
 def stage_cfd(np_):
-    need = [d for d in DESIGNS if not os.path.exists(os.path.join(RUN_ROOT, d, "metrics.json"))]
+    # runs/ is not kept in git; a design whose platelet results exist needs no CFD
+    need = [d for d in DESIGNS if not os.path.exists(os.path.join(RUN_ROOT, d, "metrics.json"))
+            and not os.path.exists(os.path.join(OUT, d, "summary.json"))]
     if need:
         subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--preset", "coarse", "--mode", "pulsatile",
                         "--only", ",".join(need), "--np", str(np_), "--cycles", "2", "--snapshots", "20",
@@ -189,9 +196,11 @@ def stage_summary(cfg, dom):
         w.writerows(pair_rows)
 
     # ---- bar chart ---------------------------------------------------------
-    order = [d for d in ["bare", "bare_thick124", "D3_short", "bare_thick143", "student_sector", "D4_dense"] if d in rows]
+    order = [d for d in ["bare", "F1_rounded", "F2_faired", "bare_thick124", "D3_short", "bare_thick143",
+                         "student_sector", "D4_dense"] if d in rows]
     col = {"bare": "0.6", "bare_thick124": "0.35", "bare_thick143": "0.2",
-           "D3_short": "tab:green", "student_sector": "tab:orange", "D4_dense": "tab:blue"}
+           "D3_short": "tab:green", "student_sector": "tab:orange", "D4_dense": "tab:blue",
+           "F1_rounded": "tab:purple", "F2_faired": "tab:pink"}
     panels = [("platelets_total_deposited", "platelets deposited in 1.8 s\n(lower = better)", True),
               ("deposit_density_per_mm2", "deposits per mm² of stent\n(lower = better)", False),
               ("platelets_aggregated", "platelets aggregated\n(lower = better)", False),
@@ -205,7 +214,7 @@ def stage_summary(cfg, dom):
         ax.bar(range(len(order)), vals, color=[col[d] for d in order], yerr=e, capsize=3)
         ax.set_xticks(range(len(order)), [LABEL[d] for d in order], rotation=35, ha="right", fontsize=8)
         ax.set_title(title, fontsize=10)
-    fig.suptitle("Denticle-coated stents vs bare stents with the same strut thickness "
+    fig.suptitle("Denticle-coated and faired-strut stents vs bare controls "
                  "(grey = bare controls; error bars = particle counting noise)")
     plt.tight_layout()
     plt.savefig(os.path.join(OUT, "comparison.png"), dpi=110)
