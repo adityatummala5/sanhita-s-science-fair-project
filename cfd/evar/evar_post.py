@@ -287,9 +287,9 @@ def summarise():
     fig, axs = plt.subplots(1, 4, figsize=(15, 3.6))
     tau = [r["tau_Pa"] for r in fwd]
     panels = [("mean_wss_over_tau", "Mean |WSS| / applied stress", None),
-              ("sheltered_area_pct", "Wall area with |WSS| < 0.5x applied (%)", None),
+              ("sheltered_area_pct", "Sheltered area: |WSS| < 0.5x applied (%)", None),
               ("lowwss_area_pct", "Wall area with |WSS| < 0.4 Pa (%)", None),
-              ("reversed_shear_area_pct", "Wall area with reversed shear (%)", None)]
+              ("p99_wss_over_tau", "Crown-tip |WSS| (99th pct) / applied", None)]
     for ax, (k, title, _) in zip(axs, panels):
         _style(ax)
         ax.plot(tau, [r[k] for r in fwd], color=BLUE, lw=2, marker="o", ms=8,
@@ -298,8 +298,16 @@ def summarise():
             ax.axhline(1.0, color=ORANGE, lw=2)
             ax.text(tau[-1], 1.0, " smooth wall", color=TXT2, va="bottom", ha="right", fontsize=9)
         if k == "lowwss_area_pct":
-            ax.plot(tau, [100.0 if t < 0.4 else 0.0 for t in tau], color=ORANGE, lw=2, drawstyle="steps-post")
+            ax.plot([tau[0], 0.4, 0.4, tau[-1]], [100, 100, 0, 0], color=ORANGE, lw=2)
             ax.text(0.45, 3, "smooth wall", color=TXT2, fontsize=9)
+        if k in ("sheltered_area_pct",):
+            ax.axhline(0, color=ORANGE, lw=2)
+            ax.text(tau[-1], 1, "smooth wall: 0", color=TXT2, va="bottom", ha="right", fontsize=9)
+            ax.set_ylim(-2, 35)
+        if k == "p99_wss_over_tau":
+            ax.axhline(1.0, color=ORANGE, lw=2)
+            ax.text(tau[-1], 1.02, "smooth wall", color=TXT2, va="bottom", ha="right", fontsize=9)
+            ax.set_ylim(0.8, 2.3)
         ax.set_xscale("log")
         ax.set_xlabel("Applied wall shear stress (Pa)", color=TXT2, fontsize=9)
         ax.set_title(title, color=TXT, fontsize=10, loc="left")
@@ -347,51 +355,82 @@ def summarise():
 
 
 def micro_figures(cdir, ref, plt):
+    from matplotlib.collections import PolyCollection
     from scipy.interpolate import griddata
+    from scipy.spatial import cKDTree
     wall, top, inner = read_micro(cdir)
     tau = ref["tau_Pa"]
-    (x0, x1), (y0, y1), _ = ec.micro_box()
-    # slice through a crown centreline (mirror plane y0) -- streamwise section
-    sl = inner.slice(normal="y", origin=(0, (y0 + 1e-4) * 1e-3, 0))
-    P = np.asarray(sl.cell_centers().points) * 1e6     # um
-    U = np.asarray(sl.cell_data["U"])
-    xa, xb = 1e3 * (x0 + 3 * ec.D.pitch_stream), 1e3 * (x0 + 6 * ec.D.pitch_stream)
-    xs, zs = np.linspace(xa, xb, 500), np.linspace(-5, 90, 240)
-    X, Z = np.meshgrid(xs, zs)
-    ux = griddata(P[:, [0, 2]], U[:, 0], (X, Z), method="linear")
-    uz = griddata(P[:, [0, 2]], U[:, 2], (X, Z), method="linear")
     g = ec.shear_rate(tau)
-    fig, ax = plt.subplots(figsize=(12, 3.6))
-    im = ax.imshow(np.ma.masked_invalid(ux / (g * 1e-6)), extent=(xa, xb, zs[0], zs[-1]), origin="lower",
-                   cmap=seq_cmap(), aspect="equal", vmin=0, vmax=90)
-    ax.streamplot(X, Z, np.nan_to_num(ux), np.nan_to_num(uz), color="#191919", density=2.2,
-                  linewidth=0.6, arrowsize=0.6, broken_streamlines=True)
-    rev = np.ma.masked_where(~(ux < 0), np.ones_like(ux))
-    ax.contourf(X, Z, rev.filled(0), levels=[0.5, 1.5], colors=[ORANGE], alpha=0.85)
-    ax.set_xlabel("Streamwise position (um), flow ->", color=TXT2, fontsize=9)
-    ax.set_ylabel("Height above graft wall (um)", color=TXT2, fontsize=9)
-    ax.set_title(f"Section through a crown centreline, applied stress {tau:.2f} Pa. Colour: streamwise "
-                 f"velocity / smooth-wall shear rate (= height of the equivalent smooth-wall point, um). "
-                 f"Orange: reversed flow.", color=TXT, fontsize=9, loc="left")
-    cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.01)
+    (x0, x1), (y0, y1), _ = ec.micro_box()
+    xa, xb = 1e3 * (x0 + 3 * ec.D.pitch_stream), 1e3 * (x0 + 6 * ec.D.pitch_stream)
+    fig, axs = plt.subplots(2, 1, figsize=(12, 6.4), sharex=True)
+    for ax, yc, lab in zip(axs, (y0, y1), ("crown centreline of rows 1, 3, 5", "crown centreline of rows 2, 4, 6")):
+        yy = yc + (1e-4 if yc == y0 else -1e-4)
+        sl = inner.slice(normal="y", origin=(0, yy * 1e-3, 0)).triangulate()
+        P = np.asarray(sl.points) * 1e6
+        faces = sl.faces.reshape(-1, 4)[:, 1:]
+        U = np.asarray(sl.cell_data["U"])
+        polys = P[faces][:, :, [0, 2]]
+        ctr = polys.mean(1)
+        keep = (ctr[:, 0] > xa - 20) & (ctr[:, 0] < xb + 20) & (ctr[:, 1] < 100)
+        pc = PolyCollection(polys[keep], array=U[keep, 0] / (g * 1e-6), cmap=seq_cmap(), edgecolors="face",
+                            linewidths=0.2)
+        pc.set_clim(0, 90)
+        ax.add_collection(pc)
+        # streamlines on a grid, masked to the fluid
+        xs, zs = np.linspace(xa, xb, 400), np.linspace(0, 95, 200)
+        X, Z = np.meshgrid(xs, zs)
+        cc = np.asarray(sl.cell_centers().points)[:, [0, 2]] * 1e6
+        d, _ = cKDTree(cc).query(np.c_[X.ravel(), Z.ravel()])
+        fluid = (d < 3.0).reshape(X.shape)
+        ux = griddata(cc, U[:, 0], (X, Z), method="linear")
+        uz = griddata(cc, U[:, 2], (X, Z), method="linear")
+        ux[~fluid] = np.nan
+        uz[~fluid] = np.nan
+        ax.streamplot(X, Z, ux, uz, color="#191919", density=1.6, linewidth=0.5, arrowsize=0.5)
+        rev = keep & (U[:, 0] * np.sign(tau) < 0)
+        if rev.any():
+            ax.add_collection(PolyCollection(polys[rev], facecolors=ORANGE, edgecolors="none"))
+        ax.set_xlim(xa, xb)
+        ax.set_ylim(0, 95)
+        ax.set_aspect("equal")
+        ax.set_facecolor("#9c9c9c")
+        ax.set_ylabel("Height (um)", color=TXT2, fontsize=9)
+        ax.tick_params(colors=TXT2, labelsize=8)
+        ax.set_title(f"Streamwise section through the {lab}", color=TXT, fontsize=9, loc="left")
+    axs[-1].set_xlabel("Streamwise position (um), flow ->", color=TXT2, fontsize=9)
+    cb = fig.colorbar(pc, ax=axs, fraction=0.02, pad=0.01)
+    cb.set_label("u / applied shear rate (um)", color=TXT2, fontsize=8)
     cb.ax.tick_params(labelsize=8, colors=TXT2)
-    ax.tick_params(colors=TXT2, labelsize=8)
-    fig.tight_layout()
-    fig.savefig(os.path.join(RES, "micro_section_tau1.png"), dpi=170)
+    fig.suptitle(f"Near-wall flow over the denticle lining, applied stress {tau:.2f} Pa "
+                 f"(grey = graft/crowns; orange = reversed flow, if any)", color=TXT, fontsize=10, x=0.01, ha="left")
+    fig.savefig(os.path.join(RES, "micro_section_tau1.png"), dpi=170, bbox_inches="tight")
     plt.close(fig)
-    # WSS map on the textured wall, top view
+    # WSS map on the textured wall, top view, mirrored across both symmetry planes
     w = wall.copy()
     w.points *= 1e6
     w.cell_data["WSS_rel"] = np.linalg.norm(RHO * np.asarray(wall.cell_data["wallShearStress"]), axis=1) / abs(tau)
+    pieces = [w]
+    for yc in (y0, y1):
+        m = w.copy()
+        m.points[:, 1] = 2e3 * yc - m.points[:, 1]
+        pieces.append(m)
+    m2 = w.copy()
+    m2.points[:, 1] = 2e3 * y1 - (2e3 * y0 - m2.points[:, 1])
+    pieces.append(m2)
+    allw = pieces[0].merge(pieces[1:])
     pv.global_theme.background = "white"
-    p = pv.Plotter(off_screen=True, window_size=(2000, 700))
-    p.add_mesh(w, scalars="WSS_rel", cmap=seq_cmap(), clim=(0, 3),
-               scalar_bar_args=dict(title="|WSS| / applied stress", color=TXT, fmt="%.1f"))
-    p.add_text("Textured wall, top view (flow ->), 2 crown widths shown via mirror image is omitted", font_size=10, color=TXT)
-    cx = 0.5 * (x0 + x1) * 1e3
-    p.camera_position = [(cx, 1e3 * y0 + 32, 2500), (cx, 1e3 * y0 + 32, 0), (0, 1, 0)]
+    p = pv.Plotter(off_screen=True, window_size=(2200, 820))
+    p.add_mesh(allw, scalars="WSS_rel", cmap=seq_cmap(), clim=(0, 2.5), lighting=False,
+               scalar_bar_args=dict(title="|WSS| / applied", color=TXT, fmt="%.1f", vertical=True,
+                                    position_x=0.91, position_y=0.12, height=0.7, width=0.04))
+    p.add_text(f"Wall shear on the denticle lining, top view, flow ->, applied {tau:.2f} Pa "
+               "(4 rows x 2 crown widths, true scale)", font_size=10, color=TXT)
+    cx = 0.5 * (xa + xb) + 40
+    cy = 1e3 * y0 + 0.5 * 1e3 * (y1 - y0)
+    p.camera_position = [(cx, cy, 2500), (cx, cy, 0), (0, 1, 0)]
     p.camera.parallel_projection = True
-    p.camera.parallel_scale = 160
+    p.camera.parallel_scale = 125
     p.screenshot(os.path.join(RES, "micro_wss_map_tau1.png"))
 
 
