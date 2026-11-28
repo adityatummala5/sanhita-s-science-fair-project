@@ -324,7 +324,7 @@ def run_micro(args):
 # Macro: whole smooth graft, pulsatile
 # --------------------------------------------------------------------------
 G = eg.Graft()
-MACRO = dict(l_in=40.0, l_out=40.0, bg=0.8, wall_lvl=2, cycles=2, max_co=2.0, snaps=50)
+MACRO = dict(l_in=40.0, l_out=40.0, bg=0.8, wall_lvl=2, cycles=2, max_co=5.0, snaps=50)
 
 
 def lumen_mesh():
@@ -460,7 +460,7 @@ boundaryField
     end = PERIOD * MACRO["cycles"]
     fc._w(f"{cdir}/system/controlDict", fc.HEADER.format(cls="dictionary", obj="controlDict") + f"""
 application pimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime {end};
-deltaT 1e-4; adjustTimeStep yes; maxCo {MACRO['max_co']}; maxDeltaT {PERIOD / 200};
+deltaT 1e-4; adjustTimeStep yes; maxCo {MACRO['max_co']}; maxDeltaT {PERIOD / 500};
 writeControl adjustableRunTime; writeInterval {PERIOD / MACRO['snaps']}; purgeWrite {MACRO['snaps']};
 writeFormat binary; writePrecision 8; timeFormat general; timePrecision 8; runTimeModifiable true;
 functions
