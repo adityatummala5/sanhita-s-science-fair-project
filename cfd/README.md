@@ -313,6 +313,7 @@ cfd/
 ├── run.py                    # orchestrator (CLI)
 ├── preliminary.py            # 3 preliminary bare-stent simulations -> results/preliminary/
 ├── compare_platelets.py      # platelets: denticle stents vs height-matched bare -> results/platelet_comparison/
+├── render_designs.py         # design sheets of the denticle geometries -> results/denticle_designs/
 ├── config/
 │   ├── experiment.json       # design matrix + physics + flow settings
 │   └── waveform_LAD_approx.csv
