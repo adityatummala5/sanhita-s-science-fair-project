@@ -228,7 +228,7 @@ git push -u origin my-change
 
 Then open a pull request on GitHub to merge it into `main`.
 
-**Current branches on GitHub:** `main` and `claude/relaxed-bohr-3w6kh7`. Right now they point to the same commit, so use `main`.
+**Current branches on GitHub:** `main` holds the project. `claude/relaxed-bohr-3w6kh7` is `main` plus this setup guide; once it is merged into `main`, use `main` only.
 
 ---
 
