@@ -45,8 +45,10 @@ class EvarGeom:
     theta_deg: float = 15.0     # limb divergence angle (each side; 30° total)
     blend: float = 4.0          # smooth-union blending length
     limb_s0: float = -15.0      # limb capsule start along its axis (inside the body)
-    limb_s1: float = 115.0      # limb capsule end along its axis (beyond the outlet)
-    x_out: float = 145.0        # outlet plane
+    limb_s1: float = 160.0      # limb capsule end along its axis (beyond the outlet)
+    x_out: float = 185.0        # outlet plane: ~140 mm of limb axis, i.e. ~4 limb
+                                # diameters of plain limb after the ridge ends (s = 87),
+                                # so the prescribed outlet profile is far from the ridge
 
     @property
     def d(self):                # limb axis direction (simulated limb, y > 0)

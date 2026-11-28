@@ -22,6 +22,7 @@ import glob
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import time
@@ -203,52 +204,110 @@ def mesh(cdir: str, np_: int) -> dict:
 
 
 # --------------------------------------------------------------------------
-# boundary conditions and inlet data
+# boundary conditions: prescribed Womersley profiles at BOTH ends
 # --------------------------------------------------------------------------
-def inlet_points(g: ge.EvarGeom):
-    R = g.R_body * 1e-3
-    pts = [(0.0, 0.0, 0.0)]
-    for r in np.linspace(R / 40, R * 1.04, 42):
-        for t in np.radians(np.linspace(-96, 96, 97)):
-            pts.append((0.0, r * math.cos(t), r * math.sin(t)))
-    pts = np.array(pts)
-    return pts, np.hypot(pts[:, 1], pts[:, 2])
+# The half model has one inlet and one outlet, so (rigid wall, incompressible)
+# the outlet flow equals the inlet flow at every instant, including the
+# early-diastolic reverse flow. A zero-pressure outlet lets that reverse flow
+# enter however it likes, and it went unstable (time step collapsed ~50x at
+# the start of flow reversal in the first attempt). Both ends therefore get a
+# prescribed velocity profile, evaluated at the actual boundary-face centres
+# and corrected so that the discrete outlet flux equals the inlet flux exactly;
+# pressure is fixedFluxPressure at both ends with a reference point near the
+# outlet. The outlet sits ~4 limb diameters downstream of the ridge so that the
+# imposed (swirl-free) outlet profile does not reach back into the analysis
+# region (which stops 25 mm after the ridge, see evar/post_evar.py).
+def _read_foam_binary(path, nc, dtype):
+    b = open(path, "rb").read()
+    hdr_end = b.index(b"\n", b.index(b"// * *")) + 1
+    m = re.compile(rb"\s*(\d+)\s*\(").match(b, hdr_end)
+    n, st = int(m.group(1)), m.end()
+    size = np.dtype(dtype).itemsize
+    return np.frombuffer(b[st:st + n * nc * size], dtype=dtype).reshape(n, nc) if nc > 1 else \
+        np.frombuffer(b[st:st + n * size], dtype=dtype), st + n * nc * size
 
 
-def write_inlet(cdir: str, g: ge.EvarGeom, times: np.ndarray, u_of_r):
-    """u_of_r: array (n_times, n_points) of axial velocity (m/s)."""
-    pts, _ = inlet_points(g)
-    base_dir = f"{cdir}/constant/boundaryData/inlet"
+def patch_geometry(cdir: str, patch: str):
+    """Face centres and area vectors (m) of a patch, read straight from the
+    binary polyMesh (label 32, scalar 64), using OpenFOAM's face-centre rule."""
+    pm = os.path.join(cdir, "constant/polyMesh")
+    bnd = open(os.path.join(pm, "boundary")).read()
+    blk = re.search(patch + r"\s*\{([^}]*)\}", bnd).group(1)
+    nF = int(re.search(r"nFaces\s+(\d+);", blk).group(1))
+    sF = int(re.search(r"startFace\s+(\d+);", blk).group(1))
+    pts, _ = _read_foam_binary(os.path.join(pm, "points"), 3, "<f8")
+    b = open(os.path.join(pm, "faces"), "rb").read()
+    off, end = _read_foam_binary(os.path.join(pm, "faces"), 1, "<i4")
+    m = re.compile(rb"\)\s*(\d+)\s*\(").match(b, end)
+    lab = np.frombuffer(b[m.end():m.end() + int(m.group(1)) * 4], dtype="<i4")
+    Cf, Sf = np.zeros((nF, 3)), np.zeros((nF, 3))
+    for k in range(nF):
+        p = pts[lab[off[sF + k]:off[sF + k + 1]]]
+        c0 = p.mean(0)
+        q = np.roll(p, -1, 0)
+        n = np.cross(q - p, c0 - p)
+        a = np.linalg.norm(n, axis=1)
+        Cf[k] = ((p + q + c0) * a[:, None]).sum(0) / (3 * a.sum())
+        Sf[k] = 0.5 * n.sum(0)
+    return Cf, Sf
+
+
+def bc_profiles(cdir: str, g: ge.EvarGeom, q_full: np.ndarray, period: float, nu: float):
+    """Velocity vectors (n_times, n_faces, 3) at the inlet and outlet face
+    centres for one cycle. q_full: full-device flow (m^3/s) at n_times equally
+    spaced instants. The half model carries q_full / 2."""
+    Ci, Si = patch_geometry(cdir, "inlet")
+    Co, So = patch_geometry(cdir, "outlet")
+    q_half = 0.5 * q_full
+    # inlet: Womersley in the Ø26 mm body (full disc, of which half is meshed)
+    ri = np.hypot(Ci[:, 1], Ci[:, 2])
+    ui = wv.womersley_profile(q_full, period, g.R_body * 1e-3, nu, ri)          # (nt, nf)
+    ain = -Si[:, 0]                                                               # inward area along +x
+    ui += ((q_half - ui @ ain) / ain.sum())[:, None]                              # exact flux q_half
+    Ui = ui[:, :, None] * np.array([1.0, 0.0, 0.0])
+    # outlet: Womersley in the Ø13 mm limb, along the limb axis
+    d = g.d
+    v = Co - g.A * 1e-3
+    ro = np.linalg.norm(v - np.outer(v @ d, d), axis=1)
+    uo = wv.womersley_profile(q_half, period, g.R_limb * 1e-3, nu, ro)
+    ao = So @ d
+    uo += ((q_half - uo @ ao) / ao.sum())[:, None]                                # outflux = influx
+    Uo = uo[:, :, None] * d
+    return (Ci, Ui), (Co, Uo)
+
+
+def write_boundary_data(cdir: str, patch: str, pts: np.ndarray, times: np.ndarray, U: np.ndarray):
+    base_dir = f"{cdir}/constant/boundaryData/{patch}"
     if os.path.isdir(base_dir):
         shutil.rmtree(base_dir)
     os.makedirs(base_dir)
     with open(f"{base_dir}/points", "w") as fh:
-        fh.write(f"{len(pts)}\n(\n" + "\n".join(f"({p[0]:.9e} {p[1]:.9e} {p[2]:.9e})" for p in pts) + "\n)\n")
-    for t, u in zip(times, u_of_r):
-        d = f"{base_dir}/{fc._tname(t)}"
-        os.makedirs(d)
-        with open(f"{d}/U", "w") as fh:
-            fh.write(f"{len(u)}\n(\n" + "\n".join(f"({v:.9e} 0 0)" for v in u) + "\n)\n")
+        fh.write(f"{len(pts)}\n(\n" + "\n".join(f"({p[0]:.12e} {p[1]:.12e} {p[2]:.12e})" for p in pts) + "\n)\n")
+    for t, u in zip(times, U):
+        dd = f"{base_dir}/{fc._tname(t)}"
+        os.makedirs(dd)
+        with open(f"{dd}/U", "w") as fh:
+            fh.write(f"{len(u)}\n(\n" + "\n".join(f"({a:.10e} {b:.10e} {c:.10e})" for a, b, c in u) + "\n)\n")
 
 
 def write_fields(cdir: str, has_ridge: bool):
     walls = ["graftWall", "box"] + (["ridge"] if has_ridge else [])
     U_w = "\n".join(f"    {w} {{ type noSlip; }}" for w in walls)
     p_w = "\n".join(f"    {w} {{ type zeroGradient; }}" for w in walls)
+    mapped = """{
+        type            timeVaryingMappedFixedValue;
+        offset          (0 0 0);
+        setAverage      off;
+        mapMethod       nearest;     // data points ARE the face centres
+        value           uniform (0 0 0);
+    }"""
     fc._w(f"{cdir}/0/U", H.format(cls="volVectorField", obj="U") + f"""
 dimensions [0 1 -1 0 0 0 0];
 internalField uniform (0 0 0);
 boundaryField
 {{
-    inlet
-    {{
-        type            timeVaryingMappedFixedValue;
-        offset          (0 0 0);
-        setAverage      off;
-        mapMethod       planarInterpolation;
-        value           uniform (0 0 0);
-    }}
-    outlet {{ type pressureInletOutletVelocity; value uniform (0 0 0); }}
+    inlet  {mapped}
+    outlet {mapped}
     sym    {{ type symmetryPlane; }}
 {U_w}
 }}
@@ -258,15 +317,18 @@ dimensions [0 2 -2 0 0 0 0];   // kinematic pressure p/rho
 internalField uniform 0;
 boundaryField
 {{
-    inlet  {{ type zeroGradient; }}
-    outlet {{ type fixedValue; value uniform 0; }}
+    inlet  {{ type fixedFluxPressure; value uniform 0; }}
+    outlet {{ type fixedFluxPressure; value uniform 0; }}
     sym    {{ type symmetryPlane; }}
 {p_w}
 }}
 """)
 
 
-def write_fvsolution(cdir: str):
+def write_fvsolution(cdir: str, g: ge.EvarGeom | None = None):
+    g = g or ge.EvarGeom()
+    pr = g.limb_point((g.x_out - 3.0 - g.x_div) / g.d[0]) * 1e-3     # on the limb axis, 3 mm before the outlet
+    pref = f"pRefPoint ({pr[0]:.6f} {pr[1]:.6f} {pr[2]:.6f}); pRefValue 0;"
     fc._w(f"{cdir}/system/fvSolution", H.format(cls="dictionary", obj="fvSolution") + """
 solvers
 {
@@ -280,10 +342,12 @@ PIMPLE
     nOuterCorrectors 1;
     nCorrectors 2;
     nNonOrthogonalCorrectors 1;
+    PREF
 }
 SIMPLE
 {
     nNonOrthogonalCorrectors 1;
+    PREF
     consistent no;
     residualControl { p 1e-4; U 1e-5; }
 }
@@ -292,7 +356,7 @@ relaxationFactors
     fields { p 0.3; }
     equations { U 0.7; }
 }
-""")
+""".replace("PREF", pref))
 
 
 def function_objects(walls: str, avg_start: float | None, rho: float) -> str:
@@ -322,6 +386,7 @@ def function_objects(walls: str, avg_start: float | None, rho: float) -> str:
         regionType patch; name inlet; operation areaAverage; fields (p);
         writeFields false; writeControl timeStep; writeInterval 2;
     }}
+    outletPressure {{ $inletPressure; name outlet; }}
     wallWSS
     {{
         type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
@@ -454,7 +519,7 @@ def run_design(d: dict, cfg: dict, designs: dict, np_: int, stages: set):
         meta["mesh_dicts"] = write_mesh_dicts(cdir, g, cfg["mesh"], ridge is not None, refine is not None, np_)
         fc.write_physics(cdir, ph)
         fc.write_schemes(cdir, steady=True)
-        write_fvsolution(cdir)
+        write_fvsolution(cdir, g)
         write_control(cdir, "simpleFoam", walls.replace("graftWall", "lumen"), ph.rho, n_iter=10)
         t0 = time.time()
         meta["mesh"] = mesh(cdir, np_)
@@ -471,11 +536,12 @@ def run_design(d: dict, cfg: dict, designs: dict, np_: int, stages: set):
             shutil.rmtree(os.path.join(cdir, td))
         shutil.rmtree(os.path.join(cdir, "postProcessing"), ignore_errors=True)
         write_fields(cdir, ridge is not None)
+        write_fvsolution(cdir, g)
         ts, q = wv.load_cycle(os.path.join(HERE, cfg["waveform_csv"]), T)
-        _, r = inlet_points(g)
         nu = ph.mu_inf / ph.rho
-        u_mean = wv.womersley_profile(np.full(4, q.mean() * 1e-6), T, g.R_body * 1e-3, nu, r)[0]
-        write_inlet(cdir, g, np.array([0.0, 1e6]), [u_mean, u_mean])
+        (ci, ui), (co, uo) = bc_profiles(cdir, g, np.full(4, q.mean() * 1e-6), T, nu)
+        write_boundary_data(cdir, "inlet", ci, np.array([0.0, 1e6]), [ui[0], ui[0]])
+        write_boundary_data(cdir, "outlet", co, np.array([0.0, 1e6]), [uo[0], uo[0]])
         fc.write_schemes(cdir, steady=True)
         write_control(cdir, "simpleFoam", walls, ph.rho, n_iter=600)
         t0 = time.time()
@@ -496,11 +562,10 @@ def run_design(d: dict, cfg: dict, designs: dict, np_: int, stages: set):
         shutil.move(os.path.join(cdir, "postProcessing"), os.path.join(cdir, "postProcessing_steady")) \
             if os.path.isdir(os.path.join(cdir, "postProcessing")) else None
         ts, q = wv.load_cycle(os.path.join(HERE, cfg["waveform_csv"]), T, n=200)
-        _, r = inlet_points(g)
-        u = wv.womersley_profile(q * 1e-6, T, g.R_body * 1e-3, ph.mu_inf / ph.rho, r)
+        (ci, ui), (co, uo) = bc_profiles(cdir, g, q * 1e-6, T, ph.mu_inf / ph.rho)
         times = np.concatenate([ts + k * T for k in range(ncyc)] + [[ncyc * T]])
-        U = np.concatenate([u] * ncyc + [u[:1]])
-        write_inlet(cdir, g, times, U)
+        write_boundary_data(cdir, "inlet", ci, times, np.concatenate([ui] * ncyc + [ui[:1]]))
+        write_boundary_data(cdir, "outlet", co, times, np.concatenate([uo] * ncyc + [uo[:1]]))
         fc.write_schemes(cdir, steady=False)
         write_control(cdir, "pimpleFoam", walls, ph.rho, period=T, n_cycles=ncyc,
                       snapshots=cfg["snapshots_per_cycle"], max_co=cfg["max_co"])

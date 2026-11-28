@@ -12,11 +12,12 @@ Graft-wall regions (graftWall + ridge faces):
     body          x < x_taper (straight Ø26 mm main body)
     bifurcation   taper, flow divider and the first 12 mm of the limb
     limb_ridge    limb, 12-87 mm from the divider (where the ridge is)
-    limb_distal   limb, 87 mm to 5 mm before the outlet
+    limb_distal   limb, 87-112 mm from the divider (25 mm, ~2 diameters, after the ridge)
+    (the plain extension beyond s = 112 mm, up to the outlet, is excluded: the
+    outlet velocity profile is prescribed there)
     limb          limb_ridge + limb_distal
 
-Flow metrics in the limb lumen (12 mm from the divider to 5 mm before the
-outlet), averaged over the last-cycle snapshots:
+Flow metrics in the limb lumen (12-112 mm from the divider), averaged over the last-cycle snapshots:
     h1   mean helicity density u.w            [m/s^2]  (signed: sense of rotation)
     h2   mean |u.w|                           [m/s^2]  (helicity intensity, Gallo et al. 2012)
     LNH  mean |u.w| / (|u||w|)                (0 = no helical structure, 1 = fully helical)
@@ -24,7 +25,8 @@ outlet), averaged over the last-cycle snapshots:
 
 Global: pressure drop (inlet minus outlet, time mean and peak) and the
 displacement force on the graft (pressure + shear, x component, both limbs
-= 2 x half model). Pressures are gauge values relative to the outlet, so the
+= 2 x half model). Pressures are gauge values relative to the instantaneous
+area-averaged outlet pressure (the solver's own reference is arbitrary), so the
 force is the flow-induced part only; the static ~100 mmHg part is the same
 for every design and cancels in the comparison.
 """
@@ -47,6 +49,7 @@ import pyvista as pv  # noqa: E402
 LOW_WSS_PA = 0.4
 HIGH_OSI = 0.1
 RIDGE_S = (12.0, 87.0)
+S_END = RIDGE_S[1] + 25.0      # analysis region ends 25 mm after the ridge
 
 
 # --------------------------------------------------------------------------
@@ -95,10 +98,10 @@ def regions(g, c):
         "body": x < g.x_taper,
         "bifurcation": (x >= g.x_taper) & ~in_limb,
         "limb_ridge": in_limb & (s <= RIDGE_S[1]),
-        "limb_distal": in_limb & (s > RIDGE_S[1]) & (x <= g.x_out - 5.0),
+        "limb_distal": in_limb & (s > RIDGE_S[1]) & (s <= S_END),
     }
     reg["limb"] = reg["limb_ridge"] | reg["limb_distal"]
-    reg["all"] = x <= g.x_out - 5.0
+    reg["all"] = ~(in_limb & (s > S_END))
     return reg
 
 
@@ -192,6 +195,7 @@ def analyse(cdir: str, g, ph, period: float, name: str, out_dir: str) -> dict:
 
     # ---- helicity and secondary flow over the last-cycle snapshots ----
     snaps = [t for t in times if t > t0 + 1e-6]
+    S_PROFILE_END = 5.0 * math.floor(((g.x_out - 5.0 - g.x_div) / g.d[0] - RIDGE_S[0]) / 5.0) + RIDGE_S[0]
     r.disable_all_patch_arrays()
     hel = []
     sec_profiles = []
@@ -203,7 +207,8 @@ def analyse(cdir: str, g, ph, period: float, name: str, out_dir: str) -> dict:
         vol = r.read()["internalMesh"]
         c = np.asarray(vol.cell_centers().points) * 1e3
         sl, rll, _ = limb_coords(g, c)
-        sel = (sl >= RIDGE_S[0]) & (rll < g.R_limb) & (c[:, 0] <= g.x_out - 5.0)
+        prof_sel = (sl >= RIDGE_S[0]) & (rll < g.R_limb) & (c[:, 0] <= g.x_out - 5.0)
+        sel = prof_sel & (sl <= S_END)
         V = np.asarray(vol.compute_cell_sizes(length=False, area=False).cell_data["Volume"])[sel]
         U = np.asarray(vol.cell_data["U"])[sel]
         Wv = np.asarray(vol.cell_data["vorticity"])[sel]
@@ -216,9 +221,12 @@ def analyse(cdir: str, g, ph, period: float, name: str, out_dir: str) -> dict:
         Vs = V.sum()
         hel.append([t, (h * V).sum() / Vs, (np.abs(h) * V).sum() / Vs, (lnh * V).sum() / Vs,
                     (usec * V).sum() / max((np.abs(uax) * V).sum(), 1e-30)])
-        bins = np.arange(RIDGE_S[0], 130.0 + 1e-9, 5.0)
-        idx = np.digitize(sl[sel], bins) - 1
-        prof = [(np.abs(h)[idx == k] * V[idx == k]).sum() / max(V[idx == k].sum(), 1e-30)
+        bins = np.arange(RIDGE_S[0], S_PROFILE_END + 1e-9, 5.0)
+        Vp = np.asarray(vol.compute_cell_sizes(length=False, area=False).cell_data["Volume"])[prof_sel]
+        hp = np.abs(np.einsum("ij,ij->i", np.asarray(vol.cell_data["U"])[prof_sel],
+                              np.asarray(vol.cell_data["vorticity"])[prof_sel]))
+        idx = np.digitize(sl[prof_sel], bins) - 1
+        prof = [(hp[idx == k] * Vp[idx == k]).sum() / max(Vp[idx == k].sum(), 1e-30)
                 for k in range(len(bins) - 1)]
         sec_profiles.append(prof)
     hel = np.array(hel)
@@ -226,16 +234,19 @@ def analyse(cdir: str, g, ph, period: float, name: str, out_dir: str) -> dict:
                 "limb_LNH": float(hel[:, 3].mean()), "limb_secondary_flow_ratio": float(hel[:, 4].mean())})
     np.savetxt(os.path.join(out_dir, "helicity_timeseries.csv"), hel, delimiter=",",
                header="time_s,h1_signed_m_s2,h2_m_s2,LNH,secondary_flow_ratio", comments="")
-    bins = np.arange(RIDGE_S[0], 130.0 + 1e-9, 5.0)
+    bins = np.arange(RIDGE_S[0], S_PROFILE_END + 1e-9, 5.0)
     np.savetxt(os.path.join(out_dir, "h2_along_limb.csv"),
                np.c_[0.5 * (bins[1:] + bins[:-1]), np.mean(sec_profiles, axis=0)], delimiter=",",
                header="s_limb_mm,h2_m_s2", comments="")
 
     # ---- integral quantities from function objects ----
     pp = os.path.join(cdir, "postProcessing")
-    a = _dat(f"{pp}/inletPressure/*/surfaceFieldValue.dat")
-    if a is not None:
-        m, v, _ = _cycle_mean(a, 1, t0, t_end)
+    pin = _dat(f"{pp}/inletPressure/*/surfaceFieldValue.dat")
+    pout = _dat(f"{pp}/outletPressure/*/surfaceFieldValue.dat")
+    if pin is not None and pout is not None:
+        dp = pin.copy()
+        dp[:, 1] = pin[:, 1] - np.interp(pin[:, 0], pout[:, 0], pout[:, 1])
+        m, v, _ = _cycle_mean(dp, 1, t0, t_end)
         out["pressure_drop_mean_Pa"] = rho * m
         out["pressure_drop_peak_Pa"] = rho * float(v.max())
     a = _dat(f"{pp}/inletFlow/*/surfaceFieldValue.dat")
@@ -243,7 +254,16 @@ def analyse(cdir: str, g, ph, period: float, name: str, out_dir: str) -> dict:
         m, _, _ = _cycle_mean(a, 1, t0, t_end)
         out["inflow_mean_mL_s_full_model"] = -2 * m * 1e6
     a = _dat(f"{pp}/graftForces/*/force.dat")
-    if a is not None:
+    if a is not None and pout is not None:
+        # Wall pressure force referenced to the outlet pressure: shifting p by c
+        # changes the wall force by rho c S_x, with S_x = sum of wall area
+        # vectors (x) = A_inlet - A_outlet,x (closed surface; sym has n_x = 0).
+        S_x = float(np.abs(bnd["inlet"].compute_cell_sizes(length=False, volume=False).cell_data["Area"]).sum()
+                    - np.abs(bnd["outlet"].compute_cell_sizes(length=False, volume=False).cell_data["Area"]).sum())
+        a = a.copy()
+        corr = rho * np.interp(a[:, 0], pout[:, 0], pout[:, 1]) * S_x
+        a[:, 1] -= corr
+        a[:, 4] -= corr
         out["force_x_total_mN_full"] = 2e3 * _cycle_mean(a, 1, t0, t_end)[0]
         out["force_x_pressure_mN_full"] = 2e3 * _cycle_mean(a, 4, t0, t_end)[0]
         out["force_x_viscous_mN_full"] = 2e3 * _cycle_mean(a, 7, t0, t_end)[0]
