@@ -239,6 +239,11 @@ Two checks:
 - `H00_axial` vs `bare_cyclic` isolates what the texture does without any angle.
 - `bare_cyclic` vs `bare` in `results/coarse-steady/` isolates the side boundary condition.
 
+**First result (diagnostic steady screen, `results/helix_swirl_screen/`):**
+- The helix angle produces a real swirl that grows steadily with angle, but it is negligible: about 0.04% of bulk velocity at the wall at 45°, and a swirl number of about 4×10⁻⁵.
+- The texture does not increase near-wall vortex volume.
+- That run used a v1912 workaround without WSS. See its README for the caveats.
+
 ---
 
 ### Platelet model (`pipeline/platelets.py`, run by `preliminary.py`)
