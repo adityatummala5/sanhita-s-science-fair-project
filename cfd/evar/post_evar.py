@@ -197,6 +197,7 @@ def analyse(cdir: str, g, ph, period: float, name: str, out_dir: str) -> dict:
     snaps = [t for t in times if t > t0 + 1e-6]
     S_PROFILE_END = 5.0 * math.floor(((g.x_out - 5.0 - g.x_div) / g.d[0] - RIDGE_S[0]) / 5.0) + RIDGE_S[0]
     r.disable_all_patch_arrays()
+    r.enable_patch_array("internalMesh")      # the reader lists the volume mesh as a "patch"
     hel = []
     sec_profiles = []
     for t in snaps:
