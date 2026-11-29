@@ -1,16 +1,17 @@
 # Plan: Textured stent-graft surfaces in a simulated abdominal aortic EVAR
 
-**Status:** proposal, 2026-11-28. Nothing in this plan has been run yet.
+**Status:** revision 2, 2026-11-29. Stage G1 (helical ridge in the iliac limb vs smooth graft) has been run; see section 1b and `cfd/results/evar_helical/README.md`. This revision moves the target from the limb to the **main body and bifurcation**, where the smooth graft's low-shear wall actually sits, and replaces the generic inlet waveform with a digitised one.
 **Replaces:** the coronary stent setup. The coronary results (`cfd/results/`) are kept as the **pilot study** that motivates the design choices below.
 
 ---
 
 ## 0. Bottom line
 
-- **Moving to the aorta changes the physics.** The vessel is about 8× wider and the flow is still laminar at rest, but more pulsatile, and it **reverses direction** for part of each heartbeat. The device is also different: a fabric graft with a large luminal surface, not thin metal struts.
-- **Shark-scale texture (~50–100 µm) is tiny compared with the near-wall flow scale in the aorta.** It will barely change the global flow. Any effect will be local, on where platelets stick. So we need a **two-scale approach** (section 3).
-- **My expectation, written down now:** no micro-texture will beat a smooth graft by more than ~10% on platelet adhesion. The one candidate with a real chance of improving the hemodynamic metrics is a **helical ridge** that sets up swirling flow in the iliac limbs. That idea is only loosely shark-inspired, and the clinical evidence for it is mixed.
-- **The design is built so that either outcome is a result.** Every texture is paired with a control, predictions are written before running, and a known-bad texture is included to show the method can detect harm.
+- **The low-shear wall is in the main body, not the limbs.** On the smooth graft, 100% of the main body and the start of its taper sit below 0.4 Pa. The iliac limbs have none. Textures in the limb (G1) were aimed at the wrong place.
+- **The body's low shear is set by its size, and that makes it hard for texture to fix.** Body wall shear is uniform (0.27–0.29 Pa everywhere). It is low because a Ø26 mm tube carries ~1 L/min slowly, not because of a local separation zone. Wall shear scales roughly as Q/D³, so a texture on a fixed-diameter body has little to work with.
+- **G1 showed that swirl ≠ wall shear.** A helical ridge made the limb flow swirl 4–5× more but changed mean limb wall shear by ~1%, and it added low-shear strips along its own edges.
+- **My expectation, written down now:** no surface texture will raise body wall shear by more than ~10%. Multi-start swirl ridges in the body (B1) are the best texture candidate, but given G1 their odds are low. **Geometry** (a shorter or tapered main body, B2/B3) will clearly help, and it is included as the **benchmark** for what a meaningful improvement looks like. Micro-textures can only change *where platelets stick*, so they stay in the patch model.
+- **The design is built so that either outcome is a result.** Every design has a control, predictions are written before running, and a known-bad texture is included to show the method can detect harm.
 
 ---
 
@@ -26,39 +27,49 @@
 | L6 | Aggregation was dominated by chance runaway clusters | The primary metric is direct adhesion. Use ≥3 seeds per design |
 | L7 | Every stented mesh failed `checkMesh` | Fix mesh quality before any EVAR result counts |
 
+## 1b. What the EVAR helical-ridge run (G1) taught us
+
+Idealised bifurcated graft (Ø26 mm body, Ø13 mm limbs), half model, 3 cycles, ~1.4–1.6 M cells. Ridge 1.0 mm tall, pitch 78 mm, in the limb, compared against a smooth graft meshed identically.
+
+| # | Finding | What it means for the next designs |
+|---|---|---|
+| L8 | Ridge raised limb helicity 4–5× (LNH 0.029 → 0.073), but limb TAWSS changed +1.1% and OSI −1.3% | Swirl is not a proxy for wall shear. Judge every design on wall metrics, not helicity |
+| L9 | Ridge edges became low-shear strips: limb area < 0.4 Pa 0% → 1%; RRT 95th percentile +27% | Protruding features create their own low-shear pockets (agrees with L1). Keep ridges low and few |
+| L10 | Smooth graft: body 100% < 0.4 Pa (uniform 0.28 Pa); start of taper 100%; front/back taper faces 56%; outer side walls 38%; flow divider 9%; limbs 0% | Target the body and the start of the taper. The divider is not the problem |
+| L11 | The generic triphasic waveform put OSI at ~0.3 everywhere, so the "OSI > 0.1 area" endpoint read 100% for both designs. Les et al. 2010 report that AAA patients' averaged infrarenal waveform is **biphasic** | Use the digitised AAA-cohort waveform (section 2). The generic shape was wrong for this population, not just approximate |
+| L12 | Absolute threshold 0.4 Pa covers the whole body, so it cannot rank body designs | For the body, use the TAWSS distribution (mean, 5th percentile) and the **relative** low-shear area |
+| L13 | A zero-pressure outlet went unstable during diastolic reverse flow | Keep the fix: flux-matched Womersley profile at the outlet, ~4 limb diameters downstream of anything being tested |
+| L14 | Pressure drop +2.6%, displacement force +3.0% for a 1 mm ridge | A low ridge passes the force criterion. Larger features will need checking |
+
 ---
 
 ## 2. The EVAR flow environment
 
-Values are typical. Before the final runs, replace them with numbers from one cited source paper, as was done for the coronary LAD case.
-
 | Quantity | Value | Basis |
 |---|---|---|
-| Infrarenal mean flow, rest | ~17.5 mL/s ≈ 1.05 L/min | Les et al. 2010, 43 AAA patients, PC-MRI |
-| Waveform | Infrarenal resting: systolic peak, **early-diastolic reverse flow**, low diastolic flow | Digitise from Les et al. 2010 (or Moore & Ku 1994) |
-| Period | 0.9 s | Same as the pilot |
-| Graft main body | Ø 26 mm, ~60 mm long, tapering into the bifurcation | Idealised; adjust to a published EVAR CFD geometry |
-| Iliac limbs | Ø 13 mm, ~80 mm long, ~40° total bifurcation angle | Idealised |
+| Infrarenal mean flow, rest | 17.5 mL/s ≈ 1.05 L/min | Les et al. 2010 (Cardiovasc Eng Technol 1:39–51), 43 AAA patients, PC-MRI: 17.5 ± 5.4 mL/s |
+| Waveform | **Averaged infrarenal waveform of the AAA cohort (biphasic)**, digitised from Les et al. 2010, scaled to its reported mean | Replaces the generic triphasic shape used in G1 (L11). Pending: the source must be digitised (section 7) |
+| Period | From the same paper if reported; otherwise 0.9 s as before | |
+| Graft main body | Ø 26 mm, straight 25 mm, then tapering into the bifurcation at 50 mm | As in G1 |
+| Iliac limbs | Ø 13 mm, 30° total angle, extended to ~4 diameters past any tested feature | As in G1 (L13) |
 | Aneurysm sac | Excluded: the flow domain is the graft lumen only | Standard for EVAR CFD |
-| Blood | Carreau, ρ = 1060 kg/m³: same constants as the pilot | Keeps the two studies comparable |
-| Walls | Rigid, no-slip | Limitation, as in the pilot |
+| Blood | Carreau, ρ = 1060 kg/m³: same constants as the pilot | Keeps the studies comparable |
+| Walls | Rigid, no-slip | Limitation |
 
-**Derived numbers** (my calculations from the values above):
+**Derived numbers:**
 
 | | Main body (Ø 26 mm) | Each limb (Ø 13 mm) |
 |---|---|---|
 | Mean Reynolds number | ~260 | ~260 |
-| Peak Reynolds number (≈5× mean flow) | ~1,300 | ~1,300 |
-| Womersley number | ~19 | ~9 |
-| Near-wall oscillating layer (Stokes layer) | ~1 mm | ~1 mm |
-| Viscous length ν/u_τ at a wall shear of 1 Pa | ~100 µm | ~100 µm |
+| Womersley number | ~19 | ~9.5 |
+| Mean velocity | ~3.3 cm/s | ~6.6 cm/s |
+| Smooth-graft TAWSS (G1 control, generic waveform) | 0.28 Pa | 0.59 Pa |
 
 What these imply:
 
-- **Still laminar at rest.** Shark riblets reduce drag when spaced at ~15 viscous lengths in *turbulent* flow. Here that spacing would be ~1.5 mm, and there is no developed turbulence to act on. The shark-skin mechanism remains mostly irrelevant, as in the pilot.
-- **Shark-scale denticles (~40 µm) are under one viscous length tall.** The bulk flow sees them as smooth. Their effect is purely local, on the near-wall flow that platelets travel through.
-- **Flow reversal matters for directional shapes.** A denticle that points downstream points upstream during diastolic backflow. Symmetric or streamwise shapes avoid this.
-- **The graft wall has low shear.** Much of a smooth graft will already sit below the 0.4 Pa low-shear threshold used in the pilot. So also report a **relative** threshold: area below 50% of the smooth-wall TAWSS at the same site.
+- **Still laminar at rest.** The shark-riblet mechanism (drag reduction in *turbulent* flow) remains mostly irrelevant, as in the pilot.
+- **The body is a slow, wide, nearly uniform-shear tube.** A local texture can only redistribute shear locally. It cannot add the flow the body lacks.
+- **Flow reversal matters for directional shapes.** It may be weaker with the biphasic AAA waveform, but symmetric or streamwise shapes are still safer.
 
 ---
 
@@ -67,43 +78,56 @@ What these imply:
 A 50 µm texture cannot be meshed across a 26 mm × 150 mm graft. Split the problem in two:
 
 **Global model (whole idealised EVAR, smooth or with mm-scale features)**
-- Purpose: realistic flow, a map of where the graft is at risk (low TAWSS, high OSI and RRT), and the near-wall shear waveform τ(t) at chosen sites.
-- Also the place to test **macro-textures** (helical ridges, ~0.5–1 mm), which change the global flow.
+- Realistic flow; risk map (low TAWSS, high OSI and RRT) per region; the near-wall shear waveform τ(t) at chosen sites.
+- The place to test **macro designs** in the body (multi-start ridges, body shape), which change the global flow.
 
 **Patch model (a ~3 × 2 × 2 mm block of graft wall with texture on the floor)**
 - Periodic front/back and left/right, so the texture repeats as it would across a whole fabric surface.
-- Driven by a time-varying flow rate, tuned so that the **smooth** floor reproduces the τ(t) taken from the global model.
-- Cheap (~0.5 M cells), and it resolves textures at 5–10 µm.
-- **Its geometry is the same as a flat test coupon.** Any later bench test can use exactly the simulated geometry, which fixes issue 9 in `PROJECT_SUMMARY.md`.
+- Driven by a time-varying flow rate, tuned so that the **smooth** floor reproduces τ(t) taken from the global model.
+- Cheap (~0.5 M cells); resolves textures at 5–10 µm.
+- **Its geometry is the same as a flat test coupon**, so any later bench test can use exactly the simulated geometry (fixes issue 9 in `PROJECT_SUMMARY.md`).
 
-**Patch sites**, chosen from the global run:
-- **Site A (primary):** the worst graft location, expected in the iliac limb near the flow divider. Clinical CFD links low iliac TAWSS to in-graft thrombus.
-- **Site B (robustness check):** main body mid-wall.
+**Patch sites**, taken from the new smooth baseline (Stage 1):
+- **Site A (primary):** main-body mid-wall (x ≈ 15 mm). This is the lowest, most uniform shear and the largest low-shear area.
+- **Site B (robustness check):** front/back face at the start of the taper (x ≈ 30–40 mm). Same low shear, but the flow is converging.
+
+**Global regions reported separately:** body (x < 25 mm), taper front/back faces, taper outer side walls, flow divider, limb.
 
 ---
 
-## 4. Textures to test, ranked by expected success
+## 4. Designs to test, ranked by expected success
 
-Here "success" means beating the smooth graft on the primary endpoint (section 5). The odds are my judgment from the pilot and the literature, not data.
+Here "success" means beating the smooth graft on the endpoints in section 5. The odds are my judgment from the pilot, from G1 and from the literature, not data.
 
-| Rank | ID | Texture | Model | Key dimensions | Why it's in | Prediction vs smooth | Odds of success |
-|---|---|---|---|---|---|---|---|
-| 1 | **G1** | **Helical ridge** in the iliac limbs: a single ridge that induces swirl | Global | Height 0.5 and 1.0 mm (~4–8% of limb Ø); pitch ~3D and ~6D | Swirl raises WSS and reduces stagnation in CFD studies of spiral-flow bypass grafts; L2 (streamwise-open) | Higher limb TAWSS, smaller low-shear area; small pressure-drop penalty; a low-shear pocket in the ridge's wake | **Fair–good** for hemodynamics; **fair** for platelets |
-| 2 | P5 | **Plateau-and-groove / shallow dimples**: mostly flat surface with narrow recessed streamwise grooves or shallow dimples (depth/diameter < 0.1) | Patch | Groove 30 µm wide × 20 µm deep, 150 µm pitch; or dimples Ø150 × 15 µm | L1: nothing protrudes; most of the surface keeps full shear | Within ±10%; deposits concentrate in grooves | Low–fair |
-| 3 | P1 | **Shark-scale streamwise riblets**: scalloped profile, aligned with flow | Patch | s = 100 µm, h = 50 µm (h/s = 0.5) | The classic shark-skin texture; symmetric under flow reversal | Within ±10%; low shear in the valleys | Low |
-| 4 | P3 | **Low parametric denticle** (D3-like, 25 µm, no undercut), run forward and reversed | Patch | Pilot `DenticleParams`, h = 25 µm | Replicates the pilot's neutral D3/D4 result; tests sensitivity to flow reversal | Within ±10%; reversed ≈ forward because flow reverses anyway | Low |
-| 5 | P2 | **Flow-scaled riblets**: same shape as P1, but spaced at ~15 viscous lengths | Patch | s = 1.0 mm, h = 0.5 mm | The best case for the shark mechanism: correct spacing in wall units. P1 vs P2 isolates scale | Neutral to worse: valleys are big enough to hold slow flow | Low |
-| ref | P0b | **Woven polyester weave**: approximate yarn-bundle relief | Patch | Amplitude ~20–40 µm, pitch ~200–300 µm (confirm from published SEM images) | Real grafts are already textured. Is any design better than what is used clinically? | Slightly worse than smooth | Reference |
-| neg | P8 | **Transverse ridges**: same profile as P1, rotated 90° (like fabric pleats or crimps) | Patch | s = 100 µm, h = 50 µm | Orientation control for P1; shows the method can detect a bad texture | Clearly worse: recirculation in every groove | Very low (negative control) |
-| neg | P6 | **Sanhita's undercut denticle**, re-meshed onto the patch floor | Patch | From her CAD, 43 µm | Does the pilot's strongest result (L3) replicate in a different flow? | Clearly worse | Very low (negative control) |
-| — | P0 | **Smooth graft** (ePTFE-like) | Both | — | **Control** | — | — |
+**Global designs (body and bifurcation):**
 
-**Mechanism study (if time allows):**
-- **P7, undercut parametric denticle.** Same height and footprint as P3, but the crown is wider than its stalk. If P7 ≈ P6 and P3 ≈ smooth, the undercut is the cause.
+| Rank | ID | Design | Key dimensions | Why it's in | Prediction vs smooth | Odds |
+|---|---|---|---|---|---|---|
+| bench | **B2** | **Short main body**: the divider moved ~15 mm upstream (straight body 10 mm, divider at 35 mm) | Same diameters; only the body length changes | Removes low-shear wall instead of trying to fix it. Seal length is set by the stent at the neck, not the body length | Body + taper low-shear *area* drops roughly in proportion to the removed length; TAWSS per mm² unchanged | **High** (geometry benchmark, not a texture) |
+| bench | **B3** | **Conical body**: Ø26 mm at the seal zone tapering to Ø20 mm before the divider | Taper over x = 10–50 mm | TAWSS ∝ 1/D³: Ø26 → Ø20 predicts ~2× wall shear where the body is narrowed | Body TAWSS clearly up; pressure drop up (must stay within criterion 5) | **High** (geometry benchmark) |
+| 1 | **B1** | **Multi-start helical ridges in the body** ("rifling"): 4 low ridges through the body and start of the taper | h 0.5 and 1.0 mm (2–4% of Ø26); pitch ~78 mm (3D) | Swirl generated where the shear is low, carried into the taper; four starts spread the effect around the wall instead of one strip | TAWSS +0–5%; new low-shear strips at ridge edges (L9) | **Low** (G1 showed swirl ≠ wall shear, L8) |
+| ref | G1 | Limb helical ridge (done) | h 1.0 mm, pitch 78 mm | Completed; rerun once with the new waveform so it is comparable | ≈ smooth on wall metrics | Done: failed criterion 3 |
+| — | B0 | **Smooth graft** | — | **Control** | — | — |
 
-**Deliberately excluded from simulation:**
-- **Sub-platelet microtexture (~2 µm, Sharklet-like).** Its proposed benefit is reduced platelet and bacteria *contact area*. The platelet model treats platelets as points, so it cannot capture that. This is the texture class with the best non-hemodynamic case, so keep it for the wet-lab phase if one happens.
-- **Fine sweeps of denticle spacing, smoothing and orientation.** The pilot showed small effects (L4).
+**Patch textures (at Site A, then B):**
+
+| Rank | ID | Texture | Key dimensions | Why it's in | Prediction vs smooth | Odds |
+|---|---|---|---|---|---|---|
+| 1 | P5 | **Plateau-and-groove / shallow dimples**: mostly flat surface with narrow recessed streamwise grooves or shallow dimples (depth/diameter < 0.1) | Groove 30 µm wide × 20 µm deep, 150 µm pitch; or dimples Ø150 × 15 µm | L1: nothing protrudes; most of the surface keeps full shear | Within ±10%; deposits concentrate in grooves | Low–fair |
+| 2 | P1 | **Shark-scale streamwise riblets**: scalloped profile, aligned with flow | s = 100 µm, h = 50 µm | The classic shark-skin texture; symmetric under flow reversal | Within ±10%; low shear in the valleys | Low |
+| 3 | P3 | **Low parametric denticle** (D3-like, 25 µm, no undercut), forward and reversed | Pilot `DenticleParams`, h = 25 µm | Replicates the pilot's neutral D3/D4 result | Within ±10% | Low |
+| 4 | P2 | **Flow-scaled riblets**: same shape as P1, spaced at ~15 viscous lengths | Recompute spacing from the Site A shear (~0.3 Pa gives larger viscous lengths than the 1 Pa used before) | Best case for the shark mechanism; P1 vs P2 isolates scale | Neutral to worse | Low |
+| ref | P0b | **Woven polyester weave** | Amplitude ~20–40 µm, pitch ~200–300 µm (confirm from published SEM images) | Is any design better than what is used clinically? | Slightly worse than smooth | Reference |
+| neg | P8 | **Transverse ridges**: P1 rotated 90° | s = 100 µm, h = 50 µm | Orientation control; shows the method detects a bad texture | Clearly worse | Negative control |
+| neg | P6 | **Sanhita's undercut denticle**, re-meshed onto the patch floor | From her CAD, 43 µm | Does the pilot's strongest result (L3) replicate? | Clearly worse | Negative control |
+| — | P0 | **Smooth floor** | — | **Control** | — | — |
+
+**Mechanism study (if time allows):** P7, an undercut parametric denticle with the same height and footprint as P3. If P7 ≈ P6 and P3 ≈ smooth, the undercut is the cause.
+
+**Deliberately excluded:**
+- **Further limb designs** (other G1 pitches or heights): the smooth limb has no low-shear area to fix (L10).
+- **Sub-platelet microtexture (~2 µm, Sharklet-like):** its proposed benefit is reduced contact area, which the point-platelet model cannot capture. Keep it for any wet-lab phase.
+- **Fine sweeps of denticle spacing, smoothing and orientation** (L4).
 
 ---
 
@@ -111,40 +135,43 @@ Here "success" means beating the smooth graft on the primary endpoint (section 5
 
 Fix these **before** running.
 
-**Primary endpoint (patch):** platelets directly adhered per mm² of **projected** wall area after 3 cardiac cycles, mean of 3 seeds.
-- Projected area, not wetted area, because a texture that adds surface but keeps adhesion per wetted area constant still puts more platelets on the patient's graft.
+**Primary endpoint, global designs:** area-weighted mean TAWSS and 5th-percentile TAWSS over the **body + taper** region, plus the **relative** low-shear area there (TAWSS < 50% of the smooth graft's body mean). The absolute 0.4 Pa threshold is reported but cannot rank designs in the body (L12).
+
+**Primary endpoint, patch:** platelets directly adhered per mm² of **projected** wall area after 3 cardiac cycles, mean of 3 seeds.
+- Projected, not wetted, area: a texture that adds surface but keeps adhesion per wetted area constant still puts more platelets on the patient's graft.
 
 **Secondary endpoints:**
-- **Patch:** TAWSS, OSI, RRT; absolute (< 0.4 Pa) and relative (< 50% of smooth) low-shear area fractions; fraction of deposits in valleys or grooves.
-- **Global:** TAWSS, OSI and RRT maps on the graft; low-shear area per region (body, flow divider, limbs); helicity (LNH); pressure drop; **displacement force on the graft**. Migration is a real EVAR failure mode, so a ridge must not increase drag force meaningfully.
+- **Patch:** TAWSS, OSI, RRT; relative low-shear area fraction; fraction of deposits in valleys or grooves.
+- **Global:** OSI and RRT (mean and 95th percentile) per region; helicity (reported, but not a success measure, L8); pressure drop; **displacement force on the graft** (migration is a real EVAR failure mode).
 
-**A texture counts as a success only if all of these hold:**
-1. Primary endpoint ≥ 10% below smooth, with the difference > 2 SD of the seed-to-seed spread.
+**A design counts as a success only if all of these hold:**
+1. Primary endpoint improves by ≥ 10% vs smooth (patch: with the difference > 2 SD of the seed-to-seed spread).
 2. The result holds on the medium mesh: the endpoint changes < 10% from coarse to medium.
-3. The relative low-shear area is not worse than smooth.
-4. It holds at Site A, and at Site B is at least not worse.
-5. **G1 only:** pressure drop +< 5% and displacement force +< 5% vs the smooth graft.
+3. The relative low-shear area is not worse than smooth, **and** the RRT 95th percentile is not more than 10% worse (catches the edge-strip effect seen in G1, L9).
+4. Patch: holds at Site A, and at Site B is at least not worse.
+5. **Global designs:** pressure drop +< 5% and displacement force +< 5% vs smooth. B3 may fail this; report it either way.
 
 **Written predictions (record them in the project notebook now):**
-- G1 is the only design to pass.
-- P1, P3 and P5 land within ±10% of smooth.
-- P2 and P0b come out slightly worse.
-- P8 and P6 come out clearly worse.
+- B2 and B3 pass criterion 1; B3 may fail criterion 5 on pressure drop.
+- B1 fails criterion 1 (TAWSS change < 10%) and may fail criterion 3.
+- P1, P3 and P5 land within ±10% of smooth; P2 and P0b slightly worse; P8 and P6 clearly worse.
+- So no *texture* passes. If that holds, the project's conclusion is that wall shear in an EVAR body is governed by device geometry, and textures can at most redistribute where platelets stick.
 
 ---
 
 ## 6. Run order
 
-| Stage | Runs | Purpose | Rough compute (4 cores)* |
+| Stage | Runs | Purpose | Compute (4 cores)* |
 |---|---|---|---|
-| **0. Validation** | Smooth patch vs the exact oscillating-channel (Womersley) solution; straight smooth tube vs the exact Womersley pipe solution | Prove both models give known answers (target WSS error < 3%) | ~4 h |
-| **1. Global baseline** | Smooth EVAR at coarse/medium/fine mesh, 3 cycles | Mesh independence; risk map; τ(t) at Sites A and B; compare TAWSS ranges with published EVAR CFD | ~20 h |
-| **2. Patch screen** | P0, P0b, P1, P2, P3 (forward and reversed), P5, P6, P8 at Site A; flow plus platelets, 1 seed | First ranking, about 9 runs | ~30 h |
-| **3. Confirmation** | Top 2 patch textures + P0 + P6: medium mesh, 3 seeds, plus Site B | Apply the decision rule | ~25 h |
-| **4. Macro texture** | G1 at 2 heights (best pitch from a 2-pitch pre-screen) vs smooth global; platelets in the limb | Test the most promising design | ~25 h |
-| **5. Mechanism (optional)** | P7 undercut vs P3 vs P6 | Explain the shape effect | ~8 h |
+| **0. Inputs and validation** | Digitise the Les et al. 2010 waveform; straight smooth tube vs the exact Womersley pipe solution; smooth patch vs the exact oscillating-channel solution | Correct inlet (L11); prove both models give known answers (target WSS error < 3%) | ~4 h |
+| **1. New smooth baseline** | Smooth EVAR at coarse/medium mesh with the new waveform | Mesh independence; region risk map; τ(t) at Sites A and B | ~20 h |
+| **2. Geometry benchmarks** | B2, B3 vs smooth | Size of a real improvement | ~15 h |
+| **3. Body texture** | B1 at h = 0.5 and 1.0 mm vs smooth; G1 rerun with the new waveform | Test the best texture idea where the problem is | ~25 h |
+| **4. Patch screen** | P0, P0b, P1, P2, P3 (forward and reversed), P5, P6, P8 at Site A; flow plus platelets, 1 seed | First ranking, about 9 runs | ~30 h |
+| **5. Confirmation** | Top 2 patch textures + P0 + P6: medium mesh, 3 seeds, plus Site B | Apply the decision rule | ~25 h |
+| **6. Mechanism (optional)** | P7 vs P3 vs P6 | Explain the shape effect | ~8 h |
 
-\*Scaled from the pilot's measured cost (0.35 M cells, 22 min per cycle). Treat these as ±2× estimates. The total is **~110 h**: about a week of continuous running on one 4-core machine, or a few days on a lab workstation. Stages 2 and 4 can run side by side.
+\*Global runs are scaled from G1's **measured** cost: 1.4–1.6 M cells, 5–10 h per design for 3 cycles on 4 cores. Fine features with high local velocity (e.g. the smooth control's refined helical path) roughly halve the time step. Patch runs are scaled from the pilot (0.35 M cells, 22 min per cycle); treat those as ±2× estimates. Total **~125 h**. Stages 2 and 4 can run side by side on separate machines.
 
 ---
 
@@ -152,29 +179,29 @@ Fix these **before** running.
 
 | Piece | Change |
 |---|---|
-| `pipeline/geometry.py` | New: idealised bifurcated graft generator (smooth, plus helical-ridge option). New: periodic patch generator with texture library (riblets, grooves, dimples, weave, transverse ridges). Reuse `DenticleParams` for P3, P6 and P7 |
-| `pipeline/case.py` | Patch case with periodic boundaries and time-varying flow-rate forcing. Global case with Womersley inlet (or a long entrance length) and a flow split at the two outlets |
-| `pipeline/waveform.py` + `config/` | Infrarenal waveform CSV, digitised from the chosen source paper |
-| `pipeline/platelets.py` | Periodic wrap-around for the patch; the whole graft surface is reactive (rate constants stay collagen-based, so only *relative* comparisons are valid) |
-| `pipeline/post.py` | Projected-area metrics, relative low-shear threshold, helicity, displacement force |
-| Mesh quality | Find out why the stented meshes failed `checkMesh` and fix it before Stage 1 |
+| `config/` + `evar/waveform_evar.py` | **Digitised AAA infrarenal waveform CSV** (`time_s,flow_mL_s`), scaled to the paper's mean. Blocked: the session's network policy denies `pmc.ncbi.nlm.nih.gov`, `link.springer.com` and `europepmc.org`. Either allow one of them, or supply the paper's figure or table |
+| `evar/geometry_evar.py` | Multi-start ridges in the body (B1): reuse `build_ridge` with the body axis and radius, N phase-shifted starts. Body-shape options: shorter body (B2: `x_taper`, `x_div` are already parameters); conical body (B3: new radius-vs-x law in `sd_body`) |
+| `evar/post_evar.py` | Regions: body, taper front/back, taper side walls, divider, limb. Body-relative low-shear threshold. RRT 95th percentile in the decision table |
+| `run_evar.py` | Keep the flux-matched outlet (L13). Refinement regions follow the B1 ridges, with the same refinement in the smooth control |
+| Patch model | Periodic patch generator with the texture library; time-varying flow-rate forcing; platelets with periodic wrap-around (whole graft surface reactive, so only *relative* comparisons are valid) |
 
 ---
 
 ## 8. Limitations to state up front
 
-- Rigid graft walls; idealised (not patient-specific) geometry; no aneurysm sac flow or endoleaks.
-- Laminar model. It cannot capture transitional or turbulent bursts, so if a texture only helps under turbulence these runs would miss it. Resting infrarenal flow is not turbulent, so this is a minor gap.
-- The patch model assumes the texture doesn't change the large-scale flow. That is justified for features under ~100 µm, but not for G1, which is why G1 runs in the global model.
-- Platelet model: collagen rate constants, simplified activation, no shear-induced activation, no detachment, a short simulated window. It captures *initial* adhesion only.
-- Contact-area effects of microtexture are not modelled (section 4, excluded).
+- **Straight, idealised limbs.** Clinically, limb occlusion is the dangerous thrombotic event, driven by kinking, tortuosity and extension into the external iliac artery. A straight idealised limb shows no low-shear area (L10) and so understates limb risk. Retargeting to the body follows from this model, not from the clinical literature.
+- Rigid graft walls; no aneurysm sac flow or endoleaks.
+- Laminar model; resting flow only.
+- The patch model assumes the texture doesn't change the large-scale flow: justified for features under ~100 µm, not for B1, which runs in the global model.
+- Platelet model: collagen rate constants, simplified activation, no shear-induced activation, no detachment, initial adhesion only.
+- Contact-area effects of microtexture are not modelled.
 
 ---
 
 ## 9. Document changes this plan triggers
 
-- **Target vessel:** now an **abdominal** aortic stent graft (EVAR). The title brainstorm in `2027_proj.docx` was thoracic. Pick abdominal everywhere.
-- **"Stent" vs "stent graft":** resolved. EVAR devices are stent grafts, and the texture sits on the graft's luminal fabric surface.
-- **Research question, suggested rewrite:** *"Can bio-inspired surface textures on an abdominal aortic stent graft reduce platelet adhesion and low-shear flow, and which texture features help or hurt?"*
+- **Target vessel:** an **abdominal** aortic stent graft (EVAR). The title brainstorm in `2027_proj.docx` was thoracic. Pick abdominal everywhere.
+- **"Stent" vs "stent graft":** EVAR devices are stent grafts; the texture sits on the graft's luminal fabric surface.
+- **Research question, suggested rewrite:** *"Can bio-inspired surface textures on an abdominal aortic stent graft reduce low-shear flow and platelet adhesion, and how do they compare with simply changing the graft's shape?"*
 - **Hypothesis:** rewrite it to match the predictions in section 5.
-- **Coronary work:** present it as the pilot that produced L1–L7.
+- **Coronary work:** the pilot that produced L1–L7. **G1:** the first EVAR experiment, which produced L8–L14 and the retargeting to the body.
