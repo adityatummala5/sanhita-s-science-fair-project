@@ -13,6 +13,10 @@ Every design gets: pulsatile Carreau CFD (coarse mesh, 2 heartbeats) and the sam
 platelet simulation (pipeline/platelets.py, identical parameters and random seed),
 exported as GIFs + data to results/platelet_comparison/.
 
+Mesh check: --preset medium (or fine) repeats bare, F1_rounded and F2_faired on that mesh
+(override with --designs a,b,c) into results/platelet_comparison_<preset>/, and the summary
+stage adds mesh_comparison.csv: every metric on the coarse and the finer mesh, side by side.
+
 Stages (run from cfd/):
   python3 compare_platelets.py --stage cfd        # OpenFOAM runs that are missing
   python3 compare_platelets.py --stage platelets  # platelet runs (waits for each CFD case)
@@ -44,8 +48,23 @@ LABEL = {"bare": "bare, 100 µm struts", "bare_thick143": "bare, 143 µm struts"
          "student_sector": "Sanhita's denticles (43 µm)", "D4_dense": "D4 dense denticles (42 µm)",
          "D3_short": "D3 short denticles (24 µm)",
          "F1_rounded": "F1 faired: rounded edges (25 µm)", "F2_faired": "F2 faired: full taper"}
+PRESET = "coarse"
 RUN_ROOT = os.path.join(HERE, "runs", "coarse-pulsatile")
 OUT = os.path.join(HERE, "results", "platelet_comparison")
+COARSE_OUT = OUT
+MESH_CHECK_DESIGNS = ["bare", "F1_rounded", "F2_faired"]
+
+
+def configure(preset: str, designs: list[str] | None):
+    """Point the stages at runs/<preset>-pulsatile and the matching results folder."""
+    global PRESET, RUN_ROOT, OUT, DESIGNS
+    PRESET = preset
+    RUN_ROOT = os.path.join(HERE, "runs", f"{preset}-pulsatile")
+    OUT = COARSE_OUT if preset == "coarse" else os.path.join(HERE, "results", f"platelet_comparison_{preset}")
+    if designs:
+        DESIGNS = designs
+    elif preset != "coarse":
+        DESIGNS = MESH_CHECK_DESIGNS
 
 
 def setup():
@@ -61,7 +80,7 @@ def stage_cfd(np_):
     need = [d for d in DESIGNS if not os.path.exists(os.path.join(RUN_ROOT, d, "metrics.json"))
             and not os.path.exists(os.path.join(OUT, d, "summary.json"))]
     if need:
-        subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--preset", "coarse", "--mode", "pulsatile",
+        subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--preset", PRESET, "--mode", "pulsatile",
                         "--only", ",".join(need), "--np", str(np_), "--cycles", "2", "--snapshots", "20",
                         "--keep-snapshots", "--skip-existing"], check=True)
 
@@ -149,6 +168,8 @@ def _fix_timeseries(cfg, dom):
     import animate
     for d in DESIGNS:
         out = os.path.join(OUT, d)
+        if not os.path.exists(os.path.join(out, "summary.json")):
+            continue
         old = os.path.join(out, "timeseries.csv")
         if os.path.exists(old) and "free_parcels" in open(old).readline():
             os.replace(old, os.path.join(out, "platelet_timeseries.csv"))
@@ -215,18 +236,49 @@ def stage_summary(cfg, dom):
         ax.set_xticks(range(len(order)), [LABEL[d] for d in order], rotation=35, ha="right", fontsize=8)
         ax.set_title(title, fontsize=10)
     fig.suptitle("Denticle-coated and faired-strut stents vs bare controls "
-                 "(grey = bare controls; error bars = particle counting noise)")
+                 f"(grey = bare controls; error bars = particle counting noise; {PRESET} mesh)")
     plt.tight_layout()
     plt.savefig(os.path.join(OUT, "comparison.png"), dpi=110)
     plt.close(fig)
 
-    _faired_cross_sections(os.path.join(OUT, "faired_cross_sections.png"))
+    if PRESET == "coarse":
+        _faired_cross_sections(os.path.join(OUT, "faired_cross_sections.png"))
+    else:
+        _mesh_comparison(rows)
 
     # ---- per-pair side-by-side deposition-growth GIFs ------------------------
     for tex, ctl in PAIRS + [("bare_thick143", "bare")]:
         if tex in rows and ctl in rows:
             _pair_gif(tex, ctl, dom, os.path.join(OUT, f"pair_{tex}_vs_{ctl}.gif"), 2 * cfg["inlet"]["period_s"])
     print(f"summary written to {OUT}")
+
+
+def _mesh_comparison(rows):
+    """Every metric of every design on the coarse mesh and on this preset's mesh, plus each
+    faired design's % change vs bare on both meshes (the quantity the mesh check is about)."""
+    coarse = {r["design"]: r for r in csv.DictReader(open(os.path.join(COARSE_OUT, "comparison.csv")))}
+    keys = [k for k in next(iter(rows.values())) if k not in ("design", "label")]
+    out = []
+    for d, r in rows.items():
+        if d not in coarse:
+            continue
+        for k in keys:
+            try:
+                a, b = float(coarse[d][k]), float(r[k])
+            except (TypeError, ValueError):
+                continue
+            row = {"design": d, "metric": k, "coarse": a, PRESET: b,
+                   "mesh_change_pct": round(100 * (b - a) / a, 1) if a else ""}
+            if d != "bare" and "bare" in rows and "bare" in coarse:
+                ca, cb = float(coarse["bare"][k]), float(rows["bare"][k])
+                row["vs_bare_coarse_pct"] = round(100 * (a - ca) / ca, 1) if ca else ""
+                row[f"vs_bare_{PRESET}_pct"] = round(100 * (b - cb) / cb, 1) if cb else ""
+            out.append(row)
+    fields = ["design", "metric", "coarse", PRESET, "mesh_change_pct", "vs_bare_coarse_pct", f"vs_bare_{PRESET}_pct"]
+    with open(os.path.join(OUT, "mesh_comparison.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(out)
 
 
 def _faired_cross_sections(path, x_mm=2.0, s_window_um=(790, 900)):
@@ -320,7 +372,11 @@ def main():
     ap.add_argument("--stage", choices=["all", "cfd", "platelets", "summary"], default="all")
     ap.add_argument("--np", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--wait", action="store_true", help="platelet stage: wait for CFD cases still running")
+    ap.add_argument("--preset", default="coarse", choices=list(fc.PRESETS),
+                    help="mesh preset; anything but coarse is a mesh check (see module docstring)")
+    ap.add_argument("--designs", default="", help="comma-separated designs (default depends on --preset)")
     args = ap.parse_args()
+    configure(args.preset, [d for d in args.designs.split(",") if d])
     cfg, dom = setup()
     os.makedirs(OUT, exist_ok=True)
     if args.stage in ("all", "cfd"):
