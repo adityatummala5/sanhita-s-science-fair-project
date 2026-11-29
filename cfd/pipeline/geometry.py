@@ -103,7 +103,11 @@ class DenticleParams:
     n_ridges: int = 3            # longitudinal riblets on the crown
     ridge_depth: float = 0.35    # groove depth as a fraction of local height (0 = smooth)
     spacing_um: float = 85.0     # min centre-to-centre spacing along struts
-    orientation: str = "strut"   # 'strut' (along strut), 'flow' (axial) or 'reverse'
+    orientation: str = "strut"   # 'strut' (along strut), 'flow' (axial), 'reverse' or 'helix'
+    helix_deg: float = 0.0       # orientation='helix': every denticle at this angle to the vessel axis
+                                 # (same sense everywhere, so the texture forms a helix around the lumen)
+    trim_to_strut: bool = False  # cut denticles to the strut's footprint (no overhang past the strut edge)
+    periodic: bool = False       # make the texture periodic across the sector's side planes (cyclic sides)
     embed_um: float = 5.0        # how far the base is sunk into the strut (for a clean union)
     grid: tuple = (28, 18)       # surface resolution of each denticle (streamwise, spanwise)
 
@@ -192,7 +196,15 @@ def place_denticles(stent: trimesh.Trimesh, p: DenticleParams, win: Window,
     C = C[(C[:, 0] > win.x0) & (C[:, 0] < win.x1) & (C[:, 1] > s0) & (C[:, 1] < s1)]
     # greedy Poisson-disk selection along the band
     sp = p.spacing_um / 1e3
-    tree = cKDTree(C)
+    if p.periodic:
+        # distances wrap around the sector's circumferential period, so spacing is also
+        # respected across the seam where the cyclic side planes meet
+        per = s1 - s0
+        Cw = np.c_[C[:, 0] - win.x0, np.mod(C[:, 1] - s0, per)]
+        sel_tree = cKDTree(Cw, boxsize=[1e3, per])
+    else:
+        Cw = C
+        sel_tree = cKDTree(C)
     order = np.lexsort((C[:, 1], C[:, 0]))
     taken = np.zeros(len(C), bool)
     blocked = np.zeros(len(C), bool)
@@ -200,11 +212,15 @@ def place_denticles(stent: trimesh.Trimesh, p: DenticleParams, win: Window,
         if blocked[k]:
             continue
         taken[k] = True
-        blocked[tree.query_ball_point(C[k], sp)] = True
+        blocked[sel_tree.query_ball_point(Cw[k], sp)] = True
     centres = C[taken]
+    tree = cKDTree(C)
     # local strut direction from centreline points nearby (PCA)
     out = []
     for cx, cs in centres:
+        if p.orientation == "helix":
+            out.append((cx, cs, math.radians(p.helix_deg)))
+            continue
         nb = C[tree.query_ball_point((cx, cs), 0.06)]
         if p.orientation == "flow" or len(nb) < 3:
             phi = 0.0
@@ -268,7 +284,24 @@ def thickened_sector(bare: StentResult, added_um: float) -> StentResult:
 
 def denticle_sector(bare: StentResult, p: DenticleParams, win: Window) -> StentResult:
     pl = place_denticles(bare.mesh, p, win)
-    dent = build_denticles(pl, p)
+    pl_all = pl
+    if p.periodic:
+        # copies of the denticles near one side plane, rotated by one sector period, so a
+        # denticle cut by one side continues on the other (requires a periodic stent, which
+        # stent fr.stl is for a 120 deg sector)
+        per = R_LUMINAL * math.radians(win.theta1_deg - win.theta0_deg)
+        s0, s1 = R_LUMINAL * math.radians(win.theta0_deg), R_LUMINAL * math.radians(win.theta1_deg)
+        reach = 0.6 * math.hypot(p.length_um, p.width_um) / 1e3
+        lo = pl[pl[:, 1] < s0 + reach].copy()
+        hi = pl[pl[:, 1] > s1 - reach].copy()
+        lo[:, 1] += per
+        hi[:, 1] -= per
+        pl_all = np.vstack([pl, lo, hi])
+    dent = build_denticles(pl_all, p)
+    if p.trim_to_strut:
+        # the strut extruded inward past the crown height: same (x, theta) footprint as the strut
+        foot = to_manifold(thickened_sector(bare, p.height_um + 20.0).mesh)
+        dent = [mf.Manifold.batch_boolean(dent, mf.OpType.Add) ^ foot]
     solid = mf.Manifold.batch_boolean([to_manifold(bare.mesh)] + dent, mf.OpType.Add)
     solid = solid ^ win.solid()
     solid, dropped = drop_fragments(solid, 1e-3)

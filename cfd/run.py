@@ -139,7 +139,18 @@ def build_geometry(design: dict, cfg: dict, win: geo.Window, cache: dict) -> geo
     raise ValueError(f"unknown design type {kind}")
 
 
-def mesh_case(cdir: str, preset: str, np_: int, parallel_snappy: bool) -> dict:
+def load_config(path: str) -> dict:
+    """Read a config. A config with "base": "<file>" inherits every top-level key of that
+    file (same folder) and overrides only the keys it sets; "domain" is merged key by key."""
+    cfg = json.load(open(path))
+    if "base" in cfg:
+        base = load_config(os.path.join(os.path.dirname(path), cfg.pop("base")))
+        dom = {**base.get("domain", {}), **cfg.get("domain", {})}
+        cfg = {**base, **cfg, "domain": dom}
+    return cfg
+
+
+def mesh_case(cdir: str, preset: str, np_: int, parallel_snappy: bool, sides: str = "symmetry") -> dict:
     sh(["blockMesh"], cdir, "blockMesh")
     sh(["surfaceFeatureExtract"], cdir, "surfaceFeatureExtract")
     if parallel_snappy and np_ > 1:
@@ -151,6 +162,9 @@ def mesh_case(cdir: str, preset: str, np_: int, parallel_snappy: bool) -> dict:
     else:
         sh(["snappyHexMesh", "-overwrite"], cdir, "snappyHexMesh")
     sh(["transformPoints", "-scale", "(0.001 0.001 0.001)"], cdir, "transformPoints")
+    if sides == "cyclic":
+        fc.write_periodic_dict(cdir)
+        sh(["createPatch", "-overwrite"], cdir, "createPatch")
     out = sh(["checkMesh", "-constant"], cdir, "checkMesh")
     info = {"cells": int(re.search(r"cells:\s+(\d+)", out).group(1)),
             "mesh_ok": "Mesh OK" in out,
@@ -199,7 +213,7 @@ def main():
                     help="SMOKE TEST ONLY: stop the pulsatile run early at this time (s)")
     args = ap.parse_args()
 
-    cfg = json.load(open(rel(args.config)))
+    cfg = load_config(rel(args.config))
     designs = cfg["designs"]
     if args.list:
         for d in designs:
@@ -219,7 +233,7 @@ def main():
                     **cfg.get("domain", {}))
     phys = fc.Physics(**cfg.get("physics", {}))
     inl = cfg["inlet"]
-    tag = f"{args.preset}-{args.mode}"
+    tag = f"{args.preset}-{args.mode}" + (f"-{cfg['results_tag']}" if cfg.get("results_tag") else "")
     run_root = os.path.join(HERE, "runs", tag)
     res_root = os.path.join(HERE, "results", tag)
     os.makedirs(os.path.join(HERE, "geometry_out"), exist_ok=True)
@@ -283,8 +297,8 @@ def main():
             fc.write_inlet_data(cdir, dom, [0.0, 1e6], [q, q])
             fc.write_control_steady(cdir, cfg["steady"]["n_iter"])
 
-        mesh_info = mesh_case(cdir, args.preset, args.np, not args.serial_snappy)
-        fc.write_fields(cdir, has_stent=g is not None)   # after meshing, so snappy cannot overwrite BCs
+        mesh_info = mesh_case(cdir, args.preset, args.np, not args.serial_snappy, dom.sides)
+        fc.write_fields(cdir, has_stent=g is not None, sides=dom.sides)   # after meshing, so snappy cannot overwrite BCs
         mesh_info.update(minfo)
         print(f"    mesh: {mesh_info['cells']:,} cells, checkMesh "
               f"{'OK' if mesh_info['mesh_ok'] else str(mesh_info['failed_checks']) + ' failed checks'}")

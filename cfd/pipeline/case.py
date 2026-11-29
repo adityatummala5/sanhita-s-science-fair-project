@@ -7,7 +7,11 @@ then scaled to metres with transformPoints.
 Boundary patches after meshing:
     inlet, outlet      planar ends (from blockMesh)
     arteryWall         artery wall (rigid, no-slip)
-    symA, symB         sector side planes (symmetry)
+    symA, symB         sector side planes: symmetry (default), or, with
+                       Domain.sides = "cyclic", a rotationally periodic cyclicAMI
+                       pair (perA, perB). A symmetry plane forces zero
+                       circumferential velocity, so any design meant to drive swirl
+                       must use cyclic sides.
     stent              stent struts (+ denticles), no-slip
 """
 from __future__ import annotations
@@ -58,6 +62,7 @@ class Domain:
     radius: float = 1.59         # lumen radius (mm); struts (r 1.50-1.60) embed 10 um in the wall
     l_in: float = 1.0            # inlet extension upstream of the stent (mm)
     l_out: float = 6.0           # outlet extension downstream (mm)
+    sides: str = "symmetry"      # sector side planes: 'symmetry' or 'cyclic' (rotationally periodic)
 
     @property
     def xa(self):
@@ -235,6 +240,21 @@ hierarchicalCoeffs {{ n ({nproc} 1 1); delta 0.001; order xyz; }}
             "stent_cell_um": 1e3 * bg / 2 ** L, "wall_cell_um": 1e3 * bg / 2 ** lw}
 
 
+def write_periodic_dict(case: str):
+    """createPatchDict turning the two snapped side planes into a rotationally periodic
+    cyclicAMI pair. AMI because snappyHexMesh does not give matching faces on the two
+    sides. The 120 deg rotation is computed by OpenFOAM from the patch normals."""
+    tr = "transform rotational; rotationAxis (1 0 0); rotationCentre (0 0 0);"
+    _w(f"{case}/system/createPatchDict", HEADER.format(cls="dictionary", obj="createPatchDict") + f"""
+pointSync false;
+patches
+(
+    {{ name perA; patchInfo {{ type cyclicAMI; neighbourPatch perB; {tr} }} constructFrom patches; patches (symA); }}
+    {{ name perB; patchInfo {{ type cyclicAMI; neighbourPatch perA; {tr} }} constructFrom patches; patches (symB); }}
+);
+""")
+
+
 # --------------------------------------------------------------------------
 # Inlet: time-varying parabolic profile via timeVaryingMappedFixedValue
 # --------------------------------------------------------------------------
@@ -276,16 +296,19 @@ def _tname(t: float) -> str:
 # --------------------------------------------------------------------------
 WALLS = ("arteryWall", "stent", "box")
 SYMS = ("symA", "symB")
+PERIODIC = ("perA", "perB")
 
 
-def write_fields(case: str, has_stent: bool = True):
+def write_fields(case: str, has_stent: bool = True, sides: str = "symmetry"):
     fos_patches = "(arteryWall stent)" if has_stent else "(arteryWall)"
     cd = os.path.join(case, "system/controlDict")
     if os.path.exists(cd):     # function objects must not list a patch that does not exist
         txt = open(cd).read().replace("patches (arteryWall stent);", f"patches {fos_patches};")
         open(cd, "w").write(txt)
     U_bc = "\n".join(f"    {w} {{ type noSlip; }}" for w in WALLS)
-    U_bc += "\n" + "\n".join(f"    {s} {{ type symmetry; }}" for s in SYMS)
+    side_bc = "\n".join(f"    {s} {{ type cyclicAMI; }}" for s in PERIODIC) if sides == "cyclic" else \
+        "\n".join(f"    {s} {{ type symmetry; }}" for s in SYMS)
+    U_bc += "\n" + side_bc
     U_bc += "\n    caps { type noSlip; }"
     _w(f"{case}/0/U", HEADER.format(cls="volVectorField", obj="U") + f"""
 dimensions [0 1 -1 0 0 0 0];
@@ -305,7 +328,7 @@ boundaryField
 }}
 """)
     p_bc = "\n".join(f"    {w} {{ type zeroGradient; }}" for w in WALLS)
-    p_bc += "\n" + "\n".join(f"    {s} {{ type symmetry; }}" for s in SYMS)
+    p_bc += "\n" + side_bc
     p_bc += "\n    caps { type zeroGradient; }"
     _w(f"{case}/0/p", HEADER.format(cls="volScalarField", obj="p") + f"""
 dimensions [0 2 -2 0 0 0 0];   // kinematic pressure p/rho
@@ -394,6 +417,16 @@ def _function_objects(avg_start: float | None) -> str:
         field wallShearStress; result magWSS;
         executeControl timeStep; writeControl writeTime;
     }
+    vorticity
+    {
+        type vorticity; libs ("libfieldFunctionObjects.so");
+        executeControl timeStep; writeControl writeTime;
+    }
+    Q
+    {
+        type Q; libs ("libfieldFunctionObjects.so");
+        executeControl timeStep; writeControl writeTime;
+    }
     inletFlow
     {
         type surfaceFieldValue; libs ("libfieldFunctionObjects.so");
@@ -421,6 +454,8 @@ def _function_objects(avg_start: float | None) -> str:
             wallShearStress {{ mean on; prime2Mean off; base time; }}
             magWSS          {{ mean on; prime2Mean off; base time; }}
             U               {{ mean on; prime2Mean off; base time; }}
+            vorticity       {{ mean on; prime2Mean off; base time; }}
+            Q               {{ mean on; prime2Mean off; base time; }}
             p               {{ mean on; prime2Mean off; base time; }}
         );
     }}

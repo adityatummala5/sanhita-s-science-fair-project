@@ -1,0 +1,39 @@
+{
+  "_comment": "Helix-angle sweep: can a consistently angled denticle texture drive a lumen-wide swirl? Inherits everything from experiment.json except the keys below. Sides are cyclic (periodic), not symmetry planes: a symmetry plane forces zero circumferential velocity and would block swirl by construction. All textured designs use D3_short's 25 um height, are trimmed to the strut footprint (no overhangs/undercuts) and are periodic across the sector seam.",
+  "base": "experiment.json",
+  "results_tag": "helix",
+  "domain": {
+    "sides": "cyclic"
+  },
+  "designs": [
+    {
+      "name": "bare_cyclic",
+      "type": "bare",
+      "description": "CONTROL: untextured stent, cyclic sides (compare with 'bare' in coarse-steady to see the effect of the side boundary condition alone)"
+    },
+    {
+      "name": "H00_axial",
+      "type": "parametric",
+      "params": {"height_um": 25, "orientation": "helix", "helix_deg": 0, "trim_to_strut": true, "periodic": true},
+      "description": "25 um denticles all aligned with the vessel axis (helix angle 0 deg: texture control, no swirl expected)"
+    },
+    {
+      "name": "H15_helix",
+      "type": "parametric",
+      "params": {"height_um": 25, "orientation": "helix", "helix_deg": 15, "trim_to_strut": true, "periodic": true},
+      "description": "25 um denticles at 15 deg to the vessel axis"
+    },
+    {
+      "name": "H30_helix",
+      "type": "parametric",
+      "params": {"height_um": 25, "orientation": "helix", "helix_deg": 30, "trim_to_strut": true, "periodic": true},
+      "description": "25 um denticles at 30 deg to the vessel axis"
+    },
+    {
+      "name": "H45_helix",
+      "type": "parametric",
+      "params": {"height_um": 25, "orientation": "helix", "helix_deg": 45, "trim_to_strut": true, "periodic": true},
+      "description": "25 um denticles at 45 deg to the vessel axis"
+    }
+  ]
+}

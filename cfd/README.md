@@ -145,7 +145,10 @@ Denticles are placed on the luminal face of every strut and fused to it with an 
 | `length_um`, `width_um`, `height_um` | Crown size |
 | `spacing_um` | Centre-to-centre spacing along the strut |
 | `n_ridges`, `ridge_depth` | Riblet count, and groove depth as a fraction of height (0 = smooth) |
-| `orientation` | `strut` (along strut), `flow` (along vessel axis) or `reverse` (pointing upstream) |
+| `orientation` | `strut` (along strut), `flow` (along vessel axis), `reverse` (pointing upstream) or `helix` (every denticle at `helix_deg` to the vessel axis, same sense everywhere) |
+| `helix_deg` | Helix angle for `orientation: helix` (0 = axial) |
+| `trim_to_strut` | Cut each denticle to the strut's footprint, so rotated denticles don't overhang the strut edge (an overhang is an undercut) |
+| `periodic` | Make the texture continue across the sector's side planes. Needed with cyclic sides |
 
 The default experiment is **one-factor-at-a-time** around the baseline denticle:
 
@@ -196,6 +199,45 @@ All metrics are computed on the artery wall under the stent (`wall_stented_*`), 
 | Pressure drop (Pa) | Inlet minus outlet | Lower |
 
 Steady mode gives only WSS-based metrics, with OSI = 0. OSI and RRT need the pulsatile mode.
+
+**Flow-structure metrics (swirl, helicity, vortices).** These are computed for every run from the `vorticity` and `Q` fields that OpenFOAM now writes. They answer two different questions: is there a *lumen-wide swirl*, and are there *local vortices near the wall*?
+
+| Metric | Definition | What it tells you |
+|---|---|---|
+| `swirl_number_{stented,wake,downstream}` | S = Σ uₓ·u_θ·r dV / (R·Σ uₓ² dV), over the stent, the 1 mm after it, and 1–4 mm after it | Size of a coherent swirl, and whether it persists downstream. Its sign gives the handedness |
+| `nearwall_utheta_net_ratio` | Signed mean circumferential velocity within 200 µm of the wall, divided by the bulk velocity | Net swirl at the wall |
+| `nearwall_utheta_abs_ratio` | The same with \|u_θ\| | Any sideways motion, including local back-and-forth cells |
+| `swirl_coherence` | net / abs | 1 = everything turns one way (helical flow); 0 = only local cells that cancel |
+| `helicity_h1`, `h2` (m/s²) | Mean H and mean \|H\|, where H = **u**·**ω**, over the stent and the 1 mm after it | h2 = how much helical motion there is in total |
+| `helicity_h3`, `h4` | h1/h2 and \|h1\|/h2 (Morbiducci et al. 2011) | h4 → 1 when one rotation direction dominates |
+| `LNH_abs_mean` | Mean \|**u**·**ω**\| / (\|**u**\|·\|**ω**\|) | How well velocity and vorticity line up (0 to 1) |
+| `vortex_volume_nearwall_{mean,max}_mm3` | Volume within 200 µm of the wall where Q > (U_bulk/R)² | Near-wall vortex cores (the "microvortices") |
+
+- Swirl and near-wall u_θ use the time-mean flow (`UMean`) in pulsatile runs.
+- Helicity and vortex volume are averaged over the snapshots of the last cycle. Run with `--keep-snapshots` for a true cycle average; otherwise only the final snapshot is used. `structure_snapshots` records how many were used.
+- **Swirl can only form with cyclic sides.** A symmetry plane forces u_θ = 0 on the sector's sides, so in symmetry-sided runs the swirl metrics are suppressed by construction. Helicity and vortex volume are still meaningful there.
+- Vortex volume is a relative, threshold-based measure (Q* > 1). Compare it between designs; don't read it as an absolute size.
+
+### Helix-angle sweep (`config/helix_sweep.json`)
+
+This sweep tests whether denticles all angled the same way around the vessel can drive a swirl. It inherits everything from `experiment.json` (`"base"`), and changes three things:
+- **Cyclic sides.** The two side planes become a rotationally periodic `cyclicAMI` pair, made with `createPatch` after meshing. This is exact because `stent fr.stl` repeats every 120° (checked: rotating it by 120° maps it onto itself within 0.0001 µm).
+- **The designs.** A bare control with cyclic sides (`bare_cyclic`), plus 25 µm denticles (D3_short's height) at 0°, 15°, 30° and 45° to the axis. Every denticle is trimmed to the strut and periodic across the seam.
+- **The results folder.** Results go to `results/<preset>-<mode>-helix/`, so they don't overwrite the main runs.
+
+Steady screen, then pulsatile with snapshots for the helicity cycle average:
+
+```bash
+python3 run.py --config config/helix_sweep.json --mode steady --preset coarse
+```
+
+```bash
+python3 run.py --config config/helix_sweep.json --mode pulsatile --preset coarse --keep-snapshots
+```
+
+Two checks:
+- `H00_axial` vs `bare_cyclic` isolates what the texture does without any angle.
+- `bare_cyclic` vs `bare` in `results/coarse-steady/` isolates the side boundary condition.
 
 ---
 
@@ -297,7 +339,7 @@ These runs, made on 2026-11-10, add the height-matched controls suggested above.
 
 ## 6. Assumptions and limitations (state these in the write-up)
 
-1. **2-ring, 120° sector with symmetry sides.** The real stent is periodic every 120°, and periodic (cyclic) sides would be exact. Symmetry planes are a close, commonly used approximation.
+1. **2-ring, 120° sector with symmetry sides** (except the helix sweep). The real stent is periodic every 120°, so cyclic sides are exact. Symmetry planes are a common approximation, but they block any swirl around the vessel axis. They are fine for the axially aligned designs, and wrong for anything meant to make the flow rotate. The helix sweep therefore uses cyclic sides.
 2. **Rigid, straight, healthy artery.** There is no wall motion, curvature, plaque, or stent expansion and deformation.
 3. **Approximate inlet waveform** until the digitised one is added (see above).
 4. **Carreau model:** blood is treated as a single-phase fluid. There are no red cells or platelets, so platelet adhesion itself is not simulated, only the flow conditions linked to it.
@@ -315,6 +357,7 @@ cfd/
 ├── compare_platelets.py      # platelets: denticle stents vs height-matched bare -> results/platelet_comparison/
 ├── config/
 │   ├── experiment.json       # design matrix + physics + flow settings
+│   ├── helix_sweep.json      # helix-angle sweep (inherits experiment.json, cyclic sides)
 │   └── waveform_LAD_approx.csv
 ├── pipeline/
 │   ├── geometry.py           # STL repair, sector crop, denticle generator, lumen surface
@@ -323,7 +366,7 @@ cfd/
 │   ├── animate.py            # flow GIFs + per-snapshot data for pulsatile cases
 │   ├── platelets.py          # Lagrangian platelet adhesion/aggregation model
 │   ├── preview.py            # geometry_out/preview.png: denticle layout of every design
-│   └── post.py               # TAWSS/OSI/RRT, recirculation, maps, comparison plots
+│   └── post.py               # TAWSS/OSI/RRT, recirculation, swirl/helicity/vortex metrics, maps, plots
 ├── geometry_out/             # cleaned stent STL files (generated)
 ├── runs/                     # OpenFOAM cases (generated, git-ignored)
 └── results/                  # metrics.csv + figures (generated)
