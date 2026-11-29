@@ -1,8 +1,8 @@
 """DIAGNOSTIC ONLY: steady swirl screen of the helix sweep on Ubuntu's OpenFOAM v1912, whose
 function objects all crash. Runs the solver with no function objects; computes only the
 flow-structure metrics (vorticity/Q from VTK gradients of U). No WSS, no pressure drop."""
-import json, os, re, sys, time
-CFD = "/home/user/sanhita-s-science-fair-project/cfd"
+import json, os, re, sys, time  # usage: python3 swirl_screen_v1912.py <work_dir> [designs]
+CFD = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, CFD); sys.path.insert(0, CFD + "/pipeline")
 os.environ["FOAM_BASHRC"] = "/usr/share/openfoam/etc/bashrc"
 import run, case as fc, geometry as geo, post
