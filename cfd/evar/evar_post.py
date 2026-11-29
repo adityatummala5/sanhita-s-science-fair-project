@@ -208,8 +208,11 @@ def macro_analysis():
         fl[k] = dat
     q_in = -fl["flows"][:, 1] * 60e3         # inlet phi is negative for inflow -> L/min
     qL, qR = fl["flowL"][:, 1] * 60e3, fl["flowR"][:, 1] * 60e3
-    out["inflow_mean_L_min"] = float(np.mean(q_in))
-    out["outflow_split_L_pct"] = float(100 * np.mean(qL) / (np.mean(qL) + np.mean(qR)))
+    # time-weighted (adaptive dt clusters samples in high-flow phases)
+    tmean = lambda d, q: float(np.trapezoid(q, d[:, 0]) / (d[-1, 0] - d[0, 0]))
+    mL, mR = tmean(fl["flowL"], qL), tmean(fl["flowR"], qR)
+    out["inflow_mean_L_min"] = tmean(fl["flows"], q_in)
+    out["outflow_split_L_pct"] = 100 * mL / (mL + mR)
     mesh = json.load(open(os.path.join(cdir, "mesh.json")))
     out["cells"] = mesh["cells"]
     return dict(summary=out, t=np.array(tt) - (end - ec.PERIOD), taus=taus, wall=wall, tawss=tawss,
@@ -227,9 +230,9 @@ def render_macro(M, path):
     cm = seq_cmap()
     for k, (f, lim, title) in enumerate([("TAWSS", (0, 1.0), "TAWSS (Pa)"), ("OSI", (0, 0.5), "OSI")]):
         p.subplot(0, k)
-        p.add_mesh(keep, scalars=f, cmap=cm, clim=lim, show_edges=False,
+        p.add_mesh(keep, scalars=f, cmap=cm, clim=lim, show_edges=False, lighting=False,
                    scalar_bar_args=dict(title=title, color=TXT, fmt="%.2f", vertical=True,
-                                        position_x=0.85, position_y=0.2, height=0.6, width=0.06))
+                                        position_x=0.72, position_y=0.2, height=0.6, width=0.05))
         p.add_text(f"Smooth graft, last cycle: {title}", font_size=12, color=TXT)
         p.camera_position = [(150, 210, 10), (0, 0, -64), (0, 0, 1)]
     p.screenshot(path)
@@ -420,17 +423,17 @@ def micro_figures(cdir, ref, plt):
     pieces.append(m2)
     allw = pieces[0].merge(pieces[1:])
     pv.global_theme.background = "white"
-    p = pv.Plotter(off_screen=True, window_size=(2200, 820))
+    p = pv.Plotter(off_screen=True, window_size=(2200, 1000))
     p.add_mesh(allw, scalars="WSS_rel", cmap=seq_cmap(), clim=(0, 2.5), lighting=False,
-               scalar_bar_args=dict(title="|WSS| / applied", color=TXT, fmt="%.1f", vertical=True,
-                                    position_x=0.91, position_y=0.12, height=0.7, width=0.04))
+               scalar_bar_args=dict(title="|WSS| / applied", color=TXT, fmt="%.1f", vertical=False,
+                                    position_x=0.3, position_y=0.03, height=0.07, width=0.4))
     p.add_text(f"Wall shear on the denticle lining, top view, flow ->, applied {tau:.2f} Pa "
                "(4 rows x 2 crown widths, true scale)", font_size=10, color=TXT)
     cx = 0.5 * (xa + xb) + 40
-    cy = 1e3 * y0 + 0.5 * 1e3 * (y1 - y0)
+    cy = 1e3 * y0 + 0.5 * 1e3 * (y1 - y0) - 25
     p.camera_position = [(cx, cy, 2500), (cx, cy, 0), (0, 1, 0)]
     p.camera.parallel_projection = True
-    p.camera.parallel_scale = 125
+    p.camera.parallel_scale = 150
     p.screenshot(os.path.join(RES, "micro_wss_map_tau1.png"))
 
 
@@ -442,9 +445,11 @@ def comparison_figure(M, comp, plt):
     for name, th in M["taus"].items():
         if name.startswith("limb R"):
             continue
-        c = BLUE if name.startswith("main") else "#00b894"
+        # region identity (neutral inks: blue/orange are reserved for denticle/smooth)
+        c = "#3a3a3a" if name.startswith("main") else "#9a9a9a"
+        lab = "main body" if name.startswith("main") else "each limb"
         ax.plot(t, th, color=c, lw=2)
-        ax.text(t[np.argmax(th)] + 0.02, th.max(), name, color=TXT2, fontsize=8, va="center")
+        ax.text(t[np.argmax(th)] + 0.03, th.max(), lab, color=TXT2, fontsize=9, va="center")
     ax.axhline(0, color=TXT2, lw=0.8)
     ax.set_xlabel("Time in cycle (s)", color=TXT2, fontsize=9)
     ax.set_title("Smooth graft: along-flow wall shear stress (Pa)", color=TXT, fontsize=10, loc="left")

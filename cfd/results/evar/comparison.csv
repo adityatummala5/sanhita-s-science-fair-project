@@ -1,0 +1,4 @@
+region,smooth_TAWSS_Pa,textured_TAWSS_mean_Pa,textured_TAWSS_p05_Pa,smooth_lowTAWSS_area_pct,textured_lowTAWSS_area_pct,smooth_OSI,textured_OSI_mean,peak_tau_Pa,min_tau_Pa
+main body (z -15 to -35 mm),0.3085,0.2421,0.04697,100,82.91,0.3175,0.3158,1.328,-0.822
+limb L (25-45 mm),0.5773,0.4536,0.08181,0,47.83,0.2625,0.2612,2.498,-1.319
+limb R (25-45 mm),0.5772,0.4535,0.0818,0,47.83,0.2625,0.2612,2.497,-1.319
