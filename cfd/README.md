@@ -87,7 +87,7 @@ python3 run.py --mode pulsatile --preset medium --np 8
 python3 preliminary.py
 ```
 
-6. Platelet comparison: denticle stents vs bare stents with the same strut thickness. This writes GIFs and data to `results/platelet_comparison/`; see the README there. It takes about 8 h of CFD on 3 cores plus ~1 h of platelets per design on 1 core. The two overlap if you run `--stage cfd` and `--stage platelets --wait` side by side. `--stage summary` rebuilds only the tables and GIFs:
+6. Platelet comparison: denticle stents vs bare stents with the same strut thickness, plus two faired (streamlined) struts vs the bare stent. This writes GIFs and data to `results/platelet_comparison/`; see the README there. It takes about 8 h of CFD on 3 cores plus ~1 h of platelets per design on 1 core. The two overlap if you run `--stage cfd` and `--stage platelets --wait` side by side. `--stage summary` rebuilds only the tables and GIFs:
 
 ```bash
 python3 compare_platelets.py
@@ -160,6 +160,17 @@ The default experiment is **one-factor-at-a-time** around the baseline denticle:
 | `D4_dense` / `D5_sparse` | Spacing 65 / 150 µm | Effect of density |
 | `D6_smooth` | No riblets | Effect of riblets |
 | `D7_flow_aligned` / `D8_reversed` | Axis-aligned / upstream-pointing | Effect of orientation |
+| `F1_rounded` / `F2_faired` | Faired strut: 25 µm-rounded edges / full cosine taper to the wall | Effect of strut cross-section **shape** (same footprint and peak height as `bare`) |
+
+### Faired struts
+
+Design type `faired` reshapes the bare strut instead of adding to it. Each vertex is moved radially within its own strut column, so the abluminal face and the footprint stay fixed. The local thickness becomes a function of the in-plane distance to the strut edge, and the 100 µm thickness at the centreline is kept. Parameters are in `FairingParams` in `pipeline/geometry.py`:
+
+| Parameter | Meaning |
+|---|---|
+| `style` | `round` (rounded luminal edges) or `taper` (cosine taper from edge to centreline) |
+| `radius_um` | Edge radius, for `round` |
+| `taper_um`, `edge_thickness_um` | Taper length, and the strut thickness at its edge (below 10 µm = below the artery wall, so no step), for `taper` |
 
 ### Blood and flow (held constant)
 

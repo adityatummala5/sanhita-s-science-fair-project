@@ -220,11 +220,43 @@ def stage_summary(cfg, dom):
     plt.savefig(os.path.join(OUT, "comparison.png"), dpi=110)
     plt.close(fig)
 
+    _faired_cross_sections(os.path.join(OUT, "faired_cross_sections.png"))
+
     # ---- per-pair side-by-side deposition-growth GIFs ------------------------
     for tex, ctl in PAIRS + [("bare_thick143", "bare")]:
         if tex in rows and ctl in rows:
             _pair_gif(tex, ctl, dom, os.path.join(OUT, f"pair_{tex}_vs_{ctl}.gif"), 2 * cfg["inlet"]["period_s"])
     print(f"summary written to {OUT}")
+
+
+def _faired_cross_sections(path, x_mm=2.0, s_window_um=(790, 900)):
+    """One strut cut by the plane x = x_mm, for the bare stent and the faired designs (equal aspect)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import trimesh
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    for d, c in (("bare", "0.4"), ("F1_rounded", "tab:purple"), ("F2_faired", "tab:pink")):
+        stl = os.path.join(HERE, "geometry_out", f"{d}.stl")
+        if not os.path.exists(stl):
+            continue
+        sec = trimesh.load(stl).section(plane_origin=(x_mm, 0, 0), plane_normal=(1, 0, 0))
+        for k, seg in enumerate(sec.discrete if sec is not None else []):
+            s = 1.5e3 * np.arctan2(seg[:, 2], seg[:, 1])
+            ax.plot(s, (1.6 - np.hypot(seg[:, 1], seg[:, 2])) * 1e3, color=c, lw=1.6, label=LABEL[d] if k == 0 else None)
+    ax.axhspan(-5, 10, color="#f2d0c9", lw=0)
+    ax.text(s_window_um[0] + 3, 2, "artery wall (struts sit 10 µm into it)", fontsize=8)
+    ax.set_xlim(*s_window_um)
+    ax.set_ylim(-5, 105)
+    ax.set_aspect("equal")
+    ax.set_xlabel("circumferential position (µm)")
+    ax.set_ylabel("height above abluminal face (µm)")
+    ax.set_title(f"Strut cross-section at x = {x_mm} mm (cut is oblique to the strut, so it looks wider than 100 µm)",
+                 fontsize=9)
+    ax.legend(fontsize=8, loc="upper right")
+    plt.savefig(path, dpi=130, bbox_inches="tight")
+    plt.close(fig)
 
 
 def _pair_gif(a, b, dom, path, t_end, n_frames=60):

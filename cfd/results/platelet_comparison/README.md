@@ -1,6 +1,6 @@
-# Platelets in blood: denticle-coated stents vs bare stents with the same strut thickness
+# Platelets in blood: denticle-coated stents and faired struts vs bare stents
 
-All runs were generated with `python3 compare_platelets.py` from `cfd/`, on 2026-11-10. Every design uses the same settings:
+All runs were generated with `python3 compare_platelets.py` from `cfd/`: the denticle designs and their controls on 2026-11-10, the two faired-strut designs (`F1_rounded`, `F2_faired`) on 2026-11-29. Every design uses the same settings:
 - the same 120° two-ring sector
 - the same **coarse** mesh settings
 - the same pulsatile LAD inflow: mean 42.2 mL/min, period 0.9 s
@@ -24,6 +24,17 @@ The earlier steady screen found that every denticle design was worse than the ba
 
 The control is **stricter than the denticles**. It thickens the *whole* strut, adding 0.055 mm³ of metal at 143 µm, whereas the denticles add only 0.012–0.024 mm³ as separate bumps. So "better than its control" means *better than a uniformly thicker strut*. It does **not** mean better than the original 100 µm stent. Both comparisons are given below.
 
+## Faired struts: same footprint, same peak height
+
+The denticle results pointed at the strut itself as the main cause of disturbed flow. So two designs reshape the plain 100 µm strut's cross-section instead of adding anything to it (`FairingParams` in `cfd/pipeline/geometry.py`):
+
+| Design | Shape | Footprint | Peak height into lumen | Metal vs bare |
+|---|---|---|---|---|
+| `F1_rounded` | 25 µm-radius rounded luminal edges; flat top and vertical sides otherwise | unchanged | 90 µm (unchanged) | −2.8% |
+| `F2_faired` | smooth cosine taper over 40 µm from each edge to the centreline; meets the artery wall with no step | unchanged | 90 µm (unchanged) | **−40%** |
+
+Because footprint and peak height are unchanged, their control is the plain `bare` stent, and any difference is due to cross-section **shape** alone. `faired_cross_sections.png` shows one strut cut through. F2 removes 40% of the metal, so it would very likely be weaker radially. This model does not test strength.
+
 ## Files
 
 | Path | Content |
@@ -33,6 +44,7 @@ The control is **stricter than the denticles**. It thickens the *whole* strut, a
 | `pairwise_textured_vs_control.csv` | Each textured design vs its control: values, % change, counting-noise z-scores |
 | `pair_<textured>_vs_<control>.gif` | Side-by-side growth of the deposits, with cumulative curves (60 frames over 1.8 s) |
 | `pair_bare_thick143_vs_bare.gif` | Effect of strut thickness alone: 143 µm vs 100 µm |
+| `faired_cross_sections.png` | One strut cut through: bare vs F1 vs F2 |
 | `<design>/platelets.gif` | Free platelets (resting/activated), adhesion and aggregation, plus a zoom on the busiest spot |
 | `<design>/deposition_growth.gif`, `deposition_map.png` | Where and when platelets stuck |
 | `<design>/flow.gif`, `frame_peak_flow.png` | Inflow waveform, unrolled wall-WSS map, and near-wall slice with streamlines |
@@ -73,6 +85,49 @@ The numbers below are platelets after 1.8 s. "z" is the difference divided by it
 | D3 short (24 µm) | 11,300 (−7%, z ≈ −1.0) | 1,040 | 2,720 | 25.1% | 0.585 Pa |
 | D4 dense (42 µm) | 13,100 (+8%, z ≈ +1.1) | 1,950 | 2,960 | 27.5% | 0.565 Pa |
 | **Sanhita's denticles (43 µm)** | **32,900 (2.7×, z ≈ +17)** | **18,400** | **9,100** | 27.4% | 0.565 Pa |
+
+### 3. Faired struts vs the original 100 µm bare stent
+
+Same footprint and peak height, so this is a pure shape comparison. "z" is as in table 1.
+
+| | **F1 rounded edges** vs bare | **F2 full taper** vs bare |
+|---|---|---|
+| Directly adhered to struts | 4,930 vs 12,130: **−59%** (z = −9.7) | 6,210 vs 12,130: **−49%** (z = −7.7) |
+| Aggregated onto deposits | 390 vs 1,470: −73% (z = −4.4) | 880 vs 1,470: −40% (z = −2.1) |
+| Deposits per mm² of stent | 1,410 vs 3,320: **−58%** | 2,240 vs 3,320: −33% |
+| Wetted stent area | 3.78 vs 4.10 mm²: −8% | 3.17 vs 4.10 mm²: −23% |
+| Artery-wall TAWSS | 0.617 vs 0.601 Pa: +3% | 0.680 vs 0.601 Pa: **+13%** |
+| Wall area with TAWSS < 0.4 Pa | 21.7 vs 23.5%: −8% | 13.7 vs 23.5%: **−42%** |
+| Wall OSI / RRT | −13% / −5% | −60% / −46% |
+| Stent TAWSS | 0.98 vs 0.93 Pa: +6% | 0.95 vs 0.93 Pa: +2% |
+| Stent area with TAWSS < 0.4 Pa | 39.4 vs 39.9%: −1% | 33.9 vs 39.9%: −15% |
+| Recirculation volume | −40% | −66% |
+| Pressure drop | −0.3% | −1.1% |
+
+Where the platelets land (direct adhesion, simulated parcels):
+
+| | Upstream-facing strut faces | Downstream-facing | Top / lateral | Upstream-facing share of surface |
+|---|---|---|---|---|
+| bare | 237 (64%) | 12 | 123 | 33% |
+| F1 rounded | 64 (42%) | 0 | 87 | 32% |
+| F2 full taper | 112 (59%) | 2 | 76 | 44% |
+
+Nearly all deposits (79–92%) are in the top 20 µm of the strut in every design.
+
+### 4. Mesh check (steady mean flow, bare and F1)
+
+Run with `python3 run.py --mode steady --preset coarse|medium --only bare,F1_rounded` (results in `results/coarse-steady/` and `results/medium-steady/`). The medium mesh has 7.5 µm cells at the stent vs 10 µm, and ~1.8× the cells.
+
+| F1 vs bare | Coarse (338–349k cells) | Medium (614–635k cells) |
+|---|---|---|
+| Wall TAWSS | +2.8% | +2.8% |
+| Wall area with TAWSS < 0.4 Pa | −7.9% | −8.3% |
+| Wall RRT | −4.4% | −5.8% |
+| Stent TAWSS | +5.8% | +6.0% |
+| Recirculation volume | −40% | −38% |
+| Pressure drop | −0.3% | −0.3% |
+
+The steady coarse differences also match the pulsatile ones to within 0.4 percentage points. So **F1's flow advantage does not depend on the mesh.** This check does not cover the platelet counts or F2 (see "How much to trust this").
 
 ---
 
@@ -117,13 +172,27 @@ The numbers below are platelets after 1.8 s. "z" is the difference divided by it
 - So the evidence so far **does not support the hypothesis** that denticles reduce thrombogenicity on a coronary stent. That is a legitimate, explainable result for the science fair, not a failure.
 - The most interesting result for the project is the shape sensitivity: two geometries of the same height behave in opposite directions against the same control.
 
+**6. Faired struts are the first design change that beats the plain stent, on both flow and platelets.**
+- Both faired designs beat the 100 µm bare stent on every artery-wall metric and on platelet adhesion, with no pressure-drop cost. Every denticle design was worse than bare on the wall.
+- This supports the explanation in point 5. In laminar flow, the disturbance comes from the blunt strut, especially its sharp corners. Shaping the strut helps; adding texture on top of it does not.
+- **The two faired designs win on different measures.**
+  - **F2 (full taper) is best for the artery wall:** 42% less low-shear area, 66% less recirculation. Its bulk is tapered all the way to the wall, so the slow-flow pockets beside each strut shrink.
+  - **F1 (rounded edges) is best for platelets:** 59% less adhesion per stent and 58% less per mm², vs 49% and 33% for F2.
+- Why F1 wins on platelets:
+  - In the bare stent, two-thirds of deposits sit on the upstream-facing faces, right at the sharp top edge. Rounding that edge cuts upstream-face deposits from 237 to 64 parcels.
+  - F2's taper rises to a narrow crest, so 44% of its surface faces upstream (vs ~33%). Platelets arriving near the top land on those slopes.
+  - So platelet adhesion is set by the shape of the **top ~20 µm** of the strut, where platelets arrive, while the wall metrics are set by the strut's **overall bulk**.
+- A design combining the two (tapered sides plus a flat, round-edged top) is the obvious next candidate.
+- **Caveats.** F2 removes 40% of the metal. The platelet result has not yet been checked on a finer mesh, which matters because of how the model treats sharp corners (see the next section).
+
 ---
 
 ## How much to trust this
 
 | Issue | Effect | What would fix it |
 |---|---|---|
-| **Coarse mesh** | Stent cells are ~10 µm, so a 43 µm denticle is ~4 cells tall and D3 is ~2.5. Fine CAD features such as Sanhita's undercuts are under-resolved. This matters most for the student result. | Re-run at least `student_sector`, `D4_dense` and `bare_thick143` with `--preset medium`/`fine`, and check that adhesion changes by less than ~10%. |
+| **Coarse mesh** | Stent cells are ~10 µm, so a 43 µm denticle is ~4 cells tall and D3 is ~2.5. Fine CAD features such as Sanhita's undercuts are under-resolved. This matters most for the student result. For F1 vs bare, the *flow* metrics have been checked on the medium mesh and do not change (table 4). | Re-run at least `student_sector`, `D4_dense` and `bare_thick143` with `--preset medium`/`fine`, and check that adhesion changes by less than ~10%. |
+| **Sharp corners in the platelet model** | Shear-induced diffusion scales with the local shear rate (`pipeline/platelets.py`, `D = D_B + alpha * g`). At the bare strut's sharp edges the computed shear spikes, and it grows as the mesh is refined. That is partly physical, since sharp corners do produce extreme shear. But the bare stent's corner deposition, and so the faired designs' platelet advantage, may change on a finer mesh. Surface sampling is not the cause: the stent surface is sampled every 2.5 µm regardless of triangle size. | Medium-mesh **pulsatile** runs of `bare`, `F1_rounded` and `F2_faired`, followed by their platelet runs (`--keep-snapshots`). About 6–8 h. |
 | **One random realisation** | The z-scores only cover particle counting noise. They do not cover mesh or seed variation, or the clustered aggregation. | Run 3 seeds per design (`PlateletParams(seed=…)`) and report the mean ± SD. |
 | **Aggregation rule** | It is simplified: activation within 10 µm of a deposit, and towers can grow without limit. | Add shear-dependent detachment or a limit on aggregate height. Until then, treat aggregation as qualitative. |
 | **One-way coupling** | Deposits do not change the flow. That is fine over 1.8 s (≤ 13% of saturation coverage), but not for real thrombus growth over minutes. | Not needed for an initial-deposition comparison. |
@@ -133,9 +202,11 @@ The numbers below are platelets after 1.8 s. "z" is the difference divided by it
 | **Thick-strut controls** | They are stricter than the denticles (+0.055 mm³ of metal vs +0.012–0.024). | Also report vs the 100 µm stent, as done above. A volume-matched control is another option. |
 
 **Suggested next runs, in order:**
-1. A medium-mesh repeat of `student_sector` vs `D4_dense` vs `bare`, to check that the main result survives.
-2. Three seeds for each of those.
-3. A parametric denticle with an undercut (crown wider than its stalk), to test whether the undercut is what makes Sanhita's design worse.
+1. Medium-mesh pulsatile + platelet runs of `bare`, `F1_rounded` and `F2_faired`, to confirm the faired platelet result (see the table above).
+2. A hybrid faired strut: tapered sides, plus a flat top with rounded edges (combining F2's wall benefit and F1's platelet benefit), at roughly half F2's metal loss.
+3. A medium-mesh repeat of `student_sector` vs `D4_dense` vs `bare`, to check that the main result survives.
+4. Three seeds for each of those.
+5. A parametric denticle with an undercut (crown wider than its stalk), to test whether the undercut is what makes Sanhita's design worse.
 
 ## Reproduce
 
