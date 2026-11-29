@@ -275,12 +275,31 @@ class FairingParams:
                      the side wall below it stays vertical.
       style='taper': smooth cosine taper over `taper_um` from the edge to the full
                      thickness; at the edge the strut is `edge_thickness_um` thick, i.e.
-                     below the artery wall (10 um), so it meets the wall with no step."""
+                     below the artery wall (10 um), so it meets the wall with no step.
+    fillet_um > 0 adds a concave base fillet of that radius OUTSIDE the footprint, on every
+    strut side: it curves from the side wall down to the artery wall and meets it tangentially,
+    so there is no 90 deg corner at the strut base. This adds metal and widens the footprint.
+    Outside the footprint the fillet reaches only 3 um into the artery wall.
+    It starts `fillet_overlap_um` inside the footprint, so it meets the side wall at a ~160 deg
+    angle rather than tangentially, which keeps the boolean union robust."""
     style: str = "round"
     radius_um: float = 25.0
     taper_um: float = 40.0
     edge_thickness_um: float = 7.0
+    fillet_um: float = 0.0
+    fillet_overlap_um: float = 2.0
     refine_um: float = 5.0        # surface resolution of the reshaped strut
+
+    def fillet_thickness(self, d_out_mm: np.ndarray, t_wall_mm: float) -> np.ndarray:
+        """Strut thickness (from the abluminal face) of the base fillet at distance d_out outside
+        its start line: a quarter circle from t_wall + r_f down to t_wall (the artery wall), then
+        sloping on below the wall so the fillet's outer edge is buried and never coincides with it."""
+        rf = self.fillet_um / 1e3
+        d = np.asarray(d_out_mm)
+        u = np.clip(d, 0.0, rf)
+        h = rf - np.sqrt(np.maximum(rf ** 2 - (rf - u) ** 2, 0.0))
+        below = 0.2 * np.maximum(d - rf, 0.0)
+        return np.maximum(t_wall_mm + h - below, 8e-3)
 
     def thickness(self, d_mm: np.ndarray, t_full_mm: float) -> np.ndarray:
         d = np.maximum(d_mm, 0.0)
@@ -325,9 +344,56 @@ def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Wind
     m = m.warp_batch(warp).simplify(2e-4)
     if m.status() != mf.Error.NoError:
         raise ValueError(f"faired strut is not a valid solid: {m.status()}")
+    info = {"fairing": p.__dict__}
+    if p.fillet_um > 0:
+        band = _fillet_band(poly, tree, p)
+        m = (m + band) ^ win.solid()
+        m, info["fragments_removed"] = drop_fragments(m, 1e-3)
+        m = m.simplify(2e-4)
+        if m.status() != mf.Error.NoError:
+            raise ValueError(f"filleted strut is not a valid solid: {m.status()}")
+        wall_r = R_ABLUMINAL - (R_ABLUMINAL - R_LUMINAL) / 10.0      # artery wall, 10 um above abluminal
+        foot = poly.buffer((p.fillet_um - p.fillet_overlap_um) / 1e3)
+        info["footprint_change_pct"] = 100.0 * (foot.area / poly.area - 1.0)
+        info["artery_wall_r_mm"] = wall_r
     tm = to_trimesh(m)
-    return StentResult(tm, {"fairing": p.__dict__,
-                            "volume_change_pct": 100.0 * (tm.volume / bare.mesh.volume - 1.0)})
+    info["volume_change_pct"] = 100.0 * (tm.volume / bare.mesh.volume - 1.0)
+    return StentResult(tm, info)
+
+
+def _fillet_band(poly, tree: cKDTree, p: FairingParams, depth_mm: float = 0.01) -> mf.Manifold:
+    """Solid band around every strut edge, from 10 um inside the footprint to fillet + 15 um
+    outside it, whose luminal surface is the base fillet (FairingParams.fillet_thickness).
+    Built flat in unrolled (x, s) coordinates, extruded, refined and wrapped onto the cylinder."""
+    from shapely.geometry.polygon import orient
+    rf, ov = p.fillet_um / 1e3, p.fillet_overlap_um / 1e3
+    band = poly.buffer(rf + 0.015).difference(poly.buffer(-0.010)).simplify(2e-4)
+    gs = list(band.geoms) if band.geom_type != "Polygon" else [band]
+    contours = []
+    for g in gs:
+        g = orient(g, 1.0)                                  # exterior CCW, holes CW
+        contours += [np.asarray(g.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in g.interiors]
+    cs = mf.CrossSection([c.tolist() for c in contours], fillrule=mf.FillRule.Positive)
+    m = mf.Manifold.extrude(cs, depth_mm).refine_to_length(p.refine_um / 1e3)
+    t_wall = (R_ABLUMINAL - R_LUMINAL) / 10.0                # 10 um: struts sit this far into the wall
+    t_in = t_wall + rf                                       # inside the footprint: buried in the strut
+    eps = 7e-3          # band floor 3 um inside the artery wall: the fillet adds no buried flange
+
+    def warp(v: np.ndarray) -> np.ndarray:
+        v = np.array(v, dtype=np.float64)
+        x, s, wn = v[:, 0], v[:, 1], v[:, 2] / depth_mm
+        d, _ = tree.query(np.c_[x, s])
+        inside = contains_xy(poly, x, s)
+        d_out = np.where(inside, -d, d) + ov
+        T = np.where(d_out <= 0.0, t_in, p.fillet_thickness(d_out, t_wall))
+        r = (R_ABLUMINAL - eps) - wn * (T - eps)
+        th = s / R_LUMINAL
+        return np.c_[x, r * np.cos(th), r * np.sin(th)]
+
+    out = m.warp_batch(warp)
+    if out.status() != mf.Error.NoError:
+        raise ValueError(f"fillet band is not a valid solid: {out.status()}")
+    return out
 
 
 def faired_full_stent(stent_stl: str, p: FairingParams) -> StentResult:

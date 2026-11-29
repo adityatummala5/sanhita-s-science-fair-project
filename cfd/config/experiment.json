@@ -89,6 +89,16 @@
       "description": "faired strut: same footprint and 100 um centre thickness, cosine taper over 40 um down to flush with the artery wall"
     },
     {
+      "name": "H1_hybrid",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 25.0,
+        "fillet_um": 30.0
+      },
+      "description": "hybrid faired strut: F1's 25 um-rounded top edges plus a 30 um concave base fillet outside the footprint on every side (no corner at the strut base)"
+    },
+    {
       "name": "student_sector",
       "type": "import",
       "stl": "../cad models/stent with just dermal dentciles {1}/stent_denticle_CFD_sector.zip",

@@ -1,0 +1,36 @@
+{
+  "design": {
+    "name": "H1_hybrid",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 25.0,
+      "fillet_um": 30.0
+    },
+    "description": "hybrid faired strut: F1's 25 um-rounded top edges plus a 30 um concave base fillet outside the footprint on every side (no corner at the strut base)"
+  },
+  "triangles": 163134,
+  "watertight": true,
+  "volume_mm3": 0.14038371358278634,
+  "area_mm2": 7.900961210236324,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.4999999254109593,
+  "r_max_mm": 1.6006049350860305,
+  "max_protrusion_um": 7.458904072166206e-05,
+  "fairing": {
+    "style": "round",
+    "radius_um": 25.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 30.0,
+    "fillet_overlap_um": 2.0,
+    "refine_um": 5.0
+  },
+  "fragments_removed": 2,
+  "footprint_change_pct": 65.46813960144873,
+  "artery_wall_r_mm": 1.59,
+  "volume_change_pct": 4.350943439404542
+}

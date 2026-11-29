@@ -41,13 +41,15 @@ sys.path.insert(0, os.path.join(HERE, "pipeline"))
 import case as fc        # noqa: E402
 
 PAIRS = [("student_sector", "bare_thick143"), ("D4_dense", "bare_thick143"), ("D3_short", "bare_thick124"),
-         ("F1_rounded", "bare"), ("F2_faired", "bare")]          # faired struts: same footprint and peak height as bare
+         ("F1_rounded", "bare"), ("F2_faired", "bare"),          # faired struts: same footprint and peak height as bare
+         ("H1_hybrid", "bare"), ("H1_hybrid", "F1_rounded")]     # hybrid = F1 + base fillets
 DESIGNS = ["bare", "bare_thick124", "bare_thick143", "student_sector", "D3_short", "D4_dense",
-           "F1_rounded", "F2_faired"]   # CFD finishing order
+           "F1_rounded", "F2_faired", "H1_hybrid"]   # CFD finishing order
 LABEL = {"bare": "bare, 100 µm struts", "bare_thick143": "bare, 143 µm struts", "bare_thick124": "bare, 124 µm struts",
          "student_sector": "Sanhita's denticles (43 µm)", "D4_dense": "D4 dense denticles (42 µm)",
          "D3_short": "D3 short denticles (24 µm)",
-         "F1_rounded": "F1 faired: rounded edges (25 µm)", "F2_faired": "F2 faired: full taper"}
+         "F1_rounded": "F1 faired: rounded edges (25 µm)", "F2_faired": "F2 faired: full taper",
+         "H1_hybrid": "H1 hybrid: rounded edges + 30 µm base fillets"}
 PRESET = "coarse"
 RUN_ROOT = os.path.join(HERE, "runs", "coarse-pulsatile")
 OUT = os.path.join(HERE, "results", "platelet_comparison")
@@ -217,11 +219,11 @@ def stage_summary(cfg, dom):
         w.writerows(pair_rows)
 
     # ---- bar chart ---------------------------------------------------------
-    order = [d for d in ["bare", "F1_rounded", "F2_faired", "bare_thick124", "D3_short", "bare_thick143",
+    order = [d for d in ["bare", "F1_rounded", "F2_faired", "H1_hybrid", "bare_thick124", "D3_short", "bare_thick143",
                          "student_sector", "D4_dense"] if d in rows]
     col = {"bare": "0.6", "bare_thick124": "0.35", "bare_thick143": "0.2",
            "D3_short": "tab:green", "student_sector": "tab:orange", "D4_dense": "tab:blue",
-           "F1_rounded": "tab:purple", "F2_faired": "tab:pink"}
+           "F1_rounded": "tab:purple", "F2_faired": "tab:pink", "H1_hybrid": "tab:cyan"}
     panels = [("platelets_total_deposited", "platelets deposited in 1.8 s\n(lower = better)", True),
               ("deposit_density_per_mm2", "deposits per mm² of stent\n(lower = better)", False),
               ("platelets_aggregated", "platelets aggregated\n(lower = better)", False),
@@ -281,7 +283,7 @@ def _mesh_comparison(rows):
         w.writerows(out)
 
 
-def _faired_cross_sections(path, x_mm=2.0, s_window_um=(790, 900)):
+def _faired_cross_sections(path, x_mm=2.0, s_window_um=(760, 930)):
     """One strut cut by the plane x = x_mm, for the bare stent and the faired designs (equal aspect)."""
     import matplotlib
     matplotlib.use("Agg")
@@ -289,7 +291,7 @@ def _faired_cross_sections(path, x_mm=2.0, s_window_um=(790, 900)):
     import numpy as np
     import trimesh
     fig, ax = plt.subplots(figsize=(8, 4.2))
-    for d, c in (("bare", "0.4"), ("F1_rounded", "tab:purple"), ("F2_faired", "tab:pink")):
+    for d, c in (("bare", "0.4"), ("F1_rounded", "tab:purple"), ("F2_faired", "tab:pink"), ("H1_hybrid", "tab:cyan")):
         stl = os.path.join(HERE, "geometry_out", f"{d}.stl")
         if not os.path.exists(stl):
             continue
@@ -306,7 +308,7 @@ def _faired_cross_sections(path, x_mm=2.0, s_window_um=(790, 900)):
     ax.set_ylabel("height above abluminal face (µm)")
     ax.set_title(f"Strut cross-section at x = {x_mm} mm (cut is oblique to the strut, so it looks wider than 100 µm)",
                  fontsize=9)
-    ax.legend(fontsize=8, loc="upper right")
+    ax.legend(fontsize=8, loc="upper right", framealpha=0.95)
     plt.savefig(path, dpi=130, bbox_inches="tight")
     plt.close(fig)
 
