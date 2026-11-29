@@ -330,6 +330,49 @@ def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Wind
                             "volume_change_pct": 100.0 * (tm.volume / bare.mesh.volume - 1.0)})
 
 
+def faired_full_stent(stent_stl: str, p: FairingParams) -> StentResult:
+    """The whole stent (all rings, 360 deg) with faired struts, for CAD export.
+    Same vertex mapping as faired_sector, but the distance to the strut edge is measured
+    in 3D to the mesh edges where the luminal face meets a strut side, projected onto the
+    luminal cylinder. That avoids the theta = +-180 deg seam of the unrolled polygon."""
+    full = to_trimesh(load_solid(stent_stl))
+    fc = full.triangles_center
+    rc = np.hypot(fc[:, 1], fc[:, 2])
+    nrm = full.face_normals
+    radial = (nrm[:, 1] * fc[:, 1] + nrm[:, 2] * fc[:, 2]) / rc
+    lum = (np.abs(rc - R_LUMINAL) < 2e-3) & (radial < -0.98)
+    # the union of the CAD's 64 overlapping bodies leaves ~2,400 sliver triangles (< 4 um2) lying in
+    # the luminal face with meaningless normals; classify them by position, or they become false edges
+    vr = np.hypot(full.vertices[:, 1], full.vertices[:, 2])
+    lum |= np.all(np.abs(vr[full.faces] - R_LUMINAL) < 1e-3, axis=1)
+    adj = full.face_adjacency
+    border = lum[adj[:, 0]] != lum[adj[:, 1]]
+    segs = full.vertices[full.face_adjacency_edges[border]]            # (n, 2, 3)
+    n_sub = np.maximum(2, np.ceil(np.linalg.norm(segs[:, 1] - segs[:, 0], axis=1) / 2.5e-4).astype(int))
+    pts = np.vstack([np.linspace(a, b, k) for (a, b), k in zip(segs, n_sub)])
+    pts[:, 1:] *= (R_LUMINAL / np.hypot(pts[:, 1], pts[:, 2]))[:, None]
+    tree = cKDTree(pts)
+    t_full = R_ABLUMINAL - R_LUMINAL
+
+    def warp(v: np.ndarray) -> np.ndarray:
+        v = np.array(v, dtype=np.float64)
+        r = np.hypot(v[:, 1], v[:, 2])
+        q = v.copy()
+        q[:, 1:] *= (R_LUMINAL / r)[:, None]
+        d, _ = tree.query(q)
+        xi = np.clip((R_ABLUMINAL - r) / t_full, 0.0, 1.0)
+        r_new = np.where(r > R_ABLUMINAL, r, R_ABLUMINAL - xi * p.thickness(d, t_full))
+        v[:, 1:] *= (r_new / r)[:, None]
+        return v
+
+    m = to_manifold(full).refine_to_length(p.refine_um / 1e3).warp_batch(warp).simplify(2e-4)
+    if m.status() != mf.Error.NoError:
+        raise ValueError(f"faired stent is not a valid solid: {m.status()}")
+    tm = to_trimesh(m)
+    return StentResult(tm, {"fairing": p.__dict__,
+                            "volume_change_pct": 100.0 * (tm.volume / full.volume - 1.0)})
+
+
 def denticle_sector(bare: StentResult, p: DenticleParams, win: Window) -> StentResult:
     pl = place_denticles(bare.mesh, p, win)
     dent = build_denticles(pl, p)
