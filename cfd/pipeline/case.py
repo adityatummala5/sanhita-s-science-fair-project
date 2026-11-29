@@ -244,7 +244,9 @@ def write_periodic_dict(case: str):
     """createPatchDict turning the two snapped side planes into a rotationally periodic
     cyclicAMI pair. AMI because snappyHexMesh does not give matching faces on the two
     sides. The 120 deg rotation is computed by OpenFOAM from the patch normals."""
-    tr = "transform rotational; rotationAxis (1 0 0); rotationCentre (0 0 0);"
+    # lowWeightCorrection: a few side faces next to the strut cuts get no partner after snapping
+    # (AMI weight 0); without it the pressure solve divides by zero on its first iteration
+    tr = "transform rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); lowWeightCorrection 0.2;"
     _w(f"{case}/system/createPatchDict", HEADER.format(cls="dictionary", obj="createPatchDict") + f"""
 pointSync false;
 patches
