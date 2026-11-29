@@ -1,0 +1,10 @@
+metric,better_when,change_unit,smooth,ridge_h1_p78,smooth_change,ridge_h1_p78_change
+Limb TAWSS (Pa),higher,% of smooth,0.5882,0.5947,+0.00,+1.11
+Limb area TAWSS < 0.4 Pa (%),lower,percentage points,3.664e-05,1.009,+0.00,+1.01
+Limb area TAWSS < 50% of smooth mean (%),lower,percentage points,1.857e-05,0.09576,+0.00,+0.10
+Limb OSI,lower,% of smooth,0.2991,0.2952,+0.00,-1.29
+Limb RRT (1/Pa),lower,% of smooth,4.251,4.3,+0.00,+1.17
+Bifurcation TAWSS (Pa),higher,% of smooth,0.4626,0.4611,+0.00,-0.32
+Limb helicity intensity h2 (m/s²),higher,% of smooth,0.03305,0.173,+0.00,+423.40
+"Pressure drop, cycle mean (Pa)",lower,% of smooth,18.3,18.77,+0.00,+2.56
+"Axial displacement force, flow part (mN)",lower,% of smooth,7.721,7.95,+0.00,+2.96

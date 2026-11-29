@@ -386,12 +386,18 @@ def summarise(res_root: str, order: list[str]):
     if ref is not None:
         with open(os.path.join(res_root, "vs_smooth.csv"), "w", newline="") as fh:
             w = csv.writer(fh)
-            w.writerow(["metric", "better_when"] + [f"{n}" for n in names] + [f"{n}_change_pct" for n in names])
+            # area fractions are already percentages: report the change in percentage
+            # points (a relative change from a ~0 baseline is meaningless)
+            w.writerow(["metric", "better_when", "change_unit"] + [f"{n}" for n in names]
+                       + [f"{n}_change" for n in names])
             for k, lab, better in KEYS:
                 vals = [r.get(k) for r in rows]
-                ch = [None if (v is None or ref.get(k) in (None, 0)) else 100 * (v - ref[k]) / abs(ref[k]) for v in vals]
-                w.writerow([lab, better] + [f"{v:.4g}" if v is not None else "" for v in vals]
-                           + [f"{c:+.1f}" if c is not None else "" for c in ch])
+                pp = k.endswith("_area_pct")
+                ch = [None if (v is None or ref.get(k) is None or (not pp and ref[k] == 0))
+                      else (v - ref[k]) if pp else 100 * (v - ref[k]) / abs(ref[k]) for v in vals]
+                w.writerow([lab, better, "percentage points" if pp else "% of smooth"]
+                           + [f"{v:.4g}" if v is not None else "" for v in vals]
+                           + [f"{c:+.2f}" if c is not None else "" for c in ch])
     fig, axs = plt.subplots(3, 3, figsize=(15, 11))
     for a, (k, lab, better) in zip(axs.flat, KEYS):
         vals = [r.get(k, np.nan) or np.nan for r in rows]
