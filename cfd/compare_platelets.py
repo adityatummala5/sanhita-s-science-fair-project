@@ -84,7 +84,7 @@ def stage_cfd(np_):
     if need:
         subprocess.run([sys.executable, os.path.join(HERE, "run.py"), "--preset", PRESET, "--mode", "pulsatile",
                         "--only", ",".join(need), "--np", str(np_), "--cycles", "2", "--snapshots", "20",
-                        "--keep-snapshots", "--skip-existing"], check=True)
+                        "--keep-snapshots", "--skip-existing", "--resume"], check=True)
 
 
 def stage_platelets(cfg, dom, wait):

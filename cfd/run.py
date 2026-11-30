@@ -198,6 +198,8 @@ def main():
     ap.add_argument("--snapshots", type=int, default=None, help="override snapshots written per cycle")
     ap.add_argument("--keep-snapshots", action="store_true",
                     help="reconstruct every snapshot of the last cycle (needed for animations/platelets)")
+    ap.add_argument("--resume", action="store_true",
+                    help="continue an interrupted parallel run from its latest saved time instead of starting over")
     ap.add_argument("--end-time", type=float, default=None,
                     help="SMOKE TEST ONLY: stop the pulsatile run early at this time (s)")
     args = ap.parse_args()
@@ -252,6 +254,27 @@ def main():
         cdir = os.path.join(run_root, name)
         if args.skip_existing and os.path.exists(os.path.join(cdir, "metrics.json")):
             print("    results exist, skipping")
+            continue
+        saved = [t for t in glob.glob(os.path.join(cdir, "processor0", "*"))
+                 if re.fullmatch(r"[0-9.eE+-]+", os.path.basename(t)) and float(os.path.basename(t)) > 0]
+        if args.resume and args.np > 1 and saved and os.path.exists(os.path.join(cdir, "mesh.json")):
+            # controlDict has startFrom latestTime, and fieldAverage keeps its running means in the
+            # saved time folders, so the solver simply continues; decomposePar would wipe them
+            latest = max(float(os.path.basename(t)) for t in saved)
+            print(f"    resuming from t = {latest:g} s (saved by an interrupted run)")
+            mesh_info = json.load(open(os.path.join(cdir, "mesh.json")))
+            app = "pimpleFoam" if args.mode == "pulsatile" else "simpleFoam"
+            shutil.copy(os.path.join(cdir, f"log.{app}"), os.path.join(cdir, f"log.{app}.before_resume"))
+            sh([app], cdir, app, args.np)
+            sh(["reconstructPar"] + ([] if args.keep_snapshots else ["-latestTime"]), cdir, "reconstructPar")
+            for pd in glob.glob(os.path.join(cdir, "processor*")):
+                shutil.rmtree(pd)
+            import post  # noqa: E402
+            m = post.analyse(cdir, dom, phys_d, args.mode, name, inl)
+            m.update({"cells": mesh_info["cells"], "mesh_ok": mesh_info["mesh_ok"], "resumed_from_s": latest,
+                      "runtime_min": round((time.time() - t0) / 60, 2)})
+            json.dump(m, open(os.path.join(cdir, "metrics.json"), "w"), indent=2)
+            print(f"    done in {(time.time() - t0) / 60:.1f} min (after resuming)")
             continue
         if os.path.exists(cdir):
             shutil.rmtree(cdir)
