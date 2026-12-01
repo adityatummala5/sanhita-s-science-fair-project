@@ -25,6 +25,8 @@
     "radius_um": 25.0,
     "taper_um": 40.0,
     "edge_thickness_um": 7.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
     "refine_um": 5.0
   },
   "volume_change_pct": -40.1652670800826
