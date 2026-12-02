@@ -21,7 +21,7 @@
     "newtonian": false
   },
   "inlet": {
-    "waveform_csv": "config/waveform_LAD_approx.csv",
+    "waveform_csv": "config/waveform_LAD_Chiastra2013_caseA.csv",
     "period_s": 0.9,
     "mean_mL_min": 42.2,
     "peak_mL_min": 79.1,
