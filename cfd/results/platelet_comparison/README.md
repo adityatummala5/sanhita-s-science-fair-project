@@ -204,7 +204,7 @@ The steady coarse differences also match the pulsatile ones to within 0.4 percen
 
 **Suggested next runs, in order:**
 1. ~~Medium-mesh pulsatile + platelet runs of `bare`, `F1_rounded` and `F2_faired`~~. Done, and the result holds at ~40% (`../platelet_comparison_medium/`).
-2. The hybrid faired strut `H1_hybrid` (F1's rounded top plus a concave base fillet), on the medium mesh, compared with bare and F1. In progress.
+2. ~~The hybrid faired strut `H1_hybrid`~~. Done on the medium mesh: −43% adhesion vs bare (z = −5.0) and the lowest deposit density of any design, but tied with F1 and F2 per stent (`../platelet_comparison_medium/`, section 5).
 2b. A fine-mesh run of `bare` (and ideally F1), to check whether the ~40% has converged.
 3. A medium-mesh repeat of `student_sector` vs `D4_dense` vs `bare`, to check that the main result survives.
 4. Three seeds for each of those.
