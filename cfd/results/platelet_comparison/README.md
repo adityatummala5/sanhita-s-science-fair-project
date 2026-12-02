@@ -183,7 +183,8 @@ The steady coarse differences also match the pulsatile ones to within 0.4 percen
   - F2's taper rises to a narrow crest, so 44% of its surface faces upstream (vs ~33%). Platelets arriving near the top land on those slopes.
   - So platelet adhesion is set by the shape of the **top ~20 µm** of the strut, where platelets arrive, while the wall metrics are set by the strut's **overall bulk**.
 - A design combining the two (tapered sides plus a flat, round-edged top) is the obvious next candidate.
-- **Caveats.** F2 removes 40% of the metal. The platelet result has not yet been checked on a finer mesh, which matters because of how the model treats sharp corners (see the next section).
+- **Caveats.** F2 removes 40% of the metal.
+- **Medium-mesh check (`../platelet_comparison_medium/README.md`).** The faired advantage survives, but is smaller. The coarse mesh roughly doubled the bare stent's adhesion at its sharp corners. On the medium mesh, F1 is −38% (z = −4.3) and F2 is −42% (z = −4.9) vs bare, instead of −59% and −49%. The two faired designs are then indistinguishable per stent; F1 is still better per mm². The flow metrics are unchanged. So read the platelet percentages in table 3 as upper bounds, and use the medium-mesh numbers for the size of the effect.
 
 ---
 
@@ -191,8 +192,8 @@ The steady coarse differences also match the pulsatile ones to within 0.4 percen
 
 | Issue | Effect | What would fix it |
 |---|---|---|
-| **Coarse mesh** | Stent cells are ~10 µm, so a 43 µm denticle is ~4 cells tall and D3 is ~2.5. Fine CAD features such as Sanhita's undercuts are under-resolved. This matters most for the student result. For F1 vs bare, the *flow* metrics have been checked on the medium mesh and do not change (table 4). | Re-run at least `student_sector`, `D4_dense` and `bare_thick143` with `--preset medium`/`fine`, and check that adhesion changes by less than ~10%. |
-| **Sharp corners in the platelet model** | Shear-induced diffusion scales with the local shear rate (`pipeline/platelets.py`, `D = D_B + alpha * g`). At the bare strut's sharp edges the computed shear spikes, and it grows as the mesh is refined. That is partly physical, since sharp corners do produce extreme shear. But the bare stent's corner deposition, and so the faired designs' platelet advantage, may change on a finer mesh. Surface sampling is not the cause: the stent surface is sampled every 2.5 µm regardless of triangle size. | Medium-mesh **pulsatile** runs of `bare`, `F1_rounded` and `F2_faired`, followed by their platelet runs (`--keep-snapshots`). About 6–8 h. |
+| **Coarse mesh** | Stent cells are ~10 µm, so a 43 µm denticle is ~4 cells tall and D3 is ~2.5. Fine CAD features such as Sanhita's undercuts are under-resolved. This matters most for the student result. For bare, F1 and F2, the medium-mesh pulsatile check shows the *flow* comparisons do not change, but the platelet advantage shrinks from 50–60% to ~40% (`../platelet_comparison_medium/`). Expect coarse-mesh adhesion on any sharp-edged design (bare, the thick controls, the denticles) to be inflated by up to ~2×. | Re-run at least `student_sector`, `D4_dense` and `bare_thick143` with `--preset medium`/`fine`, and check that adhesion changes by less than ~10%. |
+| **Sharp corners in the platelet model** | Shear-induced diffusion scales with the local shear rate (`pipeline/platelets.py`, `D = D_B + alpha * g`). At the bare strut's sharp edges the computed shear spikes, and it grows as the mesh is refined. That is partly physical, since sharp corners do produce extreme shear. But the bare stent's corner deposition, and so the faired designs' platelet advantage, may change on a finer mesh. Surface sampling is not the cause: the stent surface is sampled every 2.5 µm regardless of triangle size. | **Checked.** On the medium mesh, bare adhesion drops 43%, concentrated on the strut sides (−51%). F1 drops only 12%, F2 35%. Both still beat bare by ~40% (z < −4). The effect is real, but its size is mesh-sensitive. A fine-mesh run of bare would show whether it has converged. |
 | **One random realisation** | The z-scores only cover particle counting noise. They do not cover mesh or seed variation, or the clustered aggregation. | Run 3 seeds per design (`PlateletParams(seed=…)`) and report the mean ± SD. |
 | **Aggregation rule** | It is simplified: activation within 10 µm of a deposit, and towers can grow without limit. | Add shear-dependent detachment or a limit on aggregate height. Until then, treat aggregation as qualitative. |
 | **One-way coupling** | Deposits do not change the flow. That is fine over 1.8 s (≤ 13% of saturation coverage), but not for real thrombus growth over minutes. | Not needed for an initial-deposition comparison. |
@@ -202,8 +203,9 @@ The steady coarse differences also match the pulsatile ones to within 0.4 percen
 | **Thick-strut controls** | They are stricter than the denticles (+0.055 mm³ of metal vs +0.012–0.024). | Also report vs the 100 µm stent, as done above. A volume-matched control is another option. |
 
 **Suggested next runs, in order:**
-1. Medium-mesh pulsatile + platelet runs of `bare`, `F1_rounded` and `F2_faired`, to confirm the faired platelet result (see the table above).
-2. A hybrid faired strut: tapered sides, plus a flat top with rounded edges (combining F2's wall benefit and F1's platelet benefit), at roughly half F2's metal loss.
+1. ~~Medium-mesh pulsatile + platelet runs of `bare`, `F1_rounded` and `F2_faired`~~. Done, and the result holds at ~40% (`../platelet_comparison_medium/`).
+2. The hybrid faired strut `H1_hybrid` (F1's rounded top plus a concave base fillet), on the medium mesh, compared with bare and F1. In progress.
+2b. A fine-mesh run of `bare` (and ideally F1), to check whether the ~40% has converged.
 3. A medium-mesh repeat of `student_sector` vs `D4_dense` vs `bare`, to check that the main result survives.
 4. Three seeds for each of those.
 5. A parametric denticle with an undercut (crown wider than its stalk), to test whether the undercut is what makes Sanhita's design worse.
