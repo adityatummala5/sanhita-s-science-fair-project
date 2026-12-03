@@ -50,6 +50,8 @@ These are for the wall under the stent.
 
 ## Bottom line
 
+> **Update (5-seed check, `../seeds_medium_lad/README.md`):** the seed-to-seed spread is 11–18%. Across 5 seeds, F1, F2 and H1 all sit about 40% below bare (p ≈ 0.001), but they are indistinguishable from each other on adhesion per stent. The H1 lead below is a single-seed result. H1 is still lowest per mm² of stent, and clearly so only against F2.
+
 With the paper's real LAD waveform, every faired strut still beats the sharp-edged bare strut on platelet adhesion and on every artery-wall flow metric, at no pressure cost.
 
 - **H1** (rounded top edges plus base fillets) is best on platelets: −40% adhesion, −47% deposits per mm².
