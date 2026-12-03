@@ -165,6 +165,35 @@
         "orientation": "reverse"
       },
       "description": "denticles pointing upstream (negative control for orientation)"
+    },
+    {
+      "name": "T2_long_taper",
+      "type": "faired",
+      "params": {
+        "style": "taper",
+        "taper_um": 60.0,
+        "edge_thickness_um": 7.0
+      },
+      "description": "F2 with a 50% longer cosine taper (60 um): gentler leading/trailing slopes; where the strut is narrower than 120 um the crest stays below 100 um"
+    },
+    {
+      "name": "R2_big_round",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0
+      },
+      "description": "F1 with 45 um-radius shoulders (nearly a half-round top): removes most of the edge shear spike while keeping most of the metal"
+    },
+    {
+      "name": "H2_round_bigfillet",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
+      },
+      "description": "H1 with 45 um shoulders and a 50 um concave base fillet: no corner anywhere and a gentler ramp onto the artery wall"
     }
   ]
 }
