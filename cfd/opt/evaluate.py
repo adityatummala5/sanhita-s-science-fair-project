@@ -35,6 +35,7 @@ def flow_summary(m):
 
 
 def strength(name, h, nz, threads, out):
+    os.makedirs(out, exist_ok=True)
     wd = os.path.join(out, f"{name}_h{h:g}_nz{nz}")
     t = sh([PY, "strength/crown_fea.py", "--design", name, "--h", str(h), "--nz", str(nz), "--threads", str(threads), "--out", out],
            os.path.join(out, f"{name}_h{h:g}.log"))
@@ -46,7 +47,7 @@ def strength(name, h, nz, threads, out):
 def screen(name):
     out = os.path.join(HERE, "results", "round1", "screen"); os.makedirs(out, exist_ok=True)
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
-    t = sh([PY, "run.py", "--mode", "steady", "--preset", "coarse", "--only", name, "--np", "4"], os.path.join(logs, f"{name}_steady.log"))
+    t = sh([PY, "run.py", "--mode", "steady", "--preset", "coarse", "--only", name, "--np", "4", "--skip-existing"], os.path.join(logs, f"{name}_steady.log"))
     m = json.load(open(os.path.join(CFD, "runs", "coarse-steady", name, "metrics.json")))
     g = json.load(open(os.path.join(CFD, "geometry_out", f"{name}.json")))
     res = {"name": name, "fidelity": "screen", "params": CANDS[name]["params"], "cfd_min": t / 60,
