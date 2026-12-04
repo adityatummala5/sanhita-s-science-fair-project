@@ -1,0 +1,4 @@
+mesh,nodes,elements,radial_stiffness_kPa_per_pct,recoil_pct,radial_strength_kPa,crimp_force_N,peeq_p99_after_expansion,peeq_max_after_expansion,elastic_peak_stress_per_N_MPa
+h0.02_nz2,25485,14052,18.5,5.05,93.7,0.1636,0.147,1.05,16341.0
+h0.015_nz3,57771,34776,18.42,5.0,92.7,0.1606,0.147,1.07,16396.0
+h0.01_nz4,149247,94848,18.37,4.93,91.4,0.1563,0.146,1.85,18178.0

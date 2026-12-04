@@ -1,0 +1,8 @@
+design,metal_volume_mm3,metal_vs_bare_pct,radial_stiffness_kPa_per_pct,stiffness_vs_bare_pct,elastic_peak_stress_per_N_MPa,stress_concentration_vs_bare,crimp_force_N,expand_force_N,recoil_pct,crush_force_10pct_N,radial_strength_kPa,radial_strength_vs_bare_pct,peeq_p99_after_expansion,peeq_p999_after_expansion,peeq_max_after_expansion,volume_pct_past_fracture_strain_after_expansion,volume_pct_yielded_after_expansion,nodes
+bare,0.01415,0.0,18.42,0.0,16396.0,1.0,0.1606,0.1983,5.0,0.1875,92.7,0.0,0.147,0.407,1.07,0.139,10.8,57771
+F1_rounded,0.0137,-3.2,17.03,-7.6,30842.0,1.88,0.1472,0.183,5.01,0.1727,85.4,-7.8,0.145,0.412,1.73,0.134,9.3,57771
+F2_faired,0.00863,-39.0,4.47,-75.8,209924.0,12.8,0.0289,0.0376,3.98,0.0353,17.3,-81.4,0.027,0.284,2.56,0.052,1.8,57771
+H1_hybrid,0.01493,5.5,33.24,80.4,25598.0,1.56,0.3107,0.3693,5.18,0.3299,163.4,76.3,0.091,0.237,1.72,0.05,38.6,70518
+R2_big_round,0.0128,-9.6,14.76,-19.9,39686.0,2.42,0.1254,0.157,4.96,0.1477,73.0,-21.3,0.137,0.41,2.0,0.124,7.4,57771
+H2_round_bigfillet,0.0155,9.5,60.19,226.7,20323.0,1.24,0.4492,0.5197,4.34,0.4747,233.0,151.5,0.116,0.354,3.18,0.093,47.4,80654
+T2_long_taper,0.0061,-56.9,3.05,-83.4,257501.0,15.71,0.019,0.0245,3.8,0.0231,11.3,-87.8,0.014,0.283,2.13,0.055,1.5,57771
