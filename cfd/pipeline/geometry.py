@@ -310,6 +310,14 @@ class FairingParams:
         if self.style == "taper":
             L, e = self.taper_um / 1e3, self.edge_thickness_um / 1e3
             return e + (t_full_mm - e) * 0.5 * (1.0 - np.cos(np.pi * np.minimum(d / L, 1.0)))
+        if self.style == "combo":       # rounded shoulders and a side taper together: the thinner of the two
+            out = np.full_like(np.asarray(d, dtype=float), t_full_mm)
+            if self.radius_um > 0:
+                out = np.minimum(out, FairingParams(style="round", radius_um=self.radius_um).thickness(d_mm, t_full_mm))
+            if self.taper_um > 0:
+                out = np.minimum(out, FairingParams(style="taper", taper_um=self.taper_um,
+                                                    edge_thickness_um=self.edge_thickness_um).thickness(d_mm, t_full_mm))
+            return out
         raise ValueError(f"unknown fairing style {self.style}")
 
 

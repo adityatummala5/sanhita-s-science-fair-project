@@ -65,12 +65,18 @@ def profile_fn(d):
     p = d["params"]
     style, rf = p.get("style", "round"), p.get("fillet_um", 0.0) / 1e3
     ov = p.get("fillet_overlap_um", 2.0) / 1e3
+    rnd = lambda di, rc: T - rc + np.sqrt(np.maximum(rc ** 2 - (rc - np.minimum(di, rc)) ** 2, 0.0))
+    tap = lambda di, L, e: e + (T - e) * 0.5 * (1 - np.cos(np.pi * np.minimum(di / L, 1.0)))
     if style == "round":
         rc = p.get("radius_um", 25.0) / 1e3
-        core = lambda di: T - rc + np.sqrt(np.maximum(rc ** 2 - (rc - np.minimum(di, rc)) ** 2, 0.0))
-    else:
+        core = lambda di: rnd(di, rc)
+    elif style == "taper":
         L, e = p.get("taper_um", 40.0) / 1e3, p.get("edge_thickness_um", 7.0) / 1e3
-        core = lambda di: e + (T - e) * 0.5 * (1 - np.cos(np.pi * np.minimum(di / L, 1.0)))
+        core = lambda di: tap(di, L, e)
+    else:                                   # combo: the thinner of the rounded and the tapered profile
+        rc, L, e = p.get("radius_um", 0.0) / 1e3, p.get("taper_um", 0.0) / 1e3, p.get("edge_thickness_um", 7.0) / 1e3
+        core = lambda di: np.minimum(rnd(di, rc) if rc > 0 else np.full_like(di, T, dtype=float),
+                                     tap(di, L, e) if L > 0 else np.full_like(di, T, dtype=float))
     def H(di, do):
         h = np.where(do > 0, 0.0, core(di))
         if rf > 0:
@@ -337,7 +343,19 @@ def main():
     d_push = 0.12 * (span0 + d_expand)
     steps = [("crimp", "disp", d_crimp), ("expand", "disp", d_expand), ("release", "release", a.release_force), ("crush", "crush", d_push)]
     write_inp(os.path.join(wd, "full.inp"), ntag, X, etag, conn, steps, release_force=a.release_force)
-    res["full_runtime_s"] = run_ccx("full", wd, a.threads)
+    try:
+        res["full_runtime_s"] = run_ccx("full", wd, a.threads)
+    except RuntimeError:
+        if a.release_force:
+            raise
+        # the sudden release did not converge: rerun with the end-of-expansion force ramped to zero
+        h2 = [h for h in read_dat(os.path.join(wd, "full.dat")) if abs(h["t"] - 2.0) < 1e-9]
+        if not h2:
+            raise
+        a.release_force = h2[-1]["N"]; res["release_force_N"] = a.release_force
+        steps = [("crimp", "disp", d_crimp), ("expand", "disp", d_expand), ("release", "release", a.release_force), ("crush", "crush", d_push)]
+        write_inp(os.path.join(wd, "full.inp"), ntag, X, etag, conn, steps, release_force=a.release_force)
+        res["full_runtime_s"] = run_ccx("full", wd, a.threads)
     hist = read_dat(os.path.join(wd, "full.dat"))
     end = {round(h["t"]): h for h in hist if abs(h["t"] - round(h["t"])) < 1e-9 and round(h["t"]) in (1, 2, 3)}
     u_exp, u_rel = end[2]["uB"], end[3]["uB"]
