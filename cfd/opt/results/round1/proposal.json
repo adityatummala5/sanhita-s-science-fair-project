@@ -1,0 +1,277 @@
+{
+ "picked": [
+  "O1_15",
+  "O1_17",
+  "O1_09",
+  "O1_05",
+  "O1_01",
+  "O1_03",
+  "O1_25",
+  "O1_14"
+ ],
+ "calibration": {
+  "slow_flow_fit": [
+   0.9780271308138874,
+   0.0313367468036511
+  ],
+  "slow_flow_pearson": 0.9988608879698748,
+  "slow_flow_spearman": 1.0,
+  "crush_max_abs_pct_error": 4.062253478783084,
+  "seeds": {
+   "bare": {
+    "screen_slow_flow": 3.4002172717123966,
+    "full_slow_flow": 3.37,
+    "screen_crush": 93.11532282010283,
+    "full_crush": 92.7
+   },
+   "F1_rounded": {
+    "screen_slow_flow": 3.1175291427353535,
+    "full_slow_flow": 3.09,
+    "screen_crush": 85.86282148247369,
+    "full_crush": 85.4
+   },
+   "R2_big_round": {
+    "screen_slow_flow": 2.817960926651664,
+    "full_slow_flow": 2.78,
+    "screen_crush": 73.34164597756599,
+    "full_crush": 73.0
+   },
+   "F2_faired": {
+    "screen_slow_flow": 2.04764453968075,
+    "full_slow_flow": 2.03,
+    "screen_crush": 18.002769851829473,
+    "full_crush": 17.3
+   },
+   "T2_long_taper": {
+    "screen_slow_flow": 1.4109856446748066,
+    "full_slow_flow": 1.39,
+    "screen_crush": 11.69710626371946,
+    "full_crush": 11.3
+   },
+   "H1_hybrid": {
+    "screen_slow_flow": 2.4830884049687114,
+    "full_slow_flow": 2.41,
+    "screen_crush": 164.92687010745516,
+    "full_crush": 163.4
+   },
+   "H2_round_bigfillet": {
+    "screen_slow_flow": 1.8086468848246087,
+    "full_slow_flow": 1.86,
+    "screen_crush": 237.58830312264243,
+    "full_crush": 233.0
+   }
+  }
+ },
+ "pool": [
+  {
+   "name": "O1_01",
+   "params": {
+    "r_top": 37.4,
+    "r_f": 49.6,
+    "L": 39.3,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.1082025465077006,
+   "screen_crush_kPa": 208.61628052903748,
+   "metal_change_pct": -10.54063928882265,
+   "pred_platelets": 4587.855055969026,
+   "fabrication_score": 0.7,
+   "picked": true
+  },
+  {
+   "name": "O1_02",
+   "params": {
+    "r_top": 24.9,
+    "r_f": 31.1,
+    "L": 15.0,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.227545477068629,
+   "screen_crush_kPa": 142.85964205565384,
+   "metal_change_pct": -3.8068794160852404,
+   "pred_platelets": 4487.008030012014,
+   "fabrication_score": 0.7,
+   "picked": false
+  },
+  {
+   "name": "O1_03",
+   "params": {
+    "r_top": 28.7,
+    "r_f": 51.6,
+    "L": 20.8,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.5430443507609288,
+   "screen_crush_kPa": 236.52025095745495,
+   "metal_change_pct": 4.440780068121986,
+   "pred_platelets": 4509.037458939908,
+   "fabrication_score": 0.7,
+   "picked": true
+  },
+  {
+   "name": "O1_05",
+   "params": {
+    "r_top": 42.7,
+    "r_f": 55.9,
+    "L": 18.6,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.2493986969858153,
+   "screen_crush_kPa": 264.5962600877035,
+   "metal_change_pct": 7.200293646515665,
+   "pred_platelets": 4563.204200743308,
+   "fabrication_score": 0.7,
+   "picked": true
+  },
+  {
+   "name": "O1_08",
+   "params": {
+    "r_top": 38.9,
+    "r_f": 36.5,
+    "L": 27.1,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.7646207108639105,
+   "screen_crush_kPa": 148.5738473555736,
+   "metal_change_pct": -10.170767705157658,
+   "pred_platelets": 4547.381113777127,
+   "fabrication_score": 0.7,
+   "picked": false
+  },
+  {
+   "name": "O1_09",
+   "params": {
+    "r_top": 42.4,
+    "r_f": 52.7,
+    "L": 0.0,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.7453079181622764,
+   "screen_crush_kPa": 253.72930277250606,
+   "metal_change_pct": 9.129008275266216,
+   "pred_platelets": 4092.9639174519843,
+   "fabrication_score": 0.7,
+   "picked": true
+  },
+  {
+   "name": "O1_12",
+   "params": {
+    "r_top": 46.1,
+    "r_f": 34.6,
+    "L": 30.4,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.6982775755804755,
+   "screen_crush_kPa": 137.8137107049139,
+   "metal_change_pct": -13.886271068081847,
+   "pred_platelets": 4584.592746076689,
+   "fabrication_score": 0.7,
+   "picked": false
+  },
+  {
+   "name": "O1_14",
+   "params": {
+    "r_top": 30.1,
+    "r_f": 37.8,
+    "L": 7.5,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.2103968682546777,
+   "screen_crush_kPa": 184.55283844660042,
+   "metal_change_pct": 3.381955619169319,
+   "pred_platelets": 4479.394990447476,
+   "fabrication_score": 0.7,
+   "picked": true
+  },
+  {
+   "name": "O1_15",
+   "params": {
+    "r_top": 26.4,
+    "r_f": 59.8,
+    "L": 36.7,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 0.9598524964691083,
+   "screen_crush_kPa": 281.5963857503457,
+   "metal_change_pct": -0.46431884741312546,
+   "pred_platelets": 4518.718499051876,
+   "fabrication_score": 0.7,
+   "picked": true
+  },
+  {
+   "name": "O1_17",
+   "params": {
+    "r_top": 35.3,
+    "r_f": 57.6,
+    "L": 27.9,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.0929507296172478,
+   "screen_crush_kPa": 270.8231076405329,
+   "metal_change_pct": 4.5126155303280235,
+   "pred_platelets": 4556.560109476204,
+   "fabrication_score": 0.7,
+   "picked": true
+  },
+  {
+   "name": "O1_20",
+   "params": {
+    "r_top": 46.6,
+    "r_f": 39.4,
+    "L": 16.3,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.81568086971548,
+   "screen_crush_kPa": 172.06365155450703,
+   "metal_change_pct": -3.759596092164208,
+   "pred_platelets": 4550.215559399436,
+   "fabrication_score": 0.7,
+   "picked": false
+  },
+  {
+   "name": "O1_22",
+   "params": {
+    "r_top": 32.4,
+    "r_f": 33.1,
+    "L": 24.1,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.8938910864754566,
+   "screen_crush_kPa": 137.81150197742073,
+   "metal_change_pct": -9.681611840959937,
+   "pred_platelets": 4506.032765576122,
+   "fabrication_score": 0.7,
+   "picked": false
+  },
+  {
+   "name": "O1_23",
+   "params": {
+    "r_top": 21.2,
+    "r_f": 54.9,
+    "L": 10.1,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.7925932526288508,
+   "screen_crush_kPa": 269.4294551193667,
+   "metal_change_pct": 12.54815703431127,
+   "pred_platelets": 4545.376473703029,
+   "fabrication_score": 0.7,
+   "picked": false
+  },
+  {
+   "name": "O1_25",
+   "params": {
+    "r_top": 39.7,
+    "r_f": 44.4,
+    "L": 12.7,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 1.8571276082389288,
+   "screen_crush_kPa": 202.5423917238547,
+   "metal_change_pct": 2.086766775664195,
+   "pred_platelets": 4515.712693811182,
+   "fabrication_score": 0.7,
+   "picked": true
+  }
+ ]
+}

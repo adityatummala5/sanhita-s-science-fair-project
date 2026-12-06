@@ -1,0 +1,25 @@
+{
+ "name": "F2_faired",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 0,
+  "r_f": 0,
+  "L": 40,
+  "e": 7
+ },
+ "cfd_min": 4.567911811669668,
+ "metal_change_pct": -40.1652670800826,
+ "lowshear_wall_plus_strut_mm2": 2.04764453968075,
+ "wall_lowWSS_pct": 13.66629821858503,
+ "wall_TAWSS_Pa": 0.6808515175456519,
+ "recirc_mm3": 0.0009074898661708304,
+ "pressure_drop_Pa": 11.323851315999999,
+ "exposed_wall_mm2": 7.067959920216277,
+ "crush_kPa": 18.002769851829473,
+ "stiffness_kPa_per_pct": 4.581354668407998,
+ "recoil_pct": 4.104005197234996,
+ "crown_metal_mm3": 0.008555893508036705,
+ "fea_min": 5.323846495151519,
+ "fabrication_score": 0.5,
+ "thinnest_feature_um": 7
+}

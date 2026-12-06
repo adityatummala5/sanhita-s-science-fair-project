@@ -1,0 +1,25 @@
+{
+ "name": "H2_round_bigfillet",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 45,
+  "r_f": 50,
+  "L": 0,
+  "e": 25
+ },
+ "cfd_min": 5.405563497543335,
+ "metal_change_pct": 6.61312041825588,
+ "lowshear_wall_plus_strut_mm2": 1.8086468848246087,
+ "wall_lowWSS_pct": 2.9043494976599846,
+ "wall_TAWSS_Pa": 0.7367309023257931,
+ "recirc_mm3": 0.0004808822857723637,
+ "pressure_drop_Pa": 11.376222947999999,
+ "exposed_wall_mm2": 5.526546955842342,
+ "crush_kPa": 237.58830312264243,
+ "stiffness_kPa_per_pct": 60.71590563206266,
+ "recoil_pct": 4.315440372857755,
+ "crown_metal_mm3": 0.015457324100465138,
+ "fea_min": 19.918680083751678,
+ "fabrication_score": 0.7,
+ "thinnest_feature_um": 10.0
+}

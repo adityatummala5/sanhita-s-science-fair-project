@@ -1,0 +1,25 @@
+{
+ "name": "F1_rounded",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 25,
+  "r_f": 0,
+  "L": 0,
+  "e": 25
+ },
+ "cfd_min": 4.079822583993276,
+ "metal_change_pct": -2.8044965856488524,
+ "lowshear_wall_plus_strut_mm2": 3.1175291427353535,
+ "wall_lowWSS_pct": 21.693764024477318,
+ "wall_TAWSS_Pa": 0.617603081942921,
+ "recirc_mm3": 0.0016231029247183852,
+ "pressure_drop_Pa": 11.410798558,
+ "exposed_wall_mm2": 7.006805201707474,
+ "crush_kPa": 85.86282148247369,
+ "stiffness_kPa_per_pct": 17.038371707894402,
+ "recoil_pct": 5.071327324566731,
+ "crown_metal_mm3": 0.013674035272425398,
+ "fea_min": 5.625590054194133,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 100.0
+}

@@ -39,8 +39,8 @@ def fit(X, y, noise=None):
     from botorch.models.transforms import Normalize, Standardize
     from botorch.fit import fit_gpytorch_mll
     from gpytorch.mlls import ExactMarginalLogLikelihood
-    X = torch.tensor(X); Y = torch.tensor(y).reshape(-1, 1)
-    kw = {"train_Yvar": torch.tensor(noise).reshape(-1, 1)} if noise is not None else {}
+    X = torch.tensor(np.asarray(X, dtype=float)); Y = torch.tensor(np.asarray(y, dtype=float)).reshape(-1, 1)
+    kw = {"train_Yvar": torch.tensor(np.asarray(noise, dtype=float)).reshape(-1, 1)} if noise is not None else {}
     m = SingleTaskGP(X, Y, outcome_transform=Standardize(1), **kw)
     fit_gpytorch_mll(ExactMarginalLogLikelihood(m.likelihood, m)); return m
 

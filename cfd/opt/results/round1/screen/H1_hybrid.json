@@ -1,0 +1,25 @@
+{
+ "name": "H1_hybrid",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 25,
+  "r_f": 30,
+  "L": 0,
+  "e": 25
+ },
+ "cfd_min": 5.929230185349782,
+ "metal_change_pct": 4.350943439404542,
+ "lowshear_wall_plus_strut_mm2": 2.4830884049687114,
+ "wall_lowWSS_pct": 11.545097921156541,
+ "wall_TAWSS_Pa": 0.6811621258998544,
+ "recirc_mm3": 0.0012207225434819687,
+ "pressure_drop_Pa": 11.411272907999999,
+ "exposed_wall_mm2": 6.146003078859601,
+ "crush_kPa": 164.92687010745516,
+ "stiffness_kPa_per_pct": 33.379770674116905,
+ "recoil_pct": 5.202599921175486,
+ "crown_metal_mm3": 0.014837757244864342,
+ "fea_min": 8.60875997543335,
+ "fabrication_score": 0.7,
+ "thinnest_feature_um": 10.0
+}

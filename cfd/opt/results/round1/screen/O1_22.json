@@ -1,0 +1,25 @@
+{
+ "name": "O1_22",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 32.4,
+  "r_f": 33.1,
+  "L": 24.1,
+  "e": 25.0
+ },
+ "cfd_min": 4.8429483811060585,
+ "metal_change_pct": -9.681611840959937,
+ "lowshear_wall_plus_strut_mm2": 1.9043994598818939,
+ "wall_lowWSS_pct": 6.36275634262714,
+ "wall_TAWSS_Pa": 0.7147079209546005,
+ "recirc_mm3": 0.0007272792978660451,
+ "pressure_drop_Pa": 11.374642382000001,
+ "exposed_wall_mm2": 6.030854122648553,
+ "crush_kPa": 137.81150197742073,
+ "stiffness_kPa_per_pct": 29.692774813811454,
+ "recoil_pct": 5.006073434661849,
+ "crown_metal_mm3": 0.013032360883481522,
+ "fea_min": 10.433215840657551,
+ "fabrication_score": 0.7,
+ "thinnest_feature_um": 10.0
+}

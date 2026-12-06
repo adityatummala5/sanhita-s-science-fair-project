@@ -1,0 +1,25 @@
+{
+ "name": "bare",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 0,
+  "r_f": 0,
+  "L": 0,
+  "e": 25
+ },
+ "cfd_min": 5.382603335380554,
+ "metal_change_pct": 0.0,
+ "lowshear_wall_plus_strut_mm2": 3.4002172717123966,
+ "wall_lowWSS_pct": 23.55186677942601,
+ "wall_TAWSS_Pa": 0.6006373376847276,
+ "recirc_mm3": 0.0027181021712839103,
+ "pressure_drop_Pa": 11.444832825999999,
+ "exposed_wall_mm2": 7.007529440573434,
+ "crush_kPa": 93.11532282010283,
+ "stiffness_kPa_per_pct": 18.500015462588358,
+ "recoil_pct": 5.043743281247828,
+ "crown_metal_mm3": 0.014151294130451568,
+ "fea_min": 6.466424588362376,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 100.0
+}

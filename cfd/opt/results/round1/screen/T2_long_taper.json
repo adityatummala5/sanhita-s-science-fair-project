@@ -1,0 +1,25 @@
+{
+ "name": "T2_long_taper",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 0,
+  "r_f": 0,
+  "L": 60,
+  "e": 7
+ },
+ "cfd_min": 5.5040166735649105,
+ "metal_change_pct": -59.70545728512351,
+ "lowshear_wall_plus_strut_mm2": 1.4109856446748066,
+ "wall_lowWSS_pct": 8.49590745208397,
+ "wall_TAWSS_Pa": 0.7343651598808039,
+ "recirc_mm3": 0.00037550400630715123,
+ "pressure_drop_Pa": 11.222017222,
+ "exposed_wall_mm2": 7.133309142533197,
+ "crush_kPa": 11.69710626371946,
+ "stiffness_kPa_per_pct": 3.114561478154956,
+ "recoil_pct": 3.8929576684829605,
+ "crown_metal_mm3": 0.006048387219830295,
+ "fea_min": 6.17026674747467,
+ "fabrication_score": 0.5,
+ "thinnest_feature_um": 7
+}
