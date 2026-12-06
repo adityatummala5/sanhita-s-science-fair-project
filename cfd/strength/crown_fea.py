@@ -202,7 +202,7 @@ def build_mesh(d, h, nz, msh_path=None):
 GMSH2CCX = list(range(10))   # build_mesh writes CalculiX order directly
 
 
-def write_inp(path, ntag, X, etag, conn, steps, linear=False, release_force=None):
+def write_inp(path, ntag, X, etag, conn, steps, linear=False, release_force=None, every_increment=False):
     sA = np.abs(X[:, 1]) < 1e-7
     sB = np.abs(X[:, 1] - DS) < 1e-7
     z0 = np.abs(X[:, 2]) < 1e-7
@@ -251,10 +251,10 @@ def write_inp(path, ntag, X, etag, conn, steps, linear=False, release_force=None
                 f.write(f"*BOUNDARY,OP=NEW\nNA,2,2,{val:.9g}\n" + base + "*BOUNDARY,FIXED\nNM,2,2\n")
                 if release_force:
                     f.write("*CLOAD,OP=NEW\nNM,2,0.\n")
-            freq = 1 if kind == "crush" else 10000
+            freq = 1 if (kind == "crush" or every_increment) else 10000
             f.write(f"*NODE PRINT,NSET=NA,TOTALS=ONLY,FREQUENCY={freq}\nRF\n*NODE PRINT,NSET=NM,FREQUENCY={freq}\nU\n*NODE PRINT,NSET=NA1,FREQUENCY={freq}\nU\n")
             if kind != "crush":
-                f.write("*NODE FILE,FREQUENCY=10000\nU\n*EL FILE,FREQUENCY=10000\nS%s\n" % ("" if linear else ",PEEQ"))
+                f.write(f"*NODE FILE,FREQUENCY={freq}\nU\n*EL FILE,FREQUENCY={freq}\nS%s\n" % ("" if linear else ",PEEQ"))
             f.write("*END STEP\n")
     return master
 
@@ -288,7 +288,10 @@ def read_dat(path):
         if mode == "F":
             cur["N"] = -float(s.split()[1]); mode = None
         elif mode in ("UM", "UA") and s[0].isdigit():
-            cur["uB" if mode == "UM" else "uA"] = float(s.split()[2]); mode = None
+            cur["uB" if mode == "UM" else "uA"] = float(s.split()[2])
+            if mode == "UM":
+                cur["uBx"] = float(s.split()[1])
+            mode = None
     return out
 
 
