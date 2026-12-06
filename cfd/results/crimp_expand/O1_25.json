@@ -1,0 +1,32 @@
+{
+ "design": "O1_25",
+ "crimp_target_mm": 1.1,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": 2.3239032225088145,
+ "max_penetration_in_crimp_um": 10.010497489999999,
+ "reaches_target_without_interference": false,
+ "crimp_force_N": 0.4142827,
+ "strain_crimp": {
+  "p99_9": 0.272271,
+  "p99": 0.0932359,
+  "max": 1.42146,
+  "volume_pct_past_fracture": 0.059019638446769954
+ },
+ "strain_expand": {
+  "p99_9": 0.539751,
+  "p99": 0.159323,
+  "max": 4.81402,
+  "volume_pct_past_fracture": 0.1706585388389397
+ },
+ "pressure_to_nominal_kPa": 244.51032013937228,
+ "pressure_to_nominal_atm": 2.413129238977274,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.2137794669052764,
+ "recoil_pct": 5.477073912379526,
+ "foreshortening_pct": 5.4900822354148096,
+ "unit_length_crimped_mm": 1.34398179,
+ "unit_length_released_mm": 1.2701960845,
+ "metal_coverage_released_pct": 39.520863425419996,
+ "metal_volume_mm3": 0.014833142190973078,
+ "runtime_s": 4567.360257863998
+}

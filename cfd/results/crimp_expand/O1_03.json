@@ -1,0 +1,1 @@
+{"design": "O1_03", "crimp_target_mm": 1.1, "crimp_reached_mm": 1.1, "first_interference_mm": 2.46325878138426, "max_penetration_in_crimp_um": 13.587789999999988, "reaches_target_without_interference": false, "expansion_failed": true, "note": "crimp step finished; the solver diverged early in expansion, so expansion, recoil and foreshortening are missing"}
