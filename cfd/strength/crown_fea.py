@@ -262,7 +262,11 @@ def write_inp(path, ntag, X, etag, conn, steps, linear=False, release_force=None
 def run_ccx(job, cwd, threads):
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), CCX_NPROC_EQUATION_SOLVER=str(threads))
     t = time.time()
-    r = subprocess.run(["ccx", "-i", job], cwd=cwd, env=env, capture_output=True, text=True)
+    try:
+        r = subprocess.run(["ccx", "-i", job], cwd=cwd, env=env, capture_output=True, text=True,
+                           timeout=float(os.environ.get("CCX_TIMEOUT_S", "5400")))
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"ccx {job} took longer than CCX_TIMEOUT_S")
     open(os.path.join(cwd, job + ".log"), "w").write(r.stdout + r.stderr)
     if r.returncode != 0 or "Job finished" not in r.stdout:
         raise RuntimeError(f"ccx {job} failed:\n" + r.stdout[-3000:])

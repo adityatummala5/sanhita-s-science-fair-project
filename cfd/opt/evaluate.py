@@ -36,6 +36,7 @@ def flow_summary(m):
 
 def strength(name, h, nz, threads, out):
     os.makedirs(out, exist_ok=True)
+    os.environ.setdefault("CCX_TIMEOUT_S", "1800" if h >= 0.02 else "5400")
     wd = os.path.join(out, f"{name}_h{h:g}_nz{nz}")
     t = sh([PY, "strength/crown_fea.py", "--design", name, "--h", str(h), "--nz", str(nz), "--threads", str(threads), "--out", out],
            os.path.join(out, f"{name}_h{h:g}.log"))
