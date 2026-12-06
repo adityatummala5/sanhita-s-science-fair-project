@@ -1,0 +1,33 @@
+{
+ "name": "O1_01",
+ "fidelity": "full",
+ "params": {
+  "r_top": 37.4,
+  "r_f": 49.6,
+  "L": 39.3,
+  "e": 25.0
+ },
+ "cfd_min": 81.81185642878215,
+ "metal_change_pct": -10.54063928882265,
+ "lowshear_wall_plus_strut_mm2": 1.3409763703468789,
+ "wall_lowWSS_pct": 1.9769113140981251,
+ "wall_TAWSS_Pa": 0.75852522855328,
+ "recirc_mm3": 0.0003302491277504244,
+ "pressure_drop_Pa": 11.316509700166645,
+ "exposed_wall_mm2": 5.535163147664067,
+ "platelets_adhered": [
+  3561.1423998361965,
+  4274.261109964608,
+  3651.854880795563
+ ],
+ "platelets_mean": 3829.0861301987893,
+ "platelets_sd": 388.1916543507522,
+ "density_mean": 742.6843394377673,
+ "crush_kPa": 206.09547982079982,
+ "stiffness_kPa_per_pct": 53.852743296913665,
+ "recoil_pct": 4.235757987039466,
+ "crown_metal_mm3": 0.013603015471777285,
+ "fea_min": 104.84157268206279,
+ "fabrication_score": 0.7,
+ "thinnest_feature_um": 10.0
+}
