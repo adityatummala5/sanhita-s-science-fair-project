@@ -11,7 +11,7 @@ plus the standard 100 um bare stent as a reference.
 
 Every design gets: pulsatile Carreau CFD (coarse mesh, 2 heartbeats) and the same
 platelet simulation (pipeline/platelets.py, identical parameters and random seed),
-exported as GIFs + data to results/platelet_comparison/.
+exported as GIFs + data to results/1_denticles_generic_waveform/platelet_comparison/.
 
 Mesh check: --preset medium (or fine) repeats bare, F1_rounded and F2_faired on that mesh
 (override with --designs a,b,c) into results/platelet_comparison_<preset>/, and the summary
@@ -39,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "pipeline"))
 
 import case as fc        # noqa: E402
+import paths             # noqa: E402
 
 PAIRS = [("student_sector", "bare_thick143"), ("D4_dense", "bare_thick143"), ("D3_short", "bare_thick124"),
          ("F1_rounded", "bare"), ("F2_faired", "bare"),          # faired struts: same footprint and peak height as bare
@@ -52,7 +53,7 @@ LABEL = {"bare": "bare, 100 µm struts", "bare_thick143": "bare, 143 µm struts"
          "H1_hybrid": "H1 hybrid: rounded edges + 30 µm base fillets"}
 PRESET = "coarse"
 RUN_ROOT = os.path.join(HERE, "runs", "coarse-pulsatile")
-OUT = os.path.join(HERE, "results", "platelet_comparison")
+OUT = os.path.join(paths.DENTICLES, "platelet_comparison")
 COARSE_OUT = OUT
 MESH_CHECK_DESIGNS = ["bare", "F1_rounded", "F2_faired"]
 
@@ -62,7 +63,7 @@ def configure(preset: str, designs: list[str] | None):
     global PRESET, RUN_ROOT, OUT, DESIGNS
     PRESET = preset
     RUN_ROOT = os.path.join(HERE, "runs", f"{preset}-pulsatile")
-    OUT = COARSE_OUT if preset == "coarse" else os.path.join(HERE, "results", f"platelet_comparison_{preset}")
+    OUT = COARSE_OUT if preset == "coarse" else os.path.join(paths.LAD, f"platelet_comparison_{preset}_lad")
     if designs:
         DESIGNS = designs
     elif preset != "coarse":

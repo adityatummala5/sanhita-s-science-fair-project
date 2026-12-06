@@ -2,9 +2,9 @@
 """Export STL files of the faired-strut designs for CAD, rendering or printing.
 
 Writes, for every design of type "faired" in config/experiment.json:
-  ../cad models/faired struts/<design>_full_stent.stl   whole stent (16 rings, 360 deg); 75-110 MB, so it is
+  ../cad/faired_struts/<design>_full_stent.stl   whole stent (16 rings, 360 deg); 75-110 MB, so it is
                                                         also zipped (<design>_full_stent.zip, the copy kept in git)
-  ../cad models/faired struts/<design>_CFD_sector.stl   the 120 deg, two-ring sector that was simulated
+  ../cad/faired_struts/<design>_CFD_sector.stl   the 120 deg, two-ring sector that was simulated
 Units are millimetres, in the same coordinate frame as "stent fr.stl" (x = stent axis).
 
 Run from cfd/:  python3 export_faired_stl.py
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(HERE, "pipeline"))
 
 import geometry as geo   # noqa: E402
 
-OUT = os.path.join(HERE, "..", "cad models", "faired struts")
+OUT = os.path.join(HERE, "..", "cad", "faired_struts")
 
 
 def main():

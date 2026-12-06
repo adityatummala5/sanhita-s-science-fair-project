@@ -3,7 +3,7 @@
 
 Data:
   opt/results/round1/screen/*.json   low fidelity for the 7 seed designs and 25 new shapes
-  results/new_designs_medium_lad/summary.csv, results/strength/summary.csv   full fidelity for the seeds
+  results/3_lad_waveform/new_designs_medium_lad/summary.csv, results/4_structural/strength/summary.csv   full fidelity for the seeds
 
 Models (Gaussian processes, BoTorch):
   slow-flow area   GP on the screen values, mapped to full fidelity with a straight-line fit on the seeds
@@ -22,7 +22,8 @@ import argparse, glob, json, os, sys
 import numpy as np, pandas as pd, torch
 
 HERE = os.path.dirname(os.path.abspath(__file__)); CFD = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(CFD, "pipeline"))
+import paths
 from designs import SEEDS, E_FIXED
 
 torch.set_default_dtype(torch.float64)
@@ -48,8 +49,8 @@ def fit(X, y, noise=None):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--q", type=int, default=8); a = ap.parse_args()
     scr = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob(os.path.join(HERE, "results", "round1", "screen", "*.json"))}
-    full = pd.read_csv(os.path.join(CFD, "results", "new_designs_medium_lad", "summary.csv")).set_index("design")
-    strg = pd.read_csv(os.path.join(CFD, "results", "strength", "summary.csv")).set_index("design")
+    full = pd.read_csv(os.path.join(paths.LAD, "new_designs_medium_lad", "summary.csv")).set_index("design")
+    strg = pd.read_csv(os.path.join(paths.STRUCTURAL, "strength", "summary.csv")).set_index("design")
     names = sorted(scr)
     X = np.array([X_of(scr[n]["params"]) for n in names])
     # slow-flow: screen -> full fidelity calibration on the seeds

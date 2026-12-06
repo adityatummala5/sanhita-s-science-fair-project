@@ -12,6 +12,7 @@ import argparse, glob, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); CFD = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(CFD, "pipeline"))
 import designs as dz
+import paths
 
 PY = sys.executable
 CANDS = {c["name"]: c for c in json.load(open(os.path.join(HERE, "round1_candidates.json")))}
@@ -71,8 +72,8 @@ def full(name, seeds):
     st = strength(name, 0.015, 3, 8 - seeds, "/workspace/optfea")
     for p in procs:
         p.wait()
-    files = [os.path.join(CFD, "results", "platelet_comparison_medium", name, "summary.json")] + \
-            sorted(glob.glob(os.path.join(CFD, "results", "seeds_medium_lad", name, "seed*", "summary.json")))
+    files = [os.path.join(paths.LAD, "platelet_comparison_medium_lad", name, "summary.json")] + \
+            sorted(glob.glob(os.path.join(paths.LAD, "seeds_medium_lad", name, "seed*", "summary.json")))
     adh = [json.load(open(f))["platelets_adhered_to_stent"] for f in files if os.path.exists(f)]
     dens = [json.load(open(f))["mean_deposit_density_per_mm2"] for f in files if os.path.exists(f)]
     m = json.load(open(os.path.join(CFD, "runs", "medium-pulsatile", name, "metrics.json")))

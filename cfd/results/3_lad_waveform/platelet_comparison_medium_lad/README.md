@@ -1,17 +1,17 @@
 # RESULTS: medium mesh with the real LAD waveform (bare, F1, F2, H1)
 
-These runs repeat the medium-mesh faired-strut comparison (`../platelet_comparison_medium/`) with one change: the inlet uses the **real LAD flow waveform** instead of the generic coronary shape. Everything else is the same: geometry, medium mesh, Carreau blood, 2 cardiac cycles, the platelet model, and the random seed.
+These runs repeat the medium-mesh faired-strut comparison (`../../2_mesh_check_generic_waveform/platelet_comparison_medium/`) with one change: the inlet uses the **real LAD flow waveform** instead of the generic coronary shape. Everything else is the same: geometry, medium mesh, Carreau blood, 2 cardiac cycles, the platelet model, and the random seed.
 
 Run on 2026-12-02, with each design on its own 8-core cloud machine (OpenFOAM v2406 in Docker).
 
 ## The waveform
 
 - **Source:** Chiastra et al. 2013, *J R Soc Interface* 10:20130193 (PMC3673154). This is the paper the Case A/B flow numbers in `sf27.docx` come from.
-- **How it was digitised:** from the waveform inset in the paper's Figure 3, pixel by pixel, with the axes calibrated on the tick marks. The image is in `../../config/waveform_source/chiastra2013_fig3_inset.png`.
+- **How it was digitised:** from the waveform inset in the paper's Figure 3, pixel by pixel, with the axes calibrated on the tick marks. The image is in `../../../config/waveform_source/chiastra2013_fig3_inset.png`.
 - **Accuracy check:** the raw digitised curve has a mean of 45.1 mL/min and a peak of 84.7 mL/min. These are the paper's Case B values, so the inset is plotted at Case B scale, and the digitisation matches it to within 0.1 mL/min.
-- **What was simulated:** the pipeline rescales the curve to Case A (mean 42.2, peak 79.1 mL/min). The file is `../../config/waveform_LAD_Chiastra2013_caseA.csv`, and `config/experiment.json` points to it.
+- **What was simulated:** the pipeline rescales the curve to Case A (mean 42.2, peak 79.1 mL/min). The file is `../../../config/waveform_LAD_Chiastra2013_caseA.csv`, and `config/experiment.json` points to it.
 - **Applied correctly:** the inlet flow recorded in the F1 run peaks at t = 0.567 s into the cycle, with a peak/mean ratio of 1.86 (target 1.87) and a minimum/mean ratio of 0.24 (target 0.23).
-- **Comparison plot:** `../../config/waveform_source/waveform_comparison.png` shows the old and new waveforms together.
+- **Comparison plot:** `../../../config/waveform_source/waveform_comparison.png` shows the old and new waveforms together.
 
 ## Platelets
 

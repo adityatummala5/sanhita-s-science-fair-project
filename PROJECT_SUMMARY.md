@@ -132,6 +132,8 @@ Compare every textured design against the untextured control in each phase, usin
 
 ## 4. Existing CAD files in this repo
 
+The original CAD files are in `cad/original/`, the denticle sector in `cad/denticle_sector/`, and the planning documents in `docs/science_fair/`.
+
 All dimensions are in mm.
 
 | File | What it appears to be |
@@ -141,7 +143,7 @@ All dimensions are in mm.
 | `stent+cover.stl` | Stent with the graft cover merged on |
 | `plain stent with connectors.stl` | A single ring unit, 1.33 mm long |
 | `shark-denticle-diamond-layout.stl` | Patch of denticles in a diamond layout |
-| `cad models/.../stent_denticle_CFD_sector.zip` | Sector of the denticle-textured stent, cut down for CFD (~393k triangles) |
+| `cad/denticle_sector/stent_denticle_CFD_sector.zip` | Sector of the denticle-textured stent, cut down for CFD (~393k triangles) |
 
 ---
 

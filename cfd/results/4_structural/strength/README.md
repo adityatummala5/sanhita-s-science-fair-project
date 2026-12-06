@@ -2,7 +2,7 @@
 
 This folder holds the structural (finite element) test of all seven strut designs: bare, F1, F2, H1, R2, H2 and T2. It answers the trade-off left open by the blood-flow results. F2 and T2 remove a lot of metal and H1 and H2 add some, and the question is what that does to the strength of the stent.
 
-The model is in `../../strength/crown_fea.py`, the strain statistics in `../../strength/postprocess.py`, and the tables and figures here come from `../../strength/summarize.py`. The small per-run files (results, strain statistics, strain maps, solver status) are in `../../strength/runs/`. The raw CalculiX output (about 100 MB per run) is not kept.
+The model is in `../../../strength/crown_fea.py`, the strain statistics in `../../../strength/postprocess.py`, and the tables and figures here come from `../../../strength/summarize.py`. The small per-run files (results, strain statistics, strain maps, solver status) are in `../../../strength/runs/`. The raw CalculiX output (about 100 MB per run) is not kept.
 
 ## Model
 

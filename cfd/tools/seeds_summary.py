@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """Seed-to-seed spread of the platelet results (5 seeds per design, medium mesh, real LAD waveform).
-Seed 1 = results/platelet_comparison_medium_lad/<d>/, seeds 2-5 = results/seeds_medium_lad/<d>/seed<N>/.
-Writes results/seeds_medium_lad/seeds_summary.csv and seeds_pairwise.csv."""
+Seed 1 = results/3_lad_waveform/platelet_comparison_medium_lad/<d>/, seeds 2-5 = results/3_lad_waveform/seeds_medium_lad/<d>/seed<N>/.
+Writes results/3_lad_waveform/seeds_medium_lad/seeds_summary.csv and seeds_pairwise.csv."""
 import csv, json, os, itertools
 import numpy as np
 from scipy import stats
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # cfd/
 D = ["bare", "F1_rounded", "F2_faired", "H1_hybrid"]
 KEYS = {"adhered": "platelets_adhered_to_stent", "aggregated": "platelets_aggregated",
         "density_per_mm2": "mean_deposit_density_per_mm2"}
 def runs(d):
-    paths = [os.path.join(HERE, "results/platelet_comparison_medium_lad", d, "summary.json")]
-    paths += [os.path.join(HERE, "results/seeds_medium_lad", d, f"seed{s}", "summary.json") for s in range(2, 6)]
+    paths = [os.path.join(HERE, "results/3_lad_waveform/platelet_comparison_medium_lad", d, "summary.json")]
+    paths += [os.path.join(HERE, "results/3_lad_waveform/seeds_medium_lad", d, f"seed{s}", "summary.json") for s in range(2, 6)]
     return [json.load(open(p)) for p in paths if os.path.exists(p)]
 data = {d: {k: np.array([r[v] + (r["platelets_aggregated"] if k == "total" else 0) for r in runs(d)])
             for k, v in KEYS.items()} for d in D}
 for d in D:
     data[d]["total"] = data[d]["adhered"] + data[d]["aggregated"]
-out = os.path.join(HERE, "results/seeds_medium_lad")
+out = os.path.join(HERE, "results/3_lad_waveform/seeds_medium_lad")
 rows = []
 for d in D:
     for k, x in data[d].items():

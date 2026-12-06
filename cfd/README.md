@@ -81,13 +81,13 @@ python3 run.py --mode steady --preset fine --only bare,D1_baseline
 python3 run.py --mode pulsatile --preset medium --np 8
 ```
 
-5. Preliminary bare-stent check (Newtonian vs Carreau flow, plus platelet adhesion). This writes GIFs and data to `results/preliminary/`; see the README there:
+5. Preliminary bare-stent check (Newtonian vs Carreau flow, plus platelet adhesion). This early script is archived: run `python3 ../archive/cfd_scripts/preliminary.py` from `cfd/`; its results are in `../archive/results/preliminary/`:
 
 ```bash
-python3 preliminary.py
+python3 ../archive/cfd_scripts/preliminary.py
 ```
 
-6. Platelet comparison: denticle stents vs bare stents with the same strut thickness, plus two faired (streamlined) struts vs the bare stent. This writes GIFs and data to `results/platelet_comparison/`; see the README there. It takes about 8 h of CFD on 3 cores plus ~1 h of platelets per design on 1 core. The two overlap if you run `--stage cfd` and `--stage platelets --wait` side by side. `--stage summary` rebuilds only the tables and GIFs:
+6. Platelet comparison: denticle stents vs bare stents with the same strut thickness, plus two faired (streamlined) struts vs the bare stent. This writes GIFs and data to `results/1_denticles_generic_waveform/platelet_comparison/`; see the README there. It takes about 8 h of CFD on 3 cores plus ~1 h of platelets per design on 1 core. The two overlap if you run `--stage cfd` and `--stage platelets --wait` side by side. `--stage summary` rebuilds only the tables and GIFs:
 
 ```bash
 python3 compare_platelets.py
@@ -109,9 +109,9 @@ Useful options:
 | `geometry_out/<design>.stl` + `.json` | Cleaned, watertight stent sector (mm) and its stats (denticle count, protrusion height…) |
 | `runs/<preset>-<mode>/<design>/` | The full OpenFOAM case: mesh, logs (`log.*`), fields. Open `case.foam` in ParaView to visualise. |
 | `runs/.../<design>/mesh.json` | Cell count and `checkMesh` quality summary |
-| `results/<preset>-<mode>/metrics.csv` | **One row per design**: every metric below |
-| `results/<preset>-<mode>/comparison.png` | Bar charts of the key metrics vs. the bare control |
-| `results/<preset>-<mode>/wss_maps_<design>.png` | Unrolled maps of (TA)WSS on the artery wall and stent, plus OSI for pulsatile runs |
+| `results/3_lad_waveform/<preset>-<mode>_lad/metrics.csv` | **One row per design**: every metric below |
+| `results/3_lad_waveform/<preset>-<mode>_lad/comparison.png` | Bar charts of the key metrics vs. the bare control |
+| `results/3_lad_waveform/<preset>-<mode>_lad/wss_maps_<design>.png` | Unrolled maps of (TA)WSS on the artery wall and stent, plus OSI for pulsatile runs |
 
 `runs/` is in `.gitignore`. The cases are large and can be fully regenerated from the config.
 
@@ -120,7 +120,7 @@ Useful options:
 ## 3. What is simulated
 
 ### Geometry
-- **Stent:** `stent fr.stl` (Ø3.2 mm, 100 µm struts, 16 rings). The repo's STL files are inside-out and made of 64 overlapping bodies. The pipeline flips and unions them into one valid solid.
+- **Stent:** `cad/original/stent fr.stl` (Ø3.2 mm, 100 µm struts, 16 rings). The repo's STL files are inside-out and made of 64 overlapping bodies. The pipeline flips and unions them into one valid solid.
 - **Simulated region:** a **120° sector, 2 rings long** (x = 1.253–3.760 mm). This is exactly the window of Sanhita's `stent_denticle_CFD_sector.stl`, so every design is compared on identical strut geometry.
   - I checked her sector: its struts match `stent fr.stl` to 0.00 µm.
   - Cleaning her file removed one floating denticle fragment that had been cut off at the sector edge, plus two degenerate slivers.
@@ -210,7 +210,7 @@ Steady mode gives only WSS-based metrics, with OSI = 0. OSI and RRT need the pul
 
 ---
 
-### Platelet model (`pipeline/platelets.py`, run by `preliminary.py`)
+### Platelet model (`pipeline/platelets.py`, run by `compare_platelets.py` and `seeds.py`)
 
 Platelets are tracked as particles in the computed (pulsatile Carreau) blood flow. The model is one-way coupled: the flow moves the platelets, but platelets don't change the flow. Kinetics follow the continuum platelet-deposition model of **Sorensen et al. 1999** (*Ann Biomed Eng* 27:436–448), converted to particle form. The same Lagrangian approach was used by Longest & Kleinstreuer 2003 (*J Biomech* 36:421).
 
@@ -258,7 +258,7 @@ Pulsatile, coarse preset: about 1,640 time steps per cardiac cycle (Δt ≈ 0.55
 
 ## 5. Results so far: coarse mesh, steady mean flow (PRELIMINARY)
 
-Run on 2026-11-07 with `python3 run.py --mode steady --preset coarse`. The full table is in `results/coarse-steady/metrics.csv`, with figures alongside it.
+Run on 2026-11-07 with `python3 run.py --mode steady --preset coarse`. The full table is in `results/1_denticles_generic_waveform/coarse-steady/metrics.csv`, with figures alongside it.
 
 **Validation:** in the empty vessel with Newtonian blood, the simulated wall shear stress was 0.760 Pa against 0.780 Pa exact (**−2.5%**). The pressure drop was 9.13 Pa against 9.32 Pa (**−2.0%**).
 
@@ -299,7 +299,7 @@ Values are on the artery wall under the stent unless noted. % = change vs. the b
 
 ### Platelet comparison vs height-matched controls (pulsatile, coarse mesh, PRELIMINARY)
 
-These runs, made on 2026-11-10, add the height-matched controls suggested above. The full results and caveats are in `results/platelet_comparison/README.md`. In short:
+These runs, made on 2026-11-10, add the height-matched controls suggested above. The full results and caveats are in `results/1_denticles_generic_waveform/platelet_comparison/README.md`. In short:
 - **Denticles beat a strut thickened by the same height** on every artery-wall metric: 14–17% less low-WSS area. They are still worse than the original 100 µm stent.
 - **The parametric denticles (D3, D4) leave platelet adhesion statistically unchanged** compared with the 100 µm stent (±8%, within counting noise). They are 14–24% lower than their thick controls.
 - **Sanhita's CAD denticles roughly double adhesion** compared with the 143 µm control (+91%), and give 2.7× the adhesion of the 100 µm stent. D4 has the same height and goes the other way, so the denticle *shape* matters. Her crowns have undercuts and steeper upstream faces, which the parametric ones lack.
@@ -322,8 +322,7 @@ These runs, made on 2026-11-10, add the height-matched controls suggested above.
 ```
 cfd/
 ├── run.py                    # orchestrator (CLI)
-├── preliminary.py            # 3 preliminary bare-stent simulations -> results/preliminary/
-├── compare_platelets.py      # platelets: denticle stents vs height-matched bare -> results/platelet_comparison/
+├── compare_platelets.py      # platelets: denticle stents vs height-matched bare -> results/1_denticles_generic_waveform/platelet_comparison/
 ├── config/
 │   ├── experiment.json       # design matrix + physics + flow settings
 │   └── waveform_LAD_approx.csv

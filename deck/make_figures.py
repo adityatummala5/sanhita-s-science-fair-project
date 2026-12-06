@@ -29,7 +29,7 @@ DESIGNS = ["bare", "F1_rounded", "F2_faired", "H1_hybrid", "R2_big_round", "H2_r
 NAMES = {"bare": "Bare (square edges)", "F1_rounded": "F1: rounded edges", "F2_faired": "F2: tapered",
          "H1_hybrid": "H1: rounded + base fillet", "R2_big_round": "R2: big rounded edges",
          "H2_round_bigfillet": "H2: big rounded + big fillet", "T2_long_taper": "T2: long taper"}
-LAD = os.path.join(CFD, "results", "platelet_comparison_medium_lad")
+LAD = os.path.join(CFD, "results", "3_lad_waveform", "platelet_comparison_medium_lad")
 
 
 def shaded(ax, tm, color, light=(0.3, -0.5, 0.8), alpha=1.0):
@@ -42,7 +42,7 @@ def shaded(ax, tm, color, light=(0.3, -0.5, 0.8), alpha=1.0):
 
 
 def stent_full():
-    tm = trimesh.load(os.path.join(ROOT, "stent fr.stl"))
+    tm = trimesh.load(os.path.join(ROOT, "cad", "original", "stent fr.stl"))
     tm.fix_normals() if not tm.is_winding_consistent else None
     v = tm.vertices; c = v.mean(0); tm.vertices = v - c
     fig = plt.figure(figsize=(10, 10)); ax = fig.add_subplot(111, projection="3d")
@@ -78,7 +78,7 @@ def profiles():
     """One strut cut across, from the same FairingParams the geometry used. Width 100 um, 100 um thick,
     sunk 10 um into the artery wall (so 90 um sticks into the blood)."""
     cfg = {d["name"]: d for d in json.load(open(os.path.join(CFD, "config", "experiment.json")))["designs"]}
-    summ = pd.read_csv(os.path.join(CFD, "results", "new_designs_medium_lad", "summary.csv")).set_index("design")
+    summ = pd.read_csv(os.path.join(CFD, "results", "3_lad_waveform", "new_designs_medium_lad", "summary.csv")).set_index("design")
     W, T, WALL = 0.101, 0.100, 0.010
     fig, axs = plt.subplots(2, 4, figsize=(15, 6.0), sharey=True)
     for ax, d in zip(axs.flat, DESIGNS):
@@ -138,7 +138,7 @@ def wss_maps(designs, fname, ncols):
 
 def deposition(designs, fname):
     fig, axs = plt.subplots(1, len(designs), figsize=(4.6 * len(designs), 4.9))
-    summ = pd.read_csv(os.path.join(CFD, "results", "new_designs_medium_lad", "summary.csv")).set_index("design")
+    summ = pd.read_csv(os.path.join(CFD, "results", "3_lad_waveform", "new_designs_medium_lad", "summary.csv")).set_index("design")
     for ax, d in zip(axs, designs):
         s = pd.read_csv(os.path.join(LAD, d, "surface_tawss_osi_rrt.csv")); st = s[s.surface == "stent"]
         xs, cs = unroll(st); ax.scatter(xs, cs, color="#D5D9DF", s=1.0, lw=0, rasterized=True)

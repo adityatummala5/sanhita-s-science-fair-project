@@ -21,7 +21,7 @@ import os
 import subprocess
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cfd")   # archived; still runs against cfd/
 sys.path.insert(0, os.path.join(HERE, "pipeline"))
 
 import case as fc        # noqa: E402
@@ -45,7 +45,7 @@ def main():
     period = cfg["inlet"]["period_s"]
     rho = cfg["physics"]["rho"]
     run_root = os.path.join(HERE, "runs", f"{PRESET}-pulsatile")
-    out_root = os.path.join(HERE, "results", "preliminary")
+    out_root = os.path.join(HERE, "..", "archive", "results", "preliminary")
     os.makedirs(out_root, exist_ok=True)
 
     if not args.skip_cfd:

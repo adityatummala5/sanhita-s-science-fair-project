@@ -37,14 +37,14 @@ DES = ["bare", "F1_rounded", "F2_faired", "H1_hybrid", "R2_big_round", "H2_round
 SHORT = {"bare": "Bare", "F1_rounded": "F1", "F2_faired": "F2", "H1_hybrid": "H1", "R2_big_round": "R2", "H2_round_bigfillet": "H2", "T2_long_taper": "T2"}
 LONG = {"bare": "Bare (square edges)", "F1_rounded": "F1 rounded edges", "F2_faired": "F2 tapered", "H1_hybrid": "H1 rounded + base fillet",
         "R2_big_round": "R2 big rounded edges", "H2_round_bigfillet": "H2 big rounded + big fillet", "T2_long_taper": "T2 long taper"}
-summ = pd.read_csv(os.path.join(RES, "new_designs_medium_lad", "summary.csv")).set_index("design")
-pw_new = pd.read_csv(os.path.join(RES, "new_designs_medium_lad", "pairwise.csv"))
-pw_old = pd.read_csv(os.path.join(RES, "seeds_medium_lad", "seeds_pairwise.csv"))
-strg = pd.read_csv(os.path.join(RES, "strength", "summary.csv")).set_index("design")
+summ = pd.read_csv(os.path.join(RES, "3_lad_waveform", "new_designs_medium_lad", "summary.csv")).set_index("design")
+pw_new = pd.read_csv(os.path.join(RES, "3_lad_waveform", "new_designs_medium_lad", "pairwise.csv"))
+pw_old = pd.read_csv(os.path.join(RES, "3_lad_waveform", "seeds_medium_lad", "seeds_pairwise.csv"))
+strg = pd.read_csv(os.path.join(RES, "4_structural", "strength", "summary.csv")).set_index("design")
 
 
 def seeds(d, key="platelets_adhered_to_stent"):
-    f = [os.path.join(RES, "platelet_comparison_medium_lad", d, "summary.json")] + sorted(glob.glob(os.path.join(RES, "seeds_medium_lad", d, "seed*", "summary.json")))
+    f = [os.path.join(RES, "3_lad_waveform", "platelet_comparison_medium_lad", d, "summary.json")] + sorted(glob.glob(os.path.join(RES, "3_lad_waveform", "seeds_medium_lad", d, "seed*", "summary.json")))
     return [json.load(open(x))[key] for x in f]
 
 
@@ -353,7 +353,7 @@ card(s, 6.83, 2.25, 5.9, 4.3, "Rounds 2 and 3: smooth the strut", [
     "Change only the cross-section: round the edges, taper the sides, or add a curved ramp (a fillet) where the strut meets the wall.",
     "Six smoothed shapes were compared with the square-edged bare strut.",
     "This deck reports these two rounds on the medium mesh with the real heartbeat waveform."], size=15.5, label_color=BLUE)
-source(s, "Round 1 numbers: coarse mesh, one platelet run per design, generic waveform (cfd/results/platelet_comparison/README.md). Treat them as preliminary.")
+source(s, "Round 1 numbers: coarse mesh, one platelet run per design, generic waveform (cfd/results/1_denticles_generic_waveform/platelet_comparison/README.md). Treat them as preliminary.")
 
 # 4 question
 s = new_slide("Question and hypothesis", "Does a smoother strut shape, at the same height, reduce platelet sticking?",
@@ -431,7 +431,7 @@ card(s, 8.3, 2.0, 4.43, 4.65, "Mesh facts", [
     "Cell size: 60 µm in the middle, 30 µm at the wall, 7.5 µm at the struts.",
     "This is the medium mesh. An earlier check found the coarse and medium meshes gave the same rounded-strut versus bare differences in wall shear and slow-flow area, to within half a percentage point.",
     "Built with OpenFOAM's snappyHexMesh and checked with checkMesh."], size=13)
-source(s, "Mesh picture: rendered from the bare stent's OpenFOAM case. Mesh check: cfd/results/platelet_comparison/README.md, section 4 (steady flow, bare and F1).")
+source(s, "Mesh picture: rendered from the bare stent's OpenFOAM case. Mesh check: cfd/results/1_denticles_generic_waveform/platelet_comparison/README.md, section 4 (steady flow, bare and F1).")
 
 # 9 waveform + blood
 s = new_slide("Simulation setup: blood and heartbeat", "Blood flow follows a real heart-artery waveform, rising to 79 mL per minute at its peak",
@@ -466,7 +466,7 @@ card(s, 10.0, 1.95, 2.73, 4.8, "How to read it", [
     "Blood flows left to right. The artery wall is at the top and the struts are white.",
     "Black next to the bare struts means blood that has nearly stopped. Platelets have more time to stick there.",
     "Height is stretched 4 times."], size=12.5)
-source(s, "Frames: cfd/results/platelet_comparison_medium_lad/<design>/frame_peak_flow.png, near-wall panel, a slice 30 degrees around the artery.")
+source(s, "Frames: cfd/results/3_lad_waveform/platelet_comparison_medium_lad/<design>/frame_peak_flow.png, near-wall panel, a slice 30 degrees around the artery.")
 
 # 11 platelet result
 s = new_slide("Result 1: platelets", "Every smoothed strut cut platelet sticking by 38 to 47% compared with the bare strut",
@@ -478,14 +478,14 @@ vals = [round(summ.loc[d, "adhered_mean"]) for d in D6]; sds = [round(summ.loc[d
 ch = bar_chart(s, (0.5, 2.0, 6.2, 4.75), cats, vals, cols, "#,##0", "Platelets stuck to the stent slice", 0, 8000, 2000, sd=sds, size=12)
 ch.has_title = True; ch.chart_title.text_frame.text = "Platelets stuck per stent slice"; ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14); ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
 sheet(f"Slide {len(prs.slides)} platelets per stent", pd.DataFrame({"Design": [LONG[d] for d in D6], "Mean of 5 runs": vals, "Standard deviation": sds,
-      "Change vs bare, %": [round(red[d], 1) for d in D6], **{f"Run {k + 1}": [round(SEED[d][k]) for d in D6] for k in range(5)}}), "Source: cfd/results/new_designs_medium_lad/summary.csv; runs from summary.json per seed")
+      "Change vs bare, %": [round(red[d], 1) for d in D6], **{f"Run {k + 1}": [round(SEED[d][k]) for d in D6] for k in range(5)}}), "Source: cfd/results/3_lad_waveform/new_designs_medium_lad/summary.csv; runs from summary.json per seed")
 dv = [round(summ.loc[d, "density_mean"]) for d in D6]; dsd = [round(summ.loc[d, "density_sd"]) for d in D6]
 dred = {d: pct(summ.loc[d, "density_mean"], B.density_mean) for d in D6}
 cats2 = [f"{SHORT[d]}\n" + ("" if d == "bare" else sgn(dred[d])) for d in D6]
 ch = bar_chart(s, (6.75, 2.0, 6.1, 4.75), cats2, dv, cols, "#,##0", "Platelets per square millimetre of stent surface", 0, 2500, 500, sd=dsd, size=12)
 ch.has_title = True; ch.chart_title.text_frame.text = "Per square millimetre of stent surface"; ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14); ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
 sheet(f"Slide {len(prs.slides)} platelets per mm2", pd.DataFrame({"Design": [LONG[d] for d in D6], "Mean of 5 runs": dv, "Standard deviation": dsd, "Change vs bare, %": [round(dred[d], 1) for d in D6]}),
-      "Source: cfd/results/new_designs_medium_lad/summary.csv (density_mean, density_sd)")
+      "Source: cfd/results/3_lad_waveform/new_designs_medium_lad/summary.csv (density_mean, density_sd)")
 source(s, "Error bars: ±1 standard deviation over 5 platelet runs. P-values (Welch t-test against bare): F1 0.0007, F2 0.0008, H1 0.001, R2 0.0006, H2 0.0013.")
 
 # 12 seed spread
@@ -526,7 +526,7 @@ for i in range(len(rows) + 1):
             for r in p_.runs: r.font.size = Pt(12.5); r.font.name = SANS; r.font.bold = i == 0; r.font.color.rgb = rgb(INK)
 tblxml = tbl._tbl; tblxml.tblPr.set("bandRow", "0"); tblxml.tblPr.set("firstRow", "1")
 sheet(f"Slide {len(prs.slides)} runs per design", pd.DataFrame({"Design": [LONG[d] for d in D6], **{f"Run {k + 1}": [round(SEED[d][k]) for d in D6] for k in range(5)}}), "Platelets stuck per stent slice, 5 runs")
-sheet(f"Slide {len(prs.slides)} design vs design", pd.DataFrame(pw_rows, columns=["Comparison", "Difference in platelets stuck, %", "Welch p-value"]), "Source: cfd/results/new_designs_medium_lad/pairwise.csv and seeds_medium_lad/seeds_pairwise.csv")
+sheet(f"Slide {len(prs.slides)} design vs design", pd.DataFrame(pw_rows, columns=["Comparison", "Difference in platelets stuck, %", "Welch p-value"]), "Source: cfd/results/3_lad_waveform/new_designs_medium_lad/pairwise.csv and seeds_medium_lad/seeds_pairwise.csv")
 text(s, "None of these differences is statistically significant (all p > 0.2). Per square millimetre of stent, H1 and H2 have about 22% fewer platelets than F2 (p = 0.014 and 0.022).",
      7.62, 5.3, 4.9, 1.3, size=12.5, line=1.1)
 source(s, "Run-to-run spread (coefficient of variation): 11 to 18% per design. Five runs share one flow solution, so the spread measures the platelet model's randomness only.")
@@ -543,7 +543,7 @@ ch = bar_chart(s, (6.75, 2.0, 6.1, 4.75), [SHORT[d] for d in DES], rc, colsF, "0
 ch.has_title = True; ch.chart_title.text_frame.text = "Backwards flow, compared with bare"; ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14); ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
 sheet(f"Slide {len(prs.slides)} wall flow", pd.DataFrame({"Design": [LONG[d] for d in DES], "Slow-flow area wall + strut, mm2": ls, "Change vs bare, %": [round(lowshear[d], 1) for d in DES],
       "Backwards-flow volume, mm3": [summ.loc[d, "recirc_mm3"] for d in DES], "Backwards flow, % of bare": rc, "Average wall shear stress, Pa": [summ.loc[d, "wall_TAWSS_Pa"] for d in DES],
-      "Exposed wall under 0.4 Pa, %": [summ.loc[d, "wall_lowWSS_pct"] for d in DES]}), "Source: cfd/results/new_designs_medium_lad/summary.csv")
+      "Exposed wall under 0.4 Pa, %": [summ.loc[d, "wall_lowWSS_pct"] for d in DES]}), "Source: cfd/results/3_lad_waveform/new_designs_medium_lad/summary.csv")
 source(s, f"H2: average wall shear 0.750 Pa (bare 0.638), {summ.loc[H2, 'wall_lowWSS_pct']:.1f}% of exposed wall under 0.4 Pa (bare 23.0%), 79% less backwards flow. Pale bar: T2, platelet count unreliable.")
 
 # 14 wall maps
@@ -579,7 +579,7 @@ def scatter(box_in, yvals, ytitle, title, mn, mx, unit, sheetname):
     ch.value_axis.crosses = XL_AXIS_CROSSES.MINIMUM; ch.category_axis.crosses = XL_AXIS_CROSSES.MINIMUM
     ch.has_title = True; ch.chart_title.text_frame.text = title; ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14); ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
     sheet(sheetname, pd.DataFrame({"Design": [LONG[d] for d in D6], "Metal vs bare, %": [summ.loc[d, "metal_change_pct"] for d in D6], ytitle: [round(yvals[d], 1) for d in D6]}),
-          "Source: cfd/results/new_designs_medium_lad/summary.csv")
+          "Source: cfd/results/3_lad_waveform/new_designs_medium_lad/summary.csv")
 scatter((0.5, 2.0, 6.2, 4.75), red, "Change in platelets stuck, %", "Platelets stuck", -60, 10, 10, f"Slide {len(prs.slides)} metal vs platelets")
 scatter((6.75, 2.0, 6.1, 4.75), lowshear, "Change in slow-flow area, %", "Slow-flow area on wall and struts", -60, 10, 10, f"Slide {len(prs.slides)} metal vs slow flow")
 source(s, "Lower is better on both charts. Metal change is the strut volume compared with the bare strut. T2 (60% less metal) is left out because its platelet count is unreliable.")
@@ -622,7 +622,7 @@ ch = bar_chart(s, (6.75, 2.0, 6.1, 4.75), [SHORT[d] for d in SD], rec, [GREY] + 
 ch.has_title = True; ch.chart_title.text_frame.text = "Springback after the balloon lets go"; ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(14); ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
 sheet(f"Slide {len(prs.slides)} strength", pd.DataFrame({"Design": [LONG[d] for d in SD], "Crush resistance at 10% squeeze, kPa": cs, "Change vs bare, %": [csv_[d] for d in SD],
       "Recoil, %": rec, "Stiffness, kPa per 1% squeeze": [strg.loc[d, "radial_stiffness_kPa_per_pct"] for d in SD], "Metal vs bare, %": [strg.loc[d, "metal_vs_bare_pct"] for d in SD]}),
-      "Source: cfd/results/strength/summary.csv (one crown unit, L605 cobalt-chromium, CalculiX)")
+      "Source: cfd/results/4_structural/strength/summary.csv (one crown unit, L605 cobalt-chromium, CalculiX)")
 source(s, STRENGTH_SOURCE)
 
 # 19 strength on the crown
@@ -632,7 +632,7 @@ s = new_slide("Result 5, seen on the crown", "The crown tip is where the metal b
 picture(s, trimmed("crown_strain_maps.png"), 0.6, 1.95, fit=(12.13, 3.2))
 card(s, 0.6, 5.3, 6.0, 1.5, "What the maps show", "Permanent stretch is concentrated in the crown tip. The tapered shapes (F2, T2) bend at a thinner tip with less metal working, which is why they are so much weaker.", size=12.5)
 card(s, 6.83, 5.3, 5.9, 1.5, "How sure are we?", "Crush resistance, stiffness and recoil changed by less than 2% across a coarser, the standard and a finer mesh. The single highest stretch value depends on the mesh and is not used to rank designs.", size=12.5, label_color=BLUE)
-source(s, "Permanent (plastic) strain after the expansion step, highest value through the strut thickness at each point. Per-run summaries: cfd/strength/runs (raw solver output not kept); tables and write-up: cfd/results/strength/.")
+source(s, "Permanent (plastic) strain after the expansion step, highest value through the strut thickness at each point. Per-run summaries: cfd/strength/runs (raw solver output not kept); tables and write-up: cfd/results/4_structural/strength/.")
 
 # 17 which design
 s = new_slide("Conclusion", "H2 is the best all-round design: the least slow flow, as few platelets as any, and the strongest strut",
@@ -699,7 +699,7 @@ bullets(s, [
     "OpenFOAM v2406 (opencfd): snappyHexMesh, checkMesh, pimpleFoam. CalculiX 2.21 and gmsh 4.15 for the strength test.",
     "Strength test approach: Migliavacca F. et al. J Biomech 2002;35:803 and Etave F. et al. J Biomech 2001;34:1065 (finite element tests of stent recoil and crush resistance).",
     "Cobalt-chromium L605: stiffness 243 gigapascals from Hashim V. et al. Appl Bionics Biomech 2022:7232809; yield 552 and tensile strength 1,103 megapascals from the Minitubes L605 stent tubing data sheet (annealed).",
-    "Results: cfd/results/new_designs_medium_lad/, cfd/results/seeds_medium_lad/ and cfd/results/strength/ on the lad-waveform-medium-results branch.",
+    "Results: cfd/results/3_lad_waveform/new_designs_medium_lad/, cfd/results/3_lad_waveform/seeds_medium_lad/ and cfd/results/4_structural/strength/ on the lad-waveform-medium-results branch.",
     "Deck: deck/build_deck.py, deck/make_figures.py and deck/make_strength_figures.py; chart numbers in deck/DentiFlow_deck_figure_data.xlsx (and inside each chart: right-click, Edit Data)."],
     0.6, 1.95, 12.1, 5.0, size=12.5, gap=6)
 

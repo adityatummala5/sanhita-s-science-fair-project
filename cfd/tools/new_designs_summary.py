@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Three follow-up strut designs (T2_long_taper, R2_big_round, H2_round_bigfillet) vs bare, F1, F2 and H1:
 5 platelet seeds each and the flow metrics, medium mesh, real LAD waveform.
-Writes results/new_designs_medium_lad/{summary.csv,pairwise.csv}."""
+Writes results/3_lad_waveform/new_designs_medium_lad/{summary.csv,pairwise.csv}."""
 import csv, json, os
 import numpy as np
 from scipy import stats
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # cfd/
 OLD = ["bare", "F1_rounded", "F2_faired", "H1_hybrid"]
 NEW = ["T2_long_taper", "R2_big_round", "H2_round_bigfillet"]
-R = os.path.join(HERE, "results")
+R = os.path.join(HERE, "results", "3_lad_waveform")
 
 def seeds(d):
     ps = [os.path.join(R, "platelet_comparison_medium_lad", d, "summary.json")]

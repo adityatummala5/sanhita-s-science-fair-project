@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Combine the crown runs (result.json + strain.json per run folder) into
-results/strength/summary.csv, mesh_check.csv and the figures.
+results/4_structural/strength/summary.csv, mesh_check.csv and the figures.
 
 Run from cfd/:  python3 strength/summarize.py [runs folder]
 """
@@ -10,7 +10,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFD = os.path.dirname(HERE)
 RUNS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "runs")
-OUT = os.path.join(CFD, "results", "strength"); os.makedirs(OUT, exist_ok=True)
+sys.path.insert(0, os.path.join(CFD, "pipeline")); import paths
+OUT = os.path.join(paths.STRUCTURAL, "strength"); os.makedirs(OUT, exist_ok=True)
 DES = ["bare", "F1_rounded", "F2_faired", "H1_hybrid", "R2_big_round", "H2_round_bigfillet", "T2_long_taper"]
 SHORT = {"bare": "Bare", "F1_rounded": "F1", "F2_faired": "F2", "H1_hybrid": "H1", "R2_big_round": "R2", "H2_round_bigfillet": "H2", "T2_long_taper": "T2"}
 MAIN = "h0.015_nz3"

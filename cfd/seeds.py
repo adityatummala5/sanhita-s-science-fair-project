@@ -4,14 +4,15 @@ pulsatile flow case (runs/medium-pulsatile/<design>), in parallel.
 
     python3 seeds.py --design H1_hybrid --seeds 2,3,4,5 --jobs 4
 
-Each seed writes results/seeds_medium_lad/<design>/seed<N>/ (summary.json etc.).
-Seed 1 is the run in results/platelet_comparison_medium_lad/<design>/.
+Each seed writes results/3_lad_waveform/seeds_medium_lad/<design>/seed<N>/ (summary.json etc.).
+Seed 1 is the run in results/3_lad_waveform/platelet_comparison_medium_lad/<design>/.
 """
 import argparse, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "pipeline"))
+import paths
 
 
 def one(design, seed):
@@ -22,7 +23,7 @@ def one(design, seed):
                     **cfg.get("domain", {}))
     period = cfg["inlet"]["period_s"]
     cdir = os.path.join(HERE, "runs", "medium-pulsatile", design)
-    out = os.path.join(HERE, "results", "seeds_medium_lad", design, f"seed{seed}")
+    out = os.path.join(paths.LAD, "seeds_medium_lad", design, f"seed{seed}")
     if os.path.exists(os.path.join(out, "summary.json")):
         return design, seed, "exists"
     os.makedirs(out, exist_ok=True)

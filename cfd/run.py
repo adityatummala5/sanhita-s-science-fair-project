@@ -41,6 +41,7 @@ sys.path.insert(0, os.path.join(HERE, "pipeline"))
 
 import case as fc        # noqa: E402
 import geometry as geo   # noqa: E402
+import paths             # noqa: E402
 import waveform as wf    # noqa: E402
 
 DOCKER_IMAGE = os.environ.get("DENTIFLOW_IMAGE", "opencfd/openfoam-default:2406")
@@ -226,7 +227,7 @@ def main():
     inl = cfg["inlet"]
     tag = f"{args.preset}-{args.mode}"
     run_root = os.path.join(HERE, "runs", tag)
-    res_root = os.path.join(HERE, "results", tag)
+    res_root = os.path.join(paths.LAD, f"{tag}_lad")
     os.makedirs(os.path.join(HERE, "geometry_out"), exist_ok=True)
     os.makedirs(res_root, exist_ok=True)
 
