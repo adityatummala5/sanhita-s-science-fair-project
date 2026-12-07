@@ -1,0 +1,36 @@
+{
+  "design": {
+    "name": "H2_round_bigfillet",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 45.0,
+      "fillet_um": 50.0
+    },
+    "description": "H1 with 45 um shoulders and a 50 um concave base fillet: no corner anywhere and a gentler ramp onto the artery wall"
+  },
+  "triangles": 187914,
+  "watertight": true,
+  "volume_mm3": 0.14342702871349286,
+  "area_mm2": 8.505323067161678,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.499999965831217,
+  "r_max_mm": 1.6006049350860305,
+  "max_protrusion_um": 3.416878291417902e-05,
+  "fairing": {
+    "style": "round",
+    "radius_um": 45.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 50.0,
+    "fillet_overlap_um": 2.0,
+    "refine_um": 5.0
+  },
+  "fragments_removed": 0,
+  "footprint_change_pct": 110.2890896935655,
+  "artery_wall_r_mm": 1.59,
+  "volume_change_pct": 6.61312041825588
+}

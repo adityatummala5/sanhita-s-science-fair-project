@@ -1,0 +1,38 @@
+{
+  "design": {
+    "name": "O1_09",
+    "type": "faired",
+    "params": {
+      "style": "combo",
+      "radius_um": 42.36,
+      "taper_um": 0.0,
+      "edge_thickness_um": 25.0,
+      "fillet_um": 52.66
+    },
+    "description": "optimizer round 1: shoulder 42.36 um, fillet 52.66 um, taper 0.0 um to 25.0 um"
+  },
+  "triangles": 190896,
+  "watertight": true,
+  "volume_mm3": 0.14681166203528015,
+  "area_mm2": 8.650170910915921,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.499999941303461,
+  "r_max_mm": 1.6006049350860305,
+  "max_protrusion_um": 5.86965389626215e-05,
+  "fairing": {
+    "style": "combo",
+    "radius_um": 42.36,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 52.66,
+    "fillet_overlap_um": 2.0,
+    "refine_um": 5.0
+  },
+  "fragments_removed": 0,
+  "footprint_change_pct": 116.09903598088462,
+  "artery_wall_r_mm": 1.59,
+  "volume_change_pct": 9.129008275266216
+}
