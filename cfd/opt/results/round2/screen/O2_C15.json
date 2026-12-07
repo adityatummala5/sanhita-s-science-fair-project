@@ -1,0 +1,25 @@
+{
+ "name": "O2_C15",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 26.4,
+  "r_fi": 30.0,
+  "L": 36.7,
+  "e": 25.0
+ },
+ "cfd_min": 5.653803658485413,
+ "metal_change_pct": -55.59670390634326,
+ "lowshear_wall_plus_strut_mm2": 2.6379976600830144,
+ "wall_lowWSS_pct": 10.664152088978307,
+ "wall_TAWSS_Pa": 0.6953069227356716,
+ "recirc_mm3": 0.0019158845149867306,
+ "pressure_drop_Pa": 11.327021882,
+ "exposed_wall_mm2": 6.990186736017392,
+ "crush_kPa": 10.60210304736277,
+ "stiffness_kPa_per_pct": 2.928197623921013,
+ "recoil_pct": 3.6566502314792793,
+ "crown_metal_mm3": 0.006435834782226295,
+ "fea_min": 4.965990809599559,
+ "fabrication_score": 0.7,
+ "thinnest_feature_um": 10.0
+}

@@ -1,0 +1,37 @@
+{
+  "design": {
+    "name": "O2_C15",
+    "type": "faired",
+    "params": {
+      "style": "combo",
+      "radius_um": 26.4,
+      "taper_um": 36.7,
+      "edge_thickness_um": 25.0,
+      "fillet_um": 0.0,
+      "inset_fillet_um": 30.0
+    },
+    "description": "optimizer round 2: shoulder 26.4 um, inset fillet 30.0 um, taper 36.7 um to 25.0 um"
+  },
+  "triangles": 95136,
+  "watertight": true,
+  "volume_mm3": 0.059735919920678913,
+  "area_mm2": 5.520633076223224,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.4999999321273885,
+  "r_max_mm": 1.6006049350860305,
+  "max_protrusion_um": 6.787261153107238e-05,
+  "fairing": {
+    "style": "combo",
+    "radius_um": 26.4,
+    "taper_um": 36.7,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 30.0,
+    "refine_um": 5.0
+  },
+  "volume_change_pct": -55.59670390634326
+}
