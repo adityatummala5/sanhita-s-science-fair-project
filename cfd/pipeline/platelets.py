@@ -21,6 +21,16 @@ Surfaces   stent struts are reactive (foreign surface). The artery wall is treat
 Parcels    each computational particle represents `weight` real platelets so the true
            platelet flux (2.5e14 /m3) can be simulated; reported counts are in real platelets.
 
+Strut walls  distance to the struts is measured to the face below a platelet, or to the nearest edge
+           past a face's edge (Surface). A step that would end inside a strut is mirrored off the
+           strut surface (a reflecting wall, as for the artery wall).
+           Before 7 December 2026 the distance was always taken to the plane of the nearest sampled
+           face, and a step into a strut was undone. At T2's sharp crest (its two 60 um tapers meet at
+           about 80 degrees) the plane distance put blood above the crest inside the strut or inside
+           the reaction layer, so platelets carried over the crest were held there until they
+           stuck: T2 showed about 10 times the adhesion of the other designs. surface_distance="plane"
+           with wall_mode="stay" reproduces the old model.
+
 Main simplifications (state them): no red cells (margination only via near-wall seeding),
 no agonist transport field, no detachment/embolisation, no thrombus feedback on the flow,
 no shear-induced (mechanical) activation, real time scale of ~2 s (thrombus growth takes minutes).
@@ -77,7 +87,9 @@ class PlateletParams:
     dt_s: float = 1e-4
     frame_interval_s: float = 0.02
     seed: int = 1
-    wall_mode: str = "stay"                    # what happens to a step that lands inside a strut (see simulate)
+    wall_mode: str = "reflect"                 # a step that lands inside a strut: "reflect" (mirror it off the
+                                               # strut surface) or "stay" (undo it; the model before 7 Dec 2026)
+    surface_distance: str = "edge"             # distance to the struts: "edge" or "plane" (before 7 Dec 2026); see Surface
 
 
 # ---------------------------------------------------------------------------
@@ -152,10 +164,21 @@ class FlowField:
 
 
 class Surface:
-    """Dense point sampling of the stent surface with outward normals:
-    signed distance = (x - q) . n  (negative = inside a strut)."""
+    """Dense point sampling of the stent surface with outward normals.
 
-    def __init__(self, stl, lumen_radius_mm, spacing_um=2.5):
+    Signed distance of x to the struts, from its nearest sample q with normal n:
+      * over a face (x projects onto the face within lateral_tol of q): (x - q) . n, the
+        distance to the face's plane;
+      * past an edge (x lies further to the side of q than that): |x - q|, the distance to the
+        edge, signed by the mean normal of the 8 nearest samples.
+    Using (x - q) . n everywhere (mode "plane", the model before 7 December 2026) is wrong past a
+    convex edge: there the plane of the face q lies on is not the surface. At a sharp ridge, such
+    as T2's crest where its two 60 um tapers meet at about 80 degrees, it puts blood above the
+    ridge inside the strut or inside the reaction layer although it is 10 to 30 um away."""
+
+    def __init__(self, stl, lumen_radius_mm, spacing_um=2.5, mode="edge"):
+        self.mode = mode
+        self.lateral_tol = 1.5 * spacing_um * 1e-3
         m = trimesh.load(stl)
         n = int(m.area / (spacing_um * 1e-3) ** 2)
         pts, fid = trimesh.sample.sample_surface_even(m, n, seed=0)
@@ -172,7 +195,16 @@ class Surface:
         d, i = self.tree.query(x, distance_upper_bound=0.05)
         far = ~np.isfinite(d)
         i = np.where(far, 0, i)
-        sd = np.einsum("ni,ni->n", x - self.q[i], self.n[i])
+        e = x - self.q[i]
+        sd = np.einsum("ni,ni->n", e, self.n[i])
+        if self.mode == "edge":
+            lat2 = np.einsum("ni,ni->n", e, e) - sd ** 2
+            edge = ~far & (lat2 > self.lateral_tol ** 2)
+            if edge.any():
+                _, ik = self.tree.query(x[edge], k=8)
+                nav = self.n[ik].mean(1)
+                side = np.einsum("ni,ni->n", e[edge], nav)
+                sd[edge] = np.where(side >= 0, 1.0, -1.0) * d[edge]
         sd[far] = 1.0
         return sd, i
 
@@ -183,7 +215,7 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
     os.makedirs(out_dir, exist_ok=True)
     rng = np.random.default_rng(p.seed)
     ff = FlowField(cdir, times, period, dom, p)
-    surf = Surface(stent_stl, dom.radius)
+    surf = Surface(stent_stl, dom.radius, mode=p.surface_distance)
     R = dom.radius
     th0, th1 = math.radians(dom.theta0_deg), math.radians(dom.theta1_deg)
     alpha = 0.15 * (p.rbc_radius_um * 1e-3) ** 2 * p.hematocrit * (1 - p.hematocrit) ** 0.8   # mm2
@@ -363,6 +395,7 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
         "parcels_removed": counts["removed"],
         "tracking": {
             "wall_mode": p.wall_mode,
+            "surface_distance": p.surface_distance,
             "steps_landing_inside_strut": diag["steps_inside"],
             "steps_held_in_place": diag["steps_held"],
             "parcel_steps_in_reaction_layer": diag["layer_steps"],
