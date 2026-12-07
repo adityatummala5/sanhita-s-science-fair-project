@@ -77,6 +77,7 @@ class PlateletParams:
     dt_s: float = 1e-4
     frame_interval_s: float = 0.02
     seed: int = 1
+    wall_mode: str = "stay"                    # what happens to a step that lands inside a strut (see simulate)
 
 
 # ---------------------------------------------------------------------------
@@ -215,6 +216,8 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
     pos = np.zeros((0, 3))
     state = np.zeros(0, int)
     pid = np.zeros(0, int)
+    stuck = np.zeros(0, int)                  # consecutive steps each parcel has been held at a strut
+    diag = dict(steps_inside=0, steps_held=0, layer_steps=0, adhered_while_held=0, held_at_adhesion=[])
     ads_pos, ads_kind, ads_rec = [], [], []
     next_id = 0
     t, t_end = 0.0, p.n_cycles * period
@@ -237,6 +240,7 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
             pos = np.vstack([pos, cand[pick]])
             state = np.r_[state, np.zeros(n_new, int)]
             pid = np.r_[pid, np.arange(next_id, next_id + n_new)]
+            stuck = np.r_[stuck, np.zeros(n_new, int)]
             next_id += n_new
             counts["injected"] += n_new
         if len(pos):
@@ -253,9 +257,23 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
             # struts: reject moves into the solid
             sd, si = surf.signed(new)
             inside = sd < 0
-            new[inside] = pos[inside]
-            sd[inside], si[inside] = surf.signed(new[inside]) if inside.any() else (sd[inside], si[inside])
+            held = inside.copy()
+            if inside.any():
+                idx = np.where(inside)[0]
+                diag["steps_inside"] += len(idx)
+                if p.wall_mode == "reflect":
+                    refl = new[idx] - 2.0 * sd[idx, None] * surf.n[si[idx]]
+                    sd2, si2 = surf.signed(refl)
+                    out = sd2 >= 0
+                    new[idx[out]], sd[idx[out]], si[idx[out]] = refl[out], sd2[out], si2[out]
+                    held[idx[out]] = False
+                hidx = np.where(held)[0]
+                new[hidx] = pos[hidx]
+                sd[hidx], si[hidx] = surf.signed(new[hidx])
+                diag["steps_held"] += len(hidx)
+            stuck = np.where(held, stuck + 1, 0)
             pos = new
+            diag["layer_steps"] += int((sd < delta).sum())
             # --- adhesion to the stent
             near = sd < delta
             prob = np.where(state == ACTIVATED, pr["k_as_m_s"], pr["k_rs_m_s"])
@@ -278,6 +296,8 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
                 agg = contact & (rng.random(len(pos)) < pr["k_aa_m_s"])
             for idx in np.where(stick | agg)[0]:
                 if stick[idx]:
+                    diag["held_at_adhesion"].append(int(stuck[idx]))
+                    diag["adhered_while_held"] += int(stuck[idx] > 0)
                     qi = si[idx]
                     xp = surf.q[qi] + surf.n[qi] * (d_p / 2)
                     kind = "stent_luminal" if surf.kind[qi] == 1 else "stent_side"
@@ -293,7 +313,7 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
                 ads_dirty = True
             gone = stick | agg | ~ok | (pos[:, 0] > x_end) | (np.hypot(pos[:, 1], pos[:, 2]) < p.track_r_min_mm)
             counts["removed"] += int((gone & ~(stick | agg)).sum())
-            pos, state, pid = pos[~gone], state[~gone], pid[~gone]
+            pos, state, pid, stuck = pos[~gone], state[~gone], pid[~gone], stuck[~gone]
         t += p.dt_s
         if t >= next_frame:
             n_surf = sum(k != "aggregate" for k in ads_kind)
@@ -339,6 +359,17 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
         "platelets_on_downstream_ring": float((xa >= ring_split).sum() * weight),
         "p_inf_per_mm2": p.p_inf_per_m2 * 1e-6,
         "runtime_min": (time.time() - t_start) / 60,
+        "parcels_free_at_end": int(len(pos)),
+        "parcels_removed": counts["removed"],
+        "tracking": {
+            "wall_mode": p.wall_mode,
+            "steps_landing_inside_strut": diag["steps_inside"],
+            "steps_held_in_place": diag["steps_held"],
+            "parcel_steps_in_reaction_layer": diag["layer_steps"],
+            "adhesions_while_held": diag["adhered_while_held"],
+            "median_held_steps_at_adhesion": float(np.median(diag["held_at_adhesion"])) if diag["held_at_adhesion"] else 0.0,
+            "free_parcels_held_50_steps_or_more_at_end": int((stuck >= 50).sum()),
+        },
     }
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=2)
     np.savez_compressed(os.path.join(out_dir, "frames.npz"),
