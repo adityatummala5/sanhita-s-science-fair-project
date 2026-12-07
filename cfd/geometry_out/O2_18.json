@@ -1,0 +1,37 @@
+{
+  "design": {
+    "name": "O2_18",
+    "type": "faired",
+    "params": {
+      "style": "combo",
+      "radius_um": 34.8,
+      "taper_um": 5.9,
+      "edge_thickness_um": 25.0,
+      "fillet_um": 0.0,
+      "inset_fillet_um": 29.5
+    },
+    "description": "optimizer round 2: shoulder 34.8 um, inset fillet 29.5 um, taper 5.9 um to 25.0 um"
+  },
+  "triangles": 80446,
+  "watertight": true,
+  "volume_mm3": 0.06321248892234102,
+  "area_mm2": 5.644912789446074,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.4999999433721458,
+  "r_max_mm": 1.6006049350860305,
+  "max_protrusion_um": 5.662785418358851e-05,
+  "fairing": {
+    "style": "combo",
+    "radius_um": 34.8,
+    "taper_um": 5.9,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 29.5,
+    "refine_um": 5.0
+  },
+  "volume_change_pct": -53.01247781631544
+}
