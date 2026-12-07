@@ -1,0 +1,25 @@
+{
+ "name": "O2_06",
+ "fidelity": "screen",
+ "params": {
+  "r_top": 22.4,
+  "r_fi": 27.0,
+  "L": 26.7,
+  "e": 25.0
+ },
+ "cfd_min": 13.223230131467183,
+ "metal_change_pct": -51.012136538011355,
+ "lowshear_wall_plus_strut_mm2": 2.565845060878253,
+ "wall_lowWSS_pct": 11.82680506401554,
+ "wall_TAWSS_Pa": 0.6861775268863707,
+ "recirc_mm3": 0.002183131489108696,
+ "pressure_drop_Pa": 11.34404845,
+ "exposed_wall_mm2": 6.985338217558196,
+ "crush_kPa": 11.039405784857827,
+ "stiffness_kPa_per_pct": 3.1840210446963386,
+ "recoil_pct": 3.5114729860797147,
+ "crown_metal_mm3": 0.007334966337469678,
+ "fea_min": 7.507660015424093,
+ "fabrication_score": 0.7,
+ "thinnest_feature_um": 10.0
+}
