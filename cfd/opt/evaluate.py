@@ -4,8 +4,10 @@
   python3 opt/evaluate.py screen NAME [NAME ...]   low fidelity: steady flow on the coarse mesh + coarse crown test
   python3 opt/evaluate.py full NAME [--seeds 3]    full fidelity: pulsatile flow on the medium mesh, platelet
                                                    runs, standard crown test
+  python3 opt/evaluate.py crimp NAME [NAME ...]    crimp to 1.1 mm and expand (strength/crimp_expand.py)
 
-Candidates come from opt/round1_candidates.json. Results go to opt/results/round1/<fidelity>/<NAME>.json.
+Candidates come from opt/round<N>_candidates.json. Results go to opt/results/round<N>/<fidelity>/<NAME>.json,
+where N is the round the candidate belongs to.
 """
 import argparse, glob, json, os, subprocess, sys, time
 
@@ -15,7 +17,11 @@ import designs as dz
 import paths
 
 PY = sys.executable
-CANDS = {c["name"]: c for c in json.load(open(os.path.join(HERE, "round1_candidates.json")))}
+CANDS = {}
+for _f in sorted(glob.glob(os.path.join(HERE, "round*_candidates.json"))):
+    _rnd = os.path.basename(_f)[len("round"):-len("_candidates.json")]
+    for _c in json.load(open(_f)):
+        CANDS.setdefault(_c["name"], dict(_c, round=_rnd))
 dz.add_to_config([c["entry"] for c in CANDS.values() if "entry" in c])
 
 
@@ -47,7 +53,7 @@ def strength(name, h, nz, threads, out):
 
 
 def screen(name):
-    out = os.path.join(HERE, "results", "round1", "screen"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(HERE, "results", f"round{CANDS[name]['round']}", "screen"); os.makedirs(out, exist_ok=True)
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
     t = sh([PY, "run.py", "--mode", "steady", "--preset", "coarse", "--only", name, "--np", "4", "--skip-existing"], os.path.join(logs, f"{name}_steady.log"))
     m = json.load(open(os.path.join(CFD, "runs", "coarse-steady", name, "metrics.json")))
@@ -60,7 +66,7 @@ def screen(name):
 
 
 def full(name, seeds):
-    out = os.path.join(HERE, "results", "round1", "full"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(HERE, "results", f"round{CANDS[name]['round']}", "full"); os.makedirs(out, exist_ok=True)
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
     t = sh([PY, "compare_platelets.py", "--preset", "medium", "--designs", name, "--stage", "cfd", "--np", "8"], os.path.join(logs, f"{name}_cfd.log"))
     seed1 = ("import sys; sys.argv=['x']; import compare_platelets as cp; cp.LABEL[%r]=%r; cp.configure('medium',[%r]); "
@@ -86,11 +92,26 @@ def full(name, seeds):
     json.dump(res, open(os.path.join(out, f"{name}.json"), "w"), indent=1); print(json.dumps(res))
 
 
+def crimp(name, threads=4):
+    out = os.path.join(HERE, "results", f"round{CANDS[name]['round']}", "crimp"); os.makedirs(out, exist_ok=True)
+    logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
+    wd = "/workspace/crimp"
+    sh([PY, "strength/crimp_expand.py", "--design", name, "--threads", str(threads), "--out", wd],
+       os.path.join(logs, f"{name}_crimp.log"))
+    res = json.load(open(os.path.join(wd, name, "crimp_expand.json")))
+    json.dump(res, open(os.path.join(out, f"{name}.json"), "w"), indent=1); print(json.dumps(res))
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["screen", "full"]); ap.add_argument("names", nargs="+")
-    ap.add_argument("--seeds", type=int, default=3); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["screen", "full", "crimp"]); ap.add_argument("names", nargs="+")
+    ap.add_argument("--seeds", type=int, default=3); ap.add_argument("--threads", type=int, default=4); a = ap.parse_args()
     for n in a.names:
         try:
-            screen(n) if a.mode == "screen" else full(n, a.seeds)
+            if a.mode == "screen":
+                screen(n)
+            elif a.mode == "crimp":
+                crimp(n, a.threads)
+            else:
+                full(n, a.seeds)
         except Exception as ex:
             print(f"FAILED {n}: {ex}", flush=True)

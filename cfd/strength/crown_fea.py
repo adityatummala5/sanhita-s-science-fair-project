@@ -77,8 +77,13 @@ def profile_fn(d):
         rc, L, e = p.get("radius_um", 0.0) / 1e3, p.get("taper_um", 0.0) / 1e3, p.get("edge_thickness_um", 7.0) / 1e3
         core = lambda di: np.minimum(rnd(di, rc) if rc > 0 else np.full_like(di, T, dtype=float),
                                      tap(di, L, e) if L > 0 else np.full_like(di, T, dtype=float))
+    ri = p.get("inset_fillet_um", 0.0) / 1e3          # inset base fillet (round 2), inside the footprint
     def H(di, do):
         h = np.where(do > 0, 0.0, core(di))
+        if ri > 0:
+            u = np.minimum(di, ri)
+            hi = T_WALL + ri - np.sqrt(np.maximum(ri ** 2 - u ** 2, 0.0))
+            h = np.where((do <= 0) & (di < ri), np.minimum(h, hi), h)
         if rf > 0:
             u = np.clip(np.where(do > 0, ov + do, ov - di), 0.0, rf)
             hf = T_WALL + rf - np.sqrt(np.maximum(rf ** 2 - (rf - u) ** 2, 0.0))

@@ -86,8 +86,9 @@ def main():
     a = ap.parse_args()
     try:
         import designs as dz
-        cands = json.load(open(os.path.join(CFD, "opt", "round1_candidates.json")))
-        dz.add_to_config([c["entry"] for c in cands if "entry" in c])
+        import glob
+        for f in sorted(glob.glob(os.path.join(CFD, "opt", "round*_candidates.json"))):
+            dz.add_to_config([c["entry"] for c in json.load(open(f)) if "entry" in c])
     except FileNotFoundError:
         pass
     d = cf.design_params(a.design)

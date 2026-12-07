@@ -281,13 +281,19 @@ class FairingParams:
     so there is no 90 deg corner at the strut base. This adds metal and widens the footprint.
     Outside the footprint the fillet reaches only 3 um into the artery wall.
     It starts `fillet_overlap_um` inside the footprint, so it meets the side wall at a ~160 deg
-    angle rather than tangentially, which keeps the boolean union robust."""
+    angle rather than tangentially, which keeps the boolean union robust.
+    inset_fillet_um > 0 carves a concave base fillet of that radius INTO the strut instead, so
+    the footprint stays 100 um wide: within inset_fillet_um of the edge the strut is no thicker
+    than a quarter circle that leaves the artery wall tangentially at the original edge and
+    turns vertical inset_fillet_um inside it, where a vertical side wall rises to the rest of
+    the profile. It removes metal and leaves the crimped footprint as bare's (optimizer round 2)."""
     style: str = "round"
     radius_um: float = 25.0
     taper_um: float = 40.0
     edge_thickness_um: float = 7.0
     fillet_um: float = 0.0
     fillet_overlap_um: float = 2.0
+    inset_fillet_um: float = 0.0
     refine_um: float = 5.0        # surface resolution of the reshaped strut
 
     def fillet_thickness(self, d_out_mm: np.ndarray, t_wall_mm: float) -> np.ndarray:
@@ -302,6 +308,12 @@ class FairingParams:
         return np.maximum(t_wall_mm + h - below, 8e-3)
 
     def thickness(self, d_mm: np.ndarray, t_full_mm: float) -> np.ndarray:
+        out = self._core_thickness(d_mm, t_full_mm)
+        if self.inset_fillet_um > 0:
+            out = np.minimum(out, inset_fillet_thickness(d_mm, self.inset_fillet_um / 1e3, t_full_mm / 10.0))
+        return out
+
+    def _core_thickness(self, d_mm: np.ndarray, t_full_mm: float) -> np.ndarray:
         d = np.maximum(d_mm, 0.0)
         if self.style == "round":
             rc = self.radius_um / 1e3
@@ -319,6 +331,16 @@ class FairingParams:
                                                     edge_thickness_um=self.edge_thickness_um).thickness(d_mm, t_full_mm))
             return out
         raise ValueError(f"unknown fairing style {self.style}")
+
+
+def inset_fillet_thickness(d_mm, rf_mm: float, t_wall_mm: float) -> np.ndarray:
+    """Upper bound on strut thickness from an inset base fillet of radius rf: t_wall at the edge
+    (flush with the artery wall), a concave quarter circle up to t_wall + rf at d = rf, and no
+    limit beyond (the side wall there is vertical)."""
+    d = np.maximum(np.asarray(d_mm, dtype=float), 0.0)
+    u = np.minimum(d, rf_mm)
+    h = t_wall_mm + rf_mm - np.sqrt(np.maximum(rf_mm ** 2 - u ** 2, 0.0))
+    return np.where(d < rf_mm, h, np.inf)
 
 
 def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Window) -> StentResult:
