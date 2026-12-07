@@ -51,7 +51,10 @@ def add_to_config(entries):
     cfg = json.load(open(path))
     names = {e["name"] for e in entries}
     cfg["designs"] = [d for d in cfg["designs"] if d["name"] not in names] + list(entries)
-    json.dump(cfg, open(path, "w"), indent=2)
+    tmp = f"{path}.{os.getpid()}.tmp"            # write then rename, so a run starting at the same moment
+    with open(tmp, "w") as f:                    # never reads a half-written file
+        json.dump(cfg, f, indent=2)
+    os.replace(tmp, path)
 
 
 def fabrication(x):
