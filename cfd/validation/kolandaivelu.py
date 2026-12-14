@@ -78,16 +78,20 @@ def stage_cfd(np_, modes):
             sys.exit(f"CFD failed: {bad}")
 
 
-def _params(seed, weight, n_cycles=2.0):
+def _ktag(krs):
+    return f"krs_{krs:.1e}".replace("e-0", "e-")
+
+
+def _params(seed, weight, n_cycles=2.0, krs=3.7e-5):
     import platelets as pl
-    kw = dict(n_cycles=n_cycles, seed=seed, seed_r_min_mm=SEED_R_MIN)
+    kw = dict(n_cycles=n_cycles, seed=seed, seed_r_min_mm=SEED_R_MIN, k_rs_m_s=krs)
     if weight:
         kw["parcel_weight"] = weight
     return pl.PlateletParams(**kw)
 
 
 def _one(job):
-    design, seed, wall, weight = job
+    design, seed, wall, weight, krs = job
     import animate
     import platelets as pl
     import vplatelets as vp
@@ -96,11 +100,11 @@ def _one(job):
     period = cfg["inlet"]["period_s"]
     cdir = os.path.join(RUNS["pulsatile"], design)
     stl = os.path.join(CFD, "geometry_out", f"{design}.stl")
-    out = os.path.join(OUT, f"{wall}_wall", design, f"seed{seed}")
+    out = os.path.join(OUT, _ktag(krs), f"{wall}_wall", design, f"seed{seed}")
     if os.path.exists(os.path.join(out, "summary.json")):
-        return design, seed, wall, "exists"
+        return design, seed, wall, krs, "exists"
     times = animate.snapshot_times(cdir, period)
-    p = _params(seed, weight)
+    p = _params(seed, weight, krs=krs)
     if wall == "inert":
         pl.simulate(cdir, times, period, dom, stl, out, p, title=f"{LABEL[design]} seed {seed}",
                     timeseries_name="platelet_timeseries.csv")
@@ -110,7 +114,7 @@ def _one(job):
     else:
         vp.simulate(cdir, times, period, dom, stl, out, p, reactive_wall=True,
                     title=f"{LABEL[design]} seed {seed}, collagen wall")
-    return design, seed, wall, "done"
+    return design, seed, wall, krs, "done"
 
 
 def stage_equivalence(weight):
@@ -128,8 +132,8 @@ def stage_equivalence(weight):
         sys.exit("validation loop differs from pipeline simulate()")
 
 
-def stage_platelets(jobs, weight, seeds, walls):
-    work = [(d, s, w, weight) for w in walls for d in DESIGNS for s in seeds]
+def stage_platelets(jobs, weight, seeds, walls, krss):
+    work = [(d, s, w, weight, k) for k in krss for w in walls for d in DESIGNS for s in seeds]
     with ProcessPoolExecutor(jobs) as ex:
         for r in ex.map(_one, work):
             print(*r, flush=True)
@@ -188,12 +192,29 @@ def _welch(a, b):
 
 
 def stage_summary():
+    out = {"paper": PAPER, "ours": {}}
+    for kt in sorted(x for x in os.listdir(OUT) if x.startswith("krs_")):
+        out["ours"][kt] = _summary_k(os.path.join(OUT, kt))
+    rp = os.path.join(OUT, "recirculation.json")
+    if os.path.exists(rp):
+        rc = json.load(open(rp))
+        for mode in ("steady", "pulsatile"):
+            a, b = rc.get(f"{mode}/{DESIGNS[0]}"), rc.get(f"{mode}/{DESIGNS[1]}")
+            if a and b:
+                out["ours"][f"recirculation_{mode}"] = {
+                    k: {"thin": a[k], "thick": b[k], "ratio": b[k] / a[k] if a[k] else None}
+                    for k in ("recirc_total_mm3", "recirc_downstream_mm3", "recirc_upstream_mm3")}
+    json.dump(out, open(os.path.join(OUT, "comparison.json"), "w"), indent=2, default=float)
+    print(json.dumps(out, indent=1, default=float))
+
+
+def _summary_k(root):
     import numpy as np
     rows = []
     per = {}
     for wall in ("inert", "reactive"):
         for d in DESIGNS:
-            base = os.path.join(OUT, f"{wall}_wall", d)
+            base = os.path.join(root, f"{wall}_wall", d)
             if not os.path.isdir(base):
                 continue
             for s in sorted(os.listdir(base)):
@@ -213,12 +234,12 @@ def stage_summary():
                 rows.append(row)
                 per.setdefault((wall, d), []).append(row)
     if not rows:
-        sys.exit("no platelet results")
-    with open(os.path.join(OUT, "seeds.csv"), "w", newline="") as fh:
+        return {}
+    with open(os.path.join(root, "seeds.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    out = {"paper": PAPER, "ours": {}}
+    out = {}
     for wall in ("inert", "reactive"):
         if (wall, DESIGNS[0]) not in per or (wall, DESIGNS[1]) not in per:
             continue
@@ -238,18 +259,8 @@ def stage_summary():
         sa = [r["stent_area_mm2"] for r in per[(wall, DESIGNS[0])]][0]
         sb = [r["stent_area_mm2"] for r in per[(wall, DESIGNS[1])]][0]
         res["stent_area_mm2"] = {"thin": sa, "thick": sb, "ratio": sb / sa}
-        out["ours"][wall] = res
-    rp = os.path.join(OUT, "recirculation.json")
-    if os.path.exists(rp):
-        rc = json.load(open(rp))
-        for mode in ("steady", "pulsatile"):
-            a, b = rc.get(f"{mode}/{DESIGNS[0]}"), rc.get(f"{mode}/{DESIGNS[1]}")
-            if a and b:
-                out["ours"][f"recirculation_{mode}"] = {
-                    k: {"thin": a[k], "thick": b[k], "ratio": b[k] / a[k] if a[k] else None}
-                    for k in ("recirc_total_mm3", "recirc_downstream_mm3", "recirc_upstream_mm3")}
-    json.dump(out, open(os.path.join(OUT, "comparison.json"), "w"), indent=2, default=float)
-    print(json.dumps(out, indent=1, default=float))
+        out[wall] = res
+    return out
 
 
 if __name__ == "__main__":
@@ -261,6 +272,7 @@ if __name__ == "__main__":
     ap.add_argument("--weight", type=float, default=None)
     ap.add_argument("--seeds", default="1,2,3,4,5")
     ap.add_argument("--walls", default="inert,reactive")
+    ap.add_argument("--krs", default="3.7e-5,3.7e-6", help="resting adhesion constants (m/s) to run")
     a = ap.parse_args()
     os.chdir(CFD)
     if a.stage == "cfd":
@@ -268,7 +280,8 @@ if __name__ == "__main__":
     elif a.stage == "equivalence":
         stage_equivalence(a.weight)
     elif a.stage == "platelets":
-        stage_platelets(a.jobs, a.weight, [int(s) for s in a.seeds.split(",")], a.walls.split(","))
+        stage_platelets(a.jobs, a.weight, [int(s) for s in a.seeds.split(",")], a.walls.split(","),
+                        [float(k) for k in a.krs.split(",")])
     elif a.stage == "recirc":
         stage_recirc()
     else:
