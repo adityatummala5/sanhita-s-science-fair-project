@@ -32,12 +32,23 @@ import platelets as pl  # noqa: E402
 RESTING, ACTIVATED = pl.RESTING, pl.ACTIVATED
 
 
+class NoStent:
+    """Stand-in for pl.Surface in a vessel without a stent (every point is 1 mm from any strut)."""
+    q = np.zeros((1, 3))
+    n = np.zeros((1, 3))
+    kind = np.ones(1, int)
+    wetted_area = 0.0
+
+    def signed(self, x):
+        return np.ones(len(x)), np.zeros(len(x), int)
+
+
 def simulate(cdir, times, period, dom, stent_stl, out_dir, p: pl.PlateletParams, reactive_wall: bool = True,
              title: str = ""):
     os.makedirs(out_dir, exist_ok=True)
     rng = np.random.default_rng(p.seed)
     ff = pl.FlowField(cdir, times, period, dom, p)
-    surf = pl.Surface(stent_stl, dom.radius, mode=p.surface_distance)
+    surf = pl.Surface(stent_stl, dom.radius, mode=p.surface_distance) if stent_stl else NoStent()
     R = dom.radius
     th0, th1 = math.radians(dom.theta0_deg), math.radians(dom.theta1_deg)
     alpha = 0.15 * (p.rbc_radius_um * 1e-3) ** 2 * p.hematocrit * (1 - p.hematocrit) ** 0.8
