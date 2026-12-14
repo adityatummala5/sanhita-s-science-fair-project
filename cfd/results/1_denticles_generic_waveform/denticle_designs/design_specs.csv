@@ -1,0 +1,5 @@
+design,label,source,max_height_um,design_height_um,denticle_length_um,denticle_width_um,spacing_along_strut_um,measured_spacing_um,strut_top_covered_pct,riblets_per_denticle,orientation,denticles_in_sector,denticle_surface_mm2,surface_facing_lumen_pct,undercut_surface_pct,upstream_facing_pct,strut_volume_mm3
+student_sector,Sanhita's denticles (her CAD),Sanhita's CAD (measured from the mesh),42.7,42.5,90.0,72.0,86.0,86.0,49.1,,"~13 deg off the strut, toward the flow (flow is 23 deg off); weakly defined",,1.888,39.9,26.6,17.9,0.1483
+D3_short,"D3 short (parametric, 25 µm)",parametric (pipeline/geometry.py),24.3,25,100.0,70.0,85.0,84.0,62.6,3,along strut,174,1.311,73.3,0.0,9.2,0.1466
+D4_dense,"D4 dense (parametric, 65 µm spacing)",parametric (pipeline/geometry.py),41.8,43.0,100.0,70.0,65,64.0,69.7,3,along strut,228,1.951,37.3,0.0,12.0,0.1585
+bare,"bare stent (100 µm strut, reference)",,0.0,,,,,,,,,0,,,,,0.1345
