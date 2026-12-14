@@ -1,0 +1,12 @@
+{
+ "time": "2026-12-14 18:03:02",
+ "running": {},
+ "pending": [],
+ "done": {},
+ "failed": {
+  "bare_fine": {
+   "rc": -15,
+   "minutes": 139.3
+  }
+ }
+}

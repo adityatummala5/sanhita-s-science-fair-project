@@ -1,0 +1,4 @@
+15:43:41 start bare_fine on 32 cores
+cancelled bare_fine
+18:03:02 FAILED bare_fine rc=-15 139.3 min
+queue finished: 0 done, 1 failed

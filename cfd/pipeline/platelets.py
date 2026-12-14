@@ -75,7 +75,8 @@ class PlateletParams:
     D_brownian_m2_s: float = 1.58e-13          # Sorensen 1999
     hematocrit: float = 0.40
     rbc_radius_um: float = 4.2                 # Zydney & Colton 1988
-    k_rs_m_s: float = 3.7e-6                   # resting platelet -> surface (Sorensen 1999)
+    k_rs_m_s: float = 3.7e-5                   # resting platelet -> surface (Sorensen 1999 Part II: 3.7e-3 cm/s;
+                                               # was 3.7e-6 until 14 Dec 2026, a unit slip; see Sorensen 2002 thesis p. 48)
     k_as_m_s: float = 4.6e-5                   # activated platelet -> surface (Sorensen 1999)
     k_aa_m_s: float = 4.6e-5                   # activated platelet -> deposited platelet (Sorensen 1999)
     reaction_layer_um: float = 3.0             # delta: ~1 platelet diameter
