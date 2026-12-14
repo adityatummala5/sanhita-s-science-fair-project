@@ -63,7 +63,7 @@ def write_case(cdir, hct):
     cs, sn = math.cos(th), math.sin(th)
 
     def v(x, r, s):
-        return f"({x:.6f} {r * cs:.6f} {s * r * sn:.6f})"
+        return f"({x:.9f} {r * cs:.9f} {s * r * sn:.9f})"
 
     # vertices: axis points shared by both wedge sides
     xs = [-L_UP, 0.0, L_DN]
@@ -128,8 +128,8 @@ boundary
           + "simulationType laminar;\n")
     fc.write_schemes(cdir, steady=True)
     fc._w(f"{cdir}/system/controlDict", fc.HEADER.format(cls="dictionary", obj="controlDict") + """
-application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 4000; deltaT 1;
-writeControl timeStep; writeInterval 4000; purgeWrite 1; writeFormat binary; writePrecision 10;
+application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 2500; deltaT 1;
+writeControl timeStep; writeInterval 2500; purgeWrite 1; writeFormat binary; writePrecision 10;
 timeFormat general; runTimeModifiable true;
 """)
     # parabolic inlet with mean velocity U (fully developed, as in Sorensen)
