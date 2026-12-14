@@ -26,7 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CFD = os.path.dirname(HERE)
 
 # ---------------------------------------------------------------- geometry (mm)
-W = 0.100          # strut width: the largest distance to the strut edge in stent fr.stl is 50 um
+W = 0.100          # nominal strut width: the largest distance to the strut edge in stent fr.stl is 50 um
+                   # (a design's params.width_um overrides it, see strut_width; optimizer round 3)
 T = 0.100          # strut thickness (R_ABLUMINAL - R_LUMINAL in pipeline/geometry.py)
 T_WALL = 0.010     # depth the CFD strut sits in the artery wall; the base fillets start here
 RHO = 0.075        # crown centre-line radius (inner edge radius about 25 um, measured from stent fr.stl)
@@ -55,6 +56,13 @@ def design_params(name):
         if d["name"] == name:
             return d
     raise KeyError(name)
+
+
+def strut_width(d):
+    """Strut width (mm) of a design entry: params.width_um if set, else the nominal W. The strut
+    widens or narrows symmetrically about the crown path; its thickness stays T."""
+    w_um = d.get("params", {}).get("width_um") if d["type"] != "bare" else None
+    return W if w_um is None else w_um / 1e3
 
 
 def profile_fn(d):
@@ -112,7 +120,7 @@ def footprint(d):
     pts = [(RHO * math.cos(t), RHO * math.sin(t)) for t in a1] + [(DX + RHO * math.cos(t), DS + RHO * math.sin(t)) for t in a2]
     line = LineString(pts)
     mA = scale(line, 1, -1, origin=(0, 0)); mB = scale(line, 1, -1, origin=(0, DS))
-    F = line.union(mA).union(mB).buffer(W / 2, cap_style=2, quad_segs=32)
+    F = line.union(mA).union(mB).buffer(strut_width(d) / 2, cap_style=2, quad_segs=32)
     H, grow = profile_fn(d)
     dom = (F.buffer(grow, quad_segs=32) if grow > 0 else F).simplify(2e-4).intersection(box(-1, 0, 2, DS))
     return F, dom, H, phi
@@ -336,6 +344,7 @@ def main():
     d_crimp = span0 * (CRIMP_MM / D_NOM - 1)
     d_expand = span0 * (EXPAND_MM / D_NOM - 1)
     res = {"design": a.design, "h_mm": a.h, "nodes": int(len(ntag)), "elements": int(len(etag)), "volume_mm3": volume,
+           "strut_width_um": strut_width(d) * 1e3,
            "nz": a.nz, "arm_angle_deg": phi, "bbox": bb}
     # linear-elastic job: small hoop opening
     du = 1e-4

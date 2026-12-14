@@ -18,6 +18,9 @@ Reported per design:
   * recoil after release, foreshortening (axial length of the ring, crimped to released) and the
     metal coverage of the artery wall after release.
 
+Strut width comes from the design entry (params.width_um, default 100 um; crown_fea.strut_width):
+a wider strut leaves less room between neighbouring arms, so it collides at a larger diameter.
+
 Run from cfd/:  python3 strength/crimp_expand.py --design H2_round_bigfillet --out /workspace/crimp
 """
 import argparse, json, math, os, sys
@@ -138,7 +141,8 @@ def main():
     L0 = cf.DX + 2 * cf.RHO
     L_crimp, L_rel = L0 + uBx[i1], L0 + uBx[i3]
     foot = cf.footprint(d)[1].area      # strut footprint on the artery wall (fillets included), mm^2
-    res = {"design": a.design, "crimp_target_mm": a.crimp_mm, "crimp_reached_mm": float(D[i1]),
+    res = {"design": a.design, "strut_width_um": cf.strut_width(d) * 1e3,
+           "crimp_target_mm": a.crimp_mm, "crimp_reached_mm": float(D[i1]),
            "first_interference_mm": contact_D, "max_penetration_in_crimp_um": max_pen_crimp * 1000,
            "reaches_target_without_interference": contact_D is None,
            "crimp_force_N": float(-N[i1]), "strain_crimp": stats_(strain[1.0]), "strain_expand": stats_(strain[2.0]),
