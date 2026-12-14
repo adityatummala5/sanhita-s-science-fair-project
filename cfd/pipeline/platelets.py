@@ -106,6 +106,30 @@ class FlowField:
     nearest points (wall points carry u = 0). Units: mm, mm/s, 1/s."""
 
     def __init__(self, cdir, times, period, dom, p: PlateletParams):
+        """Reading the snapshots and computing the shear rate takes many minutes per run, so the result is
+        cached in the case folder (platelet_flowfield_<key>.npz) and shared by every seed on that case; a
+        lock file makes concurrent seeds wait for the first one instead of repeating the work. The arrays
+        are the same with or without the cache."""
+        import fcntl
+        import hashlib
+        key = hashlib.md5(json.dumps([sorted(float(t) for t in times), period, dom.x0, dom.x1, dom.radius,
+                                      p.seed_offset_mm, p.track_end_mm, p.track_r_min_mm]).encode()).hexdigest()[:10]
+        cache = os.path.join(cdir, f"platelet_flowfield_{key}.npz")
+        with open(cache + ".lock", "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            if os.path.exists(cache):
+                z = np.load(cache)
+                self.period, self.phase, self.pts = period, z["phase"], z["pts"]
+                self.U, self.G = z["U"], z["G"]
+                self.tree = cKDTree(self.pts)
+                print(f"    platelet flow mesh: {len(self.pts):,} points (cached flow field)")
+                return
+            self._build(cdir, times, period, dom, p)
+            tmp = cache + f".{os.getpid()}.tmp.npz"
+            np.savez(tmp, phase=self.phase, pts=self.pts, U=self.U, G=self.G)
+            os.replace(tmp, cache)
+
+    def _build(self, cdir, times, period, dom, p: PlateletParams):
         foam = os.path.join(cdir, "case.foam")
         open(foam, "a").close()
         r = pv.OpenFOAMReader(foam)
