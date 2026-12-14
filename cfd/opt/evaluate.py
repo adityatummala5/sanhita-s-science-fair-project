@@ -142,8 +142,9 @@ def full_platelets(name, seeds, weight, jobs):
     if not weight:
         raise RuntimeError("--weight (the shared parcel weight) is required for platelet seeds")
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
-    sh([PY, "seeds.py", "--design", name, "--seeds", seeds, "--jobs", str(jobs), "--out-root", FIXED_ROOT, "--weight", str(weight)],
-       os.path.join(logs, f"{name}_seeds_{seeds}.log"))
+    sh([PY, "seeds.py", "--design", name, "--prepare", "8"], os.path.join(logs, f"{name}_prepare.log"))   # flow-field cache shared by the seeds
+    sh([PY, "seeds.py", "--design", name, "--seeds", seeds, "--jobs", str(jobs), "--out-root", FIXED_ROOT, "--weight", str(weight),
+        "--no-media"], os.path.join(logs, f"{name}_seeds_{seeds}.log"))
     summarize(name)
 
 
