@@ -52,7 +52,8 @@ def flow_summary(m):
     wall, stent = m["wall_stented_area_mm2"], m["stent_area_mm2"]
     return {"lowshear_wall_plus_strut_mm2": wall * m["wall_stented_lowWSS_area_pct"] / 100 + stent * m["stent_lowWSS_area_pct"] / 100,
             "wall_lowWSS_pct": m["wall_stented_lowWSS_area_pct"], "wall_TAWSS_Pa": m["wall_stented_TAWSS_mean_Pa"],
-            "recirc_mm3": m["recirc_volume_mm3"], "pressure_drop_Pa": m["pressure_drop_Pa"], "exposed_wall_mm2": wall}
+            "recirc_mm3": m["recirc_volume_mm3"], "pressure_drop_Pa": m["pressure_drop_Pa"], "exposed_wall_mm2": wall,
+            "stent_area_mm2": stent, "stent_lowWSS_pct": m["stent_lowWSS_area_pct"]}
 
 
 def strength(name, h, nz, threads, out):
@@ -124,7 +125,7 @@ def full_flow(name, np_=8, fea_threads=4):
     m = json.load(open(os.path.join(CFD, "runs", "medium-pulsatile", name, "metrics.json")))
     g = json.load(open(os.path.join(CFD, "geometry_out", f"{name}.json")))
     res = {"name": name, "fidelity": "full_flow", "params": cand(name)["params"], "wall_min": (time.time() - t0) / 60,
-           "metal_change_pct": g.get("volume_change_pct", 0.0), **flow_summary(m), "stent_area_mm2": m["stent_area_mm2"], **st}
+           "metal_change_pct": g.get("volume_change_pct", 0.0), **flow_summary(m), **st}
     res["fabrication_score"], res["thinnest_feature_um"] = dz.fabrication(cand(name)["params"])
     json.dump(res, open(os.path.join(out, f"{name}_flow.json"), "w"), indent=1); print(json.dumps(res))
 
