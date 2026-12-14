@@ -1,0 +1,30 @@
+{
+ "bare": {
+  "metal_pct_round1_screen": 0.0,
+  "metal_pct_nominal_path_now": 0.0,
+  "metal_pct_width_builder_at_100um": 0.0,
+  "width_builder_vs_cad_bare_pct": 2.666350398693984,
+  "s": 4.790958404541016
+ },
+ "R2_big_round": {
+  "metal_pct_round1_screen": -9.212880478928486,
+  "metal_pct_nominal_path_now": -9.225834008672484,
+  "metal_pct_width_builder_at_100um": -9.949685720616008,
+  "width_builder_vs_cad_bare_pct": -7.548628806802482,
+  "s": 5.581310272216797
+ },
+ "R2_entry": {
+  "footprint_mm2": 0.14151294130451564,
+  "crown_volume_mm3": 0.012796672677355016,
+  "nodes": 57771,
+  "x_md5": "e8d43c27e100f9a636ca89799440cee5"
+ },
+ "R2_as_round3_entry": {
+  "footprint_mm2": 0.14151294130451564,
+  "crown_volume_mm3": 0.012796672677355016,
+  "nodes": 57771,
+  "x_md5": "e8d43c27e100f9a636ca89799440cee5"
+ },
+ "crown_identical": true,
+ "note": "Rebuilt from the worker's job log (the result file was not pushed). manifold3d 4.0.0 on the worker; with 3.5.5 the nominal path gives R2 -9.212880478928486%, exactly round 1."
+}
