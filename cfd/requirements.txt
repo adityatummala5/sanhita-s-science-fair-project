@@ -1,7 +1,7 @@
 numpy>=1.26
 scipy>=1.11
 trimesh>=4.0
-manifold3d>=3.0
+manifold3d>=3.0,<4   # 4.0 changes strut surfaces slightly (and removed FillRule); pinned 14 Dec 2026
 shapely>=2.0
 networkx>=3.0
 rtree>=1.0
