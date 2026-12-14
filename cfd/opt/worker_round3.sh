@@ -14,7 +14,10 @@ python3 opt/run_jobs.py /workspace/jobs.txt "$P"
 STATUS=$?
 cd "$REPO"
 git checkout -q -B "blob/s12-tmp-$NAME"
-git add -f cfd/opt/results/round3 cfd/results/3_lad_waveform/fixed_model_medium 2>/dev/null
+for d in cfd/opt/results/round3 cfd/results/3_lad_waveform/fixed_model_medium; do   # one path per add: a missing one fails the whole add
+  [ -e "$d" ] && git add -f "$d"
+done
+git status --short | head -50
 mkdir -p "cfd/opt/results/round3/logs/$NAME"
 cp /workspace/joblogs/status.txt "cfd/opt/results/round3/logs/$NAME/" 2>/dev/null
 for f in /workspace/joblogs/*.log; do tail -c 4000 "$f" > "cfd/opt/results/round3/logs/$NAME/$(basename "$f")"; done

@@ -223,11 +223,89 @@ def propose_round3(q, fixed_dir):
               f"crimp {'ok' if r['crimp_ok'] else 'X'} {'FEASIBLE' if r['feasible'] else ''}")
 
 
+def propose_round3b(q, n_pool=4096, min_prob=0.8):
+    """Round 3b: new shapes proposed from models of the round 3 screen, because only one screened
+    shape (O3_24) met every constraint. GPs over (width, shoulder, taper) on the 27 screened shapes
+    model full-fidelity slow-flow area (screen values through round 1's straight-line fit), screen
+    crush resistance and metal change. A scrambled Sobol pool of n_pool shapes in the round 3 box
+    is kept where the probability of crush >= 92.7 kPa and metal <= +10% is at least min_prob
+    (posterior spread plus the leave-one-out error, added in quadrature), and qLogNEI on least slow-flow area, with both constraints in the acquisition, picks q
+    of them. Every crimp in the round 3 screen passed (widths 90 to 128 um), so crimp is not modelled
+    but is checked by running the crimp test on each new shape. Platelets cannot be modelled yet (no
+    fixed-model results exist for any shape in this space), so slow-flow area is the only objective.
+    Writes opt/results/round3/proposal_3b.json and the shapes to opt/round3b_candidates.json."""
+    from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+    from botorch.acquisition.objective import GenericMCObjective
+    from botorch.models import ModelListGP
+    from botorch.optim import optimize_acqf_discrete
+    from scipy.stats import norm, qmc
+    from designs import entry_r3
+    R3 = os.path.join(HERE, "results", "round3")
+    scr = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob(os.path.join(R3, "screen", "*.json"))}
+    s1 = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob(os.path.join(HERE, "results", "round1", "screen", "*.json"))}
+    full = pd.read_csv(os.path.join(paths.LAD, "new_designs_medium_lad", "summary.csv")).set_index("design")
+    seeds = [d for d in SEEDS if d in s1 and d in full.index]
+    A = np.polyfit([s1[d]["lowshear_wall_plus_strut_mm2"] for d in seeds], [full.loc[d, "lowWSS_wall_plus_stent_mm2"] for d in seeds], 1)
+    names = sorted(scr)
+    X = np.array([X3(scr[n]["params"]) for n in names])
+    slow = np.polyval(A, [scr[n]["lowshear_wall_plus_strut_mm2"] for n in names])
+    crush = np.array([scr[n]["crush_kPa"] for n in names]); metal = np.array([scr[n]["metal_change_pct"] for n in names])
+    ms, mc, mm = fit(X, slow), fit(X, crush), fit(X, metal)
+    # leave-one-out check of the constraint models
+    loo = {}
+    for key, y in (("crush_kPa", crush), ("metal_pct", metal), ("slow_flow_mm2", slow)):
+        err = []
+        for i in range(len(names)):
+            k = np.arange(len(names)) != i
+            m_ = fit(X[k], y[k])
+            with torch.no_grad():
+                err.append(float(m_.posterior(torch.tensor(X[i:i + 1])).mean.item() - y[i]))
+        loo[key] = {"rmse": float(np.sqrt(np.mean(np.square(err)))), "max_abs": float(np.max(np.abs(err)))}
+    P = qmc.Sobol(d=3, scramble=True, seed=31).random(n_pool)
+    Pt = torch.tensor(P)
+    with torch.no_grad():
+        pc, pm, pslow = mc.posterior(Pt), mm.posterior(Pt), ms.posterior(Pt)
+        c_mu, c_sd = pc.mean.squeeze(-1).numpy(), pc.variance.sqrt().squeeze(-1).numpy()
+        m_mu, m_sd = pm.mean.squeeze(-1).numpy(), pm.variance.sqrt().squeeze(-1).numpy()
+        s_mu = pslow.mean.squeeze(-1).numpy()
+    # the GP's own spread is narrower than its leave-one-out error, so add that error in quadrature
+    c_sd = np.sqrt(c_sd ** 2 + loo["crush_kPa"]["rmse"] ** 2); m_sd = np.sqrt(m_sd ** 2 + loo["metal_pct"]["rmse"] ** 2)
+    prob = norm.sf((BARE_CRUSH_KPA - c_mu) / c_sd) * norm.cdf((10.0 - m_mu) / m_sd)
+    keep = prob >= min_prob
+    if keep.sum() < q:
+        raise SystemExit(f"only {keep.sum()} pool shapes reach probability {min_prob}")
+    model = ModelListGP(ms, mc, mm)
+    acq = qLogNoisyExpectedImprovement(model=model, X_baseline=torch.tensor(X),
+                                       objective=GenericMCObjective(lambda Z, X=None: -Z[..., 0]),
+                                       constraints=[lambda Z: BARE_CRUSH_KPA - Z[..., 1], lambda Z: Z[..., 2] - 10.0])
+    cand, _ = optimize_acqf_discrete(acq, q=q, choices=Pt[keep], unique=True)
+    picked = []
+    for i, c in enumerate(cand.numpy()):
+        j = int(np.argmin(np.abs(P - c).sum(1)))
+        x = {k: round(float(v), 1) for k, v in zip(R3_KEYS, R3_LO + c * (R3_HI - R3_LO))}
+        if x["L"] < 4: x["L"] = 0.0
+        if x["r_top"] < 4: x["r_top"] = 0.0
+        x["e"] = E_FIXED
+        picked.append({"name": f"O3b_{i + 1:02d}", "params": x, "pred_slow_flow_full_mm2": float(s_mu[j]),
+                       "pred_crush_kPa": float(c_mu[j]), "pred_crush_sd": float(c_sd[j]), "pred_metal_pct": float(m_mu[j]),
+                       "pred_metal_sd": float(m_sd[j]), "prob_feasible": float(prob[j])})
+    json.dump({"slow_flow_fit": A.tolist(), "leave_one_out": loo, "pool": int(n_pool), "pool_feasible": int(keep.sum()),
+               "min_prob": min_prob, "picked": picked}, open(os.path.join(R3, "proposal_3b.json"), "w"), indent=1)
+    json.dump([{"name": c["name"], "params": c["params"], "seed_design": False, "entry": entry_r3(c["name"], c["params"])} for c in picked],
+              open(os.path.join(HERE, "round3b_candidates.json"), "w"), indent=1)
+    print("leave-one-out:", json.dumps(loo)); print(f"pool feasible: {keep.sum()} of {n_pool}")
+    for c in picked:
+        print(c["name"], c["params"], f"slow {c['pred_slow_flow_full_mm2']:.2f} crush {c['pred_crush_kPa']:.1f}+-{c['pred_crush_sd']:.1f} "
+              f"metal {c['pred_metal_pct']:+.1f}+-{c['pred_metal_sd']:.1f} p {c['prob_feasible']:.2f}")
+
+
 if __name__ == "__main__":
     _ap = argparse.ArgumentParser(add_help=False); _ap.add_argument("--round", default="1"); _ap.add_argument("--q", type=int, default=8)
     _ap.add_argument("--fixed-dir", default=os.path.join(paths.LAD, "fixed_model_medium"))
     _a, _rest = _ap.parse_known_args()
     if _a.round == "3":
         propose_round3(_a.q, _a.fixed_dir)
+    elif _a.round == "3b":
+        propose_round3b(_a.q)
     else:
         main()

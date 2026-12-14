@@ -1,0 +1,27 @@
+{
+ "name": "O3_R2w110",
+ "fidelity": "screen",
+ "params": {
+  "w": 110.0,
+  "r_top": 45.0,
+  "L": 0.0,
+  "e": 25.0
+ },
+ "cfd_min": 4.834339956442515,
+ "metal_change_pct": 1.3807782617687003,
+ "lowshear_wall_plus_strut_mm2": 2.728502945059447,
+ "wall_lowWSS_pct": 19.615157456721168,
+ "wall_TAWSS_Pa": 0.6345784273674278,
+ "recirc_mm3": 0.001109034317427081,
+ "pressure_drop_Pa": 11.394125288,
+ "exposed_wall_mm2": 6.7846867888436675,
+ "stent_area_mm2": 3.9426140757337658,
+ "stent_lowWSS_pct": 35.45048847374894,
+ "crush_kPa": 91.52589934247948,
+ "stiffness_kPa_per_pct": 19.64211186758834,
+ "recoil_pct": 4.737111114192523,
+ "crown_metal_mm3": 0.014158230244389789,
+ "fea_min": 5.854365607102712,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 100.0
+}

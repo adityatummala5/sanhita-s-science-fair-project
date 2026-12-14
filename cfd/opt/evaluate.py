@@ -31,6 +31,11 @@ dz.add_to_config([c["entry"] for c in CANDS.values() if "entry" in c])
 ROUND = None          # --round: evaluate a name listed in several rounds (bare, R2) as that round's entry
 
 
+def rdir(name):
+    """Results folder number of a candidate's round: round3b's shapes file under round3."""
+    return "".join(ch for ch in cand(name)["round"] if ch.isdigit())
+
+
 def cand(name):
     """Candidate record of name: from the --round file if given and it lists the name, else the
     first round that lists it."""
@@ -68,7 +73,7 @@ def strength(name, h, nz, threads, out):
 
 
 def screen(name):
-    out = os.path.join(HERE, "results", f"round{cand(name)['round']}", "screen"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(HERE, "results", f"round{rdir(name)}", "screen"); os.makedirs(out, exist_ok=True)
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
     t = sh([PY, "run.py", "--mode", "steady", "--preset", "coarse", "--only", name, "--np", "4", "--skip-existing"], os.path.join(logs, f"{name}_steady.log"))
     m = json.load(open(os.path.join(CFD, "runs", "coarse-steady", name, "metrics.json")))
@@ -81,7 +86,7 @@ def screen(name):
 
 
 def full(name, seeds):
-    out = os.path.join(HERE, "results", f"round{cand(name)['round']}", "full"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(HERE, "results", f"round{rdir(name)}", "full"); os.makedirs(out, exist_ok=True)
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
     t = sh([PY, "compare_platelets.py", "--preset", "medium", "--designs", name, "--stage", "cfd", "--np", "8"], os.path.join(logs, f"{name}_cfd.log"))
     seed1 = ("import sys; sys.argv=['x']; import compare_platelets as cp; cp.LABEL[%r]=%r; cp.configure('medium',[%r]); "
@@ -114,7 +119,7 @@ def full_flow(name, np_=8, fea_threads=4):
     """Round 3 full evaluation, part 1: medium-mesh pulsatile flow (LAD waveform, 2 cycles, flow
     case kept in runs/medium-pulsatile/NAME for the platelet seeds) and the standard crown test,
     run side by side. Writes results/round<N>/full/NAME_flow.json."""
-    out = os.path.join(HERE, "results", f"round{cand(name)['round']}", "full"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(HERE, "results", f"round{rdir(name)}", "full"); os.makedirs(out, exist_ok=True)
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
     t0 = time.time()
     flow = subprocess.Popen([PY, "compare_platelets.py", "--preset", "medium", "--designs", name, "--stage", "cfd", "--np", str(np_)],
@@ -144,7 +149,7 @@ def full_platelets(name, seeds, weight, jobs):
 
 def summarize(name):
     import statistics as S
-    out = os.path.join(HERE, "results", f"round{cand(name)['round']}", "full")
+    out = os.path.join(HERE, "results", f"round{rdir(name)}", "full")
     res = json.load(open(os.path.join(out, f"{name}_flow.json")))
     files = sorted(glob.glob(os.path.join(FIXED_ROOT, name, "seed*", "summary.json")))
     sm = [json.load(open(f)) for f in files]
@@ -157,7 +162,7 @@ def summarize(name):
 
 
 def crimp(name, threads=4):
-    out = os.path.join(HERE, "results", f"round{cand(name)['round']}", "crimp"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(HERE, "results", f"round{rdir(name)}", "crimp"); os.makedirs(out, exist_ok=True)
     logs = os.path.join("/workspace", "optlogs"); os.makedirs(logs, exist_ok=True)
     wd = "/workspace/crimp"
     sh([PY, "strength/crimp_expand.py", "--design", name, "--threads", str(threads), "--out", wd],
