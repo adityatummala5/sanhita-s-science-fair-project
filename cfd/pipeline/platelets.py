@@ -43,7 +43,7 @@ import json
 import math
 import os
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 import matplotlib
 
@@ -82,7 +82,9 @@ class PlateletParams:
     track_r_min_mm: float = 1.30
     seed_offset_mm: float = 0.5                # seed plane this far upstream of the stent
     track_end_mm: float = 1.5                  # stop tracking this far downstream of the stent
-    target_parcels: int = 150_000              # sets the parcel weight
+    target_parcels: int = 150_000              # sets the parcel weight unless parcel_weight is given
+    parcel_weight: float = field(              # platelets per parcel; > 0 fixes it (same weight for every design
+        default_factory=lambda: float(os.environ.get("DENTIFLOW_PARCEL_WEIGHT", "0")))  # and flow case), 0 uses target_parcels
     n_cycles: float = 2.0
     dt_s: float = 1e-4
     frame_interval_s: float = 0.02
@@ -241,7 +243,7 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
     seed_u = np.array(seed_u)
     q_seed = seed_u.mean(1) * area                            # mm3/s per snapshot
     total_platelets = conc * q_seed.mean() * p.n_cycles * period
-    weight = max(1.0, total_platelets / p.target_parcels)
+    weight = p.parcel_weight if p.parcel_weight > 0 else max(1.0, total_platelets / p.target_parcels)
     print(f"    platelets reaching the seed annulus: {conc * q_seed.mean():.3g}/s; "
           f"parcel weight = {weight:.1f} platelets")
 
