@@ -149,6 +149,13 @@ def principal_max(s):
     return np.linalg.eigvalsh(m)[:, -1]
 
 
+def principal_all(s):
+    m = np.zeros((len(s), 3, 3))
+    m[:, 0, 0], m[:, 1, 1], m[:, 2, 2] = s[:, 0], s[:, 1], s[:, 2]
+    m[:, 0, 1] = m[:, 1, 0] = s[:, 3]; m[:, 1, 2] = m[:, 2, 1] = s[:, 4]; m[:, 0, 2] = m[:, 2, 0] = s[:, 5]
+    return np.linalg.eigvalsh(m)
+
+
 def goodman(sa, sm, se, su):
     """Goodman safety factor per node; a compressive mean stress is given no credit (taken as 0)."""
     return 1.0 / np.maximum(sa / se + np.maximum(sm, 0.0) / su, 1e-12)
@@ -168,11 +175,11 @@ def main():
     ap.add_argument("--crimp-mm", type=float, default=1.1); ap.add_argument("--expand-mm", type=float, default=3.4)
     ap.add_argument("--p-dia", type=float, default=80.0, help="diastolic pressure, mmHg")
     ap.add_argument("--p-sys", type=float, default=160.0, help="systolic pressure, mmHg")
-    ap.add_argument("--compliance", type=float, default=5.0, help="native artery compliance, %% diameter change per 100 mmHg")
+    ap.add_argument("--compliance", type=float, default=6.0, help="native artery compliance, %% diameter change per 100 mmHg")
     ap.add_argument("--vessel-mm", type=float, default=3.0, help="unstented artery diameter at diastolic pressure, mm")
     ap.add_argument("--cycles", type=int, default=3)
-    ap.add_argument("--se", type=float, default=400.0, help="fatigue (endurance) limit, MPa, stress amplitude (only used for the quick summary; summarize_fatigue.py recomputes)")
-    ap.add_argument("--su", type=float, default=1103.0, help="ultimate tensile strength, MPa")
+    ap.add_argument("--se", type=float, default=207.0, help="fatigue limit, MPa stress amplitude (Marrey et al. 2006: 207 MPa at 4e8 cycles); summarize_fatigue.py recomputes")
+    ap.add_argument("--su", type=float, default=1449.0, help="ultimate tensile strength, MPa (true stress, Marrey et al. 2006)")
     ap.add_argument("--threads", type=int, default=8); ap.add_argument("--out", default=os.path.join(HERE, "fatigue_runs"))
     ap.add_argument("--release-force", type=float, default=None)
     a = ap.parse_args()
@@ -239,8 +246,11 @@ def main():
     pe = fr.get((t_dia, "PE"), np.zeros((len(ids), 1)))[:, 0]
     Sm, Sa = 0.5 * (Ss + Sd), 0.5 * (Ss - Sd)
     sa_vm = vm(Sa); sm_vm = vm(Sm) * np.sign(Sm[:, 0] + Sm[:, 1] + Sm[:, 2])   # mean: von Mises signed by the trace
+    # scalar method (Marrey et al. 2006): maximum principal stress at systole and diastole
     p1s, p1d = principal_max(Ss), principal_max(Sd)
     sa_p1, sm_p1 = 0.5 * np.abs(p1s - p1d), 0.5 * (p1s + p1d)
+    # tensor method (Marrey et al. 2018): principal values of the mean and alternating tensors
+    sm_t = principal_max(Sm); ev_a = principal_all(Sa); sa_t = np.abs(ev_a).max(1)
     # alternating strain (engineering shear in CalculiX's E output is tensor shear: use vm-equivalent of tensor)
     Ea = 0.5 * (Es - Ed)
     ea_eq = np.sqrt(2.0 / 9.0 * ((Ea[:, 0] - Ea[:, 1]) ** 2 + (Ea[:, 1] - Ea[:, 2]) ** 2 + (Ea[:, 2] - Ea[:, 0]) ** 2
@@ -248,7 +258,7 @@ def main():
     c0 = conn - 1
     v6 = np.abs(np.einsum("ij,ij->i", np.cross(X[c0[:, 1]] - X[c0[:, 0]], X[c0[:, 2]] - X[c0[:, 0]]), X[c0[:, 3]] - X[c0[:, 0]]))
     w = np.zeros(len(ids)); np.add.at(w, c0.ravel(), np.repeat(v6 / 60, 10))
-    sf_vm = goodman(sa_vm, sm_vm, a.se, a.su); sf_p1 = goodman(sa_p1, sm_p1, a.se, a.su)
+    sf_vm = goodman(sa_vm, sm_vm, a.se, a.su); sf_p1 = goodman(sa_p1, sm_p1, a.se, a.su); sf_t = goodman(sa_t, sm_t, a.se, a.su)
     imin = int(np.argmin(sf_vm))
     summ = lambda sf: {"min": float(sf.min()), "p0_1": wpct(sf, w, 0.001), "p1": wpct(sf, w, 0.01), "median": wpct(sf, w, 0.5)}
     res = {"design": a.design, "mode": a.mode, "h_mm": a.h, "nz": a.nz, "nodes": int(len(ids)),
@@ -259,7 +269,7 @@ def main():
            "D_expanded_mm": D_of(ends[2]["uB"]), "D_deployed_diastole_mm": D_of(u_dep),
            "D_last_systole_mm": D_of(ends[n - 1]["uB"]), "D_last_diastole_mm": D_of(ends[n]["uB"]),
            "pulsatile_diameter_change_pct": float(100 * (D_of(ends[n - 1]["uB"]) - D_of(ends[n]["uB"])) / D_of(ends[n]["uB"])),
-           "sf_goodman_vm": summ(sf_vm), "sf_goodman_p1": summ(sf_p1),
+           "sf_goodman_tensor": summ(sf_t), "sf_goodman_vm": summ(sf_vm), "sf_goodman_p1": summ(sf_p1),
            "sigma_a_vm_MPa": {"max": float(sa_vm.max()), "p99_9": wpct(sa_vm, w, 0.999), "p99": wpct(sa_vm, w, 0.99)},
            "sigma_m_vm_MPa": {"max": float(sm_vm.max()), "p99_9": wpct(sm_vm, w, 0.999), "p99": wpct(sm_vm, w, 0.99)},
            "strain_a_eq": {"max": float(ea_eq.max()), "p99_9": wpct(ea_eq, w, 0.999)},
@@ -271,7 +281,9 @@ def main():
     np.savez_compressed(os.path.join(wd, "nodes.npz"), xyz=X.astype(np.float32), w=w.astype(np.float32),
                         sa_vm=sa_vm.astype(np.float32), sm_vm=sm_vm.astype(np.float32),
                         sa_p1=sa_p1.astype(np.float32), sm_p1=sm_p1.astype(np.float32),
+                        sa_t=sa_t.astype(np.float32), sm_t=sm_t.astype(np.float32),
                         ea_eq=ea_eq.astype(np.float32), peeq=pe.astype(np.float32))
+    np.savez_compressed(os.path.join(wd, "tensors.npz"), Sm=Sm.astype(np.float32), Sa=Sa.astype(np.float32))
     print(json.dumps({k_: v for k_, v in res.items() if k_ != "history"}, indent=1))
 
 
