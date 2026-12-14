@@ -77,7 +77,13 @@ if __name__ == "__main__":
     ap.add_argument("--out-root", default=os.path.join(paths.LAD, "seeds_medium_lad"))
     ap.add_argument("--weight", type=float, default=None, help="platelets per parcel")
     ap.add_argument("--param", action="append", default=[], help="PlateletParams override KEY=VALUE")
+    ap.add_argument("--no-media", action="store_true", help="skip platelets.gif and frames.npz")
+    ap.add_argument("--threads", type=int, default=None, help="k-d tree threads per seed (speed only)")
     a = ap.parse_args()
+    if a.no_media:
+        os.environ["DENTIFLOW_NO_MEDIA"] = "1"
+    if a.threads:
+        os.environ["DENTIFLOW_KDTREE_WORKERS"] = str(a.threads)
     if a.weight:
         a.param.append(f"parcel_weight={a.weight}")
     seeds = _seeds(a.seeds)

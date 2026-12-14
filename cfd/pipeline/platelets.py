@@ -62,6 +62,10 @@ except Exception:  # pragma: no cover
     pass
 
 RESTING, ACTIVATED = 0, 1
+# Threads for the k-d tree queries, the main cost of a run. Speed only: results are identical.
+KD_WORKERS = int(os.environ.get("DENTIFLOW_KDTREE_WORKERS", "1"))
+# DENTIFLOW_NO_MEDIA=1 skips platelets.gif and frames.npz (large; never committed)
+NO_MEDIA = os.environ.get("DENTIFLOW_NO_MEDIA", "0").lower() in ("1", "true", "yes")
 
 
 @dataclass
@@ -152,7 +156,7 @@ class FlowField:
         return k0, k1, a
 
     def sample(self, x, t, k=8):
-        d, vi = self.tree.query(x, k=k)
+        d, vi = self.tree.query(x, k=k, workers=KD_WORKERS)
         ok = d[:, 0] < 0.05                       # inside the tracked region
         w = 1.0 / np.maximum(d, 1e-5) ** 2
         w /= w.sum(1, keepdims=True)
@@ -194,7 +198,7 @@ class Surface:
         self.kind = np.where(radial < -0.7, 1, 2)    # 1 = luminal (faces the blood stream), 2 = strut side
 
     def signed(self, x):
-        d, i = self.tree.query(x, distance_upper_bound=0.05)
+        d, i = self.tree.query(x, distance_upper_bound=0.05, workers=KD_WORKERS)
         far = ~np.isfinite(d)
         i = np.where(far, 0, i)
         e = x - self.q[i]
@@ -203,7 +207,7 @@ class Surface:
             lat2 = np.einsum("ni,ni->n", e, e) - sd ** 2
             edge = ~far & (lat2 > self.lateral_tol ** 2)
             if edge.any():
-                _, ik = self.tree.query(x[edge], k=8)
+                _, ik = self.tree.query(x[edge], k=8, workers=KD_WORKERS)
                 nav = self.n[ik].mean(1)
                 side = np.einsum("ni,ni->n", e[edge], nav)
                 sd[edge] = np.where(side >= 0, 1.0, -1.0) * d[edge]
@@ -312,16 +316,18 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
             near = sd < delta
             prob = np.where(state == ACTIVATED, pr["k_as_m_s"], pr["k_rs_m_s"])
             stick = near & (rng.random(len(pos)) < prob)
+            on_wall = np.zeros(len(pos), bool)
             if p.artery_wall_reactive:
                 nearw = (R - rr) < delta
-                stick |= nearw & (rng.random(len(pos)) < prob)
+                on_wall = nearw & ~stick & (rng.random(len(pos)) < prob)
+                stick |= on_wall
             # --- aggregation onto deposited platelets + activation by them
             agg = np.zeros(len(pos), bool)
             if ads_pos:
                 if ads_dirty or ads_tree is None:
                     ads_tree = cKDTree(np.array(ads_pos))
                     ads_dirty = False
-                dist, j = ads_tree.query(pos, distance_upper_bound=r_act)
+                dist, j = ads_tree.query(pos, distance_upper_bound=r_act, workers=KD_WORKERS)
                 close = np.isfinite(dist)
                 newly = close & (state == RESTING)
                 counts["activated"] += int(newly.sum())
@@ -329,7 +335,11 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
                 contact = (dist < d_p + delta) & (state == ACTIVATED) & ~stick
                 agg = contact & (rng.random(len(pos)) < pr["k_aa_m_s"])
             for idx in np.where(stick | agg)[0]:
-                if stick[idx]:
+                if on_wall[idx]:        # artery wall deposit: on the wall, half a platelet in
+                    rp = np.hypot(pos[idx, 1], pos[idx, 2])
+                    xp = np.array([pos[idx, 0], *(pos[idx, 1:] * (R - d_p / 2) / rp)])
+                    kind = "artery_wall"
+                elif stick[idx]:
                     diag["held_at_adhesion"].append(int(stuck[idx]))
                     diag["adhered_while_held"] += int(stuck[idx] > 0)
                     qi = si[idx]
@@ -350,8 +360,8 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
             pos, state, pid, stuck = pos[~gone], state[~gone], pid[~gone], stuck[~gone]
         t += p.dt_s
         if t >= next_frame:
-            n_surf = sum(k != "aggregate" for k in ads_kind)
-            n_agg = len(ads_kind) - n_surf
+            n_surf = sum(k in ("stent_luminal", "stent_side") for k in ads_kind)
+            n_agg = sum(k == "aggregate" for k in ads_kind)
             series.append({"time_s": round(t, 5), "phase": (t % period) / period,
                            "free_parcels": len(pos), "free_activated_parcels": int((state == ACTIVATED).sum()),
                            "adhered_platelets": n_surf * weight, "aggregated_platelets": n_agg * weight,
@@ -382,7 +392,8 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
         "title": title, "parameters": asdict(p), "parcel_weight_platelets": weight,
         "simulated_time_s": t_end, "flow_case": cdir,
         "platelets_injected": counts["injected"] * weight,
-        "platelets_adhered_to_stent": float((kinds != "aggregate").sum() * weight),
+        "platelets_adhered_to_stent": float(np.isin(kinds, ("stent_luminal", "stent_side")).sum() * weight),
+        "platelets_adhered_artery_wall": float((kinds == "artery_wall").sum() * weight),
         "platelets_aggregated": float((kinds == "aggregate").sum() * weight),
         "platelets_adhered_luminal_face": float((kinds == "stent_luminal").sum() * weight),
         "platelets_adhered_strut_sides": float((kinds == "stent_side").sum() * weight),
@@ -407,6 +418,9 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
         },
     }
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=2)
+    if NO_MEDIA:
+        _deposit_map(ads_rec, weight, dom, stent_stl, os.path.join(out_dir, "deposition_map.png"), t_end)
+        return summary
     np.savez_compressed(os.path.join(out_dir, "frames.npz"),
                         t=np.array([f[0] for f in frames]),
                         free_pos=np.array([f[1] for f in frames], dtype=object),
