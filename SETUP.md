@@ -228,7 +228,7 @@ git push -u origin my-change
 
 Then open a pull request on GitHub to merge it into `main`.
 
-**Current branches on GitHub:** `main` holds the project. `claude/relaxed-bohr-3w6kh7` is `main` plus this setup guide; once it is merged into `main`, use `main` only.
+**Current branches on GitHub:** `main` holds the whole coronary stent project (consolidated 14 December 2026). The `claude/*` EVAR branches hold out-of-scope aortic stent graft work. Start from `main`.
 
 ---
 

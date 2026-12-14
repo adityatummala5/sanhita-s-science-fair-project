@@ -2,6 +2,21 @@
 
 This file collects everything needed to pick up the stent work without rereading the long agent conversation it came from. It was written on 6 December 2026 by Blobbert (Aditya's agent) from three sources: the repository on branch `blob/reorganize-2026-12-06`, the Blob session that ran the work from 2 to 6 December 2026, and Aditya's memory note on the project. Anything marked "uncertain" or "not recorded" could not be confirmed from those sources.
 
+## Updates since 6 December
+
+### 14 December: one branch, coronary only
+
+* Everything was merged into `main`: `blob/reorganize-2026-12-06`, `blob/t2-platelet-fix-2026-12-07`, `blob/optimizer-round2-2026-12-07`, `blob/stent-computers-leftovers-2026-12-07`, and the coronary `claude/*` branches (`hopeful-rubin` design sheets, now in `cfd/results/1_denticles_generic_waveform/denticle_designs/`; `friendly-cori` helix swirl screen, now in `cfd/results/1_denticles_generic_waveform/helix_swirl_screen/`; `relaxed-bohr` `SETUP.md`; the coronary literature notes from `confident-ramanujan` in `literature/`). Start every computer from `main`.
+* The project targets coronary stents: a bare-metal-style 3.2 mm stent in LAD flow, with no graft cover. The aortic stent graft (EVAR) branches (`confident-ramanujan`, `busy-dirac`, `festive-goldberg`, `zealous-darwin`) are out of scope and were not merged. They stay on GitHub untouched.
+
+### 7 December: platelet model fix (T2)
+
+The platelet model measured distance to the struts against the nearest face's plane, which is wrong past convex edges (T2's crest, bare's square corners). Fixed in `cfd/pipeline/platelets.py` (`surface_distance="edge"`, `wall_mode="reflect"`); details in `cfd/results/3_lad_waveform/t2_tracking_check/README.md`. In short coarse checks the fix cut T2 from 2,750 to 65 platelets, bare from 717 to 130 and R2 from 391 to 228. **Every platelet number in this file from before 7 December, including "faired designs cut adhesion 38 to 47%", came from the old model and is not valid until rerun.** Flow and strength results are unaffected.
+
+### 7 December: optimizer round 2 (inset fillet)
+
+18 shapes with the base fillet carved inside the 100 µm footprint (`cfd/opt/round2_candidates.json`, results in `cfd/opt/results/round2/`). All 18 crimp to 1.1 mm without collision, but carving the fillet removes 8 to 56% of the metal and crush resistance falls to 11 to 62 kPa against bare's 92.7. None beats R2. Round 2 is a dead end; the next idea is strut width as a variable (beam theory says R2 about 10% wider recovers bare's crush resistance).
+
 ## The project in brief
 
 DentiFlow is Sanhita Tummala's science-fair project. Aditya runs the computational side with agents. The original question (from `docs/science_fair/rp2027_.docx`) was whether shark-skin-inspired microtextures (dermal denticles) on a coronary stent reduce platelet adhesion and biofilm compared with an untextured stent. The plan has six phases: literature, CAD and CFD, fabrication of textured PLGA replicas, platelet adhesion tests, bacterial biofilm tests, and (in the abstract drafts only) endothelial cell growth. `PROJECT_SUMMARY.md` has the full plan and a list of problems in the planning documents.

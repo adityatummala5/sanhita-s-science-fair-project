@@ -151,7 +151,9 @@ All dimensions are in mm.
 
 1. **`sf27.docx` contains a different project.** Its research question, expected outcomes, procedures 4–5, risk and safety section, and Experiments 1–3 are all about *Blakeslea trispora* β-carotene production on cassava. That looks like a leftover template from an earlier project. None of it belongs in this plan, and it must not appear in anything submitted.
 2. **The target vessel is inconsistent.** Every plan document and CAD file is for a **coronary** stent (Ø3.2 mm). But the title brainstorm in `2027_proj.docx` is almost entirely about **thoracic aortic stent grafts**. The thoracic aorta is roughly 25–35 mm across, with a completely different flow regime. Pick one. The work done so far supports coronary.
+   **Settled 14 December 2026: the project targets coronary stents (bare-metal style, 3.2 mm, LAD flow).** The aortic stent graft (EVAR) work on the `claude/*` EVAR branches is out of scope and was not merged.
 3. **"Stent" and "stent graft" are used interchangeably.** The hypothesis and goals in `rp2027_.docx` say "stent graft", and a graft cover model exists, but the rest of the plan describes a bare-metal-style stent. Decide whether the graft cover is part of the design or just one of the variants.
+   **Settled 14 December 2026: a bare-metal-style stent with no graft cover.** `graft_cover.stl` and `stent+cover.stl` are kept as original files only.
 4. **Endothelial cell growth** is one of four evaluation criteria in the `2027_proj` abstract, but it is missing from the research plan's goals and procedures.
 5. **The research plan has no risk and safety section.** This matters: human blood or platelets and bacterial cultures both need prior review and approval under ISEF-style fair rules. They are typically done at a supervised research institution. Check your fair's specific rules before any wet-lab work.
 6. **Biological methods are unspecified:**
