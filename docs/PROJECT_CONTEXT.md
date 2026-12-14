@@ -64,7 +64,7 @@ Optimizer round 1 shapes (`O1_01` to `O1_25`) use a combined style (`style: comb
 
 ### Platelets
 
-`cfd/pipeline/platelets.py`, a Lagrangian particle model in the computed flow, one-way coupled, with Sorensen et al. 1999 kinetics: shear-enhanced diffusion (Zydney and Colton 1988), first-order adhesion to struts (k = 3.7e-6 m/s resting, 4.6e-5 m/s activated, 3 µm reaction layer), a simplified activation rule (a platelet within 10 µm of a deposit becomes activated) and aggregation. The artery wall is non-adhesive. 1.8 s of simulated time. Each parcel represents about 32.6 platelets on the medium mesh. Main metric: platelets adhered to the struts, then deposits per mm² of stent. Aggregation is too sparse and clustered to use quantitatively.
+`cfd/pipeline/platelets.py`, a Lagrangian particle model in the computed flow, one-way coupled, with Sorensen et al. 1999 kinetics: shear-enhanced diffusion (Zydney and Colton 1988), first-order adhesion to struts (k = 3.7e-5 m/s resting (3.7e-6 before 14 Dec 2026, a unit slip), 4.6e-5 m/s activated, 3 µm reaction layer), a simplified activation rule (a platelet within 10 µm of a deposit becomes activated) and aggregation. The artery wall is non-adhesive. 1.8 s of simulated time. Each parcel represents about 32.6 platelets on the medium mesh. Main metric: platelets adhered to the struts, then deposits per mm² of stent. Aggregation is too sparse and clustered to use quantitatively.
 
 ### Strength (crown test)
 
