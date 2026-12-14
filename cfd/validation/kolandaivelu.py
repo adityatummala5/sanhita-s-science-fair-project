@@ -35,6 +35,7 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFD = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(CFD, "pipeline"))
+sys.path.insert(0, CFD)
 sys.path.insert(0, HERE)
 
 CONFIG = os.path.join(HERE, "kolandaivelu2011.json")
