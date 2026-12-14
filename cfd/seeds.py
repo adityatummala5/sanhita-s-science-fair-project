@@ -79,7 +79,21 @@ if __name__ == "__main__":
     ap.add_argument("--param", action="append", default=[], help="PlateletParams override KEY=VALUE")
     ap.add_argument("--no-media", action="store_true", help="skip platelets.gif and frames.npz")
     ap.add_argument("--threads", type=int, default=None, help="k-d tree threads per seed (speed only)")
+    ap.add_argument("--prepare", type=int, default=0, metavar="NPROC",
+                    help="only build the case's cached flow field, reading snapshots with NPROC processes")
     a = ap.parse_args()
+    if a.prepare:
+        os.environ["DENTIFLOW_FLOWFIELD_PROCS"] = str(a.prepare)
+        import case as fc, animate, platelets as pl
+        cfg = json.load(open(os.path.join(HERE, "config/experiment.json")))
+        w = cfg["window"]
+        dom = fc.Domain(x0=w["x0"], x1=w["x1"], theta0_deg=w["theta0_deg"], theta1_deg=w["theta1_deg"],
+                        **cfg.get("domain", {}))
+        period = cfg["inlet"]["period_s"]
+        cdir = os.path.abspath(a.case) if a.case else os.path.join(HERE, "runs", "medium-pulsatile", a.design)
+        pl.FlowField(cdir, animate.snapshot_times(cdir, period), period, dom, pl.PlateletParams())
+        print("flow field cached for", cdir)
+        sys.exit(0)
     if a.no_media:
         os.environ["DENTIFLOW_NO_MEDIA"] = "1"
     if a.threads:

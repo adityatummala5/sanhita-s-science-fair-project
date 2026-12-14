@@ -99,6 +99,28 @@ class PlateletParams:
     surface_distance: str = "edge"             # distance to the struts: "edge" or "plane" (before 7 Dec 2026); see Surface
 
 
+def _snapshot_fields(cdir, t, ids, n_points, reader=None):
+    """Velocity (mm/s) and shear rate (1/s) at the tracked mesh points ids for snapshot time t."""
+    import logging
+    r = reader
+    if r is None:
+        r = pv.OpenFOAMReader(os.path.join(cdir, "case.foam"))
+    r.set_active_time_value(t)
+    v = r.read()["internalMesh"]
+    sub = v.extract_points(ids, adjacent_cells=False, include_cells=True)
+    logging.disable(logging.CRITICAL)        # VTK warns about a few degenerate cells
+    sub = sub.compute_derivative(scalars="U", gradient="gradU")
+    logging.disable(logging.NOTSET)
+    # map extracted points back to our ordering
+    orig = np.asarray(sub.point_data["vtkOriginalPointIds"])
+    Gs = np.asarray(sub.point_data["gradU"]).reshape(-1, 3, 3)
+    S = 0.5 * (Gs + Gs.transpose(0, 2, 1))
+    gam = np.nan_to_num(np.sqrt(2.0 * np.einsum("nij,nij->n", S, S)))
+    g_full = np.zeros(n_points)
+    g_full[orig] = gam
+    return np.asarray(v.point_data["U"])[ids] * 1e3, g_full[ids]
+
+
 # ---------------------------------------------------------------------------
 class FlowField:
     """Periodic, time-interpolated velocity and shear rate, interpolated from the
@@ -148,25 +170,17 @@ class FlowField:
         self.pts = P[self.mask]
         self.tree = cKDTree(self.pts)
         print(f"    platelet flow mesh: {len(self.pts):,} points")
-        self.U, self.G = [], []
         ids = np.where(self.mask)[0]
-        for t in times:
-            r.set_active_time_value(t)
-            v = r.read()["internalMesh"]
-            sub = v.extract_points(ids, adjacent_cells=False, include_cells=True)
-            import logging
-            logging.disable(logging.CRITICAL)        # VTK warns about a few degenerate cells
-            sub = sub.compute_derivative(scalars="U", gradient="gradU")
-            logging.disable(logging.NOTSET)
-            # map extracted points back to our ordering
-            orig = np.asarray(sub.point_data["vtkOriginalPointIds"])
-            Gs = np.asarray(sub.point_data["gradU"]).reshape(-1, 3, 3)
-            S = 0.5 * (Gs + Gs.transpose(0, 2, 1))
-            gam = np.nan_to_num(np.sqrt(2.0 * np.einsum("nij,nij->n", S, S)))
-            g_full = np.zeros(len(P))
-            g_full[orig] = gam
-            self.U.append(np.asarray(v.point_data["U"])[self.mask] * 1e3)
-            self.G.append(g_full[self.mask])
+        nproc = int(os.environ.get("DENTIFLOW_FLOWFIELD_PROCS", "1"))
+        if nproc > 1:      # snapshots in parallel (about 2.5 min each on the medium mesh); same arrays
+            from concurrent.futures import ProcessPoolExecutor
+            with ProcessPoolExecutor(min(nproc, len(times))) as ex:
+                res = list(ex.map(_snapshot_fields, [cdir] * len(times), times, [ids] * len(times),
+                                  [len(P)] * len(times)))
+        else:
+            res = [_snapshot_fields(cdir, t, ids, len(P), r) for t in times]
+        self.U = [u for u, _ in res]
+        self.G = [g for _, g in res]
         self.U = np.array(self.U)
         self.G = np.array(self.G)
 
