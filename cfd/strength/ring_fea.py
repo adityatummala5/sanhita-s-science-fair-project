@@ -17,7 +17,7 @@ arms can bend, twist and touch. Three abluminal crown-tip nodes (theta = 0, 120,
 mirror planes of the ring) are held in the hoop direction and one axially (rigid-body motion only).
   1 crimp    from 3.2 mm to the crimp diameter (default 1.1 mm)
   2 expand   to 3.4 mm
-  3 release  the radial support is removed (if that jump does not converge, the end-of-expansion
+  3 release  contact is switched off (the arms are far apart at 3.4 mm) and the radial support is removed (if that jump does not converge, the end-of-expansion
              reactions are ramped to zero instead); the springback is the recoil
   4 crush    a uniform pressure on the abluminal metal faces, ramped up; converted to the
              equivalent pressure on the stent (total radial force / (2 pi R L), the crown_fea
@@ -201,6 +201,8 @@ def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loa
             if kind == "disp":
                 f.write(f"*BOUNDARY\nNZ0,1,1,{val:.9g}\n")
             elif kind == "release":
+                if contact:                         # arms are far apart at 3.4 mm: contact only matters
+                    f.write("*MODEL CHANGE,TYPE=CONTACT PAIR,REMOVE\nSODD,SEVEN\n")   # while crimped
                 f.write("*BOUNDARY,OP=NEW\n" + base)
                 if release_loads is not None:
                     f.write("*CLOAD,AMPLITUDE=DOWN\n")
