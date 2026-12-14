@@ -194,6 +194,144 @@
         "fillet_um": 50.0
       },
       "description": "H1 with 45 um shoulders and a 50 um concave base fillet: no corner anywhere and a gentler ramp onto the artery wall"
+    },
+    {
+      "name": "O1_17",
+      "type": "faired",
+      "params": {
+        "style": "combo",
+        "radius_um": 35.33,
+        "taper_um": 27.91,
+        "edge_thickness_um": 25.0,
+        "fillet_um": 57.63
+      },
+      "description": "optimizer round 1: shoulder 35.33 um, fillet 57.63 um, taper 27.91 um to 25.0 um"
+    },
+    {
+      "name": "bare_hyp3",
+      "type": "bare",
+      "inlet": {
+        "mean_mL_min": 126.6,
+        "peak_mL_min": 237.3
+      },
+      "description": "SENSITIVITY (step 1D): bare with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
+    },
+    {
+      "name": "bare_newt",
+      "type": "bare",
+      "physics": {
+        "newtonian": true,
+        "mu_newtonian": 0.00345
+      },
+      "description": "SENSITIVITY (step 1D): bare with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
+    },
+    {
+      "name": "bare_emb25",
+      "type": "bare",
+      "embed_um": 25.0,
+      "description": "SENSITIVITY (step 1D): bare with struts embedded 25 um in the wall (protrusion 75 um; lumen radius kept 1.59 mm)"
+    },
+    {
+      "name": "bare_emb50",
+      "type": "bare",
+      "embed_um": 50.0,
+      "description": "SENSITIVITY (step 1D): bare with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
+    },
+    {
+      "name": "R2_big_round_hyp3",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0
+      },
+      "inlet": {
+        "mean_mL_min": 126.6,
+        "peak_mL_min": 237.3
+      },
+      "description": "SENSITIVITY (step 1D): R2_big_round with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
+    },
+    {
+      "name": "R2_big_round_newt",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0
+      },
+      "physics": {
+        "newtonian": true,
+        "mu_newtonian": 0.00345
+      },
+      "description": "SENSITIVITY (step 1D): R2_big_round with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
+    },
+    {
+      "name": "R2_big_round_emb25",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0
+      },
+      "embed_um": 25.0,
+      "description": "SENSITIVITY (step 1D): R2_big_round with struts embedded 25 um in the wall (protrusion 75 um; lumen radius kept 1.59 mm)"
+    },
+    {
+      "name": "R2_big_round_emb50",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0
+      },
+      "embed_um": 50.0,
+      "description": "SENSITIVITY (step 1D): R2_big_round with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
+    },
+    {
+      "name": "H2_round_bigfillet_hyp3",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
+      },
+      "inlet": {
+        "mean_mL_min": 126.6,
+        "peak_mL_min": 237.3
+      },
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
+    },
+    {
+      "name": "H2_round_bigfillet_newt",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
+      },
+      "physics": {
+        "newtonian": true,
+        "mu_newtonian": 0.00345
+      },
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
+    },
+    {
+      "name": "H2_round_bigfillet_emb25",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
+      },
+      "embed_um": 25.0,
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with struts embedded 25 um in the wall (protrusion 75 um; lumen radius kept 1.59 mm)"
+    },
+    {
+      "name": "H2_round_bigfillet_emb50",
+      "type": "faired",
+      "params": {
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
+      },
+      "embed_um": 50.0,
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
     }
   ]
 }

@@ -46,7 +46,10 @@ import waveform as wf    # noqa: E402
 
 DOCKER_IMAGE = os.environ.get("DENTIFLOW_IMAGE", "opencfd/openfoam-default:2406")
 MPI_ENV = {"OMPI_ALLOW_RUN_AS_ROOT": "1", "OMPI_ALLOW_RUN_AS_ROOT_CONFIRM": "1",
-           "OMPI_MCA_btl_vader_single_copy_mechanism": "none"}
+           "OMPI_MCA_btl_vader_single_copy_mechanism": "none",
+           # several cases share one computer, each in its own container: without this every mpirun
+           # pins its ranks to the same first cores
+           "OMPI_MCA_hwloc_base_binding_policy": "none"}
 BACKEND = {"kind": None, "env": None}
 
 
@@ -141,6 +144,27 @@ def build_geometry(design: dict, cfg: dict, win: geo.Window, cache: dict) -> geo
             src = os.path.join(dest, name)
         return geo.imported_sector(src)
     raise ValueError(f"unknown design type {kind}")
+
+
+def embed_struts(g: geo.StentResult, embed_um: float) -> geo.StentResult:
+    """Sink the struts deeper into the artery wall while the lumen radius stays the same.
+    The standard geometry has its abluminal face at r = 1.60 mm, 10 um into the wall (lumen radius
+    1.59 mm). Each vertex moves outward by (embed_um - 10) um along its radial direction, so the
+    strut keeps its thickness and cross-section shape and its protrusion into the lumen falls from
+    90 um to (100 - embed_um) um. Angles are kept, so arc widths grow by the factor (r + shift) / r
+    (1.0% for 25 um, 2.6% for 50 um)."""
+    import copy
+    import numpy as np
+    shift = (embed_um - 10.0) * 1e-3
+    m = g.mesh.copy()
+    v = np.array(m.vertices)
+    r = np.hypot(v[:, 1], v[:, 2])
+    v[:, 1:] *= ((r + shift) / r)[:, None]
+    m.vertices = v
+    out = copy.copy(g)
+    out.mesh = m
+    out.info = {**g.info, "embed_um": embed_um, "radial_shift_um": embed_um - 10.0}
+    return out
 
 
 def load_config(path: str) -> dict:
@@ -251,6 +275,8 @@ def main():
         print(f"\n=== {name} ({d['type']}) ===")
         t0 = time.time()
         g = build_geometry(d, cfg, win, cache)
+        if g is not None and d.get("embed_um") is not None:
+            g = embed_struts(g, float(d["embed_um"]))
         if g is not None:
             g.mesh.export(os.path.join(HERE, "geometry_out", f"{name}.stl"))
             ginfo = {"design": d, **geo.describe(g.mesh),
@@ -265,6 +291,7 @@ def main():
         if args.geometry_only:
             continue
         phys_d = fc.Physics(**{**cfg.get("physics", {}), **d.get("physics", {})})
+        inl = {**cfg["inlet"], **d.get("inlet", {})}       # per-design inlet override (e.g. hyperemic flow)
 
         cdir = os.path.join(run_root, name)
         if args.skip_existing and os.path.exists(os.path.join(cdir, "metrics.json")):
@@ -340,12 +367,20 @@ def main():
         json.dump(m, open(os.path.join(cdir, "metrics.json"), "w"), indent=2)
         print(f"    done in {(time.time() - t0) / 60:.1f} min")
 
-    import preview  # noqa: E402
-    preview.preview(os.path.join(HERE, "geometry_out"), os.path.join(HERE, "geometry_out", "preview.png"))
+    # several run.py processes may share geometry_out/ and the results table on one computer, so a
+    # clash while drawing the preview or merging the table must not fail a finished case
+    try:
+        import preview  # noqa: E402
+        preview.preview(os.path.join(HERE, "geometry_out"), os.path.join(HERE, "geometry_out", "preview.png"))
+    except Exception as e:  # noqa: BLE001
+        print(f"preview skipped: {e}")
     if not args.geometry_only:
-        import post  # noqa: E402
-        post.summarise(run_root, res_root, dom)
-        print(f"\nResults: {res_root}")
+        try:
+            import post  # noqa: E402
+            post.summarise(run_root, res_root, dom)
+            print(f"\nResults: {res_root}")
+        except Exception as e:  # noqa: BLE001
+            print(f"summary table skipped: {e}")
 
 
 if __name__ == "__main__":
