@@ -286,6 +286,12 @@ def track(hct, krs, seed, tag, t_end=60.0, dt=2e-3, n_fill=300_000, inj_per_s=40
     in the outer 40 um of the inlet (injection), where the deposits come from; the weights keep the
     real concentration everywhere. Deposits are counted per 1000 um^2 of the large tube wall."""
     import platelets as pl
+    out = os.path.join(OUT, "runs", f"hct{int(round(hct * 100))}_{tag}_seed{seed}")
+    os.makedirs(out, exist_ok=True)
+    if os.path.exists(os.path.join(out, "summary.json")) or os.path.exists(os.path.join(out, "running")):
+        print("already done or running:", out)
+        return
+    open(os.path.join(out, "running"), "w").close()
     cdir = case_dir(hct)
     gr = Grid(os.path.join(cdir, "grid.npz"))
     p = pl.PlateletParams(hematocrit=hct, k_rs_m_s=krs)
@@ -387,8 +393,6 @@ def track(hct, krs, seed, tag, t_end=60.0, dt=2e-3, n_fill=300_000, inj_per_s=40
     dw = np.concatenate(dep_w) if dep_w else np.zeros(0)
     dtm = np.concatenate(dep_t) if dep_t else np.zeros(0)
     edges = np.arange(0.0, L_DN + 1e-9, bin_mm)
-    out = os.path.join(OUT, "runs", f"hct{int(round(hct * 100))}_{tag}_seed{seed}")
-    os.makedirs(out, exist_ok=True)
     area_um2 = 2 * math.pi * RB * np.diff(edges) * 1e6           # wall area per bin (um2)
     rows = []
     for k in range(len(edges) - 1):
@@ -407,6 +411,7 @@ def track(hct, krs, seed, tag, t_end=60.0, dt=2e-3, n_fill=300_000, inj_per_s=40
             "runtime_min": (time.time() - t0) / 60, "concentration_per_uL": conc,
             "grid_info": json.load(open(os.path.join(cdir, "grid_info.json")))}
     json.dump(summ, open(os.path.join(out, "summary.json"), "w"), indent=2)
+    os.remove(os.path.join(out, "running"))
     print(json.dumps(summ), flush=True)
 
 
