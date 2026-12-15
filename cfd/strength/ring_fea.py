@@ -112,9 +112,10 @@ def exterior_faces(conn):
     return [v[0] for v in cnt.values() if len(v) == 1]
 
 
-def contact_faces(conn, flat, unit):
+def contact_faces(conn, flat, unit, flat_tol=0.9):
     """Faces that can touch a neighbour: exterior faces that are not the abluminal base (z = 0)
-    and not nearly flat on top (|n_z| > 0.9 in the flat unit coordinates), split by unit parity."""
+    and not nearly flat on top (|n_z| > flat_tol in the flat unit coordinates), split by unit parity.
+    Designs with base fillets need flat_tol near 1, since their fillets meet at shallow slopes."""
     ext = exterior_faces(conn)
     even, odd = [], []
     for e, k in ext:
@@ -123,7 +124,7 @@ def contact_faces(conn, flat, unit):
         if np.all(np.abs(P[:, 2]) < 1e-9):
             continue
         n = np.cross(P[1] - P[0], P[2] - P[0]); n /= np.linalg.norm(n) + 1e-30
-        if abs(n[2]) > 0.9:
+        if abs(n[2]) > flat_tol:
             continue
         (odd if unit[e] % 2 else even).append((e, k))
     return even, odd
@@ -379,7 +380,7 @@ def run_ring(a, d):
     wd = os.path.join(a.out, f"{a.design}_h{a.h:g}_nz{a.nz}", "ring"); os.makedirs(wd, exist_ok=True)
     t0 = time.time()
     X, conn, unit, flat, vol_unit, vol_ring = build_ring(d, a.h, a.nz)
-    even, odd = contact_faces(conn, flat, unit)
+    even, odd = contact_faces(conn, flat, unit, a.flat_tol)
     bot = bottom_faces(conn, flat); A_bot = face_area(X, conn, bot)
     du = lambda D: cf.R_MEAN * (D / cf.D_NOM - 1)
     base_steps = [("crimp", "disp", du(a.crimp_mm)), ("expand", "disp", du(a.expand_mm)), ("release", "release", None)]
@@ -566,6 +567,7 @@ def main():
     ap.add_argument("--reuse", choices=("plain", "ramped"), default=None,
                     help="job 1 already ran in the output folder: skip it; 'ramped' if its release was ramped")
     ap.add_argument("--mesh-only", action="store_true")
+    ap.add_argument("--flat-tol", type=float, default=0.9, help="faces with |n_z| above this are left out of contact")
     ap.add_argument("--gap-only", action="store_true", help="recompute the crimp gap curve of a finished job 1")
     a = ap.parse_args()
     load_extra_designs()
@@ -573,7 +575,7 @@ def main():
     if a.gap_only:
         wd = os.path.join(a.out, f"{a.design}_h{a.h:g}_nz{a.nz}", "ring")
         X, conn, unit, flat, vu, vr = build_ring(d, a.h, a.nz)
-        even, odd = contact_faces(conn, flat, unit)
+        even, odd = contact_faces(conn, flat, unit, a.flat_tol)
         rows = read_ring_dat(os.path.join(wd, "ring.dat")); U = scan_frd(os.path.join(wd, "ring.frd"), len(X))[0]
         byt = {round(r["t"], 9): r for r in rows if "ur" in r}
         gap = []
