@@ -1,0 +1,32 @@
+{
+ "design": "O3b_02",
+ "model": "unit",
+ "h_mm": 0.06,
+ "nz": 1,
+ "nodes": 3027,
+ "crimp_target_mm": 1.1,
+ "expand_mm": 3.4,
+ "release_force_N": null,
+ "runtime_s": 45.62805151939392,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": null,
+ "max_penetration_in_crimp_um": -0.13335008636588727,
+ "crimp_force_hoop_N": 0.2186604,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.1973258247626726,
+ "recoil_pct": 5.961004566655277,
+ "strain_crimp": {
+  "p99_9": 0.444693,
+  "p99": 0.121023,
+  "max": 1.44349,
+  "volume_pct_past_fracture": 0.12149931542952659
+ },
+ "strain_expand": {
+  "p99_9": 0.96555,
+  "p99": 0.23092,
+  "max": 3.43422,
+  "volume_pct_past_fracture": 0.4028752663172753
+ },
+ "crush_force_10pct_hoop_N": 0.21673577711067624,
+ "radial_strength_kPa": 111.40018631979284
+}

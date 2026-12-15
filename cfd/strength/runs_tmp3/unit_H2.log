@@ -1,0 +1,32 @@
+{
+ "design": "H2_round_bigfillet",
+ "model": "unit",
+ "h_mm": 0.06,
+ "nz": 1,
+ "nodes": 3363,
+ "crimp_target_mm": 1.1,
+ "expand_mm": 3.4,
+ "release_force_N": null,
+ "runtime_s": 43.631585359573364,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": 1.9818336678286301,
+ "max_penetration_in_crimp_um": 16.107678195627194,
+ "crimp_force_hoop_N": 0.5187302,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.230901804882014,
+ "recoil_pct": 4.973475733447548,
+ "strain_crimp": {
+  "p99_9": 0.307082,
+  "p99": 0.113132,
+  "max": 0.902012,
+  "volume_pct_past_fracture": 0.08341832836778057
+ },
+ "strain_expand": {
+  "p99_9": 0.707677,
+  "p99": 0.194822,
+  "max": 2.41305,
+  "volume_pct_past_fracture": 0.20700574998048055
+ },
+ "crush_force_10pct_hoop_N": 0.5461612536191488,
+ "radial_strength_kPa": 277.80453632913617
+}

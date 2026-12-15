@@ -1,0 +1,138 @@
+{"nodes": 59292, "elements": 26136, "contact_faces_even": 6687, "contact_faces_odd": 6684, "abluminal_metal_area_mm2": 5.307410264605698, "metal_volume_ring_mm3": 0.2826985757371083, "metal_volume_unit_flat_mm3": 0.01501998115680814, "mesh_s": 2.7834413051605225}
+plain release failed; rerunning with the end-of-expansion reactions ramped to zero
+Traceback (most recent call last):
+  File "/tmp/df2/cfd/strength/ring_fea.py", line 402, in run_ring
+    cf.run_ccx("ring", wd, a.threads)
+  File "/tmp/df2/cfd/strength/crown_fea.py", line 285, in run_ccx
+    raise RuntimeError(f"ccx {job} failed:\n" + r.stdout[-3000:])
+RuntimeError: ccx ring failed:
+e+00 in node 37723 and dof 3
+
+ no convergence
+
+ iteration 6
+
+ Number of contact spring elements=20479
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+line search factor=0.250000
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ average force= 19.339557
+ time avg. forc= 0.942709
+ largest residual force= 4283284.725686 in node 37722 and dof 2
+ largest increment of disp= 1.398577e+00
+ largest correction to disp= 3.451130e-01 in node 13692 and dof 2
+
+ no convergence
+
+ iteration 7
+
+ Number of contact spring elements=20337
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+line search factor=0.250000
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ average force= 15.202893
+ time avg. forc= 0.745725
+ largest residual force= 3314322.471323 in node 37722 and dof 2
+ largest increment of disp= 1.398577e+00
+ largest correction to disp= 5.105509e-01 in node 6937 and dof 2
+
+ no convergence
+
+ iteration 8
+
+ Number of contact spring elements=53794
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+line search factor=0.250000
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ average force= 17882.371635
+ time avg. forc= 851.563284
+ largest residual force= 3676378403.980872 in node 58699 and dof 2
+ largest increment of disp= 7.078502e+00
+ largest correction to disp= 7.078502e+00 in node 58642 and dof 3
+
+divergence allowed: residual force too large
+ no convergence
+
+ iteration 9
+
+ Number of contact spring elements=91074
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+line search factor=0.250000
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ average force= 936586549.843612
+ time avg. forc= 44599359.538140
+ largest residual force= 212851870515261.500000 in node 35796 and dof 1
+ largest increment of disp= 2.897003e+01
+ largest correction to disp= 2.897003e+01 in node 29840 and dof 1
+
+divergence allowed: residual force too large
+ divergence; the increment size is decreased to 4.882813e-05
+ the increment is reattempted
+
+
+ reducing the constant stiffnesses by a factor of 100 
+
+
+ *ERROR: too many cutbacks
+ best solution and residuals are in the frd file
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/df2/cfd/strength/ring_fea.py", line 601, in <module>
+    main()
+  File "/tmp/df2/cfd/strength/ring_fea.py", line 597, in main
+    (run_reference if a.reference else run_ring)(a, d)
+  File "/tmp/df2/cfd/strength/ring_fea.py", line 405, in run_ring
+    release_loads = release_loads_from(os.path.join(wd, "ring.frd"), X, z0)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/df2/cfd/strength/ring_fea.py", line 368, in release_loads_from
+    Y = X + U[2.0]; th = np.arctan2(Y[z0, 2], Y[z0, 1])
+            ~^^^^^
+KeyError: 2.0
