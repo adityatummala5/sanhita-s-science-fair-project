@@ -1,0 +1,115 @@
+{
+ "slow_flow_fit": [
+  0.9780271308138866,
+  0.031336746803651415
+ ],
+ "leave_one_out": {
+  "crush_kPa": {
+   "rmse": 2.713599415519953,
+   "max_abs": 11.605497592462484
+  },
+  "metal_pct": {
+   "rmse": 1.1310541554321676,
+   "max_abs": 4.0853498736997835
+  },
+  "slow_flow_mm2": {
+   "rmse": 0.058811476794120465,
+   "max_abs": 0.19694100676458737
+  }
+ },
+ "pool": 4096,
+ "pool_feasible": 85,
+ "min_prob": 0.8,
+ "picked": [
+  {
+   "name": "O3b_01",
+   "params": {
+    "w": 118.6,
+    "r_top": 48.9,
+    "L": 9.5,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.636141759157107,
+   "pred_crush_kPa": 95.81197420452645,
+   "pred_crush_sd": 2.9355513412203385,
+   "pred_metal_pct": 7.092766845203306,
+   "pred_metal_sd": 1.2675038866926815,
+   "prob_feasible": 0.846121652138353
+  },
+  {
+   "name": "O3b_02",
+   "params": {
+    "w": 115.4,
+    "r_top": 48.6,
+    "L": 0.0,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.6757495656022083,
+   "pred_crush_kPa": 99.56946519621883,
+   "pred_crush_sd": 2.9868289130614603,
+   "pred_metal_pct": 6.324456674841947,
+   "pred_metal_sd": 1.3164557301371418,
+   "prob_feasible": 0.9866825211472549
+  },
+  {
+   "name": "O3b_03",
+   "params": {
+    "w": 117.2,
+    "r_top": 49.4,
+    "L": 4.9,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.6503164990553363,
+   "pred_crush_kPa": 98.48812862566527,
+   "pred_crush_sd": 2.957925272806329,
+   "pred_metal_pct": 6.920170564729581,
+   "pred_metal_sd": 1.288469933191924,
+   "prob_feasible": 0.9666103803172716
+  },
+  {
+   "name": "O3b_04",
+   "params": {
+    "w": 118.1,
+    "r_top": 47.9,
+    "L": 4.1,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.6656528411176814,
+   "pred_crush_kPa": 101.82366172068055,
+   "pred_crush_sd": 2.9625476243532,
+   "pred_metal_pct": 8.596472985680384,
+   "pred_metal_sd": 1.292107824376323,
+   "prob_feasible": 0.8604190458688616
+  },
+  {
+   "name": "O3b_05",
+   "params": {
+    "w": 117.2,
+    "r_top": 45.6,
+    "L": 6.9,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.677373101103305,
+   "pred_crush_kPa": 97.71168213763022,
+   "pred_crush_sd": 2.862200791440664,
+   "pred_metal_pct": 7.418975814830141,
+   "pred_metal_sd": 1.2251760968378733,
+   "prob_feasible": 0.9431548705449753
+  },
+  {
+   "name": "O3b_06",
+   "params": {
+    "w": 117.5,
+    "r_top": 43.9,
+    "L": 6.4,
+    "e": 25.0
+   },
+   "pred_slow_flow_full_mm2": 2.694846411555958,
+   "pred_crush_kPa": 99.76742716114342,
+   "pred_crush_sd": 2.848657495337289,
+   "pred_metal_pct": 8.46362213939961,
+   "pred_metal_sd": 1.2181705478395077,
+   "prob_feasible": 0.8905122331346553
+  }
+ ]
+}

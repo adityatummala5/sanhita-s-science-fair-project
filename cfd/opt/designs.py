@@ -65,3 +65,22 @@ def fabrication(x):
     thin = min(x.get("e", E_FIXED) if x["L"] > 0 else 100.0, 10.0 if rf > 0 else 100.0)
     score = 1.0 - (0.3 if rf > 0 else 0.0) - (0.5 if (x["L"] > 0 and x.get("e", E_FIXED) < 25) else 0.0)
     return max(score, 0.0), thin
+
+
+BOUNDS_R3 = {"w": (90.0, 130.0), "r_top": (0.0, 50.0), "L": (0.0, 40.0)}   # round 3, strut width, no fillets
+
+
+def entry_r3(name, x):
+    """Round 3 design entry: strut width w (um; FairingParams.width_um, thickness stays 100 um),
+    shoulder radius r_top and side taper L to edge thickness e. No base fillet: round 1's fillets
+    outside the footprint collided when crimped and round 2's inset fillets cost too much strength."""
+    p = {"style": "combo", "radius_um": round(float(x["r_top"]), 2), "taper_um": round(float(x["L"]), 2),
+         "edge_thickness_um": round(float(x.get("e", E_FIXED)), 2), "fillet_um": 0.0,
+         "width_um": round(float(x["w"]), 2)}
+    if p["taper_um"] < 1.0:
+        p["taper_um"] = 0.0
+    if p["radius_um"] < 1.0:
+        p["radius_um"] = 0.0
+    return {"name": name, "type": "faired", "params": p,
+            "description": f"optimizer round 3: width {p['width_um']} um, shoulder {p['radius_um']} um, "
+                           f"taper {p['taper_um']} um to {p['edge_thickness_um']} um"}

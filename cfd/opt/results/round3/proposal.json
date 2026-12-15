@@ -1,0 +1,526 @@
+{
+ "mode": "slow-flow area only (no fixed-model platelet results yet); batch spread over width",
+ "picked": [
+  "O3_24"
+ ],
+ "slow_flow_fit": [
+  0.9780271308138866,
+  0.031336746803651415
+ ],
+ "fixed_model_points": {},
+ "table": [
+  {
+   "name": "O3_01",
+   "params": {
+    "w": 113.5,
+    "r_top": 12.0,
+    "L": 14.0,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.855152766487466,
+   "pred_slow_flow_full_mm2": 2.8237536150467184,
+   "screen_crush_kPa": 83.55492248927186,
+   "metal_change_pct": 3.513186547923075,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_02",
+   "params": {
+    "w": 106.7,
+    "r_top": 36.3,
+    "L": 36.5,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.1581716154270216,
+   "pred_slow_flow_full_mm2": 2.1420871396437122,
+   "screen_crush_kPa": 41.5161166219322,
+   "metal_change_pct": -22.940827664507136,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_03",
+   "params": {
+    "w": 99.1,
+    "r_top": 17.0,
+    "L": 0.0,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 3.1229566523676113,
+   "pred_slow_flow_full_mm2": 3.0856730811748867,
+   "screen_crush_kPa": 87.71436514011218,
+   "metal_change_pct": -2.5538883161118853,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_04",
+   "params": {
+    "w": 121.0,
+    "r_top": 41.1,
+    "L": 29.9,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.3509725417631255,
+   "pred_slow_flow_full_mm2": 2.3306516764464713,
+   "screen_crush_kPa": 66.0239230639151,
+   "metal_change_pct": -1.5232529521184035,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_05",
+   "params": {
+    "w": 128.1,
+    "r_top": 19.3,
+    "L": 31.8,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.3071745084751227,
+   "pred_slow_flow_full_mm2": 2.2878160116145145,
+   "screen_crush_kPa": 74.41528896995027,
+   "metal_change_pct": 5.120751008800162,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_06",
+   "params": {
+    "w": 92.4,
+    "r_top": 45.1,
+    "L": 19.3,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.5723100167832924,
+   "pred_slow_flow_full_mm2": 2.5471257320820353,
+   "screen_crush_kPa": 41.785529396135566,
+   "metal_change_pct": -26.810192041589453,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_07",
+   "params": {
+    "w": 105.0,
+    "r_top": 0.0,
+    "L": 24.7,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.541053265293908,
+   "pred_slow_flow_full_mm2": 2.51655578110431,
+   "screen_crush_kPa": 50.758001528299964,
+   "metal_change_pct": -14.983705031181616,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_08",
+   "params": {
+    "w": 115.5,
+    "r_top": 27.7,
+    "L": 7.1,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.9016942074127394,
+   "pred_slow_flow_full_mm2": 2.8692724069788076,
+   "screen_crush_kPa": 99.99460017049196,
+   "metal_change_pct": 10.187044277976653,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": true,
+   "metal_ok": false,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_09",
+   "params": {
+    "w": 119.2,
+    "r_top": 14.7,
+    "L": 21.4,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.64326237621248,
+   "pred_slow_flow_full_mm2": 2.6165190645990393,
+   "screen_crush_kPa": 77.71627841789233,
+   "metal_change_pct": 3.7676117352122285,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_10",
+   "params": {
+    "w": 101.0,
+    "r_top": 40.5,
+    "L": 9.0,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.7357683921574387,
+   "pred_slow_flow_full_mm2": 2.706992457956711,
+   "screen_crush_kPa": 67.0982799568126,
+   "metal_change_pct": -10.29049658617296,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_11",
+   "params": {
+    "w": 93.6,
+    "r_top": 6.3,
+    "L": 34.9,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.1817804402457854,
+   "pred_slow_flow_full_mm2": 2.1651772108430953,
+   "screen_crush_kPa": 30.491890467902337,
+   "metal_change_pct": -36.400970804687226,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_12",
+   "params": {
+    "w": 126.6,
+    "r_top": 32.1,
+    "L": 17.4,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.7220626771823637,
+   "pred_slow_flow_full_mm2": 2.6935878968638853,
+   "screen_crush_kPa": 100.60590742391025,
+   "metal_change_pct": 15.038914663171177,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": true,
+   "metal_ok": false,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_13",
+   "params": {
+    "w": 124.9,
+    "r_top": 0.0,
+    "L": 4.2,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 3.1169394049037704,
+   "pred_slow_flow_full_mm2": 3.079788049902429,
+   "screen_crush_kPa": 129.05177932521678,
+   "metal_change_pct": 24.075012670872887,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": true,
+   "metal_ok": false,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_14",
+   "params": {
+    "w": 95.5,
+    "r_top": 28.2,
+    "L": 26.8,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.457022949612487,
+   "pred_slow_flow_full_mm2": 2.434371852557025,
+   "screen_crush_kPa": 38.00827581906036,
+   "metal_change_pct": -27.464053737088268,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_15",
+   "params": {
+    "w": 108.0,
+    "r_top": 24.9,
+    "L": 12.1,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.8546323563362046,
+   "pred_slow_flow_full_mm2": 2.823244639799634,
+   "screen_crush_kPa": 77.17643576697789,
+   "metal_change_pct": -1.4846011244076363,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_16",
+   "params": {
+    "w": 112.4,
+    "r_top": 49.0,
+    "L": 39.6,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.0518182949871346,
+   "pred_slow_flow_full_mm2": 2.0380707068013595,
+   "screen_crush_kPa": 44.72601905707377,
+   "metal_change_pct": -19.22958708547847,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_17",
+   "params": {
+    "w": 110.4,
+    "r_top": 22.9,
+    "L": 8.4,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.908907407233986,
+   "pred_slow_flow_full_mm2": 2.876327112103969,
+   "screen_crush_kPa": 89.1834698560447,
+   "metal_change_pct": 3.957671191601908,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_18",
+   "params": {
+    "w": 109.8,
+    "r_top": 47.2,
+    "L": 20.9,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.529940486794696,
+   "pred_slow_flow_full_mm2": 2.5056871822333555,
+   "screen_crush_kPa": 62.4474208520473,
+   "metal_change_pct": -8.603324262475564,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_19",
+   "params": {
+    "w": 97.3,
+    "r_top": 5.9,
+    "L": 15.6,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.826046532523766,
+   "pred_slow_flow_full_mm2": 2.795286928554403,
+   "screen_crush_kPa": 54.17161737178147,
+   "metal_change_pct": -16.049909478232372,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_20",
+   "params": {
+    "w": 122.9,
+    "r_top": 30.1,
+    "L": 33.1,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.264881876017601,
+   "pred_slow_flow_full_mm2": 2.2464526696375184,
+   "screen_crush_kPa": 64.55988178262945,
+   "metal_change_pct": -1.830483413513606,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_21",
+   "params": {
+    "w": 126.1,
+    "r_top": 8.2,
+    "L": 26.2,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.485462946863337,
+   "pred_slow_flow_full_mm2": 2.4621869414686284,
+   "screen_crush_kPa": 80.58415968680364,
+   "metal_change_pct": 7.524662388228109,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_22",
+   "params": {
+    "w": 94.4,
+    "r_top": 34.1,
+    "L": 0.0,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.9095038721376696,
+   "pred_slow_flow_full_mm2": 2.8769104709623496,
+   "screen_crush_kPa": 71.54395760512136,
+   "metal_change_pct": -12.055202660571407,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_23",
+   "params": {
+    "w": 101.7,
+    "r_top": 12.8,
+    "L": 37.8,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.1011605737515713,
+   "pred_slow_flow_full_mm2": 2.0863287941291606,
+   "screen_crush_kPa": 35.83072312818726,
+   "metal_change_pct": -29.682261168722633,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "O3_24",
+   "params": {
+    "w": 118.7,
+    "r_top": 38.5,
+    "L": 10.3,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.7324273657828693,
+   "pred_slow_flow_full_mm2": 2.7037248435176173,
+   "screen_crush_kPa": 98.54966226268705,
+   "metal_change_pct": 9.36101015186377,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": true,
+   "metal_ok": true,
+   "feasible": true,
+   "picked": true
+  },
+  {
+   "name": "O3_R2w110",
+   "params": {
+    "w": 110.0,
+    "r_top": 45.0,
+    "L": 0.0,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.728502945059447,
+   "pred_slow_flow_full_mm2": 2.699886653577382,
+   "screen_crush_kPa": 91.52589934247948,
+   "metal_change_pct": 1.3807782617687003,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "R2_big_round",
+   "params": {
+    "w": 100.0,
+    "r_top": 45.0,
+    "L": 0.0,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 2.822949931739508,
+   "pred_slow_flow_full_mm2": 2.7922583689740996,
+   "screen_crush_kPa": 73.28043616128261,
+   "metal_change_pct": -9.225834008672484,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": false,
+   "metal_ok": true,
+   "feasible": false,
+   "picked": false
+  },
+  {
+   "name": "bare",
+   "params": {
+    "w": 100.0,
+    "r_top": 0.0,
+    "L": 0.0,
+    "e": 25.0
+   },
+   "screen_slow_flow_mm2": 3.399714425430159,
+   "pred_slow_flow_full_mm2": 3.3563496918936906,
+   "screen_crush_kPa": 93.54951113990067,
+   "metal_change_pct": 0.0,
+   "first_interference_mm": null,
+   "crimp_ok": true,
+   "crush_ok": true,
+   "metal_ok": true,
+   "feasible": true,
+   "picked": false
+  }
+ ]
+}
