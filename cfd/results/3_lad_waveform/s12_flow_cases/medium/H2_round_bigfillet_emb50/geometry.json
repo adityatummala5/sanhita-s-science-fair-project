@@ -1,0 +1,40 @@
+{
+  "design": {
+    "name": "H2_round_bigfillet_emb50",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 45.0,
+      "fillet_um": 50.0
+    },
+    "embed_um": 50.0,
+    "description": "SENSITIVITY (step 1D): H2_round_bigfillet with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
+  },
+  "triangles": 187914,
+  "watertight": true,
+  "volume_mm3": 0.14710409326499208,
+  "area_mm2": 8.672106871530193,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.5399999658312173,
+  "r_max_mm": 1.6406049350860303,
+  "max_protrusion_um": -39.999965831217345,
+  "fairing": {
+    "style": "round",
+    "radius_um": 45.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 50.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 0.0,
+    "refine_um": 5.0
+  },
+  "fragments_removed": 0,
+  "footprint_change_pct": 110.2890896935655,
+  "artery_wall_r_mm": 1.59,
+  "volume_change_pct": 6.613120418255858,
+  "embed_um": 50.0,
+  "radial_shift_um": 40.0
+}
