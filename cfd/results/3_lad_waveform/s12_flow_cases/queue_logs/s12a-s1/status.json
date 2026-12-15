@@ -1,0 +1,145 @@
+{
+ "time": "2026-12-15 03:58:09",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R2_big_round_hyp3_medium": {
+   "rc": 0,
+   "minutes": 133.3
+  },
+  "bare_hyp3_medium": {
+   "rc": 0,
+   "minutes": 142.3
+  },
+  "R2_big_round_newt_medium": {
+   "rc": 0,
+   "minutes": 143.3
+  },
+  "bare_newt_medium": {
+   "rc": 0,
+   "minutes": 146.0
+  },
+  "prep_R2_big_round_hyp3": {
+   "rc": 0,
+   "minutes": 12.7
+  },
+  "prep_bare_newt": {
+   "rc": 0,
+   "minutes": 17.0
+  },
+  "prep_R2_big_round_newt": {
+   "rc": 0,
+   "minutes": 18.3
+  },
+  "prep_bare_hyp3": {
+   "rc": 0,
+   "minutes": 18.7
+  },
+  "H2_round_bigfillet_newt_medium": {
+   "rc": 0,
+   "minutes": 73.3
+  },
+  "timing_newt_W16": {
+   "rc": 0,
+   "minutes": 97.0
+  },
+  "prep_H2_round_bigfillet_newt": {
+   "rc": 0,
+   "minutes": 12.3
+  },
+  "timing_newt_W10": {
+   "rc": 0,
+   "minutes": 175.7
+  },
+  "H2_round_bigfillet_hyp3_medium": {
+   "rc": 0,
+   "minutes": 217.4
+  },
+  "prep_H2_round_bigfillet_hyp3": {
+   "rc": 0,
+   "minutes": 13.3
+  },
+  "newt_bare_1": {
+   "rc": 0,
+   "minutes": 234.4
+  },
+  "newt_bare_2": {
+   "rc": 0,
+   "minutes": 234.7
+  },
+  "newt_bare_3": {
+   "rc": 0,
+   "minutes": 240.4
+  },
+  "newt_R2_big_round_3": {
+   "rc": 0,
+   "minutes": 240.4
+  },
+  "newt_R2_big_round_1": {
+   "rc": 0,
+   "minutes": 241.7
+  },
+  "newt_R2_big_round_2": {
+   "rc": 0,
+   "minutes": 247.1
+  },
+  "hyp_bare_2": {
+   "rc": 0,
+   "minutes": 261.4
+  },
+  "hyp_bare_1": {
+   "rc": 0,
+   "minutes": 263.1
+  },
+  "hyp_bare_3": {
+   "rc": 0,
+   "minutes": 263.7
+  },
+  "hyp_H2_round_bigfillet_3": {
+   "rc": 0,
+   "minutes": 65.7
+  },
+  "hyp_R2_big_round_3": {
+   "rc": 0,
+   "minutes": 298.1
+  },
+  "hyp_R2_big_round_2": {
+   "rc": 0,
+   "minutes": 298.4
+  },
+  "hyp_R2_big_round_1": {
+   "rc": 0,
+   "minutes": 302.1
+  },
+  "newt_H2_round_bigfillet_2": {
+   "rc": 0,
+   "minutes": 234.4
+  },
+  "newt_H2_round_bigfillet_3": {
+   "rc": 0,
+   "minutes": 234.4
+  },
+  "newt_H2_round_bigfillet_1": {
+   "rc": 0,
+   "minutes": 235.0
+  },
+  "hyp_H2_round_bigfillet_1": {
+   "rc": 0,
+   "minutes": 203.0
+  },
+  "hyp_H2_round_bigfillet_2": {
+   "rc": 0,
+   "minutes": 203.4
+  }
+ },
+ "failed": {
+  "timing_newt_W4": {
+   "rc": -15,
+   "minutes": 11.7
+  },
+  "timing_newt_W6": {
+   "rc": -15,
+   "minutes": 12.0
+  }
+ }
+}

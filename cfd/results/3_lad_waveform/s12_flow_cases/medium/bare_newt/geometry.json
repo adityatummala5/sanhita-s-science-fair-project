@@ -1,0 +1,24 @@
+{
+  "design": {
+    "name": "bare_newt",
+    "type": "bare",
+    "physics": {
+      "newtonian": true,
+      "mu_newtonian": 0.00345
+    },
+    "description": "SENSITIVITY (step 1D): bare with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
+  },
+  "triangles": 5130,
+  "watertight": true,
+  "volume_mm3": 0.13453037773633872,
+  "area_mm2": 5.7766234024627545,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.4999999539986715,
+  "r_max_mm": 1.6006049350860305,
+  "max_protrusion_um": 4.600132852417005e-05,
+  "source": "/workspace/dentiflow/cad/original/stent fr.stl",
+  "fragments_removed": 0
+}
