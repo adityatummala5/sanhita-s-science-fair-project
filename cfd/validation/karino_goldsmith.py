@@ -286,7 +286,7 @@ def track(hct, krs, seed, tag, t_end=60.0, dt=2e-3, n_fill=300_000, inj_per_s=40
     in the outer 40 um of the inlet (injection), where the deposits come from; the weights keep the
     real concentration everywhere. Deposits are counted per 1000 um^2 of the large tube wall."""
     import platelets as pl
-    out = os.path.join(OUT, "runs", f"hct{int(round(hct * 100))}_{tag}_seed{seed}")
+    out = os.path.join(OUT, "seeds", f"hct{int(round(hct * 100))}_{tag}_seed{seed}")
     os.makedirs(out, exist_ok=True)
     if os.path.exists(os.path.join(out, "summary.json")) or os.path.exists(os.path.join(out, "running")):
         print("already done or running:", out)
