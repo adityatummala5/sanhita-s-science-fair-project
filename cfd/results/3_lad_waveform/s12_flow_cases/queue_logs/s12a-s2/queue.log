@@ -1,0 +1,94 @@
+15:43:48 start bare_emb25_medium on 8 cores
+15:43:48 start bare_emb50_medium on 8 cores
+15:43:48 start R2_big_round_emb25_medium on 8 cores
+15:43:48 start R2_big_round_emb50_medium on 8 cores
+16:42:28 done R2_big_round_emb50_medium rc=0 58.7 min
+16:46:48 done bare_emb50_medium rc=0 63.0 min
+16:49:08 done R2_big_round_emb25_medium rc=0 65.3 min
+16:51:08 done bare_emb25_medium rc=0 67.3 min
+18:01:49 start timing_emb25_W4 on 1 cores
+18:01:49 start timing_emb25_W6 on 1 cores
+18:01:49 start timing_emb25_W10 on 1 cores
+18:01:49 start timing_emb25_W16 on 1 cores
+cancelled timing_emb25_W6
+cancelled timing_emb25_W4
+cancelled timing_emb25_W10
+cancelled timing_emb25_W16
+18:04:09 FAILED timing_emb25_W4 rc=-15 2.3 min
+18:04:09 FAILED timing_emb25_W6 rc=-15 2.3 min
+18:04:29 FAILED timing_emb25_W10 rc=-15 2.7 min
+18:04:29 FAILED timing_emb25_W16 rc=-15 2.7 min
+18:04:29 start timing2_emb25_W4 on 1 cores
+18:04:29 start timing2_emb25_W6 on 1 cores
+18:04:29 start timing2_emb25_W10 on 1 cores
+18:04:29 start timing2_emb25_W16 on 1 cores
+cancelled timing2_emb25_W4
+cancelled timing2_emb25_W6
+cancelled timing2_emb25_W16
+cancelled timing2_emb25_W10
+18:26:09 FAILED timing2_emb25_W4 rc=-15 21.7 min
+18:26:09 FAILED timing2_emb25_W6 rc=-15 21.7 min
+18:26:29 FAILED timing2_emb25_W10 rc=-15 22.0 min
+18:26:29 FAILED timing2_emb25_W16 rc=-15 22.0 min
+18:26:29 start prep_bare_emb25 on 14 cores
+18:26:29 start prep_bare_emb50 on 6 cores
+18:26:29 start prep_R2_big_round_emb25 on 6 cores
+18:26:29 start prep_R2_big_round_emb50 on 6 cores
+18:51:29 done prep_bare_emb25 rc=0 25.0 min
+18:51:29 start timing3_emb25_W4 on 1 cores
+18:51:29 start timing3_emb25_W6 on 1 cores
+18:51:29 start timing3_emb25_W10 on 1 cores
+18:51:29 start timing3_emb25_W16 on 1 cores
+18:58:49 done prep_R2_big_round_emb50 rc=0 32.3 min
+18:59:09 done prep_bare_emb50 rc=0 32.7 min
+18:59:29 start H2_round_bigfillet_emb25_medium on 8 cores
+18:59:29 start H2_round_bigfillet_emb50_medium on 8 cores
+18:59:29 start emb25_bare_1 on 1 cores
+18:59:29 start emb25_bare_2 on 1 cores
+18:59:29 start emb25_bare_3 on 1 cores
+18:59:29 start emb50_bare_1 on 1 cores
+18:59:29 start emb50_bare_2 on 1 cores
+18:59:29 start emb50_bare_3 on 1 cores
+19:00:09 done prep_R2_big_round_emb25 rc=0 33.7 min
+19:00:09 start emb25_R2_big_round_1 on 1 cores
+19:00:09 start emb25_R2_big_round_2 on 1 cores
+19:00:09 start emb25_R2_big_round_3 on 1 cores
+19:00:09 start emb50_R2_big_round_1 on 1 cores
+19:00:09 start emb50_R2_big_round_2 on 1 cores
+19:00:09 start emb50_R2_big_round_3 on 1 cores
+20:04:10 done H2_round_bigfillet_emb50_medium rc=0 64.7 min
+20:04:10 start prep_H2_round_bigfillet_emb50 on 8 cores
+20:13:30 done prep_H2_round_bigfillet_emb50 rc=0 9.3 min
+20:13:30 start emb50_H2_round_bigfillet_1 on 1 cores
+20:13:30 start emb50_H2_round_bigfillet_2 on 1 cores
+20:13:30 start emb50_H2_round_bigfillet_3 on 1 cores
+20:44:51 done H2_round_bigfillet_emb25_medium rc=0 105.4 min
+20:44:51 start prep_H2_round_bigfillet_emb25 on 8 cores
+20:55:11 done prep_H2_round_bigfillet_emb25 rc=0 10.3 min
+20:55:11 start emb25_H2_round_bigfillet_1 on 1 cores
+20:55:11 start emb25_H2_round_bigfillet_2 on 1 cores
+20:55:11 start emb25_H2_round_bigfillet_3 on 8 cores
+21:01:11 done timing3_emb25_W16 rc=0 129.7 min
+21:50:54 done emb25_H2_round_bigfillet_3 rc=0 55.7 min
+22:03:14 done timing3_emb25_W10 rc=0 191.8 min
+22:11:34 done emb50_R2_big_round_1 rc=0 191.4 min
+22:12:14 done emb50_R2_big_round_2 rc=0 192.1 min
+22:13:14 done emb50_R2_big_round_3 rc=0 193.1 min
+22:14:14 done emb50_bare_2 rc=0 194.8 min
+22:14:34 done emb50_bare_1 rc=0 195.1 min
+22:14:54 done emb50_bare_3 rc=0 195.4 min
+22:18:34 done emb25_R2_big_round_2 rc=0 198.4 min
+22:18:34 done emb25_R2_big_round_3 rc=0 198.4 min
+22:20:14 done emb25_R2_big_round_1 rc=0 200.1 min
+22:44:14 done emb25_bare_3 rc=0 224.8 min
+22:44:34 done emb25_bare_2 rc=0 225.1 min
+22:45:14 done emb25_bare_1 rc=0 225.8 min
+22:59:34 done emb50_H2_round_bigfillet_2 rc=0 166.1 min
+22:59:54 done emb50_H2_round_bigfillet_1 rc=0 166.4 min
+22:59:54 done emb50_H2_round_bigfillet_3 rc=0 166.4 min
+cancelled timing3_emb25_W6
+cancelled timing3_emb25_W4
+23:02:14 FAILED timing3_emb25_W4 rc=-15 250.8 min
+23:02:14 FAILED timing3_emb25_W6 rc=-15 250.8 min
+23:33:55 done emb25_H2_round_bigfillet_1 rc=0 158.7 min
+23:34:15 done emb25_H2_round_bigfillet_2 rc=0 159.1 min
