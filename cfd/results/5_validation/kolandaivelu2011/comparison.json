@@ -1,0 +1,186 @@
+{
+  "paper": {
+    "ldh_thin": [
+      1.0,
+      0.15
+    ],
+    "ldh_thick": [
+      1.49,
+      0.2
+    ],
+    "n": 8,
+    "recirc_down_ratio": 3.6,
+    "recirc_up_ratio": 1.4
+  },
+  "ours": {
+    "krs_3.7e-5": {
+      "inert": {
+        "strut_adhered": {
+          "thin_mean": 28096.0,
+          "thin_sd": 905.8035107019623,
+          "thick_mean": 44120.0,
+          "thick_sd": 953.3100230250388,
+          "n_thin": 5,
+          "n_thick": 5,
+          "ratio_thick_over_thin": 1.5703302961275627,
+          "welch_t": 27.24728780668148,
+          "p": 3.68516201379827e-09
+        },
+        "aggregated": {
+          "thin_mean": 2312.0,
+          "thin_sd": 274.80902459708267,
+          "thick_mean": 3936.0,
+          "thick_sd": 386.367700513384,
+          "n_thin": 5,
+          "n_thick": 5,
+          "ratio_thick_over_thin": 1.7024221453287198,
+          "welch_t": 7.659014180731132,
+          "p": 0.00010234830071372918
+        },
+        "total_stented_segment": {
+          "thin_mean": 30408.0,
+          "thin_sd": 1079.0366073493522,
+          "thick_mean": 48056.0,
+          "thick_sd": 1050.1809367913702,
+          "n_thin": 5,
+          "n_thick": 5,
+          "ratio_thick_over_thin": 1.5803735858984478,
+          "welch_t": 26.208102632836045,
+          "p": 4.877600778584742e-09
+        },
+        "stent_area_mm2": {
+          "thin": 3.5401880418652403,
+          "thick": 5.929552836174832,
+          "ratio": 1.6749259547949584
+        }
+      },
+      "reactive": {
+        "strut_adhered": {
+          "thin_mean": 23912.0,
+          "thin_sd": 1403.8233507104803,
+          "thick_mean": 44280.0,
+          "thick_sd": 1459.8630072715728,
+          "n_thin": 5,
+          "n_thick": 5,
+          "ratio_thick_over_thin": 1.8517898962863835,
+          "welch_t": 22.487428498099817,
+          "p": 1.6515851575783417e-08
+        },
+        "aggregated": {
+          "thin_mean": 5336.0,
+          "thin_sd": 350.5424368033063,
+          "thick_mean": 8344.0,
+          "thick_sd": 695.471063380785,
+          "n_thin": 5,
+          "n_thick": 5,
+          "ratio_thick_over_thin": 1.5637181409295353,
+          "welch_t": 8.636264811965901,
+          "p": 0.00014419862580608038
+        },
+        "wall_stented": {
+          "thin_mean": 44544.0,
+          "thin_sd": 2424.640179490557,
+          "thick_mean": 42984.0,
+          "thick_sd": 2458.389716867527,
+          "n_thin": 5,
+          "n_thick": 5,
+          "ratio_thick_over_thin": 0.9649784482758621,
+          "welch_t": -1.0102406558999777,
+          "p": 0.3419611170511592
+        },
+        "total_stented_segment": {
+          "thin_mean": 71936.0,
+          "thin_sd": 2732.8519901377754,
+          "thick_mean": 92984.0,
+          "thick_sd": 3442.1621112318344,
+          "n_thin": 5,
+          "n_thick": 5,
+          "ratio_thick_over_thin": 1.2925934163701067,
+          "welch_t": 10.708445901576425,
+          "p": 7.4095114020526825e-06
+        },
+        "stent_area_mm2": {
+          "thin": 3.5401880418652403,
+          "thick": 5.929552836174832,
+          "ratio": 1.6749259547949584
+        }
+      }
+    },
+    "krs_3.7e-6": {
+      "inert": {
+        "strut_adhered": {
+          "thin_mean": 8186.666666666667,
+          "thin_sd": 1165.7329597010344,
+          "thick_mean": 11533.333333333334,
+          "thick_sd": 2275.5512152736387,
+          "n_thin": 3,
+          "n_thick": 3,
+          "ratio_thick_over_thin": 1.4087947882736156,
+          "welch_t": 2.267157169611461,
+          "p": 0.10873934364717841
+        },
+        "aggregated": {
+          "thin_mean": 533.3333333333334,
+          "thin_sd": 46.18802153517006,
+          "thick_mean": 786.6666666666666,
+          "thick_sd": 344.86712417006834,
+          "n_thin": 3,
+          "n_thick": 3,
+          "ratio_thick_over_thin": 1.4749999999999999,
+          "welch_t": 1.2610742920399463,
+          "p": 0.3306993067299026
+        },
+        "total_stented_segment": {
+          "thin_mean": 8720.0,
+          "thin_sd": 1183.8918869558993,
+          "thick_mean": 12320.0,
+          "thick_sd": 2608.294461904177,
+          "n_thin": 3,
+          "n_thick": 3,
+          "ratio_thick_over_thin": 1.4128440366972477,
+          "welch_t": 2.1768531295385785,
+          "p": 0.12441384724893621
+        },
+        "stent_area_mm2": {
+          "thin": 3.5401880418652403,
+          "thick": 5.929552836174832,
+          "ratio": 1.6749259547949584
+        }
+      }
+    },
+    "recirculation_steady": {
+      "recirc_total_mm3": {
+        "thin": 0.0018650207905731757,
+        "thick": 0.007611618530785843,
+        "ratio": 4.081251302537259
+      },
+      "recirc_downstream_mm3": {
+        "thin": 0.0005953971066105233,
+        "thick": 0.0019087564374289342,
+        "ratio": 3.2058544058017064
+      },
+      "recirc_upstream_mm3": {
+        "thin": 0.0004815312675161529,
+        "thick": 0.0015612391284417241,
+        "ratio": 3.242238321293129
+      }
+    },
+    "recirculation_pulsatile": {
+      "recirc_total_mm3": {
+        "thin": 0.0018752195652845835,
+        "thick": 0.007860470097564732,
+        "ratio": 4.19175985739666
+      },
+      "recirc_downstream_mm3": {
+        "thin": 0.000603741904498113,
+        "thick": 0.0020031962935425232,
+        "ratio": 3.3179679571981477
+      },
+      "recirc_upstream_mm3": {
+        "thin": 0.0004872184759344989,
+        "thick": 0.001663687386780969,
+        "ratio": 3.4146639935810508
+      }
+    }
+  }
+}

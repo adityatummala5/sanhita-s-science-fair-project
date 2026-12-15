@@ -1,0 +1,5 @@
+{
+  "deposits_pipeline": 5,
+  "deposits_validation_loop": 5,
+  "identical": true
+}
