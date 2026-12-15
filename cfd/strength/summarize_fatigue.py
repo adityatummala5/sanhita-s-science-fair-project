@@ -84,11 +84,14 @@ def main():
             ax.plot(m, a.se * (1 - m / a.su), color="#C44E52", lw=1.6, label="Goodman limit (SF = 1)")
             ax.plot(m, a.se * (1 - m / a.su) / 2, color="#C44E52", lw=1, ls="--", label="SF = 2")
             ax.axvline(0, color="0.6", lw=0.6)
-            ax.set_xlim(min(-200, float(sm.min()) * 1.05), max(a.su * 1.45, float(sm.max()) * 1.05))
-            ax.set_ylim(0, max(a.se * 1.15, float(sa.max()) * 1.1))
+            xl = (-1500, 2.0 * a.su); yl = (0, max(2.5 * a.se, 1.6 * wpct(sa, w, 0.999)))
+            off = int(((sm < xl[0]) | (sm > xl[1]) | (sa > yl[1])).sum())
+            ax.set_xlim(*xl); ax.set_ylim(*yl)
+            if off:
+                ax.text(0.02, 0.97, f"{off} of {len(sa)} nodes off the chart", transform=ax.transAxes, ha="left", va="top", fontsize=7, color="0.4")
             ax.set_title(f"{LABEL.get(r['design'], r['design'])}\nmin SF {sf.min():.2f}, 0.1% volume SF {wpct(sf, w, 0.001):.2f}", fontsize=10)
             ax.set_xlabel("mean stress: max principal of mean tensor (MPa)")
-        axs[0][0].set_ylabel("stress amplitude: largest principal of alternating tensor (MPa)")
+        axs[0][0].set_ylabel("stress amplitude (MPa)\nlargest principal of alternating tensor")
         axs[0][0].legend(loc="upper right", fontsize=7, frameon=False)
         ttl = {"vessel": "stent in a compliant artery", "disp": "ring forced through the native artery's diameter change"}[mode]
         fig.suptitle(f"Goodman diagram, crown unit: {ttl}\n{items[0][0]['p_dia_mmHg']:.0f}/{items[0][0]['p_sys_mmHg']:.0f} mmHg, fatigue limit {a.se:g} MPa, tensile strength {a.su:g} MPa", fontsize=10)
