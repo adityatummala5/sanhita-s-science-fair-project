@@ -12,7 +12,10 @@ It starts when every job in "after" finished successfully and enough cores are f
 (DENTIFLOW_KDTREE_WORKERS), so the tail of the queue finishes sooner; results are unchanged.
 
 QUEUE_DIR/cancel/<id> kills that job (its process group). QUEUE_DIR/CLOSED tells the queue that no
-more jobs will come: it exits once every job has finished, 0 if all succeeded, 1 otherwise.
+more jobs will come: it exits once every job has finished, 0 if all succeeded, 1 otherwise. Without
+CLOSED it still exits after --idle-exit seconds (default 600) with nothing running or pending, so a
+forgotten CLOSED file can never keep a finished worker awake (on 14-15 Dec 2026 it kept three workers
+idle for 1 to 3.5 h each).
 State goes to QUEUE_DIR/status.json and each job's output to QUEUE_DIR/logs/<id>.log.
 """
 import argparse, glob, json, os, signal, subprocess, sys, time
@@ -22,7 +25,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("qdir")
     ap.add_argument("--cores", type=int, default=os.cpu_count())
+    ap.add_argument("--idle-exit", type=float, default=600.0, help="exit after this many idle seconds")
     a = ap.parse_args()
+    idle_since = None
     q = os.path.abspath(a.qdir)
     for d in ("jobs", "logs", "cancel"):
         os.makedirs(os.path.join(q, d), exist_ok=True)
@@ -89,7 +94,9 @@ def main():
         tmp = os.path.join(q, "status.json.tmp")
         json.dump(st, open(tmp, "w"), indent=1)
         os.replace(tmp, os.path.join(q, "status.json"))
-        if os.path.exists(os.path.join(q, "CLOSED")) and not running and not st["pending"]:
+        idle = not running and not st["pending"]
+        idle_since = (idle_since or time.time()) if idle else None
+        if idle and (os.path.exists(os.path.join(q, "CLOSED")) or time.time() - idle_since >= a.idle_exit):
             print(f"queue finished: {len(done)} done, {len(failed)} failed", flush=True)
             sys.exit(1 if failed else 0)
         time.sleep(20)

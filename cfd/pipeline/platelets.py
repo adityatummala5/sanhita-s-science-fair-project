@@ -2,7 +2,8 @@
 
 Model (one-way coupled: platelets are moved by the flow, they do not change it)
 ------------------------------------------------------------------------------
-Transport  dx = u(x,t) dt + sqrt(2 D dt) * N(0,1)
+Transport  dx = u(x,t) dt + sqrt(2 D dt) * N(0,1)   (ito_drift=True adds grad(D) dt to the drift, the Ito
+           correction for a diffusivity that varies in space; off by default)
            u: velocity from the OpenFOAM pulsatile Carreau solution (last cycle, periodic)
            D = D_B + alpha * shear_rate      shear-enhanced diffusivity from red-cell
                collisions (Zydney & Colton 1988), alpha = 0.15 a_rbc^2 Hct (1-Hct)^0.8,
@@ -97,6 +98,9 @@ class PlateletParams:
     wall_mode: str = "reflect"                 # a step that lands inside a strut: "reflect" (mirror it off the
                                                # strut surface) or "stay" (undo it; the model before 7 Dec 2026)
     surface_distance: str = "edge"             # distance to the struts: "edge" or "plane" (before 7 Dec 2026); see Surface
+    ito_drift: bool = False                    # add the drift term grad(D) dt that a position-dependent diffusivity
+                                               # needs in the Ito random walk (dx = (u + grad D) dt + sqrt(2D dt) N);
+                                               # off reproduces the model used for every run before 15 Dec 2026
 
 
 def _snapshot_fields(cdir, t, ids, n_points, reader=None):
@@ -137,6 +141,8 @@ class FlowField:
         key = hashlib.md5(json.dumps([sorted(float(t) for t in times), period, dom.x0, dom.x1, dom.radius,
                                       p.seed_offset_mm, p.track_end_mm, p.track_r_min_mm]).encode()).hexdigest()[:10]
         cache = os.path.join(cdir, f"platelet_flowfield_{key}.npz")
+        self.cache = cache
+        self.gradG = None
         with open(cache + ".lock", "w") as lk:
             fcntl.flock(lk, fcntl.LOCK_EX)
             if os.path.exists(cache):
@@ -194,7 +200,30 @@ class FlowField:
         a = ((ph - p0) % self.period) / span
         return k0, k1, a
 
-    def sample(self, x, t, k=8):
+    def ensure_grad(self, n_nb=12):
+        """Gradient of the shear rate at every tracked point and snapshot (1/(s mm)), by a least-squares
+        linear fit over the n_nb nearest points; cached next to the flow-field cache."""
+        import fcntl
+        path = self.cache.replace(".npz", "_gradG.npz")
+        with open(path + ".lock", "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            if os.path.exists(path):
+                self.gradG = np.load(path)["gradG"]
+                return
+            _, nb = self.tree.query(self.pts, k=n_nb + 1, workers=KD_WORKERS)
+            dX = self.pts[nb[:, 1:]] - self.pts[:, None, :]
+            M = np.einsum("nki,nkj->nij", dX, dX) + 1e-12 * np.eye(3)
+            Minv = np.linalg.inv(M)
+            out = []
+            for Gk in self.G:
+                dG = Gk[nb[:, 1:]] - Gk[:, None]
+                out.append(np.einsum("nij,nj->ni", Minv, np.einsum("nki,nk->ni", dX, dG)))
+            self.gradG = np.array(out)
+            tmp = path + f".{os.getpid()}.tmp.npz"
+            np.savez(tmp, gradG=self.gradG)
+            os.replace(tmp, path)
+
+    def sample(self, x, t, k=8, grad=False):
         d, vi = self.tree.query(x, k=k, workers=KD_WORKERS)
         ok = d[:, 0] < 0.05                       # inside the tracked region
         w = 1.0 / np.maximum(d, 1e-5) ** 2
@@ -205,6 +234,11 @@ class FlowField:
         u = np.einsum("ni,nij->nj", w, Uk)
         g = np.einsum("ni,ni->n", w, Gk)
         u[~ok] = 0.0
+        if grad:
+            GG = (1 - a) * self.gradG[k0][vi] + a * self.gradG[k1][vi]
+            gg = np.einsum("ni,nij->nj", w, GG)
+            gg[~ok] = 0.0
+            return u, g, ok, gg
         return u, g, ok
 
 
@@ -261,6 +295,8 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
     rng = np.random.default_rng(p.seed)
     ff = FlowField(cdir, times, period, dom, p)
     surf = Surface(stent_stl, dom.radius, mode=p.surface_distance)
+    if p.ito_drift:
+        ff.ensure_grad()
     R = dom.radius
     th0, th1 = math.radians(dom.theta0_deg), math.radians(dom.theta1_deg)
     alpha = 0.15 * (p.rbc_radius_um * 1e-3) ** 2 * p.hematocrit * (1 - p.hematocrit) ** 0.8   # mm2
@@ -321,7 +357,11 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
             next_id += n_new
             counts["injected"] += n_new
         if len(pos):
-            u, g, ok = ff.sample(pos, t)
+            if p.ito_drift:
+                u, g, ok, gg = ff.sample(pos, t, grad=True)
+                u = u + alpha * gg                    # Ito drift: grad D = alpha grad(shear rate), mm/s
+            else:
+                u, g, ok = ff.sample(pos, t)
             D = D_B + alpha * g
             new = pos + u * p.dt_s + np.sqrt(2 * D * p.dt_s)[:, None] * rng.standard_normal(pos.shape)
             # artery wall (reflect) and symmetry planes (reflect)
