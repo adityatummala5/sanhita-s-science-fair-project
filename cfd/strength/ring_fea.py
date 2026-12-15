@@ -293,7 +293,7 @@ def point_tri_dist(P, A, B, C):
 
 def closest_approach(X, U, conn, even, odd, min_sep=0.02):
     """Smallest distance from a node of an odd unit's contact faces to an even unit's contact
-    faces, over node/face pairs that started at least min_sep apart (so the crown's own
+    faces, over node/face pairs that started at least min_sep apart, point to face (so the crown's own
     continuous surface across a crown tip does not count). Negative values are not computed
     (penetration shows as ~0); the CalculiX penalty contact keeps penetration to a fraction of
     a micrometre. Returns (distance mm, xyz of the slave node)."""
@@ -311,7 +311,8 @@ def closest_approach(X, U, conn, even, odd, min_sep=0.02):
     best, where = np.inf, None
     for j in range(ii.shape[1]):
         T = tris[ii[:, j]]
-        ok = np.linalg.norm(X[sl] - cen0[ii[:, j]], axis=1) > min_sep
+        T0 = tris[ii[:, j]]                 # pairs that already touch (or share a node) in the undeformed ring don't count
+        ok = point_tri_dist(X[sl], X[T0[:, 0]], X[T0[:, 1]], X[T0[:, 2]]) > min_sep
         if not ok.any():
             continue
         dist = point_tri_dist(Y[sl][ok], Y[T[ok, 0]], Y[T[ok, 1]], Y[T[ok, 2]])
@@ -565,9 +566,27 @@ def main():
     ap.add_argument("--reuse", choices=("plain", "ramped"), default=None,
                     help="job 1 already ran in the output folder: skip it; 'ramped' if its release was ramped")
     ap.add_argument("--mesh-only", action="store_true")
+    ap.add_argument("--gap-only", action="store_true", help="recompute the crimp gap curve of a finished job 1")
     a = ap.parse_args()
     load_extra_designs()
     d = cf.design_params(a.design)
+    if a.gap_only:
+        wd = os.path.join(a.out, f"{a.design}_h{a.h:g}_nz{a.nz}", "ring")
+        X, conn, unit, flat, vu, vr = build_ring(d, a.h, a.nz)
+        even, odd = contact_faces(conn, flat, unit)
+        rows = read_ring_dat(os.path.join(wd, "ring.dat")); U = scan_frd(os.path.join(wd, "ring.frd"), len(X))[0]
+        byt = {round(r["t"], 9): r for r in rows if "ur" in r}
+        gap = []
+        for tm in sorted(U):
+            if tm <= 1.0 + 1e-9:
+                g, where = closest_approach(X, U[tm], conn, even, odd)
+                r = byt.get(round(tm, 9))
+                gap.append({"t": tm, "D_mm": cf.D_NOM * (1 + r["ur"] / cf.R_MEAN) if r else None, "gap_um": 1000 * g, "where": where})
+        touch = [g for g in gap if g["gap_um"] < 1.0]
+        out = {"crimp_gap_curve": gap, "first_contact_D_mm": touch[0]["D_mm"] if touch else None, "min_gap_at_crimp_um": gap[-1]["gap_um"]}
+        json.dump(out, open(os.path.join(wd, "gap.json"), "w"), indent=1)
+        print(json.dumps({k: v for k, v in out.items() if k != "crimp_gap_curve"}), [(round(g["D_mm"], 3), round(g["gap_um"], 2)) for g in gap if g["D_mm"]][::3])
+        return
     if a.mesh_only:
         X, conn, unit, flat, vu, vr = build_ring(d, a.h, a.nz)
         even, odd = contact_faces(conn, flat, unit)
