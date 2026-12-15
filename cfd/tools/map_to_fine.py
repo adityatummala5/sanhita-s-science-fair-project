@@ -7,7 +7,7 @@
 
 A full two-cycle fine-mesh run (about 4 million cells) projected to about 24 h on 32 cores. Instead, the
 medium-mesh solution at t = 1.8 s (end of cycle 2, periodic, so the same phase as t = 0.9 s) is mapped onto
-the already meshed fine case (mapFields -consistent) as its state at t = 0.9 s, and only cycle 2
+the already meshed fine case (mapFields -consistent -mapMethod mapNearest) as its state at t = 0.9 s, and only cycle 2
 (0.9 to 1.8 s) is solved on the fine mesh. The case's fieldAverage starts at 0.9 s, so TAWSS and the
 other cycle averages come from fine-mesh flow only; the mapped start leaves a short transient near the
 struts at the start of the cycle (the near-strut flow adapts to the finer mesh within milliseconds).
@@ -52,7 +52,10 @@ def main():
     txt = re.sub(r"\nstartFrom\s+[^;]+;", "\nstartFrom       startTime;", txt)
     txt = re.sub(r"\nstartTime\s+[^;]+;", f"\nstartTime       {T_START:g};", txt)
     open(cd, "w").write(txt)
-    run.sh(["mapFields", "_src_medium", "-sourceTime", f"{T_SRC:g}", "-consistent"], cdir, "mapFields")
+    # cellVolumeWeight (the default) segfaulted here with OpenFOAM v2406; nearest-cell mapping is enough for an
+    # initial state that the fine-mesh solve then carries through a whole cycle
+    run.sh(["mapFields", "_src_medium", "-sourceTime", f"{T_SRC:g}", "-consistent", "-mapMethod", "mapNearest"],
+           cdir, "mapFields")
     open(cd, "w").write(open(cd + ".orig").read())     # back to startFrom latestTime
     shutil.rmtree(src)
     for f in ("phi",):
