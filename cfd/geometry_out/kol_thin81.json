@@ -1,0 +1,21 @@
+{
+  "design": {
+    "name": "kol_thin81",
+    "type": "thick",
+    "added_um": -19.0,
+    "description": "bare stent, struts 81 um thick (Kolandaivelu thin, MULTI-LINK VISION)"
+  },
+  "triangles": 5130,
+  "watertight": true,
+  "volume_mm3": 0.10966454203704039,
+  "area_mm2": 5.2103133040661955,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.5189999627389241,
+  "r_max_mm": 1.6004899974196847,
+  "max_protrusion_um": -18.999962738924125,
+  "strut_thickness_um": 81.00000000000009,
+  "added_um": -19.0
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": "Kolandaivelu et al. 2011 Circulation 123:1400 thin (81 um) vs thick (162 um) bare-metal struts. Same stent and 3.18 mm lumen as the main runs (their loop tubing is 3.18 mm inside diameter). Inlet: the LAD waveform shape rescaled to their 200 mL/min peak and to a 111 mL/min mean, the flow that gives their computational Reynolds number of 242 (3.0 mm lumen, viscosity 0.00345 Pa s, density 1060 kg/m3). Strut width stays 100 um (theirs is 81 um).",
+  "base": "../config/experiment.json",
+  "results_tag": "kolandaivelu",
+  "inlet": {
+    "waveform_csv": "config/waveform_LAD_Chiastra2013_caseA.csv",
+    "period_s": 0.9,
+    "mean_mL_min": 111.0,
+    "peak_mL_min": 200.0,
+    "steady_flow": "mean"
+  },
+  "designs": [
+    {"name": "kol_thin81", "type": "thick", "added_um": -19.0,
+     "description": "bare stent, struts 81 um thick (Kolandaivelu thin, MULTI-LINK VISION)"},
+    {"name": "kol_thick162", "type": "thick", "added_um": 62.0,
+     "description": "bare stent, struts 162 um thick (Kolandaivelu thick-strut VISION)"}
+  ]
+}
