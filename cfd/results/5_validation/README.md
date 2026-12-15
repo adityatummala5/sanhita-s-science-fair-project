@@ -3,7 +3,7 @@
 Two checks of the fixed platelet model (`pipeline/platelets.py`: edge distance, reflecting struts, Sorensen et al. 1999 kinetics) on 14 December 2026, run by Blobbert (helper B) on Blob cloud computers. Driver code is in `cfd/validation/`.
 
 1. Kolandaivelu et al. 2011: thin (81 µm) against thick (162 µm) bare-metal stent struts in a collagen-coated flow loop. Done; results below.
-2. Karino and Goldsmith 1979: platelet adhesion along a collagen-coated tube downstream of a sudden expansion. Only partly done; see its section.
+2. Karino and Goldsmith 1979: platelet adhesion along a collagen-coated tube downstream of a sudden expansion, at 20% hematocrit (the 0% runs did not finish).
 
 While reading the kinetics source for this work, the project's resting adhesion constant turned out to be 10 times too low. `platelets.py` had k_rs = 3.7e-6 m/s. Sorensen's fitted value is 3.7 × 10⁻³ cm/s = 3.7e-5 m/s (Sorensen 2002 dissertation, p. 48, which is the 1999 Part II paper as a chapter). The activated constant k_as = 4.6e-5 m/s was right. Blobbert changed the default to 3.7e-5 (commit d92d6da). Both values were run here.
 
@@ -100,7 +100,35 @@ What Sorensen 1999 validated against: parallel-plate flow of whole blood over co
 * Platelets: a tracker for this geometry using the project model's transport and adhesion rules (same diffusivity formula, 3 µm reaction layer, adhesion probability 1 - exp(-k dt / δ)), dt = 2 ms, 60 s. Activation and aggregation were off: the suspension had no plasma proteins, apyrase blocked ADP, and Sorensen also switched both off. The tube starts full of platelets. Parcels carry importance weights so that half sit near the collagen wall or in the outer 40 µm of the inlet.
 * Adhesion constants run: 3.7e-5 m/s (project), 3.7e-6 (old), and 1e-7, close to Sorensen's own fit for this protein-free suspension (1.0 × 10⁻⁵ cm/s at 20% hematocrit, p. 81).
 
-### Results so far
+### Results
 
-* Flow: our reattachment length is 3.74 mm at both hematocrits (Reynolds number 38 for both). The measured length is 5.0 mm at 20% and 4.4 mm at 0%; Sorensen's own flow solution gave 4.4 mm. Wall shear rate far downstream is 6.6/s (20%) and 3.1/s (0%).
-* Platelet runs: the first set of runs was lost. The three 20% hematocrit runs finished on 14 December, but their profiles sat in a folder git ignores (`runs/`) and were deleted with the worker. The 0% runs had not finished when spend reached the session limit: near the wall, platelets in 0% blood move so slowly that parcels pile up (1.9 million at 40 s), and a run needs more than 4 hours. A rerun of the three 20% runs on a small worker was in progress when this file was written.
+Flow: our reattachment length is 3.74 mm (Reynolds number 38). The measured length is 5.0 mm at 20% hematocrit; Sorensen's own flow solution gave 4.4 mm. Wall shear rate far downstream is 6.6/s.
+
+Adhesion along the collagen tube at 20% hematocrit after 60 s, divided by each profile's own plateau (mean over z = 10 to 18 mm). Profiles are in `karino_goldsmith1979/seeds/hct20_*_seed1/profile.csv` (0.5 mm bins, 735 to 769 deposited parcels per bin on the plateau for the two higher constants, 331 for the lowest).
+
+| | At the step | Peak (position) | Minimum (position) | Plateau, per 1000 µm² |
+|---|---|---|---|---|
+| Measured | 0.61 (z = 0) | 1.52 (2 to 3 mm) | 0.75 (4.5 to 5 mm) | 2.65 |
+| k_rs 3.7e-5 (project) | 0.37 (z = 0.25 mm) | 1.64 (2.25 mm) | 0.65 (3.75 mm) | 13.7 |
+| k_rs 3.7e-6 (old) | 0.34 | 1.44 (1.75 mm) | 0.68 (3.75 mm) | 13.1 |
+| k_rs 1e-7 (Sorensen's fit for this suspension) | 0.53 | 1.10 (7.75 mm) | 0.55 (3.75 mm) | 5.8 |
+
+### Verdict
+
+* Shape: with the project constant the model reproduces the measured pattern: a peak inside the vortex at 1.6 times the plateau (measured 1.5), a dip to 0.65 at reattachment (measured 0.75), then a flat plateau. The dip sits at our reattachment point (3.74 mm) rather than the measured 5.0 mm because our flow reattaches earlier. Relative to each reattachment length the peak is in the same place (0.60 here, 0.4 to 0.6 measured).
+* The old constant gives nearly the same shape (peak 1.44): at this low shear, deposition is limited by transport to the wall more than by the constant. The lowest constant flattens the peak away (1.10), so the peak only appears when adhesion is fast enough to be transport-limited.
+* Magnitude: the model over-predicts the plateau 5 times (13.7 against 2.65 per 1000 µm²). That is expected: Sorensen had to lower his whole-blood constants about 1000 times for this protein-free suspension. Even our lowest constant gives 5.8.
+* Unexplained factor: at the lowest constant, adhesion is reaction-limited, so the plateau should be close to k × C × t = 3.0 per 1000 µm². We get 5.8. The tracker matches k × C × t exactly on an analytic Poiseuille field (0.0998 against 0.100 per 1000 µm² after 2 s, at 0% and 20% hematocrit), so the excess comes from the interpolated CFD field near the wall. One possible cause is a small spurious wall-ward radial velocity pressing platelets against the reflecting wall. I could not check it because the flow grid was not kept.
+* The 0% hematocrit runs did not finish (see below), so the 20%:0% plateau ratio (measured about 4.8) is untested.
+
+### Caveats
+
+* One seed per constant (the plateau's bin-to-bin spread is 6 to 8%).
+* The digitized profiles are Sorensen's replots, not Karino and Goldsmith's own figures.
+* No margination: platelets start and enter uniformly, while red cells push platelets toward the wall in the experiment. Sorensen added a wall-skewed inlet profile for 20% hematocrit.
+* Neither tracker in this folder, nor `pipeline/platelets.py`, includes the drift term that a random walk needs when the diffusivity varies in space (here D grows with shear rate). Without it, platelets drift toward low-shear regions over diffusion time scales. Its effect on the stent results is not quantified here.
+
+### What happened to the runs
+
+* The first three 20% runs (14 December, on the 32-vCPU worker) wrote their profiles into a `runs/` folder, which `.gitignore` excludes. The folder was lost when the worker was destroyed. The output folder is `seeds/` since then. The rerun on a 4-vCPU worker gave the same deposit counts (41,972 and 39,720 parcels), so the runs are reproducible.
+* The 0% runs need more than 4 hours: with Brownian diffusion only, injected platelets near the wall barely move and pile up (1.9 million parcels at 40 s). They were stopped at about 40 of 60 s and never saved.
