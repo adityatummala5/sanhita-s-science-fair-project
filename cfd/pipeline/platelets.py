@@ -62,6 +62,10 @@ except Exception:  # pragma: no cover
     pass
 
 RESTING, ACTIVATED = 0, 1
+# Threads for the k-d tree queries, the main cost of a run. Speed only: results are identical.
+KD_WORKERS = int(os.environ.get("DENTIFLOW_KDTREE_WORKERS", "1"))
+# DENTIFLOW_NO_MEDIA=1 skips platelets.gif and frames.npz (large; never committed)
+NO_MEDIA = os.environ.get("DENTIFLOW_NO_MEDIA", "0").lower() in ("1", "true", "yes")
 
 
 @dataclass
@@ -71,7 +75,8 @@ class PlateletParams:
     D_brownian_m2_s: float = 1.58e-13          # Sorensen 1999
     hematocrit: float = 0.40
     rbc_radius_um: float = 4.2                 # Zydney & Colton 1988
-    k_rs_m_s: float = 3.7e-6                   # resting platelet -> surface (Sorensen 1999)
+    k_rs_m_s: float = 3.7e-5                   # resting platelet -> surface (Sorensen 1999 Part II: 3.7e-3 cm/s;
+                                               # was 3.7e-6 until 14 Dec 2026, a unit slip; see Sorensen 2002 thesis p. 48)
     k_as_m_s: float = 4.6e-5                   # activated platelet -> surface (Sorensen 1999)
     k_aa_m_s: float = 4.6e-5                   # activated platelet -> deposited platelet (Sorensen 1999)
     reaction_layer_um: float = 3.0             # delta: ~1 platelet diameter
@@ -94,6 +99,28 @@ class PlateletParams:
     surface_distance: str = "edge"             # distance to the struts: "edge" or "plane" (before 7 Dec 2026); see Surface
 
 
+def _snapshot_fields(cdir, t, ids, n_points, reader=None):
+    """Velocity (mm/s) and shear rate (1/s) at the tracked mesh points ids for snapshot time t."""
+    import logging
+    r = reader
+    if r is None:
+        r = pv.OpenFOAMReader(os.path.join(cdir, "case.foam"))
+    r.set_active_time_value(t)
+    v = r.read()["internalMesh"]
+    sub = v.extract_points(ids, adjacent_cells=False, include_cells=True)
+    logging.disable(logging.CRITICAL)        # VTK warns about a few degenerate cells
+    sub = sub.compute_derivative(scalars="U", gradient="gradU")
+    logging.disable(logging.NOTSET)
+    # map extracted points back to our ordering
+    orig = np.asarray(sub.point_data["vtkOriginalPointIds"])
+    Gs = np.asarray(sub.point_data["gradU"]).reshape(-1, 3, 3)
+    S = 0.5 * (Gs + Gs.transpose(0, 2, 1))
+    gam = np.nan_to_num(np.sqrt(2.0 * np.einsum("nij,nij->n", S, S)))
+    g_full = np.zeros(n_points)
+    g_full[orig] = gam
+    return np.asarray(v.point_data["U"])[ids] * 1e3, g_full[ids]
+
+
 # ---------------------------------------------------------------------------
 class FlowField:
     """Periodic, time-interpolated velocity and shear rate, interpolated from the
@@ -101,6 +128,30 @@ class FlowField:
     nearest points (wall points carry u = 0). Units: mm, mm/s, 1/s."""
 
     def __init__(self, cdir, times, period, dom, p: PlateletParams):
+        """Reading the snapshots and computing the shear rate takes many minutes per run, so the result is
+        cached in the case folder (platelet_flowfield_<key>.npz) and shared by every seed on that case; a
+        lock file makes concurrent seeds wait for the first one instead of repeating the work. The arrays
+        are the same with or without the cache."""
+        import fcntl
+        import hashlib
+        key = hashlib.md5(json.dumps([sorted(float(t) for t in times), period, dom.x0, dom.x1, dom.radius,
+                                      p.seed_offset_mm, p.track_end_mm, p.track_r_min_mm]).encode()).hexdigest()[:10]
+        cache = os.path.join(cdir, f"platelet_flowfield_{key}.npz")
+        with open(cache + ".lock", "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            if os.path.exists(cache):
+                z = np.load(cache)
+                self.period, self.phase, self.pts = period, z["phase"], z["pts"]
+                self.U, self.G = z["U"], z["G"]
+                self.tree = cKDTree(self.pts)
+                print(f"    platelet flow mesh: {len(self.pts):,} points (cached flow field)")
+                return
+            self._build(cdir, times, period, dom, p)
+            tmp = cache + f".{os.getpid()}.tmp.npz"
+            np.savez(tmp, phase=self.phase, pts=self.pts, U=self.U, G=self.G)
+            os.replace(tmp, cache)
+
+    def _build(self, cdir, times, period, dom, p: PlateletParams):
         foam = os.path.join(cdir, "case.foam")
         open(foam, "a").close()
         r = pv.OpenFOAMReader(foam)
@@ -119,25 +170,17 @@ class FlowField:
         self.pts = P[self.mask]
         self.tree = cKDTree(self.pts)
         print(f"    platelet flow mesh: {len(self.pts):,} points")
-        self.U, self.G = [], []
         ids = np.where(self.mask)[0]
-        for t in times:
-            r.set_active_time_value(t)
-            v = r.read()["internalMesh"]
-            sub = v.extract_points(ids, adjacent_cells=False, include_cells=True)
-            import logging
-            logging.disable(logging.CRITICAL)        # VTK warns about a few degenerate cells
-            sub = sub.compute_derivative(scalars="U", gradient="gradU")
-            logging.disable(logging.NOTSET)
-            # map extracted points back to our ordering
-            orig = np.asarray(sub.point_data["vtkOriginalPointIds"])
-            Gs = np.asarray(sub.point_data["gradU"]).reshape(-1, 3, 3)
-            S = 0.5 * (Gs + Gs.transpose(0, 2, 1))
-            gam = np.nan_to_num(np.sqrt(2.0 * np.einsum("nij,nij->n", S, S)))
-            g_full = np.zeros(len(P))
-            g_full[orig] = gam
-            self.U.append(np.asarray(v.point_data["U"])[self.mask] * 1e3)
-            self.G.append(g_full[self.mask])
+        nproc = int(os.environ.get("DENTIFLOW_FLOWFIELD_PROCS", "1"))
+        if nproc > 1:      # snapshots in parallel (about 2.5 min each on the medium mesh); same arrays
+            from concurrent.futures import ProcessPoolExecutor
+            with ProcessPoolExecutor(min(nproc, len(times))) as ex:
+                res = list(ex.map(_snapshot_fields, [cdir] * len(times), times, [ids] * len(times),
+                                  [len(P)] * len(times)))
+        else:
+            res = [_snapshot_fields(cdir, t, ids, len(P), r) for t in times]
+        self.U = [u for u, _ in res]
+        self.G = [g for _, g in res]
         self.U = np.array(self.U)
         self.G = np.array(self.G)
 
@@ -152,7 +195,7 @@ class FlowField:
         return k0, k1, a
 
     def sample(self, x, t, k=8):
-        d, vi = self.tree.query(x, k=k)
+        d, vi = self.tree.query(x, k=k, workers=KD_WORKERS)
         ok = d[:, 0] < 0.05                       # inside the tracked region
         w = 1.0 / np.maximum(d, 1e-5) ** 2
         w /= w.sum(1, keepdims=True)
@@ -194,7 +237,7 @@ class Surface:
         self.kind = np.where(radial < -0.7, 1, 2)    # 1 = luminal (faces the blood stream), 2 = strut side
 
     def signed(self, x):
-        d, i = self.tree.query(x, distance_upper_bound=0.05)
+        d, i = self.tree.query(x, distance_upper_bound=0.05, workers=KD_WORKERS)
         far = ~np.isfinite(d)
         i = np.where(far, 0, i)
         e = x - self.q[i]
@@ -203,7 +246,7 @@ class Surface:
             lat2 = np.einsum("ni,ni->n", e, e) - sd ** 2
             edge = ~far & (lat2 > self.lateral_tol ** 2)
             if edge.any():
-                _, ik = self.tree.query(x[edge], k=8)
+                _, ik = self.tree.query(x[edge], k=8, workers=KD_WORKERS)
                 nav = self.n[ik].mean(1)
                 side = np.einsum("ni,ni->n", e[edge], nav)
                 sd[edge] = np.where(side >= 0, 1.0, -1.0) * d[edge]
@@ -312,16 +355,18 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
             near = sd < delta
             prob = np.where(state == ACTIVATED, pr["k_as_m_s"], pr["k_rs_m_s"])
             stick = near & (rng.random(len(pos)) < prob)
+            on_wall = np.zeros(len(pos), bool)
             if p.artery_wall_reactive:
                 nearw = (R - rr) < delta
-                stick |= nearw & (rng.random(len(pos)) < prob)
+                on_wall = nearw & ~stick & (rng.random(len(pos)) < prob)
+                stick |= on_wall
             # --- aggregation onto deposited platelets + activation by them
             agg = np.zeros(len(pos), bool)
             if ads_pos:
                 if ads_dirty or ads_tree is None:
                     ads_tree = cKDTree(np.array(ads_pos))
                     ads_dirty = False
-                dist, j = ads_tree.query(pos, distance_upper_bound=r_act)
+                dist, j = ads_tree.query(pos, distance_upper_bound=r_act, workers=KD_WORKERS)
                 close = np.isfinite(dist)
                 newly = close & (state == RESTING)
                 counts["activated"] += int(newly.sum())
@@ -329,7 +374,11 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
                 contact = (dist < d_p + delta) & (state == ACTIVATED) & ~stick
                 agg = contact & (rng.random(len(pos)) < pr["k_aa_m_s"])
             for idx in np.where(stick | agg)[0]:
-                if stick[idx]:
+                if on_wall[idx]:        # artery wall deposit: on the wall, half a platelet in
+                    rp = np.hypot(pos[idx, 1], pos[idx, 2])
+                    xp = np.array([pos[idx, 0], *(pos[idx, 1:] * (R - d_p / 2) / rp)])
+                    kind = "artery_wall"
+                elif stick[idx]:
                     diag["held_at_adhesion"].append(int(stuck[idx]))
                     diag["adhered_while_held"] += int(stuck[idx] > 0)
                     qi = si[idx]
@@ -350,8 +399,8 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
             pos, state, pid, stuck = pos[~gone], state[~gone], pid[~gone], stuck[~gone]
         t += p.dt_s
         if t >= next_frame:
-            n_surf = sum(k != "aggregate" for k in ads_kind)
-            n_agg = len(ads_kind) - n_surf
+            n_surf = sum(k in ("stent_luminal", "stent_side") for k in ads_kind)
+            n_agg = sum(k == "aggregate" for k in ads_kind)
             series.append({"time_s": round(t, 5), "phase": (t % period) / period,
                            "free_parcels": len(pos), "free_activated_parcels": int((state == ACTIVATED).sum()),
                            "adhered_platelets": n_surf * weight, "aggregated_platelets": n_agg * weight,
@@ -382,7 +431,8 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
         "title": title, "parameters": asdict(p), "parcel_weight_platelets": weight,
         "simulated_time_s": t_end, "flow_case": cdir,
         "platelets_injected": counts["injected"] * weight,
-        "platelets_adhered_to_stent": float((kinds != "aggregate").sum() * weight),
+        "platelets_adhered_to_stent": float(np.isin(kinds, ("stent_luminal", "stent_side")).sum() * weight),
+        "platelets_adhered_artery_wall": float((kinds == "artery_wall").sum() * weight),
         "platelets_aggregated": float((kinds == "aggregate").sum() * weight),
         "platelets_adhered_luminal_face": float((kinds == "stent_luminal").sum() * weight),
         "platelets_adhered_strut_sides": float((kinds == "stent_side").sum() * weight),
@@ -407,6 +457,9 @@ def simulate(cdir, times, period, dom, stent_stl, out_dir, p: PlateletParams, ti
         },
     }
     json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=2)
+    if NO_MEDIA:
+        _deposit_map(ads_rec, weight, dom, stent_stl, os.path.join(out_dir, "deposition_map.png"), t_end)
+        return summary
     np.savez_compressed(os.path.join(out_dir, "frames.npz"),
                         t=np.array([f[0] for f in frames]),
                         free_pos=np.array([f[1] for f in frames], dtype=object),

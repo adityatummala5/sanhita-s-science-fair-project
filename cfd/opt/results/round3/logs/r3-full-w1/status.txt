@@ -1,0 +1,6 @@
+0 48.9min python3 opt/evaluate.py crimp O3b_02 --threads 2
+0 53.9min python3 opt/evaluate.py crimp O3_24 --threads 2
+0 94.8min python3 opt/evaluate.py crimp O3b_04 --threads 2
+0 209.1min python3 opt/evaluate.py fullflow O3b_04 --np 8 --threads 2
+0 225.3min python3 opt/evaluate.py fullflow O3_24 --np 8 --threads 2
+0 250.4min python3 opt/evaluate.py fullflow O3b_02 --np 8 --threads 2

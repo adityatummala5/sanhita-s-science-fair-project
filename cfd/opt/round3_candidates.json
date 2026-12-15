@@ -1,0 +1,599 @@
+[
+ {
+  "name": "bare",
+  "params": {
+   "w": 100.0,
+   "r_top": 0.0,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": true,
+  "reference": true
+ },
+ {
+  "name": "R2_big_round",
+  "params": {
+   "w": 100.0,
+   "r_top": 45.0,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": true,
+  "reference": true
+ },
+ {
+  "name": "O3_01",
+  "params": {
+   "w": 113.5,
+   "r_top": 12.0,
+   "L": 14.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_01",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 12.0,
+    "taper_um": 14.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 113.5
+   },
+   "description": "optimizer round 3: width 113.5 um, shoulder 12.0 um, taper 14.0 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_02",
+  "params": {
+   "w": 106.7,
+   "r_top": 36.3,
+   "L": 36.5,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_02",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 36.3,
+    "taper_um": 36.5,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 106.7
+   },
+   "description": "optimizer round 3: width 106.7 um, shoulder 36.3 um, taper 36.5 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_03",
+  "params": {
+   "w": 99.1,
+   "r_top": 17.0,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_03",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 17.0,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 99.1
+   },
+   "description": "optimizer round 3: width 99.1 um, shoulder 17.0 um, taper 0.0 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_04",
+  "params": {
+   "w": 121.0,
+   "r_top": 41.1,
+   "L": 29.9,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_04",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 41.1,
+    "taper_um": 29.9,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 121.0
+   },
+   "description": "optimizer round 3: width 121.0 um, shoulder 41.1 um, taper 29.9 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_05",
+  "params": {
+   "w": 128.1,
+   "r_top": 19.3,
+   "L": 31.8,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_05",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 19.3,
+    "taper_um": 31.8,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 128.1
+   },
+   "description": "optimizer round 3: width 128.1 um, shoulder 19.3 um, taper 31.8 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_06",
+  "params": {
+   "w": 92.4,
+   "r_top": 45.1,
+   "L": 19.3,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_06",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 45.1,
+    "taper_um": 19.3,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 92.4
+   },
+   "description": "optimizer round 3: width 92.4 um, shoulder 45.1 um, taper 19.3 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_07",
+  "params": {
+   "w": 105.0,
+   "r_top": 0.0,
+   "L": 24.7,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_07",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 0.0,
+    "taper_um": 24.7,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 105.0
+   },
+   "description": "optimizer round 3: width 105.0 um, shoulder 0.0 um, taper 24.7 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_08",
+  "params": {
+   "w": 115.5,
+   "r_top": 27.7,
+   "L": 7.1,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_08",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 27.7,
+    "taper_um": 7.1,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 115.5
+   },
+   "description": "optimizer round 3: width 115.5 um, shoulder 27.7 um, taper 7.1 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_09",
+  "params": {
+   "w": 119.2,
+   "r_top": 14.7,
+   "L": 21.4,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_09",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 14.7,
+    "taper_um": 21.4,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 119.2
+   },
+   "description": "optimizer round 3: width 119.2 um, shoulder 14.7 um, taper 21.4 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_10",
+  "params": {
+   "w": 101.0,
+   "r_top": 40.5,
+   "L": 9.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_10",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 40.5,
+    "taper_um": 9.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 101.0
+   },
+   "description": "optimizer round 3: width 101.0 um, shoulder 40.5 um, taper 9.0 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_11",
+  "params": {
+   "w": 93.6,
+   "r_top": 6.3,
+   "L": 34.9,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_11",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 6.3,
+    "taper_um": 34.9,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 93.6
+   },
+   "description": "optimizer round 3: width 93.6 um, shoulder 6.3 um, taper 34.9 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_12",
+  "params": {
+   "w": 126.6,
+   "r_top": 32.1,
+   "L": 17.4,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_12",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 32.1,
+    "taper_um": 17.4,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 126.6
+   },
+   "description": "optimizer round 3: width 126.6 um, shoulder 32.1 um, taper 17.4 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_13",
+  "params": {
+   "w": 124.9,
+   "r_top": 0.0,
+   "L": 4.2,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_13",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 0.0,
+    "taper_um": 4.2,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 124.9
+   },
+   "description": "optimizer round 3: width 124.9 um, shoulder 0.0 um, taper 4.2 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_14",
+  "params": {
+   "w": 95.5,
+   "r_top": 28.2,
+   "L": 26.8,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_14",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 28.2,
+    "taper_um": 26.8,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 95.5
+   },
+   "description": "optimizer round 3: width 95.5 um, shoulder 28.2 um, taper 26.8 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_15",
+  "params": {
+   "w": 108.0,
+   "r_top": 24.9,
+   "L": 12.1,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_15",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 24.9,
+    "taper_um": 12.1,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 108.0
+   },
+   "description": "optimizer round 3: width 108.0 um, shoulder 24.9 um, taper 12.1 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_16",
+  "params": {
+   "w": 112.4,
+   "r_top": 49.0,
+   "L": 39.6,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_16",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 49.0,
+    "taper_um": 39.6,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 112.4
+   },
+   "description": "optimizer round 3: width 112.4 um, shoulder 49.0 um, taper 39.6 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_17",
+  "params": {
+   "w": 110.4,
+   "r_top": 22.9,
+   "L": 8.4,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_17",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 22.9,
+    "taper_um": 8.4,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 110.4
+   },
+   "description": "optimizer round 3: width 110.4 um, shoulder 22.9 um, taper 8.4 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_18",
+  "params": {
+   "w": 109.8,
+   "r_top": 47.2,
+   "L": 20.9,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_18",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 47.2,
+    "taper_um": 20.9,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 109.8
+   },
+   "description": "optimizer round 3: width 109.8 um, shoulder 47.2 um, taper 20.9 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_19",
+  "params": {
+   "w": 97.3,
+   "r_top": 5.9,
+   "L": 15.6,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_19",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 5.9,
+    "taper_um": 15.6,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 97.3
+   },
+   "description": "optimizer round 3: width 97.3 um, shoulder 5.9 um, taper 15.6 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_20",
+  "params": {
+   "w": 122.9,
+   "r_top": 30.1,
+   "L": 33.1,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_20",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 30.1,
+    "taper_um": 33.1,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 122.9
+   },
+   "description": "optimizer round 3: width 122.9 um, shoulder 30.1 um, taper 33.1 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_21",
+  "params": {
+   "w": 126.1,
+   "r_top": 8.2,
+   "L": 26.2,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_21",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 8.2,
+    "taper_um": 26.2,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 126.1
+   },
+   "description": "optimizer round 3: width 126.1 um, shoulder 8.2 um, taper 26.2 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_22",
+  "params": {
+   "w": 94.4,
+   "r_top": 34.1,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_22",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 34.1,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 94.4
+   },
+   "description": "optimizer round 3: width 94.4 um, shoulder 34.1 um, taper 0.0 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_23",
+  "params": {
+   "w": 101.7,
+   "r_top": 12.8,
+   "L": 37.8,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_23",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 12.8,
+    "taper_um": 37.8,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 101.7
+   },
+   "description": "optimizer round 3: width 101.7 um, shoulder 12.8 um, taper 37.8 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_24",
+  "params": {
+   "w": 118.7,
+   "r_top": 38.5,
+   "L": 10.3,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_24",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 38.5,
+    "taper_um": 10.3,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 118.7
+   },
+   "description": "optimizer round 3: width 118.7 um, shoulder 38.5 um, taper 10.3 um to 25.0 um"
+  }
+ },
+ {
+  "name": "O3_R2w110",
+  "params": {
+   "w": 110.0,
+   "r_top": 45.0,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3_R2w110",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 45.0,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 110.0
+   },
+   "description": "optimizer round 3: width 110.0 um, shoulder 45.0 um, taper 0.0 um to 25.0 um"
+  }
+ }
+]

@@ -196,198 +196,6 @@
       "description": "H1 with 45 um shoulders and a 50 um concave base fillet: no corner anywhere and a gentler ramp onto the artery wall"
     },
     {
-      "name": "O1_01",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 37.38,
-        "taper_um": 39.28,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 49.61
-      },
-      "description": "optimizer round 1: shoulder 37.38 um, fillet 49.61 um, taper 39.28 um to 25.0 um"
-    },
-    {
-      "name": "O1_02",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 24.87,
-        "taper_um": 14.95,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 31.07
-      },
-      "description": "optimizer round 1: shoulder 24.87 um, fillet 31.07 um, taper 14.95 um to 25.0 um"
-    },
-    {
-      "name": "O1_03",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 28.67,
-        "taper_um": 20.81,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 51.63
-      },
-      "description": "optimizer round 1: shoulder 28.67 um, fillet 51.63 um, taper 20.81 um to 25.0 um"
-    },
-    {
-      "name": "O1_04",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 48.61,
-        "taper_um": 5.29,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 27.69
-      },
-      "description": "optimizer round 1: shoulder 48.61 um, fillet 27.69 um, taper 5.29 um to 25.0 um"
-    },
-    {
-      "name": "O1_05",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 42.67,
-        "taper_um": 18.61,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 55.93
-      },
-      "description": "optimizer round 1: shoulder 42.67 um, fillet 55.93 um, taper 18.61 um to 25.0 um"
-    },
-    {
-      "name": "O1_06",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 34.61,
-        "taper_um": 33.09,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 24.79
-      },
-      "description": "optimizer round 1: shoulder 34.61 um, fillet 24.79 um, taper 33.09 um to 25.0 um"
-    },
-    {
-      "name": "O1_07",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 23.37,
-        "taper_um": 0.0,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 42.82
-      },
-      "description": "optimizer round 1: shoulder 23.37 um, fillet 42.82 um, taper 0.0 um to 25.0 um"
-    },
-    {
-      "name": "O1_08",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 38.88,
-        "taper_um": 27.13,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 36.45
-      },
-      "description": "optimizer round 1: shoulder 38.88 um, fillet 36.45 um, taper 27.13 um to 25.0 um"
-    },
-    {
-      "name": "O1_09",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 42.36,
-        "taper_um": 0.0,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 52.66
-      },
-      "description": "optimizer round 1: shoulder 42.36 um, fillet 52.66 um, taper 0.0 um to 25.0 um"
-    },
-    {
-      "name": "O1_10",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 20.36,
-        "taper_um": 29.41,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 26.61
-      },
-      "description": "optimizer round 1: shoulder 20.36 um, fillet 26.61 um, taper 29.41 um to 25.0 um"
-    },
-    {
-      "name": "O1_11",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 31.65,
-        "taper_um": 16.05,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 46.07
-      },
-      "description": "optimizer round 1: shoulder 31.65 um, fillet 46.07 um, taper 16.05 um to 25.0 um"
-    },
-    {
-      "name": "O1_12",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 46.1,
-        "taper_um": 30.37,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 34.65
-      },
-      "description": "optimizer round 1: shoulder 46.1 um, fillet 34.65 um, taper 30.37 um to 25.0 um"
-    },
-    {
-      "name": "O1_13",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 47.64,
-        "taper_um": 23.23,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 41.48
-      },
-      "description": "optimizer round 1: shoulder 47.64 um, fillet 41.48 um, taper 23.23 um to 25.0 um"
-    },
-    {
-      "name": "O1_14",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 30.11,
-        "taper_um": 7.54,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 37.84
-      },
-      "description": "optimizer round 1: shoulder 30.11 um, fillet 37.84 um, taper 7.54 um to 25.0 um"
-    },
-    {
-      "name": "O1_15",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 26.37,
-        "taper_um": 36.68,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 59.78
-      },
-      "description": "optimizer round 1: shoulder 26.37 um, fillet 59.78 um, taper 36.68 um to 25.0 um"
-    },
-    {
-      "name": "O1_16",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 36.35,
-        "taper_um": 12.21,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 20.9
-      },
-      "description": "optimizer round 1: shoulder 36.35 um, fillet 20.9 um, taper 12.21 um to 25.0 um"
-    },
-    {
       "name": "O1_17",
       "type": "faired",
       "params": {
@@ -400,373 +208,130 @@
       "description": "optimizer round 1: shoulder 35.33 um, fillet 57.63 um, taper 27.91 um to 25.0 um"
     },
     {
-      "name": "O1_18",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 27.39,
-        "taper_um": 0.0,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 21.8
+      "name": "bare_hyp3",
+      "type": "bare",
+      "inlet": {
+        "mean_mL_min": 126.6,
+        "peak_mL_min": 237.3
       },
-      "description": "optimizer round 1: shoulder 27.39 um, fillet 21.8 um, taper 0.0 um to 25.0 um"
+      "description": "SENSITIVITY (step 1D): bare with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
     },
     {
-      "name": "O1_19",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 31.19,
-        "taper_um": 32.02,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 41.13
+      "name": "bare_newt",
+      "type": "bare",
+      "physics": {
+        "newtonian": true,
+        "mu_newtonian": 0.00345
       },
-      "description": "optimizer round 1: shoulder 31.19 um, fillet 41.13 um, taper 32.02 um to 25.0 um"
+      "description": "SENSITIVITY (step 1D): bare with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
     },
     {
-      "name": "O1_20",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 46.56,
-        "taper_um": 16.27,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 39.44
-      },
-      "description": "optimizer round 1: shoulder 46.56 um, fillet 39.44 um, taper 16.27 um to 25.0 um"
+      "name": "bare_emb25",
+      "type": "bare",
+      "embed_um": 25.0,
+      "description": "SENSITIVITY (step 1D): bare with struts embedded 25 um in the wall (protrusion 75 um; lumen radius kept 1.59 mm)"
     },
     {
-      "name": "O1_21",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 45.31,
-        "taper_um": 9.83,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 46.36
-      },
-      "description": "optimizer round 1: shoulder 45.31 um, fillet 46.36 um, taper 9.83 um to 25.0 um"
+      "name": "bare_emb50",
+      "type": "bare",
+      "embed_um": 50.0,
+      "description": "SENSITIVITY (step 1D): bare with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
     },
     {
-      "name": "O1_22",
+      "name": "R2_big_round_hyp3",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 32.44,
-        "taper_um": 24.07,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 33.12
+        "style": "round",
+        "radius_um": 45.0
       },
-      "description": "optimizer round 1: shoulder 32.44 um, fillet 33.12 um, taper 24.07 um to 25.0 um"
+      "inlet": {
+        "mean_mL_min": 126.6,
+        "peak_mL_min": 237.3
+      },
+      "description": "SENSITIVITY (step 1D): R2_big_round with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
     },
     {
-      "name": "O1_23",
+      "name": "R2_big_round_newt",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 21.21,
-        "taper_um": 10.08,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 54.89
+        "style": "round",
+        "radius_um": 45.0
       },
-      "description": "optimizer round 1: shoulder 21.21 um, fillet 54.89 um, taper 10.08 um to 25.0 um"
+      "physics": {
+        "newtonian": true,
+        "mu_newtonian": 0.00345
+      },
+      "description": "SENSITIVITY (step 1D): R2_big_round with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
     },
     {
-      "name": "O1_24",
+      "name": "R2_big_round_emb25",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 41.51,
-        "taper_um": 35.68,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 25.64
+        "style": "round",
+        "radius_um": 45.0
       },
-      "description": "optimizer round 1: shoulder 41.51 um, fillet 25.64 um, taper 35.68 um to 25.0 um"
+      "embed_um": 25.0,
+      "description": "SENSITIVITY (step 1D): R2_big_round with struts embedded 25 um in the wall (protrusion 75 um; lumen radius kept 1.59 mm)"
     },
     {
-      "name": "O1_25",
+      "name": "R2_big_round_emb50",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 39.73,
-        "taper_um": 12.67,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 44.43
+        "style": "round",
+        "radius_um": 45.0
       },
-      "description": "optimizer round 1: shoulder 39.73 um, fillet 44.43 um, taper 12.67 um to 25.0 um"
+      "embed_um": 50.0,
+      "description": "SENSITIVITY (step 1D): R2_big_round with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
     },
     {
-      "name": "O2_C15",
+      "name": "H2_round_bigfillet_hyp3",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 26.4,
-        "taper_um": 36.7,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 30.0
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
       },
-      "description": "optimizer round 2: shoulder 26.4 um, inset fillet 30.0 um, taper 36.7 um to 25.0 um"
+      "inlet": {
+        "mean_mL_min": 126.6,
+        "peak_mL_min": 237.3
+      },
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
     },
     {
-      "name": "O2_C17",
+      "name": "H2_round_bigfillet_newt",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 35.3,
-        "taper_um": 27.9,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 30.0
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
       },
-      "description": "optimizer round 2: shoulder 35.3 um, inset fillet 30.0 um, taper 27.9 um to 25.0 um"
+      "physics": {
+        "newtonian": true,
+        "mu_newtonian": 0.00345
+      },
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
     },
     {
-      "name": "O2_01",
+      "name": "H2_round_bigfillet_emb25",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 12.4,
-        "taper_um": 22.6,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 17.3
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
       },
-      "description": "optimizer round 2: shoulder 12.4 um, inset fillet 17.3 um, taper 22.6 um to 25.0 um"
+      "embed_um": 25.0,
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with struts embedded 25 um in the wall (protrusion 75 um; lumen radius kept 1.59 mm)"
     },
     {
-      "name": "O2_02",
+      "name": "H2_round_bigfillet_emb50",
       "type": "faired",
       "params": {
-        "style": "combo",
-        "radius_um": 31.0,
-        "taper_um": 14.2,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 21.6
+        "style": "round",
+        "radius_um": 45.0,
+        "fillet_um": 50.0
       },
-      "description": "optimizer round 2: shoulder 31.0 um, inset fillet 21.6 um, taper 14.2 um to 25.0 um"
-    },
-    {
-      "name": "O2_03",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 17.5,
-        "taper_um": 31.6,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 7.2
-      },
-      "description": "optimizer round 2: shoulder 17.5 um, inset fillet 7.2 um, taper 31.6 um to 25.0 um"
-    },
-    {
-      "name": "O2_04",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 7.8,
-        "taper_um": 0.0,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 23.9
-      },
-      "description": "optimizer round 2: shoulder 7.8 um, inset fillet 23.9 um, taper 0.0 um to 25.0 um"
-    },
-    {
-      "name": "O2_05",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 0.0,
-        "taper_um": 15.0,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 10.4
-      },
-      "description": "optimizer round 2: shoulder 0.0 um, inset fillet 10.4 um, taper 15.0 um to 25.0 um"
-    },
-    {
-      "name": "O2_06",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 22.4,
-        "taper_um": 26.7,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 27.0
-      },
-      "description": "optimizer round 2: shoulder 22.4 um, inset fillet 27.0 um, taper 26.7 um to 25.0 um"
-    },
-    {
-      "name": "O2_07",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 27.2,
-        "taper_um": 9.1,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 14.0
-      },
-      "description": "optimizer round 2: shoulder 27.2 um, inset fillet 14.0 um, taper 9.1 um to 25.0 um"
-    },
-    {
-      "name": "O2_08",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 17.3,
-        "taper_um": 37.7,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 18.6
-      },
-      "description": "optimizer round 2: shoulder 17.3 um, inset fillet 18.6 um, taper 37.7 um to 25.0 um"
-    },
-    {
-      "name": "O2_09",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 14.8,
-        "taper_um": 7.3,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 5.3
-      },
-      "description": "optimizer round 2: shoulder 14.8 um, inset fillet 5.3 um, taper 7.3 um to 25.0 um"
-    },
-    {
-      "name": "O2_10",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 29.1,
-        "taper_um": 35.8,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 25.8
-      },
-      "description": "optimizer round 2: shoulder 29.1 um, inset fillet 25.8 um, taper 35.8 um to 25.0 um"
-    },
-    {
-      "name": "O2_11",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 24.9,
-        "taper_um": 18.2,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 15.3
-      },
-      "description": "optimizer round 2: shoulder 24.9 um, inset fillet 15.3 um, taper 18.2 um to 25.0 um"
-    },
-    {
-      "name": "O2_12",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 0.0,
-        "taper_um": 29.8,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 23.6
-      },
-      "description": "optimizer round 2: shoulder 0.0 um, inset fillet 23.6 um, taper 29.8 um to 25.0 um"
-    },
-    {
-      "name": "O2_13",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 5.8,
-        "taper_um": 34.7,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 12.1
-      },
-      "description": "optimizer round 2: shoulder 5.8 um, inset fillet 12.1 um, taper 34.7 um to 25.0 um"
-    },
-    {
-      "name": "O2_14",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 20.0,
-        "taper_um": 0.0,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 20.6
-      },
-      "description": "optimizer round 2: shoulder 20.0 um, inset fillet 20.6 um, taper 0.0 um to 25.0 um"
-    },
-    {
-      "name": "O2_15",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 32.9,
-        "taper_um": 20.7,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 8.4
-      },
-      "description": "optimizer round 2: shoulder 32.9 um, inset fillet 8.4 um, taper 20.7 um to 25.0 um"
-    },
-    {
-      "name": "O2_16",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 9.9,
-        "taper_um": 12.3,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 28.9
-      },
-      "description": "optimizer round 2: shoulder 9.9 um, inset fillet 28.9 um, taper 12.3 um to 25.0 um"
-    },
-    {
-      "name": "O2_17",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 9.6,
-        "taper_um": 37.3,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 9.4
-      },
-      "description": "optimizer round 2: shoulder 9.6 um, inset fillet 9.4 um, taper 37.3 um to 25.0 um"
-    },
-    {
-      "name": "O2_18",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 34.8,
-        "taper_um": 5.9,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 29.5
-      },
-      "description": "optimizer round 2: shoulder 34.8 um, inset fillet 29.5 um, taper 5.9 um to 25.0 um"
-    },
-    {
-      "name": "O2_19",
-      "type": "faired",
-      "params": {
-        "style": "combo",
-        "radius_um": 21.4,
-        "taper_um": 28.3,
-        "edge_thickness_um": 25.0,
-        "fillet_um": 0.0,
-        "inset_fillet_um": 11.9
-      },
-      "description": "optimizer round 2: shoulder 21.4 um, inset fillet 11.9 um, taper 28.3 um to 25.0 um"
+      "embed_um": 50.0,
+      "description": "SENSITIVITY (step 1D): H2_round_bigfillet with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+ "name": "O3_16",
+ "fidelity": "screen",
+ "params": {
+  "w": 112.4,
+  "r_top": 49.0,
+  "L": 39.6,
+  "e": 25.0
+ },
+ "cfd_min": 4.60365743637085,
+ "metal_change_pct": -19.22958708547847,
+ "lowshear_wall_plus_strut_mm2": 2.0518182949871346,
+ "wall_lowWSS_pct": 14.573178987004438,
+ "wall_TAWSS_Pa": 0.6720257655342033,
+ "recirc_mm3": 0.000722046751609299,
+ "pressure_drop_Pa": 11.353238756000001,
+ "exposed_wall_mm2": 6.751154483606991,
+ "stent_area_mm2": 3.677810914475322,
+ "stent_lowWSS_pct": 29.037938415990272,
+ "crush_kPa": 44.72601905707377,
+ "stiffness_kPa_per_pct": 11.08874613093015,
+ "recoil_pct": 4.2014564774517895,
+ "crown_metal_mm3": 0.011404249598739214,
+ "fea_min": 6.258218709627787,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 25.0
+}

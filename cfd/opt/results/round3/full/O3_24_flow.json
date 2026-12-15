@@ -1,0 +1,27 @@
+{
+ "name": "O3_24",
+ "fidelity": "full_flow",
+ "params": {
+  "w": 118.7,
+  "r_top": 38.5,
+  "L": 10.3,
+  "e": 25.0
+ },
+ "wall_min": 225.34217090606688,
+ "metal_change_pct": 9.36101015186377,
+ "lowshear_wall_plus_strut_mm2": 2.654891319716934,
+ "wall_lowWSS_pct": 18.59157602831504,
+ "wall_TAWSS_Pa": 0.6809485294901194,
+ "recirc_mm3": 0.0014149358303979138,
+ "pressure_drop_Pa": 11.369253279104983,
+ "exposed_wall_mm2": 6.60216148485896,
+ "stent_area_mm2": 4.153892312536048,
+ "stent_lowWSS_pct": 34.364045582966945,
+ "crush_kPa": 95.79621991857822,
+ "stiffness_kPa_per_pct": 22.403639875413653,
+ "recoil_pct": 4.3704286053168016,
+ "crown_metal_mm3": 0.015217154981209522,
+ "fea_min": 39.144981638590494,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 25.0
+}
