@@ -1,0 +1,6 @@
+design,ring_reaches_1p1mm,ring_contact_engaged,ring_min_gap_at_1p1mm_um,unit_first_interference_mm,ring_recoil_pct,unit_recoil_pct,ring_crush_10pct_kPa,unit_crush_10pct_kPa,ring_over_unit_crush,ring_foreshortening_pct,ring_strain_crimp_p99_9,unit_strain_crimp_p99_9,ring_strain_expand_p99_9,unit_strain_expand_p99_9,ring_released_mm,ring_released_radius_spread_um,ring_release_ramped
+bare,True,False,10.6,,5.47,6.28,127.3,106.1,1.199,6.1,0.39247,0.393711,0.68647,0.732871,3.2139,6.4,True
+R2_big_round,True,False,10.6,,5.59,6.51,98.7,80.2,1.23,6.11,0.414136,0.41572,0.730166,0.755525,3.2099,7.2,True
+O3b_02,True,False,7.1,,5.08,5.96,137.2,111.4,1.232,6.12,0.413289,0.444693,0.842866,0.96555,3.2272,7.5,False
+O3b_01,True,False,7.6,,5.27,6.21,126.8,99.7,1.272,6.07,0.470999,0.480433,0.941924,0.919481,3.2209,7.3,False
+"bare, contact off",True,False,10.6,,5.47,,127.3,,,6.1,0.39247,,0.686493,,3.2139,,
