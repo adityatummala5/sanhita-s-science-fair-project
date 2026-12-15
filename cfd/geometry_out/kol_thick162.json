@@ -1,0 +1,21 @@
+{
+  "design": {
+    "name": "kol_thick162",
+    "type": "thick",
+    "added_um": 62.0,
+    "description": "bare stent, struts 162 um thick (Kolandaivelu thick-strut VISION)"
+  },
+  "triangles": 5130,
+  "watertight": true,
+  "volume_mm3": 0.2134581525391189,
+  "area_mm2": 7.615803704368827,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.437999925477848,
+  "r_max_mm": 1.6009799948393695,
+  "max_protrusion_um": 62.00007452215206,
+  "strut_thickness_um": 162.00000000000009,
+  "added_um": 62.0
+}
