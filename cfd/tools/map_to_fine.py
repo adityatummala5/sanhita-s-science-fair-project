@@ -47,6 +47,8 @@ def main():
     tdir = os.path.join(cdir, f"{T_START:g}")
     shutil.copytree(os.path.join(cdir, "0"), tdir)
     cd = os.path.join(cdir, "system/controlDict")
+    if os.path.exists(cd + ".orig"):                    # an earlier attempt stopped before restoring it
+        shutil.copy(cd + ".orig", cd)
     txt = open(cd).read()
     open(cd + ".orig", "w").write(txt)
     txt = re.sub(r"\nstartFrom\s+[^;]+;", "\nstartFrom       startTime;", txt)
