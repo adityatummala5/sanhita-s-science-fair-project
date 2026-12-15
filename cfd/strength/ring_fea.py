@@ -20,9 +20,10 @@ with the radial support gone after release, one axial anchor left the ring free 
   2 expand   to 3.4 mm
   3 release  contact is switched off (the arms are far apart at 3.4 mm) and the radial support is removed (if that jump does not converge, the end-of-expansion
              reactions are ramped to zero instead); the springback is the recoil
-  4 crush    a uniform pressure on the abluminal metal faces, ramped up; converted to the
-             equivalent pressure on the stent (total radial force / (2 pi R L), the crown_fea
-             definition) and read at 10% diameter loss
+  4 crush    (second job) the three steps again, then every abluminal node is moved radially
+             from its released position toward the axis by 12% of its radius (displacement
+             control, read at 10%); the total radial force / (2 pi R L) is the crush pressure
+             (the crown_fea definition). A pressure ramp stalled at the load peak, so it was dropped.
 (A first version tied the abluminal nodes to control nodes with equations; CalculiX did not
 converge with those, so the radial displacement is now prescribed node by node.)
 Diameters are the crown_fea measure, D = 3.2 mm x (mean strut radius / 1.55 mm).
@@ -152,7 +153,7 @@ def anchors(flat):
     return out
 
 
-def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loads=None, contact=True, p_face_max=0.0):
+def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loads=None, contact=True, p_face_max=0.0, crimp_out=True):
     """Abluminal (z = 0) nodes get a prescribed radial displacement (local cylindrical system)
     while crimping and expanding; they slide freely in hoop and axis. Three crown-tip nodes are
     held in the hoop direction and one axially (rigid-body motion only). Release removes the
@@ -195,7 +196,9 @@ def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loa
         base = "NANC,2,2,0.\nNAX,3,3,0.\n"
         f.write("*BOUNDARY\n" + base)
         for i, (name, kind, val) in enumerate(steps):
-            if kind == "crush":
+            if name == "grip":
+                f.write("*STEP,NLGEOM,INC=5000\n*STATIC\n1.,1.,1e-5,1.\n")
+            elif kind in ("crush", "crush_disp"):
                 f.write("*STEP,NLGEOM,INC=5000\n*STATIC\n0.02,1.,1e-5,0.05\n")
             else:
                 f.write("*STEP,NLGEOM,INC=5000\n*STATIC\n0.02,1.,1e-7,0.05\n")
@@ -209,6 +212,12 @@ def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loa
                     f.write("*CLOAD,AMPLITUDE=DOWN\n")
                     for n_, fr in release_loads:
                         f.write(f"{n_ + 1},1,{fr:.9g}\n")
+            elif kind == "crush_disp":                       # per-node radial displacement (released state, shrunk)
+                if release_loads is not None:
+                    f.write(f"*CLOAD,OP=NEW\n{anc[0] + 1},1,0.\n")
+                f.write("*BOUNDARY\n")
+                for n_, u_ in val:
+                    f.write(f"{n_ + 1},1,1,{u_:.9g}\n")
             elif kind == "crush":
                 if release_loads is not None:               # drop the release loads
                     f.write(f"*CLOAD,OP=NEW\n{anc[0] + 1},1,0.\n")
@@ -217,7 +226,8 @@ def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loa
                     f.write(f"{e + 1},P{k + 1},{p_face_max:.9g}\n")
             f.write("*NODE PRINT,NSET=NPROBE,GLOBAL=NO,FREQUENCY=1\nU\n")
             f.write("*NODE PRINT,NSET=NZ0,GLOBAL=NO,TOTALS=ONLY,FREQUENCY=1\nRF\n")
-            freq = 2 if name == "crimp" else 10000
+            # CalculiX shares one output frequency between .dat and .frd requests within a step
+            freq = (2 if crimp_out else 10000) if name == "crimp" else (1 if kind == "crush_disp" else 10000)
             f.write(f"*NODE FILE,FREQUENCY={freq}\nU,RF\n*EL FILE,FREQUENCY={freq}\nPEEQ\n")
             f.write("*END STEP\n")
     return z0, anc, bot, probe
@@ -350,58 +360,88 @@ def strain_stats(e, w):
             "max": float(e.max()), "volume_pct_past_fracture": float(100 * w[e > cf.FRACTURE_TRUE_STRAIN].sum() / w.sum())}
 
 
+def release_loads_from(frd, X, z0):
+    """Radial reaction of every abluminal node at the end of expansion (t = 2), from a run's .frd."""
+    U, PE, RF = scan_frd(frd, len(X), want_rf=True)
+    Y = X + U[2.0]; th = np.arctan2(Y[z0, 2], Y[z0, 1])
+    fr = RF[2.0][z0, 1] * np.cos(th) + RF[2.0][z0, 2] * np.sin(th)
+    return list(zip(z0.tolist(), fr.tolist())), U
+
+
 def run_ring(a, d):
+    """Job 1 (ring.inp): crimp, expand, release; gives the crimp, contact, recoil and strain results.
+    Job 2 (crush.inp): the same three steps again (release done the same way), then a 12% crush in
+    displacement control: every abluminal node is moved radially from where it sprang back to,
+    toward the axis, by 12% of its radius. Prescribing the released shape node by node avoids a
+    jump at the start of the crush, and displacement control gets past the load peak, which a
+    pressure ramp could not (the first ring runs stalled there)."""
     wd = os.path.join(a.out, f"{a.design}_h{a.h:g}_nz{a.nz}", "ring"); os.makedirs(wd, exist_ok=True)
     t0 = time.time()
     X, conn, unit, flat, vol_unit, vol_ring = build_ring(d, a.h, a.nz)
     even, odd = contact_faces(conn, flat, unit)
     bot = bottom_faces(conn, flat); A_bot = face_area(X, conn, bot)
-    du = lambda D: cf.R_MEAN * (D / cf.D_NOM - 1)        # radial displacement for diameter D
-    # crush pressure on the metal: the equivalent uniform pressure p_eq (as crown_fea reports it,
-    # N / (R L)) carried by the abluminal metal area: p_face A_bot = p_eq 2 pi R L
-    R_dep = cf.R_MEAN * a.expand_mm / cf.D_NOM * 0.94
-    p_face_max = a.crush_kpa_max * 1e-3 * 2 * math.pi * R_dep * cf.PITCH / A_bot
-    steps = [("crimp", "disp", du(a.crimp_mm)), ("expand", "disp", du(a.expand_mm)), ("release", "release", None),
-             ("crush", "crush", None)]
-    if a.no_crush:
-        steps = steps[:3]
-    inp = os.path.join(wd, "ring.inp")
-    kw = dict(k_pen=a.k_pen, contact=not a.no_contact, p_face_max=p_face_max)
-    z0, anc, _, probe = write_ring_inp(inp, X, conn, flat, even, odd, steps, **kw)
+    du = lambda D: cf.R_MEAN * (D / cf.D_NOM - 1)
+    base_steps = [("crimp", "disp", du(a.crimp_mm)), ("expand", "disp", du(a.expand_mm)), ("release", "release", None)]
+    kw = dict(k_pen=a.k_pen, contact=not a.no_contact)
+    z0 = np.where(np.abs(flat[:, 2]) < 1e-9)[0]
     info = {"nodes": int(len(X)), "elements": int(len(conn)), "contact_faces_even": len(even), "contact_faces_odd": len(odd),
-            "abluminal_metal_area_mm2": A_bot, "p_face_max_MPa": p_face_max, "crush_equivalent_kPa_max": a.crush_kpa_max,
-            "metal_volume_ring_mm3": vol_ring, "metal_volume_unit_flat_mm3": vol_unit, "mesh_s": time.time() - t0}
+            "abluminal_metal_area_mm2": A_bot, "metal_volume_ring_mm3": vol_ring, "metal_volume_unit_flat_mm3": vol_unit,
+            "mesh_s": time.time() - t0}
     print(json.dumps(info), flush=True)
     os.environ.setdefault("CCX_TIMEOUT_S", "14400")
-    release_loads, failed = None, None
-    try:
-        runtime = cf.run_ccx("ring", wd, a.threads)
-    except RuntimeError as err:
-        rows = read_ring_dat(os.path.join(wd, "ring.dat"))
-        if any(r["t"] > 3 + 1e-9 for r in rows):          # failed during the crush: keep what converged
-            failed = str(err)[-400:]; runtime = None
-        else:
-            U, PE, RF = scan_frd(os.path.join(wd, "ring.frd"), len(X), want_rf=True)
-            if 2.0 not in RF:
-                raise
+    release_loads = None
+    t1 = time.time()
+    if a.reuse:                                   # job 1 already ran in this folder (ring.frd / ring.dat)
+        release_loads = None if a.reuse == "plain" else release_loads_from(os.path.join(wd, "ring.frd"), X, z0)[0]
+    else:
+        inp = os.path.join(wd, "ring.inp")
+        write_ring_inp(inp, X, conn, flat, even, odd, base_steps, **kw)
+        try:
+            cf.run_ccx("ring", wd, a.threads)
+        except RuntimeError:
             print("plain release failed; rerunning with the end-of-expansion reactions ramped to zero", flush=True)
-            th = np.arctan2(X[z0, 2], X[z0, 1]); Y = X + U[2.0]
-            thd = np.arctan2(Y[z0, 2], Y[z0, 1])
-            fr = RF[2.0][z0, 1] * np.cos(thd) + RF[2.0][z0, 2] * np.sin(thd)
-            release_loads = list(zip(z0.tolist(), fr.tolist()))
-            write_ring_inp(inp, X, conn, flat, even, odd, steps, release_loads=release_loads, **kw)
-            try:
-                runtime = cf.run_ccx("ring", wd, a.threads)
-            except RuntimeError as err2:
-                rows = read_ring_dat(os.path.join(wd, "ring.dat"))
-                if not any(r["t"] > 3 + 1e-9 for r in rows):
-                    raise
-                failed = str(err2)[-400:]; runtime = None
+            release_loads = release_loads_from(os.path.join(wd, "ring.frd"), X, z0)[0]
+            write_ring_inp(inp, X, conn, flat, even, odd, base_steps, release_loads=release_loads, **kw)
+            cf.run_ccx("ring", wd, a.threads)
     rows = read_ring_dat(os.path.join(wd, "ring.dat"))
     res = dict(design=a.design, model="ring", h_mm=a.h, nz=a.nz, crimp_target_mm=a.crimp_mm, expand_mm=a.expand_mm,
                contact=not a.no_contact, k_penalty_MPa_per_mm=a.k_pen, release_ramped=release_loads is not None,
-               crush_step_failed=failed, runtime_s=runtime, **info)
-    res.update(post_ring(wd, X, conn, flat, even, odd, rows, A_bot, p_face_max))
+               job1_runtime_s=time.time() - t1, **info)
+    res.update(post_ring(wd, X, conn, flat, even, odd, rows, A_bot, 0.0))
+    json.dump(res, open(os.path.join(wd, "ring.json"), "w"), indent=1)
+    print(json.dumps({k: v for k, v in res.items() if k not in ("crush_curve", "crimp_gap_curve")}, indent=1), flush=True)
+    if a.no_crush:
+        return
+    # job 2: displacement-controlled crush from the released shape
+    U3 = scan_frd(os.path.join(wd, "ring.frd"), len(X))[0][3.0]
+    Y = X + U3; r0 = np.hypot(X[z0, 1], X[z0, 2]); r3 = np.hypot(Y[z0, 1], Y[z0, 2])
+    f = a.crush_frac
+    grip = list(zip(z0.tolist(), (r3 - r0).tolist()))          # hold the released shape (no motion)
+    vals = list(zip(z0.tolist(), (r3 * (1 - f) - r0).tolist()))
+    cwd = os.path.join(wd, "crush"); os.makedirs(cwd, exist_ok=True)
+    steps = base_steps + [("grip", "crush_disp", grip), ("crush", "crush_disp", vals)]
+    write_ring_inp(os.path.join(cwd, "crush.inp"), X, conn, flat, even, odd, steps, release_loads=release_loads, crimp_out=False, **kw)
+    t2 = time.time(); failed = None
+    try:
+        cf.run_ccx("crush", cwd, a.threads)
+    except RuntimeError as err:
+        failed = str(err)[-300:]
+    rows2 = read_ring_dat(os.path.join(cwd, "crush.dat"))
+    e3 = [r for r in rows2 if abs(r["t"] - 3.0) < 1e-9 and "ur" in r]
+    g4 = [r for r in rows2 if 3 + 1e-9 < r["t"] <= 4 + 1e-9 and "fr" in r]
+    cr = [r for r in rows2 if r["t"] > 4 + 1e-9 and "fr" in r]
+    R_rel = cf.R_MEAN * res["released_mm"] / cf.D_NOM
+    F0 = -g4[-1]["fr"] if g4 else 0.0                            # force needed to hold the released shape (should be ~0)
+    frac = np.array([0.0] + [f * (r["t"] - 4) for r in cr])
+    F = np.array([F0] + [-r["fr"] for r in cr])                  # inward radial force on the ring, N
+    p = F / (2 * math.pi * R_rel * cf.PITCH) * 1e3
+    res.update(crush_runtime_s=time.time() - t2, crush_step_failed=failed,
+               crush_check_released_mm=(cf.D_NOM * (1 + e3[-1]["ur"] / cf.R_MEAN) if e3 else None),
+               grip_force_radial_N=F0, grip_increments=len(g4),
+               crush_curve={"fraction": frac.tolist(), "pressure_kPa": p.tolist()}, crush_max_fraction=float(frac.max()))
+    if frac.max() >= cf.CRUSH:
+        res["radial_strength_kPa"] = float(np.interp(cf.CRUSH, frac, p))
+        res["crush_peak_kPa_to_max_fraction"] = float(p.max())
     json.dump(res, open(os.path.join(wd, "ring.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k not in ("crush_curve", "crimp_gap_curve")}, indent=1))
 
@@ -521,7 +561,9 @@ def main():
     ap.add_argument("--reference", action="store_true", help="run the crown unit (mirror planes) with the same mesh and loads")
     ap.add_argument("--no-crush", action="store_true")
     ap.add_argument("--no-contact", action="store_true", help="leave contact out (to see what it changes)")
-    ap.add_argument("--crush-kpa-max", type=float, default=250.0, help="equivalent crush pressure the ramp ends at, kPa")
+    ap.add_argument("--crush-frac", type=float, default=0.12, help="crush: radial shrink of the released ring (read at 10%%)")
+    ap.add_argument("--reuse", choices=("plain", "ramped"), default=None,
+                    help="job 1 already ran in the output folder: skip it; 'ramped' if its release was ramped")
     ap.add_argument("--mesh-only", action="store_true")
     a = ap.parse_args()
     load_extra_designs()
