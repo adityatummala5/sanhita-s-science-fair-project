@@ -1,0 +1,18 @@
+0 12.5min python3 opt/evaluate.py screen R2_big_round --round 3
+0 15.3min python3 opt/evaluate.py screen O3_03 --round 3
+0 32.9min python3 opt/evaluate.py crimp R2_big_round --round 3 --threads 3
+0 38.9min python3 opt/evaluate.py crimp O3_03 --round 3 --threads 3
+0 13.9min python3 opt/evaluate.py screen O3_06 --round 3
+0 47.2min python3 opt/evaluate.py crimp O3_24 --round 3 --threads 3
+0 16.5min python3 opt/evaluate.py screen O3_09 --round 3
+0 51.8min python3 opt/evaluate.py crimp O3_15 --round 3 --threads 3
+0 17.3min python3 opt/evaluate.py screen O3_12 --round 3
+0 17.9min python3 opt/evaluate.py screen O3_15 --round 3
+0 60.9min python3 opt/evaluate.py crimp O3_06 --round 3 --threads 3
+0 15.5min python3 opt/evaluate.py screen O3_18 --round 3
+0 16.2min python3 opt/evaluate.py screen O3_21 --round 3
+0 15.2min python3 opt/evaluate.py screen O3_24 --round 3
+0 75.1min python3 opt/evaluate.py crimp O3_18 --round 3 --threads 3
+0 87.5min python3 opt/evaluate.py crimp O3_09 --round 3 --threads 3
+0 91.2min python3 opt/evaluate.py crimp O3_21 --round 3 --threads 3
+0 95.7min python3 opt/evaluate.py crimp O3_12 --round 3 --threads 3

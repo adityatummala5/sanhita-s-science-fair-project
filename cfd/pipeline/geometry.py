@@ -63,6 +63,14 @@ def load_solid(path: str) -> mf.Manifold:
     return mf.Manifold.batch_boolean(parts, mf.OpType.Add)
 
 
+def _cross_section(contours) -> mf.CrossSection:
+    """CrossSection from contours with the Positive fill rule: an explicit argument in manifold3d 3.x,
+    the only (default) rule in 4.x, which dropped FillRule."""
+    if hasattr(mf, "FillRule"):
+        return mf.CrossSection(contours, fillrule=mf.FillRule.Positive)
+    return mf.CrossSection(contours)
+
+
 def drop_fragments(m: mf.Manifold, min_volume: float) -> tuple[mf.Manifold, int]:
     """Remove disconnected pieces smaller than min_volume (mm^3)."""
     pieces = m.decompose()
@@ -302,7 +310,12 @@ class FairingParams:
     the footprint stays 100 um wide: within inset_fillet_um of the edge the strut is no thicker
     than a quarter circle that leaves the artery wall tangentially at the original edge and
     turns vertical inset_fillet_um inside it, where a vertical side wall rises to the rest of
-    the profile. It removes metal and leaves the crimped footprint as bare's (optimizer round 2)."""
+    the profile. It removes metal and leaves the crimped footprint as bare's (optimizer round 2).
+    width_um sets the strut width (optimizer round 3). At the nominal 100 um the strut is the CAD
+    strut reshaped in place, exactly as before. At any other width the footprint is the CAD
+    footprint offset by (width_um - 100) / 2 on each side (about the strut centreline, rounded at
+    corners), and the strut is rebuilt as a solid over that footprint whose thickness follows
+    thickness(d), with d the distance to the new edge (see widened_sector). Thickness stays 100 um."""
     style: str = "round"
     radius_um: float = 25.0
     taper_um: float = 40.0
@@ -311,6 +324,7 @@ class FairingParams:
     fillet_overlap_um: float = 2.0
     inset_fillet_um: float = 0.0
     refine_um: float = 5.0        # surface resolution of the reshaped strut
+    width_um: float = 100.0       # strut width; 100 = the CAD strut (W_NOMINAL_UM)
 
     def fillet_thickness(self, d_out_mm: np.ndarray, t_wall_mm: float) -> np.ndarray:
         """Strut thickness (from the abluminal face) of the base fillet at distance d_out outside
@@ -359,11 +373,17 @@ def inset_fillet_thickness(d_mm, rf_mm: float, t_wall_mm: float) -> np.ndarray:
     return np.where(d < rf_mm, h, np.inf)
 
 
+W_NOMINAL_UM = 100.0   # strut width of stent fr.stl: the largest distance to a strut edge is 50 um
+
+
 def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Window) -> StentResult:
     """Bare sector with faired struts. Every vertex is moved radially within its own
     strut column: r = R_ABLUMINAL - xi * T(d), where xi is its original fractional depth
     (0 = abluminal, 1 = luminal) and T(d) the new local thickness as a function of the
-    in-plane distance d to the strut edge. The abluminal face and footprint are unchanged."""
+    in-plane distance d to the strut edge. The abluminal face and footprint are unchanged.
+    A width other than the nominal 100 um goes to widened_sector instead."""
+    if abs(p.width_um - W_NOMINAL_UM) > 1e-9:
+        return widened_sector(stent_stl, bare, p, win)
     # strut edges from a padded window, so the sector's cut lines are not mistaken for edges
     pad = Window(win.x0 - 0.3, win.x1 + 0.3, win.theta0_deg - 20.0, win.theta1_deg + 20.0)
     padded = to_trimesh(load_solid(stent_stl) ^ pad.solid())
@@ -407,6 +427,85 @@ def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Wind
     return StentResult(tm, info)
 
 
+def _strut_footprint(stent_stl: str, win: Window, width_um: float):
+    """Unrolled strut footprint (x, s = R_LUMINAL * theta) over a window padded past the sector,
+    offset to strut width width_um, a KD-tree of points on its edges (2.5e-4 mm apart), and the
+    nominal (CAD) footprint."""
+    pad = Window(win.x0 - 0.3, win.x1 + 0.3, win.theta0_deg - 20.0, win.theta1_deg + 20.0)
+    padded = to_trimesh(load_solid(stent_stl) ^ pad.solid())
+    poly0 = poly = _luminal_polygon(padded)
+    dw = (width_um - W_NOMINAL_UM) / 2e3
+    if abs(dw) > 0:
+        poly = poly.buffer(dw, quad_segs=16).simplify(2e-4)
+    gs = list(poly.geoms) if poly.geom_type != "Polygon" else [poly]
+    rings = [r for g in gs for r in [g.exterior, *g.interiors]]
+    edge_pts = np.vstack([np.asarray(r.segmentize(2.5e-4).coords) for r in rings])
+    return poly, cKDTree(edge_pts), poly0
+
+
+def widened_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Window,
+                   depth_mm: float = 0.01, reference: bool = False) -> StentResult:
+    """Sector with struts of width p.width_um (optimizer round 3). The CAD footprint (stent fr.stl,
+    100 um struts) is offset by (width - 100) / 2 on each side and the strut is rebuilt as a height
+    field over it: the footprint is extruded, refined to p.refine_um and every vertex lifted to
+    r = R_ABLUMINAL - zeta * T(d), with zeta its fractional height (0 abluminal, 1 luminal), d its
+    distance to the new strut edge and T = p.thickness. The side walls stay radial, the abluminal
+    face stays at R_ABLUMINAL (10 um inside the artery wall) and the thickness at the centreline
+    stays 100 um. Outside base fillets (p.fillet_um) are added around the new footprint.
+    Called with p.width_um = 100 it rebuilds the CAD strut the same way (used only as a check of
+    this builder and as the metal reference; faired_sector keeps the original in-place reshaping
+    at 100 um). info["volume_change_pct"] is against bare rebuilt by this builder (see below)."""
+    from shapely.geometry.polygon import orient
+    poly, tree, poly0 = _strut_footprint(stent_stl, win, p.width_um)
+    gs = list(poly.geoms) if poly.geom_type != "Polygon" else [poly]
+    contours = []
+    for g in gs:
+        g = orient(g, 1.0)                                  # exterior CCW, holes CW
+        contours += [np.asarray(g.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in g.interiors]
+    cs = _cross_section([c.tolist() for c in contours])
+    m = mf.Manifold.extrude(cs, depth_mm).refine_to_length(p.refine_um / 1e3)
+    t_full = R_ABLUMINAL - R_LUMINAL
+
+    def warp(v: np.ndarray) -> np.ndarray:
+        v = np.array(v, dtype=np.float64)
+        x, s, zeta = v[:, 0], v[:, 1], np.clip(v[:, 2] / depth_mm, 0.0, 1.0)
+        d, _ = tree.query(np.c_[x, s])
+        r = R_ABLUMINAL - zeta * p.thickness(d, t_full)
+        th = s / R_LUMINAL
+        return np.c_[x, r * np.cos(th), r * np.sin(th)]
+
+    m = m.warp_batch(warp)
+    if m.status() != mf.Error.NoError:
+        raise ValueError(f"widened strut is not a valid solid: {m.status()}")
+    info = {"fairing": dict(p.__dict__), "builder": "widened_sector",
+            "footprint_change_pct": 100.0 * (poly.area / poly0.area - 1.0)}
+    if p.fillet_um > 0:
+        m = m + _fillet_band(poly, tree, p)
+    m = m ^ win.solid()
+    m, info["fragments_removed"] = drop_fragments(m, 1e-3)
+    m = m.simplify(2e-4)
+    if m.status() != mf.Error.NoError:
+        raise ValueError(f"widened strut is not a valid solid: {m.status()}")
+    tm = to_trimesh(m)
+    info["volume_change_vs_cad_bare_pct"] = 100.0 * (tm.volume / bare.mesh.volume - 1.0)
+    if reference:
+        return StentResult(tm, info)
+    # The CAD struts' side walls lean slightly (the strut keeps about the same width in mm through
+    # its thickness), while the rebuilt walls are radial, as a laser cut through the tube makes
+    # them; that alone adds about 2.7% metal at 100 um. Metal change is therefore measured against
+    # bare rebuilt the same way, so it compares shapes, not the two ways of building them.
+    key = (stent_stl, win.x0, win.x1, win.theta0_deg, win.theta1_deg, p.refine_um)
+    if key not in _REBUILT_BARE_VOLUME:
+        ref = FairingParams(style="combo", radius_um=0.0, taper_um=0.0, width_um=W_NOMINAL_UM, refine_um=p.refine_um)
+        _REBUILT_BARE_VOLUME[key] = widened_sector(stent_stl, bare, ref, win, reference=True).mesh.volume
+    info["rebuilt_bare_volume_mm3"] = _REBUILT_BARE_VOLUME[key]
+    info["volume_change_pct"] = 100.0 * (tm.volume / _REBUILT_BARE_VOLUME[key] - 1.0)
+    return StentResult(tm, info)
+
+
+_REBUILT_BARE_VOLUME = {}
+
+
 def _fillet_band(poly, tree: cKDTree, p: FairingParams, depth_mm: float = 0.01) -> mf.Manifold:
     """Solid band around every strut edge, from 10 um inside the footprint to fillet + 15 um
     outside it, whose luminal surface is the base fillet (FairingParams.fillet_thickness).
@@ -419,7 +518,7 @@ def _fillet_band(poly, tree: cKDTree, p: FairingParams, depth_mm: float = 0.01) 
     for g in gs:
         g = orient(g, 1.0)                                  # exterior CCW, holes CW
         contours += [np.asarray(g.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in g.interiors]
-    cs = mf.CrossSection([c.tolist() for c in contours], fillrule=mf.FillRule.Positive)
+    cs = _cross_section([c.tolist() for c in contours])
     m = mf.Manifold.extrude(cs, depth_mm).refine_to_length(p.refine_um / 1e3)
     t_wall = (R_ABLUMINAL - R_LUMINAL) / 10.0                # 10 um: struts sit this far into the wall
     t_in = t_wall + rf                                       # inside the footprint: buried in the strut

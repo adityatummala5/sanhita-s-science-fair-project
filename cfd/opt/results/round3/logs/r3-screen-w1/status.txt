@@ -1,0 +1,19 @@
+0 0.2min python3 opt/check_width.py
+0 11.7min python3 opt/evaluate.py screen bare --round 3
+0 20.3min python3 opt/evaluate.py crimp O3_11 --round 3 --threads 3
+0 21.9min python3 opt/evaluate.py crimp O3_14 --round 3 --threads 3
+0 21.9min python3 opt/evaluate.py crimp O3_02 --round 3 --threads 3
+0 22.1min python3 opt/evaluate.py crimp bare --round 3 --threads 3
+0 10.7min python3 opt/evaluate.py screen O3_02 --round 3
+0 27.5min python3 opt/evaluate.py crimp O3_23 --round 3 --threads 3
+0 30.8min python3 opt/evaluate.py crimp O3_20 --round 3 --threads 3
+0 32.1min python3 opt/evaluate.py crimp O3_17 --round 3 --threads 3
+0 33.2min python3 opt/evaluate.py crimp O3_08 --round 3 --threads 3
+0 13.3min python3 opt/evaluate.py screen O3_05 --round 3
+0 11.8min python3 opt/evaluate.py screen O3_08 --round 3
+0 11.4min python3 opt/evaluate.py screen O3_17 --round 3
+0 12.0min python3 opt/evaluate.py screen O3_14 --round 3
+0 12.4min python3 opt/evaluate.py screen O3_11 --round 3
+0 9.9min python3 opt/evaluate.py screen O3_20 --round 3
+0 9.1min python3 opt/evaluate.py screen O3_23 --round 3
+0 70.0min python3 opt/evaluate.py crimp O3_05 --round 3 --threads 3

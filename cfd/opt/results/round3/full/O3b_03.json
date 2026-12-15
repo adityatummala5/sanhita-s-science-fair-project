@@ -1,0 +1,44 @@
+{
+ "name": "O3b_03",
+ "fidelity": "full",
+ "params": {
+  "w": 117.2,
+  "r_top": 49.4,
+  "L": 4.9,
+  "e": 25.0
+ },
+ "wall_min": 199.21443163951238,
+ "metal_change_pct": 6.114219428061496,
+ "lowshear_wall_plus_strut_mm2": 2.5746175764599917,
+ "wall_lowWSS_pct": 18.012788851429985,
+ "wall_TAWSS_Pa": 0.6816926846491183,
+ "recirc_mm3": 0.0011429382487687402,
+ "pressure_drop_Pa": 11.346661450914578,
+ "exposed_wall_mm2": 6.62243238183919,
+ "stent_area_mm2": 4.028841101645134,
+ "stent_lowWSS_pct": 34.29603649859402,
+ "crush_kPa": 93.23832872598716,
+ "stiffness_kPa_per_pct": 21.65551965918856,
+ "recoil_pct": 4.416425874995003,
+ "crown_metal_mm3": 0.014760771147866884,
+ "fea_min": 33.99378089110056,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 25.0,
+ "platelet_seeds": [
+  "seed1",
+  "seed2",
+  "seed3",
+  "seed4",
+  "seed5"
+ ],
+ "platelets_adhered": [
+  13224.0,
+  14120.0,
+  12872.0,
+  13280.0,
+  13336.0
+ ],
+ "platelets_mean": 13366.4,
+ "platelets_sd": 458.53331394785266,
+ "density_mean": 4195.228971821742
+}
