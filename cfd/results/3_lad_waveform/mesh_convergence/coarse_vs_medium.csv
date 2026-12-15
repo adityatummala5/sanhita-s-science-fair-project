@@ -1,0 +1,17 @@
+quantity,design,cells_coarse,cells_medium,coarse,medium,coarse_to_medium_pct,R2_vs_bare_pct,welch_p,seeds_coarse,seeds_medium,sd_coarse,sd_medium
+wall_TAWSS_Pa,bare,348984,635275,0.5999,0.63775,6.31,,,,,,
+wall_TAWSS_Pa,R2_big_round,330341,599221,0.63353,0.66791,5.43,,,,,,
+wall_TAWSS_Pa,"R2 vs bare, coarse",,,,,,5.61,,,,,
+wall_TAWSS_Pa,"R2 vs bare, medium",,,,,,4.73,,,,,
+slow_flow_area_mm2,bare,348984,635275,3.40311,3.36515,-1.12,,,,,,
+slow_flow_area_mm2,R2_big_round,330341,599221,2.83039,2.77663,-1.9,,,,,,
+slow_flow_area_mm2,"R2 vs bare, coarse",,,,,,-16.83,,,,,
+slow_flow_area_mm2,"R2 vs bare, medium",,,,,,-17.49,,,,,
+wall_lowshear_pct,bare,348984,635275,23.55512,23.02589,-2.25,,,,,,
+wall_lowshear_pct,R2_big_round,330341,599221,19.94236,19.10241,-4.21,,,,,,
+wall_lowshear_pct,"R2 vs bare, coarse",,,,,,-15.34,,,,,
+wall_lowshear_pct,"R2 vs bare, medium",,,,,,-17.04,,,,,
+platelets_adhered,bare,348984,635275,18904.0,15755.2,-16.66,,,3,10,180.1,408.5
+platelets_adhered,R2_big_round,330341,599221,15370.66667,12318.4,-19.86,,,3,10,995.1,274.5
+platelets_adhered,"R2 vs bare, coarse",,,,,,-18.69,0.022507,,,,
+platelets_adhered,"R2 vs bare, medium",,,,,,-21.81,0.0,,,,

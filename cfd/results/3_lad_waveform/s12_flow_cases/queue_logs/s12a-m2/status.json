@@ -1,0 +1,169 @@
+{
+ "time": "2026-12-15 03:58:17",
+ "running": {},
+ "pending": [],
+ "done": {
+  "T2_long_taper_medium": {
+   "rc": 0,
+   "minutes": 131.3
+  },
+  "F2_faired_medium": {
+   "rc": 0,
+   "minutes": 141.0
+  },
+  "R2_big_round_coarse": {
+   "rc": 0,
+   "minutes": 149.3
+  },
+  "bare_coarse": {
+   "rc": 0,
+   "minutes": 156.3
+  },
+  "prep_bare_coarse-pulsatile": {
+   "rc": 0,
+   "minutes": 11.0
+  },
+  "H1_hybrid_medium_b": {
+   "rc": 0,
+   "minutes": 175.7
+  },
+  "prep_T2_long_taper": {
+   "rc": 0,
+   "minutes": 15.3
+  },
+  "O1_17_medium_b": {
+   "rc": 0,
+   "minutes": 183.0
+  },
+  "prep_R2_big_round_coarse-pulsatile": {
+   "rc": 0,
+   "minutes": 36.7
+  },
+  "prep_F2_faired": {
+   "rc": 0,
+   "minutes": 37.7
+  },
+  "prep_H1_hybrid": {
+   "rc": 0,
+   "minutes": 40.0
+  },
+  "prep_O1_17": {
+   "rc": 0,
+   "minutes": 40.3
+  },
+  "fm_O1_17_5": {
+   "rc": 0,
+   "minutes": 86.7
+  },
+  "fm_T2_long_taper_1": {
+   "rc": 0,
+   "minutes": 193.5
+  },
+  "fm_T2_long_taper_2": {
+   "rc": 0,
+   "minutes": 193.8
+  },
+  "fm_T2_long_taper_3": {
+   "rc": 0,
+   "minutes": 194.5
+  },
+  "fm_T2_long_taper_4": {
+   "rc": 0,
+   "minutes": 196.2
+  },
+  "fm_T2_long_taper_5": {
+   "rc": 0,
+   "minutes": 197.2
+  },
+  "fm_F2_faired_4": {
+   "rc": 0,
+   "minutes": 200.8
+  },
+  "coarse_bare_1": {
+   "rc": 0,
+   "minutes": 238.8
+  },
+  "coarse_bare_2": {
+   "rc": 0,
+   "minutes": 239.2
+  },
+  "fm_F2_faired_2": {
+   "rc": 0,
+   "minutes": 203.8
+  },
+  "fm_F2_faired_5": {
+   "rc": 0,
+   "minutes": 203.8
+  },
+  "fm_F2_faired_1": {
+   "rc": 0,
+   "minutes": 204.2
+  },
+  "fm_F2_faired_3": {
+   "rc": 0,
+   "minutes": 204.5
+  },
+  "coarse_bare_3": {
+   "rc": 0,
+   "minutes": 233.2
+  },
+  "coarse_R2_big_round_3": {
+   "rc": 0,
+   "minutes": 236.2
+  },
+  "coarse_R2_big_round_2": {
+   "rc": 0,
+   "minutes": 237.9
+  },
+  "coarse_R2_big_round_1": {
+   "rc": 0,
+   "minutes": 238.9
+  },
+  "fm_H1_hybrid_1": {
+   "rc": 0,
+   "minutes": 236.2
+  },
+  "fm_H1_hybrid_5": {
+   "rc": 0,
+   "minutes": 236.2
+  },
+  "fm_H1_hybrid_2": {
+   "rc": 0,
+   "minutes": 236.5
+  },
+  "fm_H1_hybrid_4": {
+   "rc": 0,
+   "minutes": 237.2
+  },
+  "fm_H1_hybrid_3": {
+   "rc": 0,
+   "minutes": 237.5
+  },
+  "fm_O1_17_4": {
+   "rc": 0,
+   "minutes": 260.5
+  },
+  "fm_O1_17_3": {
+   "rc": 0,
+   "minutes": 260.9
+  },
+  "fm_O1_17_1": {
+   "rc": 0,
+   "minutes": 261.2
+  },
+  "fm_O1_17_2": {
+   "rc": 0,
+   "minutes": 261.5
+  }
+ },
+ "failed": {
+  "H1_hybrid_medium": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "O1_17_medium": {
+   "rc": 1,
+   "minutes": 0.3
+  }
+ }
+}

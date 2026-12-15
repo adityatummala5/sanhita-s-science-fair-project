@@ -89,6 +89,11 @@ def old_flow():
     for r in csv.DictReader(open(p)):
         m = {k: float(v) for k, v in r.items() if k not in ("design", "mode", "mesh_ok") and v not in ("", "None")}
         old[r["design"]] = {k: fn(m) for k, fn in FLOW_KEYS}
+    for mp in glob.glob(os.path.join(LAD, "medium-pulsatile_lad", "*", "metrics.json")):
+        d = os.path.basename(os.path.dirname(mp))
+        if d not in old:
+            m = json.load(open(mp))
+            old[d] = {k: fn(m) for k, fn in FLOW_KEYS}
     o = os.path.join(CFD, "opt", "results", "round1", "full", "O1_17.json")
     if os.path.exists(o):
         j = json.load(open(o))

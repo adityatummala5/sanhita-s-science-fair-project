@@ -1,0 +1,23 @@
+{
+  "design": {
+    "name": "bare_emb25",
+    "type": "bare",
+    "embed_um": 25.0,
+    "description": "SENSITIVITY (step 1D): bare with struts embedded 25 um in the wall (protrusion 75 um; lumen radius kept 1.59 mm)"
+  },
+  "triangles": 5130,
+  "watertight": true,
+  "volume_mm3": 0.13583374793533515,
+  "area_mm2": 5.8085129566150595,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.5149999539986712,
+  "r_max_mm": 1.6156049350860306,
+  "max_protrusion_um": -14.999953998671156,
+  "source": "/workspace/dentiflow/cad/original/stent fr.stl",
+  "fragments_removed": 0,
+  "embed_um": 25.0,
+  "radial_shift_um": 15.0
+}
