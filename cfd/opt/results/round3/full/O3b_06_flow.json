@@ -1,0 +1,27 @@
+{
+ "name": "O3b_06",
+ "fidelity": "full_flow",
+ "params": {
+  "w": 117.5,
+  "r_top": 43.9,
+  "L": 6.4,
+  "e": 25.0
+ },
+ "wall_min": 217.22285991112392,
+ "metal_change_pct": 8.50448371990371,
+ "lowshear_wall_plus_strut_mm2": 2.669311374383897,
+ "wall_lowWSS_pct": 18.72081114894589,
+ "wall_TAWSS_Pa": 0.6828476207804588,
+ "recirc_mm3": 0.0013585108620036597,
+ "pressure_drop_Pa": 11.35482359108366,
+ "exposed_wall_mm2": 6.614988872028094,
+ "stent_area_mm2": 4.101091365301813,
+ "stent_lowWSS_pct": 34.891487964263504,
+ "crush_kPa": 96.59445064165162,
+ "stiffness_kPa_per_pct": 22.387871577701656,
+ "recoil_pct": 4.414676225605528,
+ "crown_metal_mm3": 0.015086638260601097,
+ "fea_min": 37.45035173892975,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 25.0
+}
