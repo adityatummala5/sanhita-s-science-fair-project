@@ -1,0 +1,13 @@
+{
+  "note": "Bare stent, fine preset, stopped for budget on 15 Dec 2026; no results usable for a grid convergence index.",
+  "cells": 4361171,
+  "mesh_ok": false,
+  "failed_checks": 1,
+  "max_non_ortho": 64.999,
+  "max_skewness": 14.07,
+  "stent_cell_um": 3.125,
+  "wall_cell_um": 12.5,
+  "attempt_1_cold_start": {"cores": 32, "solver_seconds": 8038, "simulated_s_reached": 0.1648, "projected_total_hours_2_cycles": 24.4},
+  "attempt_2_cycle2_from_mapped_medium": {"start_s": 0.9, "mapping": "mapFields -consistent -mapMethod mapNearest from medium t = 1.8 s", "cores": 32, "solver_seconds": 17400, "simulated_s_reached": 1.1656, "projected_hours_for_cycle_2": 16.4, "remaining_hours_when_stopped": 11.5},
+  "R2_fine": {"cells": 3975382, "cold_start_solver_seconds": 8033, "simulated_s_reached": 0.1876, "stopped": "for budget"}
+}
