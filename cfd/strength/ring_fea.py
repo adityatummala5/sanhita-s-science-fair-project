@@ -370,6 +370,19 @@ def release_loads_from(frd, X, z0):
     return list(zip(z0.tolist(), fr.tolist())), U
 
 
+def radial_force_curve(frd, X, z0, t_from):
+    """Total inward radial force on the abluminal nodes for every output after t_from, from the
+    reaction forces in the .frd (CalculiX's TOTALS sum the vector, which is zero around a ring)."""
+    U, PE, RF = scan_frd(frd, len(X), want_rf=True)
+    out = []
+    for tm in sorted(RF):
+        if tm > t_from + 1e-9 and tm in U:
+            Y = X + U[tm]; th = np.arctan2(Y[z0, 2], Y[z0, 1])
+            fr = RF[tm][z0, 1] * np.cos(th) + RF[tm][z0, 2] * np.sin(th)
+            out.append((tm, float(-fr.sum())))
+    return out
+
+
 def run_ring(a, d):
     """Job 1 (ring.inp): crimp, expand, release; gives the crimp, contact, recoil and strain results.
     Job 2 (crush.inp): the same three steps again (release done the same way), then a 12% crush in
@@ -428,24 +441,31 @@ def run_ring(a, d):
         cf.run_ccx("crush", cwd, a.threads)
     except RuntimeError as err:
         failed = str(err)[-300:]
-    rows2 = read_ring_dat(os.path.join(cwd, "crush.dat"))
-    e3 = [r for r in rows2 if abs(r["t"] - 3.0) < 1e-9 and "ur" in r]
-    g4 = [r for r in rows2 if 3 + 1e-9 < r["t"] <= 4 + 1e-9 and "fr" in r]
-    cr = [r for r in rows2 if r["t"] > 4 + 1e-9 and "fr" in r]
-    R_rel = cf.R_MEAN * res["released_mm"] / cf.D_NOM
-    F0 = -g4[-1]["fr"] if g4 else 0.0                            # force needed to hold the released shape (should be ~0)
-    frac = np.array([0.0] + [f * (r["t"] - 4) for r in cr])
-    F = np.array([F0] + [-r["fr"] for r in cr])                  # inward radial force on the ring, N
-    p = F / (2 * math.pi * R_rel * cf.PITCH) * 1e3
-    res.update(crush_runtime_s=time.time() - t2, crush_step_failed=failed,
-               crush_check_released_mm=(cf.D_NOM * (1 + e3[-1]["ur"] / cf.R_MEAN) if e3 else None),
-               grip_force_radial_N=F0, grip_increments=len(g4),
-               crush_curve={"fraction": frac.tolist(), "pressure_kPa": p.tolist()}, crush_max_fraction=float(frac.max()))
-    if frac.max() >= cf.CRUSH:
-        res["radial_strength_kPa"] = float(np.interp(cf.CRUSH, frac, p))
-        res["crush_peak_kPa_to_max_fraction"] = float(p.max())
+    res.update(crush_runtime_s=time.time() - t2, crush_step_failed=failed)
+    res.update(post_crush(cwd, X, z0, f, res["released_mm"]))
     json.dump(res, open(os.path.join(wd, "ring.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k not in ("crush_curve", "crimp_gap_curve")}, indent=1))
+
+
+def a_crimp_ratio(D):
+    return D / cf.D_NOM
+
+
+def post_crush(cwd, X, z0, f, released_mm):
+    curve = radial_force_curve(os.path.join(cwd, "crush.frd"), X, z0, 3.0)
+    g4 = [(t, F) for t, F in curve if t <= 4 + 1e-9]
+    cr = [(t, F) for t, F in curve if t > 4 + 1e-9]
+    R_rel = cf.R_MEAN * released_mm / cf.D_NOM
+    F0 = g4[-1][1] if g4 else 0.0                     # force to hold the released shape (should be ~0)
+    frac = np.array([0.0] + [f * (t - 4) for t, F in cr])
+    F = np.array([F0] + [F for t, F in cr])
+    p = F / (2 * math.pi * R_rel * cf.PITCH) * 1e3
+    out = dict(grip_force_radial_N=F0, grip_outputs=len(g4), crush_curve={"fraction": frac.tolist(), "pressure_kPa": p.tolist()},
+               crush_max_fraction=float(frac.max()))
+    if frac.max() >= cf.CRUSH:
+        out["radial_strength_kPa"] = float(np.interp(cf.CRUSH, frac, p))
+        out["crush_pressure_at_max_fraction_kPa"] = float(p[-1])
+    return out
 
 
 def post_ring(wd, X, conn, flat, even, odd, rows, A_bot, p_face_max):
@@ -470,15 +490,16 @@ def post_ring(wd, X, conn, flat, even, odd, rows, A_bot, p_face_max):
         k = round(r["t"])
         if abs(r["t"] - k) < 1e-9 and "ur" in r:
             ends[k] = r
-    out["crimp_reached_mm"] = Dof(ends[1]["ur"]); out["crimp_force_radial_N"] = -ends[1].get("fr", float("nan"))
+    out["crimp_reached_mm"] = Dof(ends[1]["ur"])
+    z0 = np.where(np.abs(flat[:, 2]) < 1e-9)[0]
+    fc = dict(radial_force_curve(os.path.join(wd, "ring.frd"), X, z0, 0.0))
+    if 1.0 in fc:
+        out["crimp_force_radial_N"] = fc[1.0]                 # total inward radial force at 1.1 mm
+        out["crimp_pressure_equiv_kPa"] = fc[1.0] / (2 * math.pi * cf.R_MEAN * a_crimp_ratio(out["crimp_reached_mm"]) * cf.PITCH) * 1e3
+    if 2.0 in fc:
+        out["expand_force_radial_N"] = -fc[2.0]
     out["expanded_mm"] = Dof(ends[2]["ur"]); out["released_mm"] = Dof(ends[3]["ur"])
     out["recoil_pct"] = 100 * (out["expanded_mm"] - out["released_mm"]) / out["expanded_mm"]
-    # pressure to reach the nominal 3.2 mm during expansion (as crimp_expand reports it)
-    ex = [r for r in rows if 1 < r["t"] <= 2 + 1e-9 and "ur" in r and "fr" in r]
-    if ex:
-        DD = np.array([Dof(r["ur"]) for r in ex]); FF = np.array([r["fr"] for r in ex])
-        if DD.max() >= cf.D_NOM:
-            out["pressure_to_nominal_kPa"] = float(np.interp(cf.D_NOM, DD, FF) / (2 * math.pi * cf.R_MEAN * cf.PITCH) * 1e3)
     L = lambda tm: float(((X + U[tm])[:, 0]).max() - ((X + U[tm])[:, 0]).min())
     if 1.0 in U and 3.0 in U:
         out["ring_length_crimped_mm"] = L(1.0); out["ring_length_released_mm"] = L(3.0)
@@ -568,10 +589,29 @@ def main():
                     help="job 1 already ran in the output folder: skip it; 'ramped' if its release was ramped")
     ap.add_argument("--mesh-only", action="store_true")
     ap.add_argument("--flat-tol", type=float, default=0.9, help="faces with |n_z| above this are left out of contact")
+    ap.add_argument("--post-only", action="store_true", help="recompute ring.json from finished jobs 1 and 2")
     ap.add_argument("--gap-only", action="store_true", help="recompute the crimp gap curve of a finished job 1")
     a = ap.parse_args()
     load_extra_designs()
     d = cf.design_params(a.design)
+    if a.post_only:
+        wd = os.path.join(a.out, f"{a.design}_h{a.h:g}_nz{a.nz}", "ring")
+        X, conn, unit, flat, vu, vr = build_ring(d, a.h, a.nz)
+        even, odd = contact_faces(conn, flat, unit, a.flat_tol)
+        z0 = np.where(np.abs(flat[:, 2]) < 1e-9)[0]
+        old = json.load(open(os.path.join(wd, "ring.json")))
+        keep = {k: old[k] for k in ("nodes", "elements", "contact_faces_even", "contact_faces_odd", "abluminal_metal_area_mm2",
+                                    "metal_volume_ring_mm3", "metal_volume_unit_flat_mm3", "release_ramped", "job1_runtime_s",
+                                    "crush_runtime_s", "crush_step_failed") if k in old}
+        res = dict(design=a.design, model="ring", h_mm=a.h, nz=a.nz, crimp_target_mm=a.crimp_mm, expand_mm=a.expand_mm,
+                   contact=not a.no_contact, k_penalty_MPa_per_mm=a.k_pen, flat_tol=a.flat_tol, **keep)
+        rows = read_ring_dat(os.path.join(wd, "ring.dat"))
+        res.update(post_ring(wd, X, conn, flat, even, odd, rows, 0.0, 0.0))
+        if os.path.exists(os.path.join(wd, "crush", "crush.frd")):
+            res.update(post_crush(os.path.join(wd, "crush"), X, z0, a.crush_frac, res["released_mm"]))
+        json.dump(res, open(os.path.join(wd, "ring.json"), "w"), indent=1)
+        print(json.dumps({k: v for k, v in res.items() if k not in ("crush_curve", "crimp_gap_curve", "strain_crimp", "strain_expand")}))
+        return
     if a.gap_only:
         wd = os.path.join(a.out, f"{a.design}_h{a.h:g}_nz{a.nz}", "ring")
         X, conn, unit, flat, vu, vr = build_ring(d, a.h, a.nz)
