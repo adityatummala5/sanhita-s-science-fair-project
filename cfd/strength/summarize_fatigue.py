@@ -38,17 +38,26 @@ def main():
     for f in runs:
         r = json.load(open(f)); wd = os.path.dirname(f)
         z = np.load(os.path.join(wd, "nodes.npz"))
-        w, sa, sm, sa1, sm1 = z["w"].astype(float), z["sa_vm"].astype(float), z["sm_vm"].astype(float), z["sa_p1"].astype(float), z["sm_p1"].astype(float)
-        sf = goodman(sa, sm, a.se, a.su); sf1 = goodman(sa1, sm1, a.se, a.su)
+        w = z["w"].astype(float)
+        sa, sm = z["sa_t"].astype(float), z["sm_t"].astype(float)              # tensor method (primary)
+        sa1, sm1 = z["sa_p1"].astype(float), z["sm_p1"].astype(float)          # scalar max-principal method
+        sav, smv = z["sa_vm"].astype(float), z["sm_vm"].astype(float)          # von Mises method
+        sf = goodman(sa, sm, a.se, a.su); sf1 = goodman(sa1, sm1, a.se, a.su); sfv = goodman(sav, smv, a.se, a.su)
+        sf_alt = a.se / np.maximum(sa, 1e-9)                                     # cycling alone, mean ignored
+        worst = sf <= wpct(sf, w, 0.001)
+        mean_dom = float(100 * w[worst & (np.maximum(sm, 0) / a.su > sa / a.se)].sum() / max(w[worst].sum(), 1e-30))
         frac_below1 = float(100 * w[sf < 1].sum() / w.sum())
         mesh = f"h{r['h_mm']:g}_nz{r['nz']}"
         row = {"design": r["design"], "mode": r["mode"], "mesh": mesh, "nodes": r["nodes"],
                "D_deployed_diastole_mm": round(r["D_deployed_diastole_mm"], 4),
                "pulsatile_diameter_change_pct": round(r["pulsatile_diameter_change_pct"], 3),
+               "SF_alt_only_min": round(float(sf_alt.min()), 3), "SF_alt_only_p0_1": round(wpct(sf_alt, w, 0.001), 3),
+               "worst_0_1pct_mean_dominated_pct": round(mean_dom, 1),
                "sigma_a_max_MPa": round(float(sa.max()), 1), "sigma_a_p99_9_MPa": round(wpct(sa, w, 0.999), 1),
                "sigma_m_max_MPa": round(float(sm.max()), 1), "sigma_m_p99_9_MPa": round(wpct(sm, w, 0.999), 1),
                "SF_min": round(float(sf.min()), 3), "SF_p0_1": round(wpct(sf, w, 0.001), 3), "SF_p1": round(wpct(sf, w, 0.01), 3),
                "SF_min_principal": round(float(sf1.min()), 3), "SF_p0_1_principal": round(wpct(sf1, w, 0.001), 3),
+               "SF_min_vonmises": round(float(sfv.min()), 3), "SF_p0_1_vonmises": round(wpct(sfv, w, 0.001), 3),
                "volume_pct_SF_below_1": round(frac_below1, 4),
                "strain_a_max": float(f"{r['strain_a_eq']['max']:.3g}"), "peeq_max": round(r["peeq_after_deploy_max"], 3)}
         rows.append(row)
@@ -78,8 +87,8 @@ def main():
             ax.set_xlim(min(-200, float(sm.min()) * 1.05), max(a.su * 1.45, float(sm.max()) * 1.05))
             ax.set_ylim(0, max(a.se * 1.15, float(sa.max()) * 1.1))
             ax.set_title(f"{LABEL.get(r['design'], r['design'])}\nmin SF {sf.min():.2f}, 0.1% volume SF {wpct(sf, w, 0.001):.2f}", fontsize=10)
-            ax.set_xlabel("mean stress, von Mises signed by trace (MPa)")
-        axs[0][0].set_ylabel("alternating stress amplitude, von Mises (MPa)")
+            ax.set_xlabel("mean stress: max principal of mean tensor (MPa)")
+        axs[0][0].set_ylabel("stress amplitude: largest principal of alternating tensor (MPa)")
         axs[0][0].legend(loc="upper right", fontsize=7, frameon=False)
         ttl = {"vessel": "stent in a compliant artery", "disp": "ring forced through the native artery's diameter change"}[mode]
         fig.suptitle(f"Goodman diagram, crown unit: {ttl}\n{items[0][0]['p_dia_mmHg']:.0f}/{items[0][0]['p_sys_mmHg']:.0f} mmHg, fatigue limit {a.se:g} MPa, tensile strength {a.su:g} MPa", fontsize=10)

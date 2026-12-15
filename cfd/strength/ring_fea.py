@@ -14,7 +14,8 @@ Loading. Every abluminal (z = 0) node gets a prescribed radial displacement in t
 cylindrical system while crimping and expanding, so the outer surface stays round, as inside a
 crimper or on a balloon, while each node slides freely in the hoop and axial directions and the
 arms can bend, twist and touch. Three abluminal crown-tip nodes (theta = 0, 120, 240 degrees,
-mirror planes of the ring) are held in the hoop direction and one axially (rigid-body motion only).
+mirror planes of the ring) are held in the hoop and axial directions (rigid-body motion only:
+with the radial support gone after release, one axial anchor left the ring free to tilt).
   1 crimp    from 3.2 mm to the crimp diameter (default 1.1 mm)
   2 expand   to 3.4 mm
   3 release  contact is switched off (the arms are far apart at 3.4 mm) and the radial support is removed (if that jump does not converge, the end-of-expansion
@@ -176,7 +177,7 @@ def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loa
             f.write(f"*NSET,NSET={name}\n")
             for i in range(0, len(ids), 12):
                 f.write(",".join(str(v) for v in ids[i:i + 12]) + "\n")
-        nset("NZ0", [int(v) + 1 for v in z0]); nset("NANC", [v + 1 for v in anc]); nset("NAX", [anc[0] + 1])
+        nset("NZ0", [int(v) + 1 for v in z0]); nset("NANC", [v + 1 for v in anc]); nset("NAX", [v + 1 for v in anc])
         nset("NPROBE", [v + 1 for v in probe])
         f.write("*TRANSFORM,NSET=NZ0,TYPE=C\n0.,0.,0.,1.,0.,0.\n")
         def surf(name, faces):
@@ -209,8 +210,8 @@ def write_ring_inp(path, X, conn, flat, even, odd, steps, k_pen=1e7, release_loa
                     for n_, fr in release_loads:
                         f.write(f"{n_ + 1},1,{fr:.9g}\n")
             elif kind == "crush":
-                if release_loads is not None:
-                    f.write("*CLOAD,OP=NEW\n")
+                if release_loads is not None:               # drop the release loads
+                    f.write(f"*CLOAD,OP=NEW\n{anc[0] + 1},1,0.\n")
                 f.write("*DLOAD\n")
                 for e, k in bot:
                     f.write(f"{e + 1},P{k + 1},{p_face_max:.9g}\n")
