@@ -11,6 +11,7 @@ wall_lowshear_pct,bare,348984,635275,23.55512,23.02589,-2.25,,,,,,
 wall_lowshear_pct,R2_big_round,330341,599221,19.94236,19.10241,-4.21,,,,,,
 wall_lowshear_pct,"R2 vs bare, coarse",,,,,,-15.34,,,,,
 wall_lowshear_pct,"R2 vs bare, medium",,,,,,-17.04,,,,,
-platelets_adhered,bare,348984,635275,18904.0,15737.0,-16.75,,,3,8,180.1,447.0
-platelets_adhered,R2_big_round,330341,599221,15370.66667,nan,nan,,,3,0,995.1,
+platelets_adhered,bare,348984,635275,18904.0,15755.2,-16.66,,,3,10,180.1,408.5
+platelets_adhered,R2_big_round,330341,599221,15370.66667,12318.4,-19.86,,,3,10,995.1,274.5
 platelets_adhered,"R2 vs bare, coarse",,,,,,-18.69,0.022507,,,,
+platelets_adhered,"R2 vs bare, medium",,,,,,-21.81,0.0,,,,
