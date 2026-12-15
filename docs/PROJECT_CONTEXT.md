@@ -4,6 +4,20 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 15 December: steps 1 and 2 (fixed-model rerun, validation, round 3, fatigue, whole ring)
+
+Full numbers in `docs/RESULTS_STEPS_1_2.md`; each results folder has a README. Branch `blob/steps-1-2-2026-12-14`.
+
+* Second platelet model fix: the resting adhesion constant k_rs was 3.7e-6 m/s, 10 times below Sorensen et al. 1999 (3.7e-3 cm/s = 3.7e-5 m/s). Fixed. All platelet numbers in sections 1 to 3 and 5 below are superseded.
+* Fixed-model rerun (medium mesh, LAD waveform, parcel weight 8, 10 seeds for bare and R2, 5 for others): bare 15,755 ± 409 adhered platelets; R2 -21.8%, F2 -20.3%, O1_17 -16.4%, H2 -14.5%, F1 -11.8%, H1 -5.8%; T2 -42.3% but only 0.2% on its luminal face. Folder `cfd/results/3_lad_waveform/fixed_model_medium/`.
+* R2 beats bare by 17 to 24% under every sensitivity change (hyperemia, Newtonian blood, 25 and 50 µm embedding, adhesion constants x0.5 and x2, activation radius 5 and 20 µm, a drift correction for shear-dependent diffusion). Folder `sensitivity/`.
+* Mesh: coarse vs medium only (fine mesh cut for cost). Platelet counts drop 17 to 20% coarse to medium; the R2 vs bare gap stays at 19 to 22%. Folder `mesh_convergence/`.
+* Validation (`cfd/results/5_validation/`): thick/thin strut ratio 1.58 vs 1.49 ± 0.20 in Kolandaivelu et al. 2011, but driven by strut area, not recirculation. The Karino and Goldsmith expansion profile shape matches; the amount is about 5 times too high.
+* Optimizer round 3 added strut width (`cfd/opt/results/round3/`). Winners O3b_02 (115.4 µm wide, 48.6 µm shoulders, no taper) and O3b_01 (118.6, 48.9, 9.5 µm taper): slow-flow area 2.59 and 2.56 mm² (bare 3.37), platelets -16% and -15%, crush 97.0 and 93.0 kPa, metal +5.8% and +6.7%, both crimp to 1.1 mm.
+* Fatigue (`cfd/results/4_structural/fatigue/`): Goodman safety factor at the worst 0.1% of metal is 0.89 to 0.94 for bare, F1, R2 and both winners, driven by residual stress from crimp and expansion.
+* Whole ring with contact (`cfd/results/4_structural/ring_contact/`): bare, R2 and both winners crimp to 1.1 mm without contact; H2 collides. Ring crush 20 to 27% above the crown unit, same ranking.
+* Software: pin manifold3d below 4 (4.0 changes surfaces slightly and broke the fillet code); the current VTK no longer splits polyhedral cells, so platelet runs cache the flow field per case (`seeds.py --prepare`).
+
 ### 14 December: one branch, coronary only
 
 * Everything was merged into `main`: `blob/reorganize-2026-12-06`, `blob/t2-platelet-fix-2026-12-07`, `blob/optimizer-round2-2026-12-07`, `blob/stent-computers-leftovers-2026-12-07`, and the coronary `claude/*` branches (`hopeful-rubin` design sheets, now in `cfd/results/1_denticles_generic_waveform/denticle_designs/`; `friendly-cori` helix swirl screen, now in `cfd/results/1_denticles_generic_waveform/helix_swirl_screen/`; `relaxed-bohr` `SETUP.md`; the coronary literature notes from `confident-ramanujan` in `literature/`). Start every computer from `main`.
@@ -11,7 +25,7 @@ This file collects everything needed to pick up the stent work without rereading
 
 ### 7 December: platelet model fix (T2)
 
-The platelet model measured distance to the struts against the nearest face's plane, which is wrong past convex edges (T2's crest, bare's square corners). Fixed in `cfd/pipeline/platelets.py` (`surface_distance="edge"`, `wall_mode="reflect"`); details in `cfd/results/3_lad_waveform/t2_tracking_check/README.md`. In short coarse checks the fix cut T2 from 2,750 to 65 platelets, bare from 717 to 130 and R2 from 391 to 228. **Every platelet number in this file from before 7 December, including "faired designs cut adhesion 38 to 47%", came from the old model and is not valid until rerun.** Flow and strength results are unaffected.
+The platelet model measured distance to the struts against the nearest face's plane, which is wrong past convex edges (T2's crest, bare's square corners). Fixed in `cfd/pipeline/platelets.py` (`surface_distance="edge"`, `wall_mode="reflect"`); details in `cfd/results/3_lad_waveform/t2_tracking_check/README.md`. In short coarse checks the fix cut T2 from 2,750 to 65 platelets, bare from 717 to 130 and R2 from 391 to 228. **Every platelet number in this file from before 7 December, including "faired designs cut adhesion 38 to 47%", came from the old model. Superseded by the 15 December rerun (6 to 22%).** Flow and strength results are unaffected.
 
 ### 7 December: optimizer round 2 (inset fillet)
 
@@ -64,7 +78,7 @@ Optimizer round 1 shapes (`O1_01` to `O1_25`) use a combined style (`style: comb
 
 ### Platelets
 
-`cfd/pipeline/platelets.py`, a Lagrangian particle model in the computed flow, one-way coupled, with Sorensen et al. 1999 kinetics: shear-enhanced diffusion (Zydney and Colton 1988), first-order adhesion to struts (k = 3.7e-5 m/s resting (3.7e-6 before 14 Dec 2026, a unit slip), 4.6e-5 m/s activated, 3 µm reaction layer), a simplified activation rule (a platelet within 10 µm of a deposit becomes activated) and aggregation. The artery wall is non-adhesive. 1.8 s of simulated time. Each parcel represents about 32.6 platelets on the medium mesh. Main metric: platelets adhered to the struts, then deposits per mm² of stent. Aggregation is too sparse and clustered to use quantitatively.
+`cfd/pipeline/platelets.py`, a Lagrangian particle model in the computed flow, one-way coupled, with Sorensen et al. 1999 kinetics: shear-enhanced diffusion (Zydney and Colton 1988), first-order adhesion to struts (k = 3.7e-5 m/s resting (3.7e-6 before 14 Dec 2026, a unit slip), 4.6e-5 m/s activated, 3 µm reaction layer), a simplified activation rule (a platelet within 10 µm of a deposit becomes activated) and aggregation. The artery wall is non-adhesive. 1.8 s of simulated time. Each parcel represented about 32.6 platelets on the medium mesh before 15 December; from then a fixed 8 (`parcel_weight`). Main metric: platelets adhered to the struts, then deposits per mm² of stent. Aggregation is too sparse and clustered to use quantitatively.
 
 ### Strength (crown test)
 
@@ -134,6 +148,8 @@ Coarse mesh (29 November): F1 -59% and F2 -49% adhesion against bare. Medium mes
 
 ### 3. Real LAD waveform, medium mesh (main results, 2 to 3 December)
 
+Superseded for platelets (old tracking model, k_rs 10 times too low); flow columns still stand. See the 15 December update.
+
 Single seed: bare 6,227, F1 -25%, F2 -31%, H1 -40%. Flow metrics were within about 1% of the generic-waveform runs.
 
 Five seeds per design:
@@ -150,7 +166,7 @@ Five seeds per design:
 
 Pressure drop is 11.2 to 11.4 Pa for every design.
 
-* Every faired design cuts adhesion by 38 to 47% against bare (p about 0.001). That is the robust headline.
+* (Superseded 15 December: the fixed model gives 6 to 22%.) Every faired design cut adhesion by 38 to 47% against bare (p about 0.001).
 * The faired designs cannot be told apart on adhesion per stent. Seed-to-seed spread is 11 to 18%, about twice the counting noise the single-seed z-scores assumed, so single-seed differences under about 25% mean nothing. H1's single-seed lead was chance.
 * Per mm² of stent, H1 and H2 are lowest; H1 beats F2 (-22%, p = 0.014).
 * H2 has the best trustworthy flow: highest wall TAWSS, 2.9% of exposed wall below 0.4 Pa, slow-flow area 8% below F2's, 79% less recirculation than bare. Its fillet covers 21% of the wall (H1 12%).
@@ -227,11 +243,11 @@ Only F1, R2, F2 and T2 pass. Every design with a base fillet fails for the same 
 
 ## Open issues
 
-* T2 platelet tracking. T2 shows about 10 times the adhesion of every other design, consistently across 5 seeds. Checked: the CFD strut surface matches the STL to about 1 µm, only 4 of 1,389 deposits sit inside the solid, near-strut velocities are normal or higher. Free platelets pile up in the stent region (about twice bare's count, a third as many leaving downstream). Suspected cause: the platelet model's interpolation or removal logic on this low, gently sloped shape. Not found. It has to be fixed before the optimizer explores long thin tapers.
-* Fine-mesh bare flow run. Never run. It would show whether the about 40% platelet effect has converged with mesh. Estimated 4 to 6 hours on a 16-core computer, about $7 to $15 (estimate from 2 December, uncertain).
+* T2 platelet tracking (fixed 7 December; see the update above). T2 showed about 10 times the adhesion of every other design, consistently across 5 seeds. Checked: the CFD strut surface matches the STL to about 1 µm, only 4 of 1,389 deposits sit inside the solid, near-strut velocities are normal or higher. Free platelets pile up in the stent region (about twice bare's count, a third as many leaving downstream). Suspected cause: the platelet model's interpolation or removal logic on this low, gently sloped shape. Not found. It has to be fixed before the optimizer explores long thin tapers.
+* Fine-mesh bare flow run. Attempted 14 December (4.0 to 4.4 million cells) and cut: a full run projected 21 to 24 h and about $60 per design. Never completed. It would show whether the about 40% platelet effect has converged with mesh. Estimated 4 to 6 hours on a 16-core computer, about $7 to $15 (estimate from 2 December, uncertain).
 * Fillet designs fail crimping. Proposed fix (untested): keep the base fillet inside the original 100 µm footprint by carving it into the side walls. It will give up much of the strength gain, which came from the added width. A fillet only on the outer side of each crown would not help much, because crimped arms lie almost parallel.
 * Fabrication. Electropolishing probably cannot make a concave base fillet ("as far as I know" in the original write-ups, so uncertain); the 7 µm taper edges of F2 and T2 and the 10 µm fillet lips are below the assumed 25 µm limit. Needs a check with someone who makes stents.
-* No fatigue test. F2 and T2 see 13 to 16 times bare's peak elastic stress at the thin edges.
+* Fatigue: tested 15 December for bare, F1, R2, O3b_01, O3b_02 (safety factor about 0.9 at the worst 0.1% of metal); F2 and T2 not tested. F2 and T2 see 13 to 16 times bare's peak elastic stress at the thin edges.
 * 11 round-1 shapes never screened, and O1_09 never finished.
 * Denticle results were never repeated on the medium mesh or with seeds; an undercut parametric denticle was suggested to test why Sanhita's design is worse.
 * Planning-document problems listed in `PROJECT_SUMMARY.md` section 5 (unrelated *Blakeslea trispora* text in `sf27.docx`, coronary vs aortic target, stent vs stent graft, missing risk and safety section, unspecified biological methods, fabrication resolution). Not recorded whether any have been fixed.
@@ -270,6 +286,7 @@ Blob compute was covered by Blob's free allowance on 2 December ($250 a day at t
 * Strength test, 7 designs plus mesh check: not recorded.
 * Optimizer round 1: about $45 (screen about $15 including the lost first attempt's rerun, full runs about $30).
 * Crimp and expand, 14 designs: about $10.
+* Steps 1 and 2 (14 to 15 December): about $322 (helper sessions plus computers; flow and platelet runs took about twice as long as timed, idle workers about $22, abandoned fine mesh about $30).
 * Per-evaluation: full evaluation about $3 to $4 and 3 to 4 hours on one 8-core computer; screen about 12 minutes and $0.16. Medium pulsatile flow 73 to 168 minutes; each platelet seed 35 to 47 minutes on one core; crown test 21 to 49 minutes (about 25 at standard mesh).
 
 ## How Aditya wants this work done
