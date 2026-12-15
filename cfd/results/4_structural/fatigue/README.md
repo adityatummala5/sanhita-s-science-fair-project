@@ -1,8 +1,8 @@
-# Pulsatile fatigue (Goodman analysis): bare, F1 and R2
+# Pulsatile fatigue (Goodman analysis): bare, F1, R2 and the round-3 finalists
 
-Can each strut shape survive 10 years of heartbeats (about 4 × 10^8 cycles) once it has been crimped, expanded and left in the artery? This folder has the answer for bare, F1_rounded and R2_big_round, from a Goodman analysis on the crown unit. The round-3 finalists were not available when this ran.
+Can each strut shape survive 10 years of heartbeats (about 4 × 10^8 cycles) once it has been crimped, expanded and left in the artery? This folder has the answer for bare, F1_rounded, R2_big_round and the two round-3 finalists, O3b_02 (R2's cross-section widened to 115.4 µm) and O3b_01 (118.6 µm wide, 48.9 µm shoulders, 9.5 µm taper to a 25 µm edge), from a Goodman analysis on the crown unit.
 
-Short answer: none of the three clears a fatigue safety factor (SF) of 1 at the worst 0.1% of its metal under hypertensive loading, and the three are within 5% of each other. In the realistic case (stent inside a compliant artery) the worst 0.1% of the metal has SF 0.90 to 0.94. The crown-unit model puts the stent's residual stress from crimping and expansion close to the tensile strength at the inside of each crown, and that mean stress, not the heartbeat, uses up most of the margin. Cycling alone, ignoring mean stress, gives SF 1.5 to 1.8 at the same 0.1%. Forcing the stent through the full diameter change of a native (unstented) artery, the deliberately harsh bound, gives SF 0.19 for all three.
+Short answer: none of the five clears a fatigue safety factor (SF) of 1 at the worst 0.1% of its metal under hypertensive loading, and in the realistic case they are within 6% of each other. In that case (stent inside a compliant artery) the worst 0.1% of the metal has SF 0.89 to 0.94. The crown-unit model puts the stent's residual stress from crimping and expansion close to the tensile strength at the inside of each crown, and that mean stress, not the heartbeat, uses up most of the margin. Cycling alone, ignoring mean stress, gives SF 1.5 to 1.9 at the same 0.1%. Forcing the stent through the full diameter change of a native (unstented) artery, the deliberately harsh bound, gives SF 0.19 for bare, F1 and R2 and 0.16 for the two wider finalists.
 
 ## Method
 
@@ -15,7 +15,7 @@ Model: `cfd/strength/fatigue.py`, the crown unit of `crown_fea.py` (half crown, 
 
 The heartbeat is applied two ways.
 
-* Stent in a compliant artery ("vessel"). The artery is a linear spring on the ring's hoop motion, with 6% diameter change per 100 mmHg and an unstented diameter of 3.0 mm at 80 mmHg. Per crown unit the hoop force is F = R L [(P - P_dia) - (D / D_v - 1) / C], with R the mean strut radius, L the stent length per ring, C the compliance and D_v the artery diameter. The artery, stretched by the stent, squeezes it at diastole, and blood pressure pushes it open at systole. The stented segment then moves 0.54 to 0.66% in diameter per beat, about a ninth of the native artery's 4.8%. Schmidt et al. (2024) measured a stented mock artery at about a tenth of the unstented compliance, so the ratio is plausible.
+* Stent in a compliant artery ("vessel"). The artery is a linear spring on the ring's hoop motion, with 6% diameter change per 100 mmHg and an unstented diameter of 3.0 mm at 80 mmHg. Per crown unit the hoop force is F = R L [(P - P_dia) - (D / D_v - 1) / C], with R the mean strut radius, L the stent length per ring, C the compliance and D_v the artery diameter. The artery, stretched by the stent, squeezes it at diastole, and blood pressure pushes it open at systole. The stented segment then moves 0.47 to 0.66% in diameter per beat, a seventh to a tenth of the native artery's 4.8%. Schmidt et al. (2024) measured a stented mock artery at about a tenth of the unstented compliance, so the ratio is plausible.
 * Native diameter change forced ("disp"). From the deployed diastolic state, the ring's diameter is cycled by 4.8% (6%/100 mmHg × 80 mmHg), as if the stent were as compliant as the artery. This is an upper bound and not physical. At systole the ring has to be pulled open (hoop force +0.14 N for bare), which an artery cannot do to a stent.
 
 Mean and alternating stress at every node: the stress tensors at the last systole (A) and diastole (B) give a mean tensor (A + B) / 2 and an alternating tensor (A - B) / 2. The primary method is the tensor method of Marrey et al. (2018): mean stress = largest principal value of the mean tensor, stress amplitude = largest absolute principal value of the alternating tensor. Marrey et al. (2018) found it about 35% more conservative than the scalar method and better at predicting the fractures they saw. Two other methods are also reported in `summary.csv`: the scalar maximum-principal method of Marrey et al. (2006) and von Mises equivalents (as Xu et al. 2016 used).
@@ -42,14 +42,20 @@ Standard mesh (15 µm elements, 3 layers), 80/160 mmHg, S_e 207 MPa, S_u 1,449 M
 | bare | artery | 0.54% | 0.34 | 0.92 | 2.46 | 1.83 | 0.13% |
 | F1 | artery | 0.58% | 0.19 | 0.94 | 2.41 | 1.73 | 0.13% |
 | R2 | artery | 0.66% | 0.18 | 0.90 | 2.26 | 1.54 | 0.16% |
+| O3b_02 | artery | 0.47% | 0.19 | 0.89 | 2.46 | 1.86 | 0.14% |
+| O3b_01 | artery | 0.47% | 0.16 | 0.90 | 2.50 | 1.82 | 0.15% |
 | bare | native forced | 4.8% | 0.09 | 0.19 | 0.43 | 0.20 | 9.7% |
 | F1 | native forced | 4.8% | 0.05 | 0.19 | 0.44 | 0.21 | 8.7% |
 | R2 | native forced | 4.8% | 0.05 | 0.19 | 0.45 | 0.21 | 7.4% |
+| O3b_02 | native forced | 4.8% | 0.04 | 0.16 | 0.39 | 0.18 | 10.1% |
+| O3b_01 | native forced | 4.8% | 0.04 | 0.16 | 0.39 | 0.17 | 9.6% |
 
 What sets the number:
 
-* In the artery case 57 to 76% of the worst 0.1% of metal is limited by mean stress rather than amplitude, which is why the cycling-alone SF is about twice the Goodman SF. The worst nodes sit on the inner edge of each crown, where crimping to 1.1 mm and expanding to 3.4 mm leave plastic strain above 2 (the known crown-tip hot spot) and a residual tensile stress near the true tensile strength.
+* In the artery case 57 to 81% of the worst 0.1% of metal is limited by mean stress rather than amplitude, which is why the cycling-alone SF is about twice the Goodman SF. The worst nodes sit on the inner edge of each crown, where crimping to 1.1 mm and expanding to 3.4 mm leave plastic strain above 2 (the known crown-tip hot spot) and a residual tensile stress near the true tensile strength.
 * R2 has the largest stress amplitude (99.9th percentile 135 MPa against bare's 113 MPa), in line with its 2.4 times higher peak elastic stress per unit force in the strength test. Its thinner, rounder strut also lets the stented segment move a little more per beat (0.66% against 0.54%). Its Goodman SF at 0.1% is 3% below bare's, which is inside the method's uncertainty.
+* The two finalists are stiffer, so the stented segment moves less per beat (0.47%) and their stress amplitude is back to bare's (99.9th percentile 112 to 114 MPa). Their SF at 0.1% (0.89, 0.90) is within 3% of bare's; the share limited by mean stress rises to 80%. Widening R2 therefore undoes R2's small fatigue penalty in the artery case.
+* Under a forced diameter change the wider struts strain more (99.9th-percentile amplitude 1,160 to 1,190 MPa against bare's 1,010 MPa), so the finalists drop to SF 0.16 there, 14 to 16% below bare.
 * In the native-forced case the stress amplitude reaches 1,000 MPa at the 99.9th percentile, well past yield, so this is low-cycle plastic fatigue and a Goodman diagram does not strictly apply. All three fail by a wide margin.
 
 Mesh check (bare, 20 µm / 2 layers, 15 µm / 3 layers, 10 µm / 4 layers; 25,485, 57,771 and 149,247 nodes):
@@ -61,13 +67,13 @@ Mesh check (bare, 20 µm / 2 layers, 15 µm / 3 layers, 10 µm / 4 layers; 25,48
 
 The 0.1% and 1% values change by under 5% between meshes. The worst-node value keeps falling with refinement, as expected at the crown-tip singularity, so it is not used to compare designs.
 
-Sensitivity to the material numbers (bare / F1 / R2, artery case, SF at 0.1%):
+Sensitivity to the material numbers (artery case, SF at 0.1%):
 
-* engineering tensile strength 1,103 MPa instead of the true 1,449 MPa: 0.78 / 0.79 / 0.78;
-* the 10^7-cycle fatigue limit of 407 MPa with true tensile strength 1,522 MPa (Marrey et al. 2018): 1.21 / 1.22 / 1.20;
-* scalar maximum-principal method instead of the tensor method: 1.21 / 1.21 / 1.18; von Mises: 1.08 / 1.08 / 1.00.
+* engineering tensile strength 1,103 MPa instead of the true 1,449 MPa: 0.78 / 0.79 / 0.78 / 0.77 / 0.76;
+* the 10^7-cycle fatigue limit of 407 MPa with true tensile strength 1,522 MPa (Marrey et al. 2018): 1.21 / 1.22 / 1.20 / 1.17 / 1.14;
+* scalar maximum-principal method instead of the tensor method: 1.21 / 1.21 / 1.18 / 1.14 / 1.14; von Mises: 1.08 / 1.08 / 1.00 / 1.00 / 1.00.
 
-So whether the realistic case lands just under or just over SF 1 depends on the stress measure and the material data. The ranking (the three shapes within 5%) does not.
+(Order: bare / F1 / R2 / O3b_02 / O3b_01.) So whether the realistic case lands just under or just over SF 1 depends on the stress measure and the material data. The ranking (all five within about 6%) does not.
 
 ## Files
 
@@ -75,7 +81,7 @@ So whether the realistic case lands just under or just over SF 1 depends on the 
 * `goodman_vessel.png`, `goodman_disp.png`: Goodman diagrams, every node of each design on the standard mesh (axes clipped; the count of nodes off the chart is printed on each panel).
 * `<design>_<case>_<mesh>.json`: the run's settings and results (deployed diameter, diameter change per beat, spring stiffness, loads, worst node).
 * `<design>_<case>_<mesh>_worst2pct_nodes.npz`: per-node coordinates, volume weight, mean and alternating stress (all three methods), alternating strain and plastic strain for the 2% of metal nearest failure.
-* The full per-node files and solver logs are on the temporary branch `blob/s12-tmp-fatigue-w1` (not merged; about 25 MB).
+* The full per-node files and solver logs are on the temporary branches `blob/s12-tmp-fatigue-w1` (bare, F1, R2; about 25 MB) and `blob/s12-tmp-ring-w2c` (finalists), not merged.
 
 To rerun: `python3 strength/fatigue.py --design bare --mode vessel` then `--mode disp` (run from `cfd/`, needs gmsh and ccx), then `python3 strength/summarize_fatigue.py --runs <out> --se 207 --su 1449 --out results/4_structural/fatigue`. Each standard-mesh run took 25 to 35 minutes on 4 threads.
 

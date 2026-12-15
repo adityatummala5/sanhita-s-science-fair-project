@@ -11,8 +11,8 @@ per-increment history) and a reduced nodes file (the 2% of metal volume nearest 
 import argparse, csv, glob, json, os, shutil
 import numpy as np
 
-ORDER = ["bare", "F1_rounded", "R2_big_round"]
-LABEL = {"bare": "bare", "F1_rounded": "F1 rounded", "R2_big_round": "R2 big round"}
+ORDER = ["bare", "F1_rounded", "R2_big_round", "O3b_02", "O3b_01"]
+LABEL = {"bare": "bare", "F1_rounded": "F1 rounded", "R2_big_round": "R2 big round", "O3b_02": "O3b_02 (R2 115 um wide)", "O3b_01": "O3b_01 (119 um, taper)"}
 
 
 def wpct(v, w, q):
