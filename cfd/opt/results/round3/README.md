@@ -79,4 +79,43 @@ With only O3_24 feasible, the screened pool could not fill a batch, so `opt/prop
 
 They cluster near 115 to 119 µm wide with 44 to 49 µm shoulders and 0 to 10 µm tapers: R2 widened by about 17%, with a short taper at most. The feasible region is that narrow. O3b_05 was left out as a near copy of O3b_03 and O3b_06, which leaves 6 shapes for full evaluation: O3_24 and O3b_01, 02, 03, 04, 06. The 3b shapes were not screened. Their full runs give the standard crown test and the metal directly, and each one got the crimp test too.
 
-FULL_SECTION
+## Full evaluation
+
+Each of the 6 shapes got: medium-mesh pulsatile flow with the LAD waveform (Case A, 2 cycles, metrics from the last; `opt/evaluate.py fullflow`), the standard crown test (h 0.015 mm, 3 layers), the crimp test, and 5 platelet seeds with the fixed model (edge distance, reflecting walls), resting adhesion constant k_rs = 3.7e-5 m/s (Sorensen 1999, corrected on 14 December) and the shared parcel weight of 8 platelets per parcel (`opt/evaluate.py fullplatelets`, which builds the shared flow-field cache with `seeds.py --prepare 8` and then runs the seeds). Seeds are in `cfd/results/3_lad_waveform/fixed_model_medium/<shape>/seed1` to `seed5`, where `tools/fixed_model_summary.py` reads them. Seeds 4 and 5 ran for all 6 shapes at the same time as seeds 1 to 3: the workers had idle cores, so this cost no extra time and gave the winners their 5 seeds. Two dedicated 32-vCPU workers, 3 shapes each: flow 3.3 to 4.2 hours (three solves sharing a worker), seeds 2.5 to 2.9 hours each.
+
+| Shape | Width, shoulder, taper (µm) | Slow-flow area (mm²) | Wall shear, mean (Pa) | Exposed wall below 0.4 Pa | Recirculation (mm³) | Platelets adhered, 5 seeds (mean ± SD) | Deposits per mm² | Crush (kPa) | Metal vs bare | Crimps to 1.1 mm | Strain after crimp / expand | Recoil (crimp test) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| O3b_01 | 118.6, 48.9, 9.5 | 2.56 | 0.688 | 18.0% | 0.00125 | 13,410 ± 455 | 4,198 | 93.0 | +6.7% | yes | 0.34 / 0.68 | 5.1% |
+| O3b_03 | 117.2, 49.4, 4.9 | 2.58 | 0.682 | 18.0% | 0.00114 | 13,366 ± 459 | 4,195 | 93.2 | +6.1% | yes | 0.34 / 0.66 | 5.2% |
+| O3b_02 | 115.4, 48.6, 0 | 2.59 | 0.672 | 18.3% | 0.00118 | 13,205 ± 335 | 4,154 | 97.0 | +5.8% | yes | 0.32 / 0.68 | 5.2% |
+| O3b_04 | 118.1, 47.9, 4.1 | 2.60 | 0.674 | 18.2% | 0.00115 | 13,424 ± 599 | 4,137 | 96.4 | +7.8% | yes | 0.33 / 0.67 | 5.2% |
+| O3_24 | 118.7, 38.5, 10.3 | 2.66 | 0.681 | 18.6% | 0.00141 | 13,979 ± 192 | 4,249 | 95.8 | +9.4% | yes | 0.33 / 0.68 | 5.2% |
+| O3b_06 | 117.5, 43.9, 6.4 | 2.67 | 0.683 | 18.7% | 0.00136 | 13,784 ± 536 | 4,227 | 96.6 | +8.5% | yes | 0.33 / 0.65 | 5.2% |
+
+Earlier medium-mesh LAD runs (flow is unaffected by the platelet fix): bare 3.37 mm² slow-flow area and 0.638 Pa wall shear, R2 2.78 mm² and 0.673 Pa. Crimp test: bare 0.30 / 0.66 strain, recoil 5.8%. Pressure drop is 11.35 to 11.37 Pa for every round 3 shape. The standard crown test gives 4.4 to 4.5% recoil for every round 3 shape (bare 5.0%).
+
+* All 6 meet every constraint. The four 3b shapes predicted at 94 to 102 kPa came out at 93.0 to 97.0 kPa on the standard crown test; O3b_01 and O3b_03 clear bare's 92.7 kPa by only 0.3 to 0.5%, inside the screen's error.
+* Slow-flow area is 21 to 24% below bare's earlier 3.37 mm² and 4 to 8% below R2's 2.78 mm².
+* Platelets: the five 3b shapes cannot be told apart (pairwise Welch t-tests, p = 0.27 to 0.97, 15 tests with no correction). O3_24, with smaller shoulders and the longest taper, has 4 to 6% more platelets than O3b_01, O3b_02 and O3b_03 (p = 0.004 to 0.046, uncorrected). Platelet counts at k_rs = 3.7e-5 and parcel weight 8 are about 3 times the pre-fix numbers in `PROJECT_CONTEXT.md`, so only comparisons made with the same settings mean anything.
+* 58 to 63% of adhered platelets sit on the luminal face and the rest on the strut sides (7,931 to 8,803 against 5,142 to 5,853).
+
+## Winners
+
+O3b_02 and O3b_01 are the two ends of the trade-off among the full runs. Neither beats the other on slow-flow area or platelets by more than the noise.
+
+* O3b_02: 115.4 µm wide, 48.6 µm shoulders, no taper. This is R2 made about 15% wider. It has the fewest platelets (13,205 ± 335), 2.59 mm² slow-flow area, the largest crush margin (97.0 kPa, +4.6% over bare) and the least metal (+5.8%). With no taper it is also the simplest to make: no feature below 25 µm and no fillet.
+* O3b_01: 118.6 µm wide, 48.9 µm shoulders, 9.5 µm taper to a 25 µm edge. It has the least slow-flow area (2.56 mm²), 13,410 ± 455 platelets, metal +6.7%, and crush 93.0 kPa, only 0.3% over bare.
+
+Comparison with bare and R2 under the fixed model is not in this README: helper A's fixed-model results for them (same weight and kinetics) were not on any branch when this was written. `tools/fixed_model_summary.py` puts the round 3 shapes beside them once both are merged. Both winners were handed to the fatigue and whole-ring work (helper D) with commit afb049d (width code).
+
+## Caveats
+
+* The feasible region is narrow: every shape that meets the constraints is about 115 to 119 µm wide with 39 to 49 µm shoulders and a taper of 10 µm or less. Tapers long enough to cut slow flow further (O3_16, O3_23: about 2.05 mm²) fail crush by half or more.
+* Crush margins of 0.3 to 0.5% (O3b_01, O3b_03) are within the crown model's own uncertainty: rerunning bare's screen gave 93.5 against round 1's 93.1 kPa, and screen-to-standard differences were up to 3%.
+* The crown model has no contact. "No collision" means no strut passed more than 3 µm through a neighbour's mirror plane. The whole-ring model with contact (helper D) is the real check for wide struts.
+* Platelets were not modelled when the 3b shapes were picked; the batch was chosen on slow-flow area with the crush and metal constraints. The winners were chosen on both objectives from the full runs.
+* The widened flow geometry has radial side walls, while the CAD's walls lean slightly; metal is compared with bare rebuilt the same way (see Width code). Wall shear and slow-flow area depend on the luminal shape, which the builder reproduces at 100 µm.
+* Workers used manifold3d 4.0.0. It changes the in-place reshaping by about 0.01 points of metal against round 1 (3.5.5).
+* The first screen's result files were not pushed (a bug in the worker script's `git add`); every file was rebuilt from the complete JSON each job printed to its log, which was pushed. The script is fixed and the later runs pushed normally.
+* Cost: about $60 of Blob compute for round 3 (3 workers for 1.2 to 1.6 hours, then 2 workers for about 7.5 hours).
+
