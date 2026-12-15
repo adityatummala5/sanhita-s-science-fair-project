@@ -1,0 +1,17 @@
+{
+  "hct": 0.2,
+  "k_rs_m_s": 1e-07,
+  "seed": 1,
+  "tag": "low_k",
+  "t_end_s": 60.0,
+  "dt_s": 0.002,
+  "parcels_deposited": 17093,
+  "parcels_at_end": 773960,
+  "runtime_min": 172.6014152487119,
+  "concentration_per_uL": 500000.0,
+  "grid_info": {
+    "reattachment_mm": 3.74,
+    "wall_shear_rate_plateau_per_s": 6.551744587097885,
+    "max_uz_mm_s": 179.88268137494993
+  }
+}
