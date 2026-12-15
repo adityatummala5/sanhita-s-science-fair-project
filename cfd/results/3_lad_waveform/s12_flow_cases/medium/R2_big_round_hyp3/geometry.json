@@ -1,0 +1,37 @@
+{
+  "design": {
+    "name": "R2_big_round_hyp3",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 45.0
+    },
+    "inlet": {
+      "mean_mL_min": 126.6,
+      "peak_mL_min": 237.3
+    },
+    "description": "SENSITIVITY (step 1D): R2_big_round with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
+  },
+  "triangles": 95742,
+  "watertight": true,
+  "volume_mm3": 0.12211882839514403,
+  "area_mm2": 5.210867695753818,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.4999810418819797,
+  "r_max_mm": 1.6006112769021275,
+  "max_protrusion_um": 0.018958118020329096,
+  "fairing": {
+    "style": "round",
+    "radius_um": 45.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 0.0,
+    "refine_um": 5.0
+  },
+  "volume_change_pct": -9.225834008672484
+}
