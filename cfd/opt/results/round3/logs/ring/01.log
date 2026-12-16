@@ -1,0 +1,2 @@
+# CCX_TIMEOUT_S=36000 python3 strength/ring_fea.py --design O3b_02 --h 0.04 --nz 2 --threads 1 --out /workspace/ring_runs; rc=$?; bash opt/closeout_push.sh ring job02_rc$rc; exit $rc
+{"nodes": 155340, "elements": 82080, "contact_faces_even": 12375, "contact_faces_odd": 12374, "abluminal_metal_area_mm2": 3.1353689810826597, "metal_volume_ring_mm3": 0.26883823427236386, "metal_volume_unit_flat_mm3": 0.014403532593426022, "mesh_s": 2.9341108798980713}
