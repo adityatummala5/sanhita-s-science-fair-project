@@ -1,0 +1,27 @@
+{
+ "name": "O3t_w110",
+ "fidelity": "screen",
+ "params": {
+  "w": 110.4,
+  "r_top": 48.6,
+  "L": 0.0,
+  "e": 25.0
+ },
+ "cfd_min": 31.94774432182312,
+ "metal_change_pct": 0.16488697372105676,
+ "lowshear_wall_plus_strut_mm2": 2.658939039978226,
+ "wall_lowWSS_pct": 19.19175693161181,
+ "wall_TAWSS_Pa": 0.6381181001166483,
+ "recirc_mm3": 0.0010284535025532806,
+ "pressure_drop_Pa": 11.387537494,
+ "exposed_wall_mm2": 6.779942472483523,
+ "stent_area_mm2": 3.9011518188774637,
+ "stent_lowWSS_pct": 34.80379702184371,
+ "crush_kPa": 89.2115846980003,
+ "stiffness_kPa_per_pct": 19.252448835281744,
+ "recoil_pct": 4.72661321785567,
+ "crown_metal_mm3": 0.013996865608777968,
+ "fea_min": 18.971272007624307,
+ "fabrication_score": 1.0,
+ "thinnest_feature_um": 100.0
+}

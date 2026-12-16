@@ -1,0 +1,1 @@
+# CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s38w110; rc=$?; bash opt/closeout_push.sh tol job06_rc$rc; exit $rc
