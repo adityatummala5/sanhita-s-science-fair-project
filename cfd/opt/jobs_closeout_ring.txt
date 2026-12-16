@@ -1,0 +1,5 @@
+# Ring mesh check: 40 um, 2 layers (the 2C ring was 60 um, 1 layer). Solver single-threaded.
+CCX_TIMEOUT_S=36000 python3 strength/ring_fea.py --design bare --h 0.04 --nz 2 --threads 1 --out /workspace/ring_runs
+CCX_TIMEOUT_S=36000 python3 strength/ring_fea.py --design O3b_02 --h 0.04 --nz 2 --threads 1 --out /workspace/ring_runs
+CCX_TIMEOUT_S=36000 python3 strength/ring_fea.py --design bare --h 0.04 --nz 2 --threads 1 --reference --out /workspace/ring_runs
+CCX_TIMEOUT_S=36000 python3 strength/ring_fea.py --design O3b_02 --h 0.04 --nz 2 --threads 1 --reference --out /workspace/ring_runs
