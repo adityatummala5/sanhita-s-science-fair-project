@@ -11,10 +11,9 @@ RM=cfd/results/4_structural/ring_mesh_check; FT=cfd/results/4_structural/fatigue
 mkdir -p "$RM" "$FT" "cfd/opt/results/round3/logs/$WORKER"
 for f in /workspace/ring_runs/*/ring/ring.json; do [ -f "$f" ] && cp "$f" "$RM/ring_$(basename "$(dirname "$(dirname "$f")")").json"; done
 for f in /workspace/ring_runs/*/unit/unit.json; do [ -f "$f" ] && cp "$f" "$RM/unit_$(basename "$(dirname "$(dirname "$f")")").json"; done
-for f in /workspace/fat/*/*/fatigue.json; do
-  [ -f "$f" ] || continue; m=$(basename "$(dirname "$f")"); t=$(basename "$(dirname "$(dirname "$f")")")
-  cp "$f" "$FT/${t}_${m}.json"
-done
+if ls /workspace/fat/*/*/fatigue.json >/dev/null 2>&1; then   # safety factors need nodes.npz, so summarize here
+  (cd cfd && "$REPO/.venv/bin/python" strength/summarize_fatigue.py --runs /workspace/fat --se 207 --su 1449 --out "../$FT" > /tmp/sumfat.log 2>&1) || tail -3 /tmp/sumfat.log
+fi
 cp /workspace/joblogs/status.txt "cfd/opt/results/round3/logs/$WORKER/" 2>/dev/null
 for f in /workspace/joblogs/*.log /workspace/optlogs/*.log; do [ -f "$f" ] && tail -c 4000 "$f" > "cfd/opt/results/round3/logs/$WORKER/$(basename "$f")"; done
 for d in "$RM" "$FT" "cfd/opt/results/round3/logs/$WORKER" cfd/opt/results/round3/screen cfd/opt/results/round3/crimp cfd/opt/results/round3/full \
