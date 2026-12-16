@@ -22,7 +22,7 @@ for d in "$RM" "$FT" "cfd/opt/results/round3/logs/$WORKER" cfd/opt/results/round
 done
 git -c user.name=Blobbert -c user.email=blobbert@users.noreply.github.com commit -q -m "Closeout results from $WORKER: $LABEL" || { echo "nothing to commit"; exit 0; }
 for i in 1 2 3 4 5 6; do
-  git fetch -q origin "$BR" && git rebase -q "origin/$BR" && git push -q origin "HEAD:$BR" && { echo "PUSHED $LABEL"; exit 0; }
+  git fetch -q origin "$BR" && git rebase -q --autostash "origin/$BR" && git push -q origin "HEAD:$BR" && { echo "PUSHED $LABEL"; exit 0; }
   git rebase --abort 2>/dev/null; sleep $((10 * i))
 done
 echo "PUSH_FAILED $LABEL"; exit 1
