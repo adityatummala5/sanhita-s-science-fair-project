@@ -1,0 +1,58 @@
+19:14:02 start R2_big_round_coarse on 4 cores
+19:14:02 start R2_big_round_fine5_mesh on 10 cores
+19:14:02 start R2_big_round_medium_c1 on 18 cores
+19:16:42 done R2_big_round_fine5_mesh rc=0 2.7 min
+19:44:22 done R2_big_round_medium_c1 rc=0 30.3 min
+19:44:22 start R2_big_round_map on 4 cores
+19:44:42 FAILED R2_big_round_map rc=1 0.3 min
+skip R2_big_round_fine5: dependency failed
+skip prep_R2_big_round_coarse: dependency failed
+skip seed_coarse_R2_big_round_4: dependency failed
+skip seed_coarse_R2_big_round_5: dependency failed
+skip prep_R2_big_round_fine5: dependency failed
+skip seed_fine5_R2_big_round_1: dependency failed
+skip seed_fine5_R2_big_round_2: dependency failed
+skip seed_fine5_R2_big_round_3: dependency failed
+skip seed_fine5_R2_big_round_4: dependency failed
+skip seed_fine5_R2_big_round_5: dependency failed
+19:48:02 start R2_big_round_map_r1 on 4 cores
+19:48:22 FAILED R2_big_round_map_r1 rc=1 0.3 min
+skip R2_big_round_fine5_r1: dependency failed
+skip prep_R2_big_round_coarse_r1: dependency failed
+skip seed_coarse_R2_big_round_4_r1: dependency failed
+skip seed_coarse_R2_big_round_5_r1: dependency failed
+skip prep_R2_big_round_fine5_r1: dependency failed
+skip seed_fine5_R2_big_round_1_r1: dependency failed
+skip seed_fine5_R2_big_round_2_r1: dependency failed
+skip seed_fine5_R2_big_round_3_r1: dependency failed
+skip seed_fine5_R2_big_round_4_r1: dependency failed
+skip seed_fine5_R2_big_round_5_r1: dependency failed
+19:50:42 start R2_big_round_map_r1_r2 on 4 cores
+19:51:02 done R2_big_round_map_r1_r2 rc=0 0.3 min
+19:51:02 start R2_big_round_fine5_r1_r2 on 28 cores
+19:52:42 done R2_big_round_coarse rc=0 38.7 min
+19:52:42 start prep_R2_big_round_coarse_r1_r2 on 4 cores
+20:02:02 done prep_R2_big_round_coarse_r1_r2 rc=0 9.3 min
+20:02:02 start seed_coarse_R2_big_round_4_r1_r2 on 1 cores
+20:02:02 start seed_coarse_R2_big_round_5_r1_r2 on 1 cores
+skip seed_fine5_R2_big_round_1_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_2_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_3_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_4_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_5_r1_r2: dependency failed
+20:57:42 done R2_big_round_fine5_r1_r2 rc=0 66.7 min
+20:57:42 start prep_R2_big_round_fine5_r1_r2_p20 on 20 cores
+21:20:02 done prep_R2_big_round_fine5_r1_r2_p20 rc=0 22.3 min
+21:20:02 start seed_fine5_R2_big_round_1_r1_r2_p20 on 1 cores
+21:20:02 start seed_fine5_R2_big_round_2_r1_r2_p20 on 1 cores
+21:20:02 start seed_fine5_R2_big_round_3_r1_r2_p20 on 1 cores
+21:20:02 start seed_fine5_R2_big_round_4_r1_r2_p20 on 1 cores
+21:20:02 start seed_fine5_R2_big_round_5_r1_r2_p20 on 8 cores
+22:18:23 done seed_fine5_R2_big_round_5_r1_r2_p20 rc=0 58.3 min
+23:05:43 done seed_coarse_R2_big_round_5_r1_r2 rc=0 183.7 min
+23:10:43 done seed_coarse_R2_big_round_4_r1_r2 rc=0 188.7 min
+00:26:43 done seed_fine5_R2_big_round_4_r1_r2_p20 rc=0 186.7 min
+00:27:03 done seed_fine5_R2_big_round_3_r1_r2_p20 rc=0 187.0 min
+00:27:23 done seed_fine5_R2_big_round_1_r1_r2_p20 rc=0 187.4 min
+00:28:43 done seed_fine5_R2_big_round_2_r1_r2_p20 rc=0 188.7 min
+queue finished: 14 done, 28 failed

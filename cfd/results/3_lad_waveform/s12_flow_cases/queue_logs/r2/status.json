@@ -1,0 +1,99 @@
+{
+ "time": "2026-12-17 00:28:43",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R2_big_round_fine5_mesh": {
+   "rc": 0,
+   "minutes": 2.7
+  },
+  "R2_big_round_medium_c1": {
+   "rc": 0,
+   "minutes": 30.3
+  },
+  "R2_big_round_map_r1_r2": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "R2_big_round_coarse": {
+   "rc": 0,
+   "minutes": 38.7
+  },
+  "prep_R2_big_round_coarse_r1_r2": {
+   "rc": 0,
+   "minutes": 9.3
+  },
+  "R2_big_round_fine5_r1_r2": {
+   "rc": 0,
+   "minutes": 66.7
+  },
+  "prep_R2_big_round_fine5_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 22.3
+  },
+  "seed_fine5_R2_big_round_5_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 58.3
+  },
+  "seed_coarse_R2_big_round_5_r1_r2": {
+   "rc": 0,
+   "minutes": 183.7
+  },
+  "seed_coarse_R2_big_round_4_r1_r2": {
+   "rc": 0,
+   "minutes": 188.7
+  },
+  "seed_fine5_R2_big_round_4_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 186.7
+  },
+  "seed_fine5_R2_big_round_3_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 187.0
+  },
+  "seed_fine5_R2_big_round_1_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 187.4
+  },
+  "seed_fine5_R2_big_round_2_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 188.7
+  }
+ },
+ "failed": {
+  "R2_big_round_map": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "R2_big_round_fine5": "dependency failed",
+  "prep_R2_big_round_coarse": "dependency failed",
+  "seed_coarse_R2_big_round_4": "dependency failed",
+  "seed_coarse_R2_big_round_5": "dependency failed",
+  "prep_R2_big_round_fine5": "dependency failed",
+  "seed_fine5_R2_big_round_1": "dependency failed",
+  "seed_fine5_R2_big_round_2": "dependency failed",
+  "seed_fine5_R2_big_round_3": "dependency failed",
+  "seed_fine5_R2_big_round_4": "dependency failed",
+  "seed_fine5_R2_big_round_5": "dependency failed",
+  "R2_big_round_map_r1": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "R2_big_round_fine5_r1": "dependency failed",
+  "prep_R2_big_round_coarse_r1": "dependency failed",
+  "seed_coarse_R2_big_round_4_r1": "dependency failed",
+  "seed_coarse_R2_big_round_5_r1": "dependency failed",
+  "prep_R2_big_round_fine5_r1": "dependency failed",
+  "seed_fine5_R2_big_round_1_r1": "dependency failed",
+  "seed_fine5_R2_big_round_2_r1": "dependency failed",
+  "seed_fine5_R2_big_round_3_r1": "dependency failed",
+  "seed_fine5_R2_big_round_4_r1": "dependency failed",
+  "seed_fine5_R2_big_round_5_r1": "dependency failed",
+  "prep_R2_big_round_fine5_r1_r2": "cancelled",
+  "seed_fine5_R2_big_round_1_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_2_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_3_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_4_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_5_r1_r2": "dependency failed"
+ }
+}
