@@ -51,3 +51,6 @@ skip seed_fine5_R2_big_round_5_r1_r2: dependency failed
 22:18:23 done seed_fine5_R2_big_round_5_r1_r2_p20 rc=0 58.3 min
 23:05:43 done seed_coarse_R2_big_round_5_r1_r2 rc=0 183.7 min
 23:10:43 done seed_coarse_R2_big_round_4_r1_r2 rc=0 188.7 min
+00:26:43 done seed_fine5_R2_big_round_4_r1_r2_p20 rc=0 186.7 min
+00:27:03 done seed_fine5_R2_big_round_3_r1_r2_p20 rc=0 187.0 min
+00:27:23 done seed_fine5_R2_big_round_1_r1_r2_p20 rc=0 187.4 min
