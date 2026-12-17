@@ -1,12 +1,13 @@
 {
- "time": "2026-12-16 22:15:54",
+ "time": "2026-12-16 22:17:54",
  "running": {
   "O3b_02_medium": 8,
-  "prep_O3b_02_hyp3": 8,
   "newtonian_O3b_02_newt_1": 4,
   "newtonian_O3b_02_newt_2": 4,
   "newtonian_O3b_02_newt_3": 4,
-  "embed50_O3b_02_emb50_1": 4
+  "embed50_O3b_02_emb50_1": 4,
+  "hyperemia_O3b_02_hyp3_1": 4,
+  "hyperemia_O3b_02_hyp3_2": 4
  },
  "pending": [
   "prep_O3b_02",
@@ -18,8 +19,6 @@
   "drift_O3b_02_1",
   "drift_O3b_02_2",
   "drift_O3b_02_3",
-  "hyperemia_O3b_02_hyp3_1",
-  "hyperemia_O3b_02_hyp3_2",
   "hyperemia_O3b_02_hyp3_3",
   "embed50_O3b_02_emb50_2",
   "embed50_O3b_02_emb50_3"
@@ -44,6 +43,10 @@
   "prep_O3b_02_emb50": {
    "rc": 0,
    "minutes": 18.0
+  },
+  "prep_O3b_02_hyp3": {
+   "rc": 0,
+   "minutes": 20.0
   }
  },
  "failed": {}
