@@ -2,3 +2,4 @@
 0 47.5min CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s58; rc=$?; bash opt/closeout_push.sh tol job03_rc$rc; exit $rc
 0 51.0min CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_w110; rc=$?; bash opt/closeout_push.sh tol job04_rc$rc; exit $rc
 0 45.8min CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s38w110; rc=$?; bash opt/closeout_push.sh tol job06_rc$rc; exit $rc
+0 46.2min CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s58w120; rc=$?; bash opt/closeout_push.sh tol job07_rc$rc; exit $rc
