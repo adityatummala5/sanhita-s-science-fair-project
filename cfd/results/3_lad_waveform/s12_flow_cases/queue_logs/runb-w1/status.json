@@ -1,8 +1,6 @@
 {
- "time": "2026-12-17 02:16:19",
- "running": {
-  "drift_O3b_02_3": 4
- },
+ "time": "2026-12-17 02:16:39",
+ "running": {},
  "pending": [],
  "done": {
   "O3b_02_newt_medium": {
@@ -100,6 +98,10 @@
   "drift_O3b_02_2": {
    "rc": 0,
    "minutes": 81.7
+  },
+  "drift_O3b_02_3": {
+   "rc": 0,
+   "minutes": 81.3
   }
  },
  "failed": {}
