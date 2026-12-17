@@ -35,3 +35,10 @@ skip seed_fine5_R2_big_round_5_r1: dependency failed
 20:02:02 done prep_R2_big_round_coarse_r1_r2 rc=0 9.3 min
 20:02:02 start seed_coarse_R2_big_round_4_r1_r2 on 1 cores
 20:02:02 start seed_coarse_R2_big_round_5_r1_r2 on 1 cores
+skip seed_fine5_R2_big_round_1_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_2_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_3_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_4_r1_r2: dependency failed
+skip seed_fine5_R2_big_round_5_r1_r2: dependency failed
+20:57:42 done R2_big_round_fine5_r1_r2 rc=0 66.7 min
+20:57:42 start prep_R2_big_round_fine5_r1_r2_p20 on 20 cores

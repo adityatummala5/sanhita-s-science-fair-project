@@ -1,17 +1,16 @@
 {
- "time": "2026-12-16 20:02:02",
+ "time": "2026-12-16 20:58:02",
  "running": {
-  "R2_big_round_fine5_r1_r2": 28,
   "seed_coarse_R2_big_round_4_r1_r2": 1,
-  "seed_coarse_R2_big_round_5_r1_r2": 1
+  "seed_coarse_R2_big_round_5_r1_r2": 1,
+  "prep_R2_big_round_fine5_r1_r2_p20": 20
  },
  "pending": [
-  "prep_R2_big_round_fine5_r1_r2",
-  "seed_fine5_R2_big_round_1_r1_r2",
-  "seed_fine5_R2_big_round_2_r1_r2",
-  "seed_fine5_R2_big_round_3_r1_r2",
-  "seed_fine5_R2_big_round_4_r1_r2",
-  "seed_fine5_R2_big_round_5_r1_r2"
+  "seed_fine5_R2_big_round_1_r1_r2_p20",
+  "seed_fine5_R2_big_round_2_r1_r2_p20",
+  "seed_fine5_R2_big_round_3_r1_r2_p20",
+  "seed_fine5_R2_big_round_4_r1_r2_p20",
+  "seed_fine5_R2_big_round_5_r1_r2_p20"
  ],
  "done": {
   "R2_big_round_fine5_mesh": {
@@ -33,6 +32,10 @@
   "prep_R2_big_round_coarse_r1_r2": {
    "rc": 0,
    "minutes": 9.3
+  },
+  "R2_big_round_fine5_r1_r2": {
+   "rc": 0,
+   "minutes": 66.7
   }
  },
  "failed": {
@@ -63,6 +66,12 @@
   "seed_fine5_R2_big_round_2_r1": "dependency failed",
   "seed_fine5_R2_big_round_3_r1": "dependency failed",
   "seed_fine5_R2_big_round_4_r1": "dependency failed",
-  "seed_fine5_R2_big_round_5_r1": "dependency failed"
+  "seed_fine5_R2_big_round_5_r1": "dependency failed",
+  "prep_R2_big_round_fine5_r1_r2": "cancelled",
+  "seed_fine5_R2_big_round_1_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_2_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_3_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_4_r1_r2": "dependency failed",
+  "seed_fine5_R2_big_round_5_r1_r2": "dependency failed"
  }
 }
