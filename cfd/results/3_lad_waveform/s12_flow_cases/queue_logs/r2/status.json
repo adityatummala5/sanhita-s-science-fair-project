@@ -1,0 +1,27 @@
+{
+ "time": "2026-12-16 19:17:02",
+ "running": {
+  "R2_big_round_coarse": 4,
+  "R2_big_round_medium_c1": 18
+ },
+ "pending": [
+  "R2_big_round_map",
+  "R2_big_round_fine5",
+  "prep_R2_big_round_coarse",
+  "seed_coarse_R2_big_round_4",
+  "seed_coarse_R2_big_round_5",
+  "prep_R2_big_round_fine5",
+  "seed_fine5_R2_big_round_1",
+  "seed_fine5_R2_big_round_2",
+  "seed_fine5_R2_big_round_3",
+  "seed_fine5_R2_big_round_4",
+  "seed_fine5_R2_big_round_5"
+ ],
+ "done": {
+  "R2_big_round_fine5_mesh": {
+   "rc": 0,
+   "minutes": 2.7
+  }
+ },
+ "failed": {}
+}

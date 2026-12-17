@@ -1,1 +1,1 @@
-ExecutionTime = 8764.13 s  ClockTime = 8767 s
+ExecutionTime = 101.32 s  ClockTime = 101 s
