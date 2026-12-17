@@ -1,0 +1,58 @@
+19:13:54 start bare_coarse on 4 cores
+19:13:54 start bare_fine5_mesh on 10 cores
+19:13:54 start bare_medium_c1 on 18 cores
+19:16:54 done bare_fine5_mesh rc=0 3.0 min
+19:43:54 done bare_medium_c1 rc=0 30.0 min
+19:43:54 start bare_map on 4 cores
+19:44:14 FAILED bare_map rc=1 0.3 min
+skip bare_fine5: dependency failed
+skip prep_bare_coarse: dependency failed
+skip seed_coarse_bare_4: dependency failed
+skip seed_coarse_bare_5: dependency failed
+skip prep_bare_fine5: dependency failed
+skip seed_fine5_bare_1: dependency failed
+skip seed_fine5_bare_2: dependency failed
+skip seed_fine5_bare_3: dependency failed
+skip seed_fine5_bare_4: dependency failed
+skip seed_fine5_bare_5: dependency failed
+19:47:54 start bare_map_r1 on 4 cores
+19:48:14 FAILED bare_map_r1 rc=1 0.3 min
+skip bare_fine5_r1: dependency failed
+skip prep_bare_coarse_r1: dependency failed
+skip seed_coarse_bare_4_r1: dependency failed
+skip seed_coarse_bare_5_r1: dependency failed
+skip prep_bare_fine5_r1: dependency failed
+skip seed_fine5_bare_1_r1: dependency failed
+skip seed_fine5_bare_2_r1: dependency failed
+skip seed_fine5_bare_3_r1: dependency failed
+skip seed_fine5_bare_4_r1: dependency failed
+skip seed_fine5_bare_5_r1: dependency failed
+19:50:54 start bare_map_r1_r2 on 4 cores
+19:51:14 done bare_map_r1_r2 rc=0 0.3 min
+19:51:14 start bare_fine5_r1_r2 on 28 cores
+19:57:14 done bare_coarse rc=0 43.3 min
+19:57:14 start prep_bare_coarse_r1_r2 on 4 cores
+20:07:34 done prep_bare_coarse_r1_r2 rc=0 10.3 min
+20:07:34 start seed_coarse_bare_4_r1_r2 on 1 cores
+20:07:34 start seed_coarse_bare_5_r1_r2 on 1 cores
+skip seed_fine5_bare_1_r1_r2: dependency failed
+skip seed_fine5_bare_2_r1_r2: dependency failed
+skip seed_fine5_bare_3_r1_r2: dependency failed
+skip seed_fine5_bare_4_r1_r2: dependency failed
+skip seed_fine5_bare_5_r1_r2: dependency failed
+21:25:34 done bare_fine5_r1_r2 rc=0 94.3 min
+21:25:34 start prep_bare_fine5_r1_r2_p20 on 20 cores
+21:47:55 done prep_bare_fine5_r1_r2_p20 rc=0 22.3 min
+21:47:55 start seed_fine5_bare_1_r1_r2_p20 on 1 cores
+21:47:55 start seed_fine5_bare_2_r1_r2_p20 on 1 cores
+21:47:55 start seed_fine5_bare_3_r1_r2_p20 on 1 cores
+21:47:55 start seed_fine5_bare_4_r1_r2_p20 on 1 cores
+21:47:55 start seed_fine5_bare_5_r1_r2_p20 on 8 cores
+22:37:55 done seed_fine5_bare_5_r1_r2_p20 rc=0 50.0 min
+23:08:55 done seed_coarse_bare_5_r1_r2 rc=0 181.4 min
+23:09:55 done seed_coarse_bare_4_r1_r2 rc=0 182.4 min
+00:35:56 done seed_fine5_bare_2_r1_r2_p20 rc=0 168.0 min
+00:35:56 done seed_fine5_bare_3_r1_r2_p20 rc=0 168.0 min
+00:36:56 done seed_fine5_bare_4_r1_r2_p20 rc=0 169.0 min
+00:37:16 done seed_fine5_bare_1_r1_r2_p20 rc=0 169.4 min
+queue finished: 14 done, 28 failed
