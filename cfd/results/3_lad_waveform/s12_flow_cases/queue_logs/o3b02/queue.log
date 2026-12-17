@@ -33,3 +33,8 @@ skip seed_fine5_O3b_02_5: dependency failed
 00:41:11 done seed_coarse_O3b_02_2 rc=0 271.1 min
 00:44:31 done seed_coarse_O3b_02_5_t rc=0 90.4 min
 00:51:11 done seed_fine5_O3b_02_2_p20_t rc=0 74.0 min
+00:51:51 done seed_fine5_O3b_02_3_p20_t rc=0 74.7 min
+00:51:51 done seed_fine5_O3b_02_4_p20_t rc=0 74.7 min
+00:51:51 done seed_fine5_O3b_02_5_p20_t rc=0 74.7 min
+00:52:11 done seed_fine5_O3b_02_1_p20_t rc=0 75.0 min
+queue finished: 17 done, 12 failed
