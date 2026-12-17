@@ -1,27 +1,33 @@
 {
- "time": "2026-12-16 19:17:02",
+ "time": "2026-12-16 19:45:02",
  "running": {
-  "R2_big_round_coarse": 4,
-  "R2_big_round_medium_c1": 18
+  "R2_big_round_coarse": 4
  },
- "pending": [
-  "R2_big_round_map",
-  "R2_big_round_fine5",
-  "prep_R2_big_round_coarse",
-  "seed_coarse_R2_big_round_4",
-  "seed_coarse_R2_big_round_5",
-  "prep_R2_big_round_fine5",
-  "seed_fine5_R2_big_round_1",
-  "seed_fine5_R2_big_round_2",
-  "seed_fine5_R2_big_round_3",
-  "seed_fine5_R2_big_round_4",
-  "seed_fine5_R2_big_round_5"
- ],
+ "pending": [],
  "done": {
   "R2_big_round_fine5_mesh": {
    "rc": 0,
    "minutes": 2.7
+  },
+  "R2_big_round_medium_c1": {
+   "rc": 0,
+   "minutes": 30.3
   }
  },
- "failed": {}
+ "failed": {
+  "R2_big_round_map": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "R2_big_round_fine5": "dependency failed",
+  "prep_R2_big_round_coarse": "dependency failed",
+  "seed_coarse_R2_big_round_4": "dependency failed",
+  "seed_coarse_R2_big_round_5": "dependency failed",
+  "prep_R2_big_round_fine5": "dependency failed",
+  "seed_fine5_R2_big_round_1": "dependency failed",
+  "seed_fine5_R2_big_round_2": "dependency failed",
+  "seed_fine5_R2_big_round_3": "dependency failed",
+  "seed_fine5_R2_big_round_4": "dependency failed",
+  "seed_fine5_R2_big_round_5": "dependency failed"
+ }
 }

@@ -2,3 +2,16 @@
 19:14:02 start R2_big_round_fine5_mesh on 10 cores
 19:14:02 start R2_big_round_medium_c1 on 18 cores
 19:16:42 done R2_big_round_fine5_mesh rc=0 2.7 min
+19:44:22 done R2_big_round_medium_c1 rc=0 30.3 min
+19:44:22 start R2_big_round_map on 4 cores
+19:44:42 FAILED R2_big_round_map rc=1 0.3 min
+skip R2_big_round_fine5: dependency failed
+skip prep_R2_big_round_coarse: dependency failed
+skip seed_coarse_R2_big_round_4: dependency failed
+skip seed_coarse_R2_big_round_5: dependency failed
+skip prep_R2_big_round_fine5: dependency failed
+skip seed_fine5_R2_big_round_1: dependency failed
+skip seed_fine5_R2_big_round_2: dependency failed
+skip seed_fine5_R2_big_round_3: dependency failed
+skip seed_fine5_R2_big_round_4: dependency failed
+skip seed_fine5_R2_big_round_5: dependency failed
