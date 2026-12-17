@@ -12,7 +12,10 @@ the already meshed fine case (mapFields -consistent -mapMethod mapNearest) as it
 other cycle averages come from fine-mesh flow only; the mapped start leaves a short transient near the
 struts at the start of the cycle (the near-strut flow adapts to the finer mesh within milliseconds).
 
---src is a minimal copy of the medium case: constant/polyMesh, system/ and 1.8/{U,p}. The fine case must
+--src is a minimal copy of the medium case: constant/polyMesh, system/ and <src-time>/{U,p}. With
+--src-time 0.9 the source is a medium case solved for one cycle only (config/c1map.json, 16 Dec 2026),
+which is cheaper than two cycles and starts the fine case at the same phase. The fine mesh can come from
+run.py --mesh-only. The fine case must
 already hold its mesh (constant/polyMesh), 0/ and constant/boundaryData from run.py. Any processor*
 folders and partial time folders of an earlier attempt are removed. After this, run.py --resume solves
 0.9-1.8 s and writes metrics.json.
@@ -24,7 +27,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "pipeline"))
 import run  # noqa: E402
 
-T_START, T_SRC = 0.9, 1.8
+T_START = 0.9
 
 
 def main():
@@ -32,7 +35,11 @@ def main():
     ap.add_argument("--fine", required=True)
     ap.add_argument("--src", required=True)
     ap.add_argument("--np", type=int, default=32)
+    ap.add_argument("--src-time", type=float, default=1.8,
+                    help="time of the source solution: 1.8 (end of cycle 2) or 0.9 (end of cycle 1); both are the "
+                         "phase of t = 0.9 s")
     a = ap.parse_args()
+    T_SRC = a.src_time
     cdir = os.path.abspath(a.fine)
     run.setup_backend("docker")
     for d in glob.glob(os.path.join(cdir, "processor*")):
@@ -64,6 +71,8 @@ def main():
         p = os.path.join(tdir, f)
         if os.path.exists(p):
             os.remove(p)
+    dp = os.path.join(cdir, "system/decomposeParDict")     # the mesh may have been built with another --np
+    open(dp, "w").write(re.sub(r"numberOfSubdomains\s+\d+;", f"numberOfSubdomains {a.np};", open(dp).read()))
     run.sh(["decomposePar", "-force", "-time", f"{T_START:g}"], cdir, "decomposePar")
     for pd in glob.glob(os.path.join(cdir, "processor*")):
         shutil.copytree(os.path.join(cdir, "constant/boundaryData"), os.path.join(pd, "constant/boundaryData"),

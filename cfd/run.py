@@ -239,6 +239,8 @@ def main():
                     help="reconstruct every snapshot of the last cycle (needed for animations/platelets)")
     ap.add_argument("--resume", action="store_true",
                     help="continue an interrupted parallel run from its latest saved time instead of starting over")
+    ap.add_argument("--mesh-only", action="store_true",
+                    help="build the case and its mesh (mesh.json) but do not solve; tools/map_to_fine.py then gives it a start")
     ap.add_argument("--end-time", type=float, default=None,
                     help="SMOKE TEST ONLY: stop the pulsatile run early at this time (s)")
     args = ap.parse_args()
@@ -306,7 +308,8 @@ def main():
             print(f"    resuming from t = {latest:g} s (saved by an interrupted run)")
             mesh_info = json.load(open(os.path.join(cdir, "mesh.json")))
             app = "pimpleFoam" if args.mode == "pulsatile" else "simpleFoam"
-            shutil.copy(os.path.join(cdir, f"log.{app}"), os.path.join(cdir, f"log.{app}.before_resume"))
+            if os.path.exists(os.path.join(cdir, f"log.{app}")):      # absent after a mapped start
+                shutil.copy(os.path.join(cdir, f"log.{app}"), os.path.join(cdir, f"log.{app}.before_resume"))
             sh([app], cdir, app, args.np)
             sh(["reconstructPar"] + ([] if args.keep_snapshots else ["-latestTime"]), cdir, "reconstructPar")
             for pd in glob.glob(os.path.join(cdir, "processor*")):
@@ -357,6 +360,9 @@ def main():
         print(f"    mesh: {mesh_info['cells']:,} cells, checkMesh "
               f"{'OK' if mesh_info['mesh_ok'] else str(mesh_info['failed_checks']) + ' failed checks'}")
         json.dump(mesh_info, open(os.path.join(cdir, "mesh.json"), "w"), indent=2)
+        if args.mesh_only:
+            print(f"    meshed only ({(time.time() - t0) / 60:.1f} min)")
+            continue
 
         solve_case(cdir, args.mode, args.np, all_times=args.keep_snapshots)
 
