@@ -5,3 +5,9 @@
 20:30:13 start O3b_02_emb50_medium on 8 cores
 21:45:34 done O3b_02_emb50_medium rc=0 75.3 min
 21:45:34 start prep_O3b_02_newt on 8 cores
+21:57:34 done O3b_02_hyp3_medium rc=0 165.7 min
+21:57:34 done prep_O3b_02_newt rc=0 12.0 min
+21:57:34 start prep_O3b_02_hyp3 on 8 cores
+21:57:34 start prep_O3b_02_emb50 on 8 cores
+21:57:34 start newtonian_O3b_02_newt_1 on 4 cores
+21:57:34 start newtonian_O3b_02_newt_2 on 4 cores
