@@ -1,13 +1,12 @@
 {
- "time": "2026-12-16 21:20:02",
+ "time": "2026-12-16 22:19:03",
  "running": {
   "seed_coarse_R2_big_round_4_r1_r2": 1,
   "seed_coarse_R2_big_round_5_r1_r2": 1,
   "seed_fine5_R2_big_round_1_r1_r2_p20": 1,
   "seed_fine5_R2_big_round_2_r1_r2_p20": 1,
   "seed_fine5_R2_big_round_3_r1_r2_p20": 1,
-  "seed_fine5_R2_big_round_4_r1_r2_p20": 1,
-  "seed_fine5_R2_big_round_5_r1_r2_p20": 8
+  "seed_fine5_R2_big_round_4_r1_r2_p20": 1
  },
  "pending": [],
  "done": {
@@ -38,6 +37,10 @@
   "prep_R2_big_round_fine5_r1_r2_p20": {
    "rc": 0,
    "minutes": 22.3
+  },
+  "seed_fine5_R2_big_round_5_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 58.3
   }
  },
  "failed": {

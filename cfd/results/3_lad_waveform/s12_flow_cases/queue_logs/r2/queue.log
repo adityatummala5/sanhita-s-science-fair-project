@@ -48,3 +48,4 @@ skip seed_fine5_R2_big_round_5_r1_r2: dependency failed
 21:20:02 start seed_fine5_R2_big_round_3_r1_r2_p20 on 1 cores
 21:20:02 start seed_fine5_R2_big_round_4_r1_r2_p20 on 1 cores
 21:20:02 start seed_fine5_R2_big_round_5_r1_r2_p20 on 8 cores
+22:18:23 done seed_fine5_R2_big_round_5_r1_r2_p20 rc=0 58.3 min
