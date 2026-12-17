@@ -1,20 +1,19 @@
 {
- "time": "2026-12-16 20:10:08",
+ "time": "2026-12-16 23:14:10",
  "running": {
-  "O3b_02_fine5": 28,
   "seed_coarse_O3b_02_1": 1,
   "seed_coarse_O3b_02_2": 1,
   "seed_coarse_O3b_02_3": 1,
-  "seed_coarse_O3b_02_4": 1
+  "seed_coarse_O3b_02_4": 1,
+  "prep_O3b_02_fine5_p20": 20,
+  "seed_coarse_O3b_02_5_t": 3
  },
  "pending": [
-  "seed_coarse_O3b_02_5",
-  "prep_O3b_02_fine5",
-  "seed_fine5_O3b_02_1",
-  "seed_fine5_O3b_02_2",
-  "seed_fine5_O3b_02_3",
-  "seed_fine5_O3b_02_4",
-  "seed_fine5_O3b_02_5"
+  "seed_fine5_O3b_02_1_p20_t",
+  "seed_fine5_O3b_02_2_p20_t",
+  "seed_fine5_O3b_02_3_p20_t",
+  "seed_fine5_O3b_02_4_p20_t",
+  "seed_fine5_O3b_02_5_p20_t"
  ],
  "done": {
   "O3b_02_fine5_mesh": {
@@ -36,7 +35,24 @@
   "prep_O3b_02_coarse": {
    "rc": 0,
    "minutes": 9.3
+  },
+  "O3b_02_fine5": {
+   "rc": 0,
+   "minutes": 197.7
   }
  },
- "failed": {}
+ "failed": {
+  "prep_O3b_02_fine5": "cancelled",
+  "seed_fine5_O3b_02_1": "dependency failed",
+  "seed_fine5_O3b_02_2": "dependency failed",
+  "seed_fine5_O3b_02_3": "dependency failed",
+  "seed_fine5_O3b_02_4": "dependency failed",
+  "seed_fine5_O3b_02_5": "dependency failed",
+  "seed_fine5_O3b_02_3_p20": "cancelled",
+  "seed_fine5_O3b_02_5_p20": "cancelled",
+  "seed_fine5_O3b_02_1_p20": "cancelled",
+  "seed_fine5_O3b_02_4_p20": "cancelled",
+  "seed_coarse_O3b_02_5": "cancelled",
+  "seed_fine5_O3b_02_2_p20": "cancelled"
+ }
 }
