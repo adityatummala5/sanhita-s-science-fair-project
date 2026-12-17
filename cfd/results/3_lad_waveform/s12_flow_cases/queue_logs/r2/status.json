@@ -1,8 +1,6 @@
 {
- "time": "2026-12-17 00:27:23",
- "running": {
-  "seed_fine5_R2_big_round_2_r1_r2_p20": 1
- },
+ "time": "2026-12-17 00:28:43",
+ "running": {},
  "pending": [],
  "done": {
   "R2_big_round_fine5_mesh": {
@@ -56,6 +54,10 @@
   "seed_fine5_R2_big_round_1_r1_r2_p20": {
    "rc": 0,
    "minutes": 187.4
+  },
+  "seed_fine5_R2_big_round_2_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 188.7
   }
  },
  "failed": {
