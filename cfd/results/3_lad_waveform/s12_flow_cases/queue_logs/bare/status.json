@@ -1,21 +1,9 @@
 {
- "time": "2026-12-16 19:43:54",
+ "time": "2026-12-16 19:44:54",
  "running": {
-  "bare_coarse": 4,
-  "bare_map": 4
+  "bare_coarse": 4
  },
- "pending": [
-  "bare_fine5",
-  "prep_bare_coarse",
-  "seed_coarse_bare_4",
-  "seed_coarse_bare_5",
-  "prep_bare_fine5",
-  "seed_fine5_bare_1",
-  "seed_fine5_bare_2",
-  "seed_fine5_bare_3",
-  "seed_fine5_bare_4",
-  "seed_fine5_bare_5"
- ],
+ "pending": [],
  "done": {
   "bare_fine5_mesh": {
    "rc": 0,
@@ -26,5 +14,20 @@
    "minutes": 30.0
   }
  },
- "failed": {}
+ "failed": {
+  "bare_map": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "bare_fine5": "dependency failed",
+  "prep_bare_coarse": "dependency failed",
+  "seed_coarse_bare_4": "dependency failed",
+  "seed_coarse_bare_5": "dependency failed",
+  "prep_bare_fine5": "dependency failed",
+  "seed_fine5_bare_1": "dependency failed",
+  "seed_fine5_bare_2": "dependency failed",
+  "seed_fine5_bare_3": "dependency failed",
+  "seed_fine5_bare_4": "dependency failed",
+  "seed_fine5_bare_5": "dependency failed"
+ }
 }

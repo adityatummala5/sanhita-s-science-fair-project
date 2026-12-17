@@ -4,3 +4,14 @@
 19:16:54 done bare_fine5_mesh rc=0 3.0 min
 19:43:54 done bare_medium_c1 rc=0 30.0 min
 19:43:54 start bare_map on 4 cores
+19:44:14 FAILED bare_map rc=1 0.3 min
+skip bare_fine5: dependency failed
+skip prep_bare_coarse: dependency failed
+skip seed_coarse_bare_4: dependency failed
+skip seed_coarse_bare_5: dependency failed
+skip prep_bare_fine5: dependency failed
+skip seed_fine5_bare_1: dependency failed
+skip seed_fine5_bare_2: dependency failed
+skip seed_fine5_bare_3: dependency failed
+skip seed_fine5_bare_4: dependency failed
+skip seed_fine5_bare_5: dependency failed
