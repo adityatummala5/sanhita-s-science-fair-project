@@ -48,3 +48,4 @@ skip seed_fine5_bare_5_r1_r2: dependency failed
 21:47:55 start seed_fine5_bare_3_r1_r2_p20 on 1 cores
 21:47:55 start seed_fine5_bare_4_r1_r2_p20 on 1 cores
 21:47:55 start seed_fine5_bare_5_r1_r2_p20 on 8 cores
+22:37:55 done seed_fine5_bare_5_r1_r2_p20 rc=0 50.0 min

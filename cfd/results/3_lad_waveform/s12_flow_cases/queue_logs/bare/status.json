@@ -1,13 +1,12 @@
 {
- "time": "2026-12-16 21:47:55",
+ "time": "2026-12-16 22:37:55",
  "running": {
   "seed_coarse_bare_4_r1_r2": 1,
   "seed_coarse_bare_5_r1_r2": 1,
   "seed_fine5_bare_1_r1_r2_p20": 1,
   "seed_fine5_bare_2_r1_r2_p20": 1,
   "seed_fine5_bare_3_r1_r2_p20": 1,
-  "seed_fine5_bare_4_r1_r2_p20": 1,
-  "seed_fine5_bare_5_r1_r2_p20": 8
+  "seed_fine5_bare_4_r1_r2_p20": 1
  },
  "pending": [],
  "done": {
@@ -38,6 +37,10 @@
   "prep_bare_fine5_r1_r2_p20": {
    "rc": 0,
    "minutes": 22.3
+  },
+  "seed_fine5_bare_5_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 50.0
   }
  },
  "failed": {
