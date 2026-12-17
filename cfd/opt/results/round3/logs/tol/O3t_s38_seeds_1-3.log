@@ -1,0 +1,36 @@
+O3t_s38 1 done
+O3t_s38 2 done
+O3t_s38 3 done
+    platelet flow mesh: 582,576 points (cached flow field)
+    platelets reaching the seed annulus: 2.72e+06/s; parcel weight = 8.0 platelets
+      t = 0.18 s  free parcels  37782  adhered     0  aggregated     0  (319 s)
+      t = 0.38 s  free parcels  60127  adhered    32  aggregated     1  (1179 s)
+      t = 0.58 s  free parcels  70997  adhered   115  aggregated     4  (2216 s)
+      t = 0.78 s  free parcels  76755  adhered   319  aggregated    20  (3574 s)
+      t = 0.98 s  free parcels  79216  adhered   571  aggregated    55  (4959 s)
+      t = 1.18 s  free parcels  77345  adhered   742  aggregated    86  (6289 s)
+      t = 1.38 s  free parcels  76592  adhered   990  aggregated   135  (7594 s)
+      t = 1.58 s  free parcels  80833  adhered  1315  aggregated   205  (8925 s)
+      t = 1.78 s  free parcels  81038  adhered  1614  aggregated   284  (10278 s)
+    platelet flow mesh: 582,576 points (cached flow field)
+    platelets reaching the seed annulus: 2.71e+06/s; parcel weight = 8.0 platelets
+      t = 0.18 s  free parcels  37690  adhered     0  aggregated     0  (320 s)
+      t = 0.38 s  free parcels  60090  adhered    23  aggregated     0  (1177 s)
+      t = 0.58 s  free parcels  70601  adhered   124  aggregated     7  (2207 s)
+      t = 0.78 s  free parcels  76501  adhered   344  aggregated    24  (3558 s)
+      t = 0.98 s  free parcels  79114  adhered   546  aggregated    50  (4936 s)
+      t = 1.18 s  free parcels  77188  adhered   753  aggregated    77  (6260 s)
+      t = 1.38 s  free parcels  76265  adhered   992  aggregated   121  (7549 s)
+      t = 1.58 s  free parcels  80506  adhered  1317  aggregated   183  (8861 s)
+      t = 1.78 s  free parcels  80826  adhered  1682  aggregated   272  (10218 s)
+    platelet flow mesh: 582,576 points (cached flow field)
+    platelets reaching the seed annulus: 2.71e+06/s; parcel weight = 8.0 platelets
+      t = 0.18 s  free parcels  37733  adhered     1  aggregated     0  (317 s)
+      t = 0.38 s  free parcels  60283  adhered    19  aggregated     1  (1173 s)
+      t = 0.58 s  free parcels  70685  adhered   111  aggregated     5  (2206 s)
+      t = 0.78 s  free parcels  76468  adhered   335  aggregated    22  (3560 s)
+      t = 0.98 s  free parcels  79124  adhered   596  aggregated    44  (4937 s)
+      t = 1.18 s  free parcels  77493  adhered   815  aggregated    87  (6275 s)
+      t = 1.38 s  free parcels  76407  adhered  1049  aggregated   124  (7566 s)
+      t = 1.58 s  free parcels  80135  adhered  1421  aggregated   202  (8887 s)
+      t = 1.78 s  free parcels  80622  adhered  1799  aggregated   293  (10233 s)
