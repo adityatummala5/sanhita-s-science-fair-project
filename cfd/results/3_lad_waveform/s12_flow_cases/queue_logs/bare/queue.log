@@ -35,3 +35,10 @@ skip seed_fine5_bare_5_r1: dependency failed
 20:07:34 done prep_bare_coarse_r1_r2 rc=0 10.3 min
 20:07:34 start seed_coarse_bare_4_r1_r2 on 1 cores
 20:07:34 start seed_coarse_bare_5_r1_r2 on 1 cores
+skip seed_fine5_bare_1_r1_r2: dependency failed
+skip seed_fine5_bare_2_r1_r2: dependency failed
+skip seed_fine5_bare_3_r1_r2: dependency failed
+skip seed_fine5_bare_4_r1_r2: dependency failed
+skip seed_fine5_bare_5_r1_r2: dependency failed
+21:25:34 done bare_fine5_r1_r2 rc=0 94.3 min
+21:25:34 start prep_bare_fine5_r1_r2_p20 on 20 cores
