@@ -1,7 +1,6 @@
 {
- "time": "2026-12-16 23:06:03",
+ "time": "2026-12-16 23:11:03",
  "running": {
-  "seed_coarse_R2_big_round_4_r1_r2": 1,
   "seed_fine5_R2_big_round_1_r1_r2_p20": 1,
   "seed_fine5_R2_big_round_2_r1_r2_p20": 1,
   "seed_fine5_R2_big_round_3_r1_r2_p20": 1,
@@ -44,6 +43,10 @@
   "seed_coarse_R2_big_round_5_r1_r2": {
    "rc": 0,
    "minutes": 183.7
+  },
+  "seed_coarse_R2_big_round_4_r1_r2": {
+   "rc": 0,
+   "minutes": 188.7
   }
  },
  "failed": {
