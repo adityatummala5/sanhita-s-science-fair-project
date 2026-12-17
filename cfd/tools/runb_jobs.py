@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Run B (16 Dec 2026) job list: robustness checks on O3b_02, the recommended round-3 design.
 
-    python3 tools/runb_jobs.py > /workspace/q/jobs/runb.json
+    python3 tools/runb_jobs.py [all|rest|variants] > /workspace/q/jobs/runb.json
+
+"rest" is the O3b_02 rest flow (16 cores) with its 8 seeds, "variants" the three flow variants with theirs;
+the two halves ran on two workers side by side on 16 Dec to finish sooner.
 
 Medium-mesh pulsatile flow for O3b_02 at rest (re-solved, so the platelet seeds have a flow case on this
 worker) and three flow variants (hyperemia x3, Newtonian blood, 50 um embedding), each followed by a
@@ -31,7 +34,8 @@ def seed(case, s, out, jid, after, extra=""):
     return timed(j, 6 * 3600)
 
 
-flows = [("O3b_02", 8), ("O3b_02_hyp3", 12), ("O3b_02_newt", 8), ("O3b_02_emb50", 8)]
+which = sys.argv[1] if len(sys.argv) > 1 else "all"
+flows = [("O3b_02", 16 if which == "rest" else 8), ("O3b_02_hyp3", 12), ("O3b_02_newt", 8), ("O3b_02_emb50", 8)]
 jobs = [timed(F(d, "medium", n), 7 * 3600) for d, n in flows]
 jobs += [timed(P(d, 8, after=[f"{d}_medium"]), 2 * 3600) for d, _ in flows]
 for s in range(6, 11):
@@ -42,4 +46,8 @@ for s in (1, 2, 3):
 for d, var in (("O3b_02_hyp3", "hyperemia"), ("O3b_02_newt", "newtonian"), ("O3b_02_emb50", "embed50")):
     for s in (1, 2, 3):
         jobs.append(seed(d, s, f"{LAD}/sensitivity/{var}", f"{var}_{d}_{s}", [f"prep_{d}"]))
+if which == "rest":
+    jobs = [j for j in jobs if j["id"] in ("O3b_02_medium", "prep_O3b_02") or j["after"] == ["prep_O3b_02"]]
+elif which == "variants":
+    jobs = [j for j in jobs if not (j["id"] in ("O3b_02_medium", "prep_O3b_02") or j["after"] == ["prep_O3b_02"])]
 print(json.dumps(jobs, indent=1))
