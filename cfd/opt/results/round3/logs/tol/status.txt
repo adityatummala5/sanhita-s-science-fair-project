@@ -14,3 +14,4 @@
 0 0.0min CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w110 --mode vessel --threads 2 --out /workspace/fat; rc=$?; bash opt/closeout_push.sh tol job17_rc$rc; exit $rc
 0 0.0min CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w120 --mode vessel --threads 2 --out /workspace/fat; rc=$?; bash opt/closeout_push.sh tol job18_rc$rc; exit $rc
 0 0.0min CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s38w110 --mode vessel --threads 2 --out /workspace/fat; rc=$?; bash opt/closeout_push.sh tol job19_rc$rc; exit $rc
+0 0.0min CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s58w120 --mode vessel --threads 2 --out /workspace/fat; rc=$?; bash opt/closeout_push.sh tol job20_rc$rc; exit $rc
