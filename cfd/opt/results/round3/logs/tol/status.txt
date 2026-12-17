@@ -7,3 +7,4 @@
 0 25.3min CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s38; rc=$?; bash opt/closeout_push.sh tol job08_rc$rc; exit $rc
 0 58.5min CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_s38; rc=$?; bash opt/closeout_push.sh tol job09_rc$rc; exit $rc
 0 62.5min CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_s58; rc=$?; bash opt/closeout_push.sh tol job10_rc$rc; exit $rc
+0 52.4min CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_w110; rc=$?; bash opt/closeout_push.sh tol job11_rc$rc; exit $rc
