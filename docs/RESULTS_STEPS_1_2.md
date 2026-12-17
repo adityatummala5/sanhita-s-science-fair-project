@@ -48,27 +48,28 @@ Folder: `cfd/results/3_lad_waveform/mesh_convergence/`.
 * Coarse to medium: flow metrics change 1 to 6%; adhered platelets drop 17 to 20%. Absolute platelet counts are not mesh-converged.
 * The R2 vs bare gap is stable: platelets -18.7% (coarse) vs -21.8% (medium); slow-flow area -16.8% vs -17.5%.
 
-## 1D. Sensitivity (bare vs R2, plus H2; 3 seeds each)
+## 1D. Sensitivity (bare vs R2, plus H2 and, in Run B on 16 to 17 December, O3b_02; 3 seeds each)
 
 Folder: `cfd/results/3_lad_waveform/sensitivity/`.
 
-| Change | R2 vs bare | H2 vs bare |
-|---|---|---|
-| Baseline | -21.8% | -14.5% |
-| Hyperemia, 3 times mean flow (coronary flow reserve 2.8 ± 0.6, Kern et al. 1996) | -18.1% | -4.3% (p = 0.06) |
-| Newtonian blood | -23.1% | -14.6% |
-| Strut embedded 25 µm | -21.3% | -8.2% |
-| Strut embedded 50 µm | -17.5% | -13.6% |
-| Adhesion constants x0.5 | -23.3% | -15.9% |
-| Adhesion constants x2 | -19.1% | -15.4% |
-| Old k_rs (3.7e-6) | -38.6% | -38.0% |
-| Activation radius 5 µm | -21.7% | -18.4% |
-| Activation radius 20 µm | -20.0% | -16.4% |
-| Drift correction for shear-dependent diffusion (Ito term) | -23.6% | not run |
+| Change | R2 vs bare | H2 vs bare | O3b_02 vs bare |
+|---|---|---|---|
+| Baseline | -21.8% | -14.5% | -16.3% (10 seeds) |
+| Hyperemia, 3 times mean flow (coronary flow reserve 2.8 ± 0.6, Kern et al. 1996) | -18.1% | -4.3% (p = 0.06) | -14.3% |
+| Newtonian blood | -23.1% | -14.6% | -19.1% |
+| Strut embedded 25 µm | -21.3% | -8.2% | not run |
+| Strut embedded 50 µm | -17.5% | -13.6% | -11.7% (p = 0.047) |
+| Adhesion constants x0.5 | -23.3% | -15.9% | not run |
+| Adhesion constants x2 | -19.1% | -15.4% | not run |
+| Old k_rs (3.7e-6) | -38.6% | -38.0% | not run |
+| Activation radius 5 µm | -21.7% | -18.4% | not run |
+| Activation radius 20 µm | -20.0% | -16.4% | not run |
+| Drift correction for shear-dependent diffusion (Ito term) | -23.6% | not run | -18.0% |
 
 * R2 beats bare in every variant (p ≤ 0.02). The margin stays within 18 to 24% except with the old k_rs.
 * The drift correction, the main model gap found by the validation, raises bare by 4% and leaves the R2 margin unchanged.
 * H2's advantage is less robust (lost at hyperemia).
+* O3b_02 keeps its platelet and slow-flow advantage over bare in every check run: platelets -14.3% at hyperemia, -19.1% Newtonian, -11.7% at 50 µm embedding (its weakest, p = 0.047), -18.0% with drift; slow-flow area -21 to -43%. It stays 4 to 6 points behind R2 throughout. Details: `sensitivity/README.md`, Run B section.
 
 ## 2A. Optimizer round 3 (strut width as a variable)
 

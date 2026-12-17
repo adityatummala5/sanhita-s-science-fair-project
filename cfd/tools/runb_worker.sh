@@ -55,7 +55,7 @@ QP=$!
 seen=0
 while kill -0 "$QP" 2>/dev/null; do
   sleep 120
-  n=$(grep -cE " (done|FAILED) " "$Q/queue.log" 2>/dev/null || echo 0)
+  n=$(grep -cE " (done|FAILED) " "$Q/queue.log" 2>/dev/null); n=${n:-0}
   if [ "$n" != "$seen" ]; then seen=$n; push "after $n jobs" >> "$Q/push.log" 2>&1; fi
 done
 wait "$QP"; RC=$?
