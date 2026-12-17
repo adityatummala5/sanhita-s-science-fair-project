@@ -28,3 +28,9 @@
 23:56:55 start prep_O3b_02 on 8 cores
 23:57:35 done hyperemia_O3b_02_hyp3_1 rc=0 100.0 min
 23:57:35 done hyperemia_O3b_02_hyp3_2 rc=0 100.0 min
+00:06:55 done prep_O3b_02 rc=0 10.0 min
+00:06:55 start fm_O3b_02_6 on 4 cores
+00:06:55 start fm_O3b_02_7 on 4 cores
+00:06:55 start fm_O3b_02_8 on 4 cores
+00:06:55 start fm_O3b_02_9 on 4 cores
+00:06:55 start fm_O3b_02_10 on 4 cores

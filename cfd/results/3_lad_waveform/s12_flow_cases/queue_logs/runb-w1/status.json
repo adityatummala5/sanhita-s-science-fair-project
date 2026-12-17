@@ -1,17 +1,16 @@
 {
- "time": "2026-12-16 23:57:55",
+ "time": "2026-12-17 00:08:15",
  "running": {
   "hyperemia_O3b_02_hyp3_3": 4,
   "embed50_O3b_02_emb50_2": 4,
   "embed50_O3b_02_emb50_3": 4,
-  "prep_O3b_02": 8
+  "fm_O3b_02_6": 4,
+  "fm_O3b_02_7": 4,
+  "fm_O3b_02_8": 4,
+  "fm_O3b_02_9": 4,
+  "fm_O3b_02_10": 4
  },
  "pending": [
-  "fm_O3b_02_6",
-  "fm_O3b_02_7",
-  "fm_O3b_02_8",
-  "fm_O3b_02_9",
-  "fm_O3b_02_10",
   "drift_O3b_02_1",
   "drift_O3b_02_2",
   "drift_O3b_02_3"
@@ -68,6 +67,10 @@
   "hyperemia_O3b_02_hyp3_2": {
    "rc": 0,
    "minutes": 100.0
+  },
+  "prep_O3b_02": {
+   "rc": 0,
+   "minutes": 10.0
   }
  },
  "failed": {}
