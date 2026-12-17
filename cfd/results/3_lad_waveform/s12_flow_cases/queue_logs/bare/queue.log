@@ -1,0 +1,4 @@
+19:13:54 start bare_coarse on 4 cores
+19:13:54 start bare_fine5_mesh on 10 cores
+19:13:54 start bare_medium_c1 on 18 cores
+19:16:54 done bare_fine5_mesh rc=0 3.0 min

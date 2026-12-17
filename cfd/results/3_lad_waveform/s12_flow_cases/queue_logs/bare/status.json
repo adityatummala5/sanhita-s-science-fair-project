@@ -1,0 +1,27 @@
+{
+ "time": "2026-12-16 19:17:54",
+ "running": {
+  "bare_coarse": 4,
+  "bare_medium_c1": 18
+ },
+ "pending": [
+  "bare_map",
+  "bare_fine5",
+  "prep_bare_coarse",
+  "seed_coarse_bare_4",
+  "seed_coarse_bare_5",
+  "prep_bare_fine5",
+  "seed_fine5_bare_1",
+  "seed_fine5_bare_2",
+  "seed_fine5_bare_3",
+  "seed_fine5_bare_4",
+  "seed_fine5_bare_5"
+ ],
+ "done": {
+  "bare_fine5_mesh": {
+   "rc": 0,
+   "minutes": 3.0
+  }
+ },
+ "failed": {}
+}
