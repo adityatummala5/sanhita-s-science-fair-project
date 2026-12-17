@@ -34,3 +34,5 @@
 00:06:55 start fm_O3b_02_8 on 4 cores
 00:06:55 start fm_O3b_02_9 on 4 cores
 00:06:55 start fm_O3b_02_10 on 4 cores
+00:42:55 done embed50_O3b_02_emb50_2 rc=0 74.3 min
+00:42:55 start drift_O3b_02_1 on 4 cores
