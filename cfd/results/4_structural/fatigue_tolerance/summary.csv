@@ -1,3 +1,4 @@
 design,mode,mesh,nodes,D_deployed_diastole_mm,pulsatile_diameter_change_pct,SF_alt_only_min,SF_alt_only_p0_1,worst_0_1pct_mean_dominated_pct,sigma_a_max_MPa,sigma_a_p99_9_MPa,sigma_m_max_MPa,sigma_m_p99_9_MPa,SF_min,SF_p0_1,SF_p1,SF_min_principal,SF_p0_1_principal,SF_min_vonmises,SF_p0_1_vonmises,volume_pct_SF_below_1,strain_a_max,peeq_max
 O3t_s38w110,vessel,h0.015_nz3,60193,3.191,0.487,0.328,1.854,78.0,630.8,111.6,5171.0,1027.3,0.179,0.933,2.51,0.181,1.172,0.317,1.027,0.133,0.00311,3.864
+O3t_s58,vessel,h0.015_nz3,61670,3.1964,0.506,0.292,1.715,73.3,708.2,120.7,4810.7,1040.8,0.191,0.886,2.41,0.193,1.117,0.275,0.977,0.1513,0.00324,4.631
 O3t_w110,vessel,h0.015_nz3,60193,3.1904,0.524,0.296,1.756,73.5,699.2,117.9,4716.7,1015.4,0.181,0.911,2.435,0.183,1.187,0.289,0.986,0.1466,0.00381,4.15
