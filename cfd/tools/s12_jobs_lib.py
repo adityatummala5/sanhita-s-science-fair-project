@@ -60,7 +60,7 @@ def gci_queue(d, coarse_seeds):
     jobs += [S(d, k, 8, f"{MC}/coarse", case=f"runs/coarse-pulsatile/{d}", after=[f"prep_{d}_coarse"],
                jid=f"seed_coarse_{d}_{k}") for k in coarse_seeds]
     case5 = f"runs/fine5-pulsatile/{d}"
-    jobs.append(P(d, 8, case=case5, jid=f"prep_{d}_fine5", after=[f"{d}_fine5"]))
+    jobs.append(P(d, 20, case=case5, jid=f"prep_{d}_fine5", after=[f"{d}_fine5"]))   # 20 readers for 20 snapshots
     jobs += [S(d, k, 8, f"{MC}/fine5", case=case5, after=[f"prep_{d}_fine5"], jid=f"seed_fine5_{d}_{k}")
              for k in range(1, 6)]
     return jobs

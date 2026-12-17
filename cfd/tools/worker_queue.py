@@ -77,7 +77,9 @@ def main():
             env = dict(os.environ)
             if j.get("threads_ok"):
                 # nothing else waiting: share the idle cores among the ready seeds
-                waiting = len(pending) - len(ready[:k + 1])
+                # jobs still blocked by dependencies (16 Dec 2026: this used to count the other ready seeds
+                # too, so every seed but the last started on 1 thread and ran ~2.5x slower)
+                waiting = len(pending) - len(ready)
                 rest = len(ready) - k
                 if waiting == 0:
                     n = max(1, min(8, free // max(rest, 1)))
