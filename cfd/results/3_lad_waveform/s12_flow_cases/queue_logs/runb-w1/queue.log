@@ -17,3 +17,5 @@
 22:17:34 done prep_O3b_02_hyp3 rc=0 20.0 min
 22:17:34 start hyperemia_O3b_02_hyp3_1 on 4 cores
 22:17:34 start hyperemia_O3b_02_hyp3_2 on 4 cores
+23:27:14 done newtonian_O3b_02_newt_2 rc=0 89.7 min
+23:27:14 start hyperemia_O3b_02_hyp3_3 on 4 cores
