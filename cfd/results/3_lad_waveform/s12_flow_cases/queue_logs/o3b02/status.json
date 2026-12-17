@@ -1,20 +1,18 @@
 {
- "time": "2026-12-16 23:14:10",
+ "time": "2026-12-16 23:37:10",
  "running": {
   "seed_coarse_O3b_02_1": 1,
   "seed_coarse_O3b_02_2": 1,
   "seed_coarse_O3b_02_3": 1,
   "seed_coarse_O3b_02_4": 1,
-  "prep_O3b_02_fine5_p20": 20,
-  "seed_coarse_O3b_02_5_t": 3
+  "seed_coarse_O3b_02_5_t": 3,
+  "seed_fine5_O3b_02_1_p20_t": 5,
+  "seed_fine5_O3b_02_2_p20_t": 5,
+  "seed_fine5_O3b_02_3_p20_t": 5,
+  "seed_fine5_O3b_02_4_p20_t": 5,
+  "seed_fine5_O3b_02_5_p20_t": 5
  },
- "pending": [
-  "seed_fine5_O3b_02_1_p20_t",
-  "seed_fine5_O3b_02_2_p20_t",
-  "seed_fine5_O3b_02_3_p20_t",
-  "seed_fine5_O3b_02_4_p20_t",
-  "seed_fine5_O3b_02_5_p20_t"
- ],
+ "pending": [],
  "done": {
   "O3b_02_fine5_mesh": {
    "rc": 0,
@@ -39,6 +37,10 @@
   "O3b_02_fine5": {
    "rc": 0,
    "minutes": 197.7
+  },
+  "prep_O3b_02_fine5_p20": {
+   "rc": 0,
+   "minutes": 23.0
   }
  },
  "failed": {
