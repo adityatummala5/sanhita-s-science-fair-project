@@ -332,6 +332,67 @@
       },
       "embed_um": 50.0,
       "description": "SENSITIVITY (step 1D): H2_round_bigfillet with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
+    },
+    {
+      "name": "O3b_02",
+      "type": "faired",
+      "params": {
+        "style": "combo",
+        "radius_um": 48.6,
+        "taper_um": 0.0,
+        "edge_thickness_um": 25.0,
+        "fillet_um": 0.0,
+        "width_um": 115.4
+      },
+      "description": "optimizer round 3: width 115.4 um, shoulder 48.6 um, taper 0.0 um to 25.0 um"
+    },
+    {
+      "name": "O3b_02_hyp3",
+      "type": "faired",
+      "params": {
+        "style": "combo",
+        "radius_um": 48.6,
+        "taper_um": 0.0,
+        "edge_thickness_um": 25.0,
+        "fillet_um": 0.0,
+        "width_um": 115.4
+      },
+      "inlet": {
+        "mean_mL_min": 126.6,
+        "peak_mL_min": 237.3
+      },
+      "description": "SENSITIVITY (Run B, 16 Dec 2026): O3b_02 (round 3 winner) with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
+    },
+    {
+      "name": "O3b_02_newt",
+      "type": "faired",
+      "params": {
+        "style": "combo",
+        "radius_um": 48.6,
+        "taper_um": 0.0,
+        "edge_thickness_um": 25.0,
+        "fillet_um": 0.0,
+        "width_um": 115.4
+      },
+      "physics": {
+        "newtonian": true,
+        "mu_newtonian": 0.00345
+      },
+      "description": "SENSITIVITY (Run B, 16 Dec 2026): O3b_02 (round 3 winner) with Newtonian blood, 3.45 mPa s (Carreau high-shear limit)"
+    },
+    {
+      "name": "O3b_02_emb50",
+      "type": "faired",
+      "params": {
+        "style": "combo",
+        "radius_um": 48.6,
+        "taper_um": 0.0,
+        "edge_thickness_um": 25.0,
+        "fillet_um": 0.0,
+        "width_um": 115.4
+      },
+      "embed_um": 50.0,
+      "description": "SENSITIVITY (Run B, 16 Dec 2026): O3b_02 (round 3 winner) with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
     }
   ]
 }
