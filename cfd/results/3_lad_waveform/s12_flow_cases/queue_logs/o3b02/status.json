@@ -1,0 +1,30 @@
+{
+ "time": "2026-12-16 19:18:07",
+ "running": {
+  "O3b_02_coarse": 4,
+  "O3b_02_medium_c1": 18
+ },
+ "pending": [
+  "O3b_02_map",
+  "O3b_02_fine5",
+  "prep_O3b_02_coarse",
+  "seed_coarse_O3b_02_1",
+  "seed_coarse_O3b_02_2",
+  "seed_coarse_O3b_02_3",
+  "seed_coarse_O3b_02_4",
+  "seed_coarse_O3b_02_5",
+  "prep_O3b_02_fine5",
+  "seed_fine5_O3b_02_1",
+  "seed_fine5_O3b_02_2",
+  "seed_fine5_O3b_02_3",
+  "seed_fine5_O3b_02_4",
+  "seed_fine5_O3b_02_5"
+ ],
+ "done": {
+  "O3b_02_fine5_mesh": {
+   "rc": 0,
+   "minutes": 3.3
+  }
+ },
+ "failed": {}
+}
