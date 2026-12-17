@@ -1,0 +1,33 @@
+{
+ "design": "O3t_s58w120",
+ "strut_width_um": 120.4,
+ "crimp_target_mm": 1.1,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": null,
+ "max_penetration_in_crimp_um": -0.1937367289,
+ "reaches_target_without_interference": true,
+ "crimp_force_N": 0.1923442,
+ "strain_crimp": {
+  "p99_9": 0.340848,
+  "p99": 0.136387,
+  "max": 2.30262,
+  "volume_pct_past_fracture": 0.08056501363326246
+ },
+ "strain_expand": {
+  "p99_9": 0.705394,
+  "p99": 0.250422,
+  "max": 5.91871,
+  "volume_pct_past_fracture": 0.36320817510384434
+ },
+ "pressure_to_nominal_kPa": 110.69520693587835,
+ "pressure_to_nominal_atm": 1.092476752389621,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.22911106578235,
+ "recoil_pct": 5.026144530825487,
+ "foreshortening_pct": 6.500080684786395,
+ "unit_length_crimped_mm": 1.36140907,
+ "unit_length_released_mm": 1.272916382,
+ "metal_coverage_released_pct": 25.66870950722984,
+ "metal_volume_mm3": 0.014776608989988227,
+ "runtime_s": 3674.7043657302856
+}
