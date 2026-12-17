@@ -1,14 +1,13 @@
 {
- "time": "2026-12-16 20:31:53",
+ "time": "2026-12-16 21:45:54",
  "running": {
   "O3b_02_medium": 8,
   "O3b_02_hyp3_medium": 12,
-  "O3b_02_emb50_medium": 8
+  "prep_O3b_02_newt": 8
  },
  "pending": [
   "prep_O3b_02",
   "prep_O3b_02_hyp3",
-  "prep_O3b_02_newt",
   "prep_O3b_02_emb50",
   "fm_O3b_02_6",
   "fm_O3b_02_7",
@@ -32,6 +31,10 @@
   "O3b_02_newt_medium": {
    "rc": 0,
    "minutes": 78.3
+  },
+  "O3b_02_emb50_medium": {
+   "rc": 0,
+   "minutes": 75.3
   }
  },
  "failed": {}
