@@ -15,3 +15,15 @@ skip seed_fine5_R2_big_round_2: dependency failed
 skip seed_fine5_R2_big_round_3: dependency failed
 skip seed_fine5_R2_big_round_4: dependency failed
 skip seed_fine5_R2_big_round_5: dependency failed
+19:48:02 start R2_big_round_map_r1 on 4 cores
+19:48:22 FAILED R2_big_round_map_r1 rc=1 0.3 min
+skip R2_big_round_fine5_r1: dependency failed
+skip prep_R2_big_round_coarse_r1: dependency failed
+skip seed_coarse_R2_big_round_4_r1: dependency failed
+skip seed_coarse_R2_big_round_5_r1: dependency failed
+skip prep_R2_big_round_fine5_r1: dependency failed
+skip seed_fine5_R2_big_round_1_r1: dependency failed
+skip seed_fine5_R2_big_round_2_r1: dependency failed
+skip seed_fine5_R2_big_round_3_r1: dependency failed
+skip seed_fine5_R2_big_round_4_r1: dependency failed
+skip seed_fine5_R2_big_round_5_r1: dependency failed

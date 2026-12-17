@@ -72,7 +72,8 @@ def main():
         if os.path.exists(p):
             os.remove(p)
     dp = os.path.join(cdir, "system/decomposeParDict")     # the mesh may have been built with another --np
-    open(dp, "w").write(re.sub(r"numberOfSubdomains\s+\d+;", f"numberOfSubdomains {a.np};", open(dp).read()))
+    txt = re.sub(r"numberOfSubdomains\s+\d+;", f"numberOfSubdomains {a.np};", open(dp).read())
+    open(dp, "w").write(txt)                                # read first: open(..., "w") truncates
     run.sh(["decomposePar", "-force", "-time", f"{T_START:g}"], cdir, "decomposePar")
     for pd in glob.glob(os.path.join(cdir, "processor*")):
         shutil.copytree(os.path.join(cdir, "constant/boundaryData"), os.path.join(pd, "constant/boundaryData"),
