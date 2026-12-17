@@ -1,2 +1,5 @@
 # CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w110 --mode vessel --threads 2 --out /workspace/fat; rc=$?; bash opt/closeout_push.sh tol job17_rc$rc; exit $rc
 fatigue moved to worker closeout-fat-1216; skipped here
+Created autostash: 2c24a13
+Applied autostash.
+PUSHED job17_rc0
