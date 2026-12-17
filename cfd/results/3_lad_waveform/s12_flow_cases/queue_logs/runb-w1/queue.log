@@ -1,3 +1,5 @@
 19:11:53 start O3b_02_medium on 8 cores
 19:11:53 start O3b_02_hyp3_medium on 12 cores
 19:11:53 start O3b_02_newt_medium on 8 cores
+20:30:13 done O3b_02_newt_medium rc=0 78.3 min
+20:30:13 start O3b_02_emb50_medium on 8 cores
