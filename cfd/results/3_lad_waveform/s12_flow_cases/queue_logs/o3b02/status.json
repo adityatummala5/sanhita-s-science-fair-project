@@ -1,11 +1,10 @@
 {
- "time": "2026-12-16 19:18:07",
+ "time": "2026-12-16 19:56:08",
  "running": {
   "O3b_02_coarse": 4,
-  "O3b_02_medium_c1": 18
+  "O3b_02_map": 4
  },
  "pending": [
-  "O3b_02_map",
   "O3b_02_fine5",
   "prep_O3b_02_coarse",
   "seed_coarse_O3b_02_1",
@@ -24,6 +23,10 @@
   "O3b_02_fine5_mesh": {
    "rc": 0,
    "minutes": 3.3
+  },
+  "O3b_02_medium_c1": {
+   "rc": 0,
+   "minutes": 42.0
   }
  },
  "failed": {}

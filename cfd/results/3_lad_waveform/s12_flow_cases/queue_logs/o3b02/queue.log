@@ -2,3 +2,5 @@
 19:14:07 start O3b_02_fine5_mesh on 10 cores
 19:14:07 start O3b_02_medium_c1 on 18 cores
 19:17:27 done O3b_02_fine5_mesh rc=0 3.3 min
+19:56:08 done O3b_02_medium_c1 rc=0 42.0 min
+19:56:08 start O3b_02_map on 4 cores
