@@ -1,0 +1,1 @@
+# CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w120 --mode vessel --threads 1 --out /workspace/fat; rc=$?; bash opt/closeout_push.sh fat job04_rc$rc; exit $rc

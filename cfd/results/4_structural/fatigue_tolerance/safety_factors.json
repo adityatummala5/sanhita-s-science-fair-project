@@ -1,0 +1,33 @@
+{
+ "se_MPa": 207.0,
+ "su_MPa": 1449.0,
+ "se_source": "",
+ "su_source": "",
+ "rows": [
+  {
+   "design": "O3t_w110",
+   "mode": "vessel",
+   "mesh": "h0.015_nz3",
+   "nodes": 60193,
+   "D_deployed_diastole_mm": 3.1904,
+   "pulsatile_diameter_change_pct": 0.524,
+   "SF_alt_only_min": 0.296,
+   "SF_alt_only_p0_1": 1.756,
+   "worst_0_1pct_mean_dominated_pct": 73.5,
+   "sigma_a_max_MPa": 699.2,
+   "sigma_a_p99_9_MPa": 117.9,
+   "sigma_m_max_MPa": 4716.7,
+   "sigma_m_p99_9_MPa": 1015.4,
+   "SF_min": 0.181,
+   "SF_p0_1": 0.911,
+   "SF_p1": 2.435,
+   "SF_min_principal": 0.183,
+   "SF_p0_1_principal": 1.187,
+   "SF_min_vonmises": 0.289,
+   "SF_p0_1_vonmises": 0.986,
+   "volume_pct_SF_below_1": 0.1466,
+   "strain_a_max": 0.00381,
+   "peeq_max": 4.15
+  }
+ ]
+}
