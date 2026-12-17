@@ -8,3 +8,8 @@
 19:56:28 start O3b_02_fine5 on 28 cores
 20:00:48 done O3b_02_coarse rc=0 46.7 min
 20:00:48 start prep_O3b_02_coarse on 4 cores
+20:10:08 done prep_O3b_02_coarse rc=0 9.3 min
+20:10:08 start seed_coarse_O3b_02_1 on 1 cores
+20:10:08 start seed_coarse_O3b_02_2 on 1 cores
+20:10:08 start seed_coarse_O3b_02_3 on 1 cores
+20:10:08 start seed_coarse_O3b_02_4 on 1 cores
