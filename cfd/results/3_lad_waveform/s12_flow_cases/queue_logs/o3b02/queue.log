@@ -27,3 +27,4 @@ skip seed_fine5_O3b_02_5: dependency failed
 23:37:10 start seed_fine5_O3b_02_3_p20_t on 5 cores
 23:37:10 start seed_fine5_O3b_02_4_p20_t on 5 cores
 23:37:10 start seed_fine5_O3b_02_5_p20_t on 5 cores
+00:38:11 done seed_coarse_O3b_02_4 rc=0 268.1 min
