@@ -1,9 +1,8 @@
 {
- "time": "2026-12-17 00:38:11",
+ "time": "2026-12-17 00:39:11",
  "running": {
   "seed_coarse_O3b_02_1": 1,
   "seed_coarse_O3b_02_2": 1,
-  "seed_coarse_O3b_02_3": 1,
   "seed_coarse_O3b_02_5_t": 3,
   "seed_fine5_O3b_02_1_p20_t": 5,
   "seed_fine5_O3b_02_2_p20_t": 5,
@@ -44,6 +43,10 @@
   "seed_coarse_O3b_02_4": {
    "rc": 0,
    "minutes": 268.1
+  },
+  "seed_coarse_O3b_02_3": {
+   "rc": 0,
+   "minutes": 268.4
   }
  },
  "failed": {
