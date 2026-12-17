@@ -103,6 +103,31 @@
    "volume_pct_SF_below_1": 0.1466,
    "strain_a_max": 0.00381,
    "peeq_max": 4.15
+  },
+  {
+   "design": "O3t_w120",
+   "mode": "vessel",
+   "mesh": "h0.015_nz3",
+   "nodes": 62349,
+   "D_deployed_diastole_mm": 3.2043,
+   "pulsatile_diameter_change_pct": 0.42,
+   "SF_alt_only_min": 0.287,
+   "SF_alt_only_p0_1": 2.003,
+   "worst_0_1pct_mean_dominated_pct": 82.5,
+   "sigma_a_max_MPa": 721.0,
+   "sigma_a_p99_9_MPa": 103.3,
+   "sigma_m_max_MPa": 7561.2,
+   "sigma_m_p99_9_MPa": 1081.6,
+   "SF_min": 0.131,
+   "SF_p0_1": 0.92,
+   "SF_p1": 2.505,
+   "SF_min_principal": 0.133,
+   "SF_p0_1_principal": 1.122,
+   "SF_min_vonmises": 0.274,
+   "SF_p0_1_vonmises": 1.006,
+   "volume_pct_SF_below_1": 0.1332,
+   "strain_a_max": 0.00541,
+   "peeq_max": 5.748
   }
  ]
 }
