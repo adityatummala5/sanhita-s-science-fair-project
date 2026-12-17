@@ -4,6 +4,13 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 17 December: structural closeout (ring mesh check, O3b_02 tolerance)
+
+Branch `blob/structural-closeout-2026-12-16`.
+
+* Ring mesh check (`cfd/results/4_structural/ring_mesh_check/`): at 40 µm and 2 layers, bare and O3b_02 still crimp to 1.1 mm without contact (closest gap 10.7 and 6.6 µm). Ring crush at 10% is 122.1 and 129.6 kPa, 4 to 6% below the 60 µm ring's 127.3 and 137.2; O3b_02 stays 6% above bare.
+* O3b_02 tolerance (`cfd/opt/results/round3/tolerance/`): O3b_02 passes all of bare's limits, but only within about ±2.5 µm of width and ±5 µm of shoulder radius. 110.4 µm wide or 58.6 µm shoulders fail crush (88 to 89 kPa against 93.5 at screen fidelity); 120.4 µm wide fails metal and crimp strain; 38.6 µm shoulders fail the balloon-pressure rule (+12.7%, from extra strength) and give 11.8% fewer platelets than bare against O3b_02's 16.2%. All variants crimp to 1.1 mm, and fatigue safety factors are 0.89 to 0.93 (bare 0.92).
+
 ### 15 December: steps 1 and 2 (fixed-model rerun, validation, round 3, fatigue, whole ring)
 
 Full numbers in `docs/RESULTS_STEPS_1_2.md`; each results folder has a README. Branch `blob/steps-1-2-2026-12-14`.
