@@ -1,8 +1,7 @@
 {
- "time": "2026-12-16 23:41:54",
+ "time": "2026-12-16 23:47:55",
  "running": {
   "O3b_02_medium": 8,
-  "newtonian_O3b_02_newt_3": 4,
   "hyperemia_O3b_02_hyp3_1": 4,
   "hyperemia_O3b_02_hyp3_2": 4,
   "hyperemia_O3b_02_hyp3_3": 4,
@@ -56,6 +55,10 @@
   "embed50_O3b_02_emb50_1": {
    "rc": 0,
    "minutes": 86.3
+  },
+  "newtonian_O3b_02_newt_3": {
+   "rc": 0,
+   "minutes": 91.7
   }
  },
  "failed": {}
