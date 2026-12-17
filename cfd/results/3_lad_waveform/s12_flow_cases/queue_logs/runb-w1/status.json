@@ -1,15 +1,12 @@
 {
- "time": "2026-12-16 23:47:55",
+ "time": "2026-12-16 23:57:55",
  "running": {
-  "O3b_02_medium": 8,
-  "hyperemia_O3b_02_hyp3_1": 4,
-  "hyperemia_O3b_02_hyp3_2": 4,
   "hyperemia_O3b_02_hyp3_3": 4,
   "embed50_O3b_02_emb50_2": 4,
-  "embed50_O3b_02_emb50_3": 4
+  "embed50_O3b_02_emb50_3": 4,
+  "prep_O3b_02": 8
  },
  "pending": [
-  "prep_O3b_02",
   "fm_O3b_02_6",
   "fm_O3b_02_7",
   "fm_O3b_02_8",
@@ -59,6 +56,18 @@
   "newtonian_O3b_02_newt_3": {
    "rc": 0,
    "minutes": 91.7
+  },
+  "O3b_02_medium": {
+   "rc": 0,
+   "minutes": 285.0
+  },
+  "hyperemia_O3b_02_hyp3_1": {
+   "rc": 0,
+   "minutes": 100.0
+  },
+  "hyperemia_O3b_02_hyp3_2": {
+   "rc": 0,
+   "minutes": 100.0
   }
  },
  "failed": {}

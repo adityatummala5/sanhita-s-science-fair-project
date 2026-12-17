@@ -24,3 +24,7 @@
 23:41:54 done embed50_O3b_02_emb50_1 rc=0 86.3 min
 23:41:54 start embed50_O3b_02_emb50_3 on 4 cores
 23:47:15 done newtonian_O3b_02_newt_3 rc=0 91.7 min
+23:56:55 done O3b_02_medium rc=0 285.0 min
+23:56:55 start prep_O3b_02 on 8 cores
+23:57:35 done hyperemia_O3b_02_hyp3_1 rc=0 100.0 min
+23:57:35 done hyperemia_O3b_02_hyp3_2 rc=0 100.0 min
