@@ -1,9 +1,6 @@
 {
- "time": "2026-12-17 00:36:16",
- "running": {
-  "seed_fine5_bare_1_r1_r2_p20": 1,
-  "seed_fine5_bare_4_r1_r2_p20": 1
- },
+ "time": "2026-12-17 00:37:16",
+ "running": {},
  "pending": [],
  "done": {
   "bare_fine5_mesh": {
@@ -53,6 +50,14 @@
   "seed_fine5_bare_3_r1_r2_p20": {
    "rc": 0,
    "minutes": 168.0
+  },
+  "seed_fine5_bare_4_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 169.0
+  },
+  "seed_fine5_bare_1_r1_r2_p20": {
+   "rc": 0,
+   "minutes": 169.4
   }
  },
  "failed": {
