@@ -27,3 +27,6 @@ skip seed_fine5_R2_big_round_2_r1: dependency failed
 skip seed_fine5_R2_big_round_3_r1: dependency failed
 skip seed_fine5_R2_big_round_4_r1: dependency failed
 skip seed_fine5_R2_big_round_5_r1: dependency failed
+19:50:42 start R2_big_round_map_r1_r2 on 4 cores
+19:51:02 done R2_big_round_map_r1_r2 rc=0 0.3 min
+19:51:02 start R2_big_round_fine5_r1_r2 on 28 cores
