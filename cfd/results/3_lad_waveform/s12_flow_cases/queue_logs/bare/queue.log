@@ -30,3 +30,5 @@ skip seed_fine5_bare_5_r1: dependency failed
 19:50:54 start bare_map_r1_r2 on 4 cores
 19:51:14 done bare_map_r1_r2 rc=0 0.3 min
 19:51:14 start bare_fine5_r1_r2 on 28 cores
+19:57:14 done bare_coarse rc=0 43.3 min
+19:57:14 start prep_bare_coarse_r1_r2 on 4 cores

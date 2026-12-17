@@ -1,11 +1,10 @@
 {
- "time": "2026-12-16 19:51:54",
+ "time": "2026-12-16 19:57:54",
  "running": {
-  "bare_coarse": 4,
-  "bare_fine5_r1_r2": 28
+  "bare_fine5_r1_r2": 28,
+  "prep_bare_coarse_r1_r2": 4
  },
  "pending": [
-  "prep_bare_coarse_r1_r2",
   "seed_coarse_bare_4_r1_r2",
   "seed_coarse_bare_5_r1_r2",
   "prep_bare_fine5_r1_r2",
@@ -27,6 +26,10 @@
   "bare_map_r1_r2": {
    "rc": 0,
    "minutes": 0.3
+  },
+  "bare_coarse": {
+   "rc": 0,
+   "minutes": 43.3
   }
  },
  "failed": {
