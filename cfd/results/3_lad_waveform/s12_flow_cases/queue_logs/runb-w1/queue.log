@@ -38,3 +38,5 @@
 00:42:55 start drift_O3b_02_1 on 4 cores
 00:53:59 done hyperemia_O3b_02_hyp3_3 rc=0 86.7 min
 00:53:59 start drift_O3b_02_2 on 4 cores
+00:55:19 done embed50_O3b_02_emb50_3 rc=0 73.4 min
+00:55:19 start drift_O3b_02_3 on 4 cores
