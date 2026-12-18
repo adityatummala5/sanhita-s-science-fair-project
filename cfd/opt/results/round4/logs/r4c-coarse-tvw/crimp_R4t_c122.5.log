@@ -1,0 +1,1 @@
+/workspace/dentiflow/cfd/../.venv/bin/python strength/crimp_expand.py --design R4t_c122.5 --threads 2 --out /workspace/r4work/crimp

@@ -1,0 +1,54 @@
+{
+ "time": "2026-12-18 17:45:34",
+ "running": {
+  "strength_R4t_c117.5": 2,
+  "strength_R4t_c122.5": 2,
+  "strength_R4t_a85": 2,
+  "strength_R4t_a95": 2,
+  "strength_R4t_t80": 2,
+  "strength_R4t_t90": 2,
+  "strength_R4t_r33": 2,
+  "strength_R4t_r43": 2,
+  "prep_R4_TVW120_90_coarse": 8,
+  "strength_R4t_w-2.5": 2,
+  "strength_R4t_EP2.5": 2,
+  "crimp_R4t_c117.5": 2,
+  "crimp_R4t_c122.5": 2
+ },
+ "pending": [
+  "seed_coarse_R4_TVW120_90_1",
+  "seed_coarse_R4_TVW120_90_2",
+  "seed_coarse_R4_TVW120_90_3",
+  "seed_coarse_R4_TVW120_90_4",
+  "seed_coarse_R4_TVW120_90_5",
+  "seed_coarse_R4_TVW120_90_6",
+  "seed_coarse_R4_TVW120_90_7",
+  "seed_coarse_R4_TVW120_90_8",
+  "seed_coarse_R4_TVW120_90_9",
+  "seed_coarse_R4_TVW120_90_10",
+  "seed_coarse_R4_TVW120_90_11",
+  "seed_coarse_R4_TVW120_90_12",
+  "seed_coarse_R4_TVW120_90_13",
+  "seed_coarse_R4_TVW120_90_14",
+  "seed_coarse_R4_TVW120_90_15",
+  "crimp_R4t_a85",
+  "crimp_R4t_a95",
+  "crimp_R4t_t80",
+  "crimp_R4t_t90",
+  "crimp_R4t_r33",
+  "crimp_R4t_r43",
+  "crimp_R4t_w-2.5",
+  "crimp_R4t_EP2.5",
+  "fatigue_R4_TVW120_90",
+  "fatigue_bare",
+  "fatigue_R2_big_round",
+  "fatigue_O3b_02"
+ ],
+ "done": {
+  "R4_TVW120_90_coarse": {
+   "rc": 0,
+   "minutes": 13.7
+  }
+ },
+ "failed": {}
+}
