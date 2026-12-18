@@ -65,16 +65,29 @@ def strut_width(d):
     return W if w_um is None else w_um / 1e3
 
 
+def strut_thickness(d):
+    """Strut thickness (mm): params.thickness_um if set (round 4), else T."""
+    t_um = d.get("params", {}).get("thickness_um") if d["type"] != "bare" else None
+    return T if t_um is None else t_um / 1e3
+
+
+def strut_width_arm(d):
+    """Width (mm) at mid-arm of a round 4 variable-width strut (params.width_arm_um), else None."""
+    w = d.get("params", {}).get("width_arm_um", 0.0) if d["type"] != "bare" else 0.0
+    return w / 1e3 if w and w > 0 else None
+
+
 def profile_fn(d):
     """Strut thickness H(d_in, d_out) as in FairingParams (pipeline/geometry.py): d_in is the
     distance inside the strut footprint to its edge, d_out the distance outside it (0 inside)."""
     if d["type"] == "bare":
         return (lambda di, do: np.where(do > 0, 0.0, T)), 0.0
+    Tt = strut_thickness(d)                 # this design's thickness (round 4; else the module T)
     p = d["params"]
     style, rf = p.get("style", "round"), p.get("fillet_um", 0.0) / 1e3
     ov = p.get("fillet_overlap_um", 2.0) / 1e3
-    rnd = lambda di, rc: T - rc + np.sqrt(np.maximum(rc ** 2 - (rc - np.minimum(di, rc)) ** 2, 0.0))
-    tap = lambda di, L, e: e + (T - e) * 0.5 * (1 - np.cos(np.pi * np.minimum(di / L, 1.0)))
+    rnd = lambda di, rc: Tt - rc + np.sqrt(np.maximum(rc ** 2 - (rc - np.minimum(di, rc)) ** 2, 0.0))
+    tap = lambda di, L, e: e + (Tt - e) * 0.5 * (1 - np.cos(np.pi * np.minimum(di / L, 1.0)))
     if style == "round":
         rc = p.get("radius_um", 25.0) / 1e3
         core = lambda di: rnd(di, rc)
@@ -83,8 +96,8 @@ def profile_fn(d):
         core = lambda di: tap(di, L, e)
     else:                                   # combo: the thinner of the rounded and the tapered profile
         rc, L, e = p.get("radius_um", 0.0) / 1e3, p.get("taper_um", 0.0) / 1e3, p.get("edge_thickness_um", 7.0) / 1e3
-        core = lambda di: np.minimum(rnd(di, rc) if rc > 0 else np.full_like(di, T, dtype=float),
-                                     tap(di, L, e) if L > 0 else np.full_like(di, T, dtype=float))
+        core = lambda di: np.minimum(rnd(di, rc) if rc > 0 else np.full_like(di, Tt, dtype=float),
+                                     tap(di, L, e) if L > 0 else np.full_like(di, Tt, dtype=float))
     ri = p.get("inset_fillet_um", 0.0) / 1e3          # inset base fillet (round 2), inside the footprint
     def H(di, do):
         h = np.where(do > 0, 0.0, core(di))
@@ -120,10 +133,27 @@ def footprint(d):
     pts = [(RHO * math.cos(t), RHO * math.sin(t)) for t in a1] + [(DX + RHO * math.cos(t), DS + RHO * math.sin(t)) for t in a2]
     line = LineString(pts)
     mA = scale(line, 1, -1, origin=(0, 0)); mB = scale(line, 1, -1, origin=(0, DS))
-    F = line.union(mA).union(mB).buffer(strut_width(d) / 2, cap_style=2, quad_segs=32)
+    if strut_width_arm(d) is None:
+        F = line.union(mA).union(mB).buffer(strut_width(d) / 2, cap_style=2, quad_segs=32)
+    else:
+        F = variable_footprint(line.union(mA).union(mB), strut_width(d) * 1e3, strut_width_arm(d) * 1e3)
     H, grow = profile_fn(d)
     dom = (F.buffer(grow, quad_segs=32) if grow > 0 else F).simplify(2e-4).intersection(box(-1, 0, 2, DS))
     return F, dom, H, phi
+
+
+def variable_footprint(lines, w_crown_um, w_arm_um, step=0.001):
+    """Round 4 variable-width footprint: points within w(x) / 2 of the crown path (and its mirror
+    images), w from pipeline/geometry.strut_width_at_u with u = (x + RHO) / (DX + 2 RHO), the apex
+    to apex position of x across this unit. Drawn as a level set on a 1 um grid."""
+    import shapely, sys
+    sys.path.insert(0, os.path.join(CFD, "pipeline"))
+    import geometry as geo
+    xs = np.arange(-RHO - 0.12, DX + RHO + 0.12, step); ys = np.arange(-0.15, DS + 0.15, step)
+    X, Y = np.meshgrid(xs, ys)
+    dist = shapely.distance(lines, shapely.points(X.ravel(), Y.ravel())).reshape(X.shape)
+    w = geo.strut_width_at_u((X + RHO) / (DX + 2 * RHO), w_crown_um, w_arm_um) / 1e3
+    return geo.level_set_polygon(xs, ys, dist - w / 2).simplify(2e-4)
 
 
 def build_mesh(d, h, nz, msh_path=None):
@@ -138,6 +168,8 @@ def build_mesh(d, h, nz, msh_path=None):
     xy = np.asarray(dom.exterior.coords)[:-1].copy()
     xy[np.abs(xy[:, 1]) < 1e-5, 1] = 0.0                    # snap the cut lines onto the symmetry planes
     xy[np.abs(xy[:, 1] - DS) < 1e-5, 1] = DS
+    keep = np.hypot(*(xy - np.roll(xy, -1, axis=0)).T) > 1e-6  # drop points the snap made coincide (round 4 level-set outlines)
+    xy = xy[keep]
     pt = [geo.addPoint(x, s, 0) for x, s in xy]
     ln = [geo.addLine(pt[i], pt[(i + 1) % len(pt)]) for i in range(len(pt))]
     surf = geo.addPlaneSurface([geo.addCurveLoop(ln)])
@@ -345,6 +377,7 @@ def main():
     d_expand = span0 * (EXPAND_MM / D_NOM - 1)
     res = {"design": a.design, "h_mm": a.h, "nodes": int(len(ntag)), "elements": int(len(etag)), "volume_mm3": volume,
            "strut_width_um": strut_width(d) * 1e3,
+           "strut_width_arm_um": (strut_width_arm(d) or 0.0) * 1e3, "strut_thickness_um": strut_thickness(d) * 1e3,
            "nz": a.nz, "arm_angle_deg": phi, "bbox": bb}
     # linear-elastic job: small hoop opening
     du = 1e-4
