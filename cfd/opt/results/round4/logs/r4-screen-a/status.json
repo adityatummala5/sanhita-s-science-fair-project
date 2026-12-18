@@ -1,9 +1,8 @@
 {
- "time": "2026-12-18 13:51:06",
+ "time": "2026-12-18 13:52:06",
  "running": {
   "strength_bare": 2,
   "strength_O3b_02": 2,
-  "strength_R4_VW116_90": 2,
   "strength_R4_VW120_80": 2,
   "strength_R4_TVW125_90": 2,
   "strength_R4_TW116": 2,
@@ -21,6 +20,10 @@
   "strength_R4_DVW122_90": {
    "rc": 0,
    "minutes": 17.7
+  },
+  "strength_R4_VW116_90": {
+   "rc": 0,
+   "minutes": 19.0
   }
  },
  "failed": {}
