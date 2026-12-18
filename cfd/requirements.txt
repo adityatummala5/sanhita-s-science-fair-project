@@ -7,3 +7,5 @@ networkx>=3.0
 rtree>=1.0
 pyvista>=0.43
 matplotlib>=3.8
+# Optimizer only (cfd/opt/propose.py), versions not recorded at the time: torch, botorch, gpytorch, pandas
+# Deck only (deck/*.py): pandas, python-pptx, openpyxl, lxml, pillow

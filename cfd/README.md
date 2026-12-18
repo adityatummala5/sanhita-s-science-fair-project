@@ -260,7 +260,7 @@ Platelets are tracked as particles in the computed (pulsatile Carreau) blood flo
 | Transport | dx = u dt + √(2D dt)·ξ | u from the CFD |
 | Diffusivity | Shear-enhanced by red-cell collisions: D = D_B + 0.15·a²·Hct·(1−Hct)^0.8·γ̇ (Zydney & Colton 1988) | D_B = 1.58e-13 m²/s, a = 4.2 µm, Hct = 0.40 |
 | Platelets | Concentration and size | 250,000 /µL, 3 µm diameter |
-| Adhesion to struts | First-order surface reaction J = k·C. For a particle in the reaction layer δ, the chance per step is 1 − exp(−k·dt/δ) | k_rs = 3.7e-6 m/s (resting), k_as = 4.6e-5 m/s (activated), δ = 3 µm |
+| Adhesion to struts | First-order surface reaction J = k·C. For a particle in the reaction layer δ, the chance per step is 1 − exp(−k·dt/δ) | k_rs = 3.7e-5 m/s (resting; 3.7e-6 before the 14 December 2026 fix), k_as = 4.6e-5 m/s (activated), δ = 3 µm |
 | Activation | A free platelet that passes within 10 µm of a deposited platelet becomes activated. This is a **simplified** stand-in for Sorensen's ADP/TxA2 agonist transport. | |
 | Aggregation | An activated platelet touching a deposited one binds with k_aa | k_aa = 4.6e-5 m/s |
 | Surfaces | Stent struts are reactive. The artery wall is intact endothelium and non-adhesive; set `artery_wall_reactive` to change this. | |
@@ -284,8 +284,9 @@ The cell size at the stent sets how many cells resolve a 43 µm denticle:
 | Preset | Background cell | Cell at artery wall | Cell at stent | Cells across a 43 µm denticle | Typical cells |
 |---|---|---|---|---|---|
 | coarse | 80 µm | 40 µm | 10 µm | ~4 | 0.35 M (bare) |
-| medium | 60 µm | 30 µm | 7.5 µm | ~6 | ~1 M (estimate, not yet run) |
-| fine | 50 µm | 12.5 µm | 3.1 µm | ~14 | several M (estimate, not yet run) |
+| medium | 60 µm | 30 µm | 7.5 µm | ~6 | 0.60 to 0.66 M (bare 635,000) |
+| fine5 | 40 µm | 20 µm | 5.0 µm | ~9 | 1.47 to 1.57 M (Run A, 16 December 2026) |
+| fine | 50 µm | 12.5 µm | 3.1 µm | ~14 | 4.0 to 4.4 M (meshed in step 1C, never solved: about 20 h per design) |
 
 Measured on a 4-core cloud machine, coarse bare stent:
 - snappyHexMesh: 83 s

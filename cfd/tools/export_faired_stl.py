@@ -16,7 +16,7 @@ import os
 import sys
 import zipfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # cfd/
 sys.path.insert(0, os.path.join(HERE, "pipeline"))
 
 import geometry as geo   # noqa: E402
