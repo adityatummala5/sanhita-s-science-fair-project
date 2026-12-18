@@ -1,7 +1,6 @@
 {
- "time": "2026-12-18 14:37:51",
+ "time": "2026-12-18 14:38:51",
  "running": {
-  "crimp_O3b_02": 2,
   "crimp_R4_T70W130": 2
  },
  "pending": [],
@@ -37,6 +36,10 @@
   "crimp_R4_TW116": {
    "rc": 0,
    "minutes": 23.3
+  },
+  "crimp_O3b_02": {
+   "rc": 0,
+   "minutes": 25.0
   }
  },
  "failed": {
