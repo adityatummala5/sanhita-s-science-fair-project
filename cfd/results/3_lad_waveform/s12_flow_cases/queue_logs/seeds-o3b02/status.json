@@ -1,8 +1,6 @@
 {
- "time": "2026-12-18 17:26:31",
+ "time": "2026-12-18 18:51:32",
  "running": {
-  "s2_coarse_O3b_02_8": 2,
-  "s2_coarse_O3b_02_9": 2,
   "s2_coarse_O3b_02_10": 2,
   "s2_fine5_O3b_02_6": 2,
   "s2_fine5_O3b_02_7": 2,
@@ -52,6 +50,14 @@
   "prep_O3b_02_fine5": {
    "rc": 0,
    "minutes": 20.7
+  },
+  "s2_coarse_O3b_02_8": {
+   "rc": 0,
+   "minutes": 108.3
+  },
+  "s2_coarse_O3b_02_9": {
+   "rc": 0,
+   "minutes": 107.3
   }
  },
  "failed": {
