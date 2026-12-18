@@ -8,3 +8,6 @@
 14:28:33 start R2_big_round_fine5 on 28 cores
 14:34:13 done R2_big_round_coarse rc=0 68.7 min
 14:34:13 start prep_R2_big_round_coarse on 4 cores
+14:46:13 done prep_R2_big_round_coarse rc=0 12.0 min
+14:46:13 start seed_coarse_R2_big_round_6 on 2 cores
+14:46:13 start seed_coarse_R2_big_round_7 on 2 cores
