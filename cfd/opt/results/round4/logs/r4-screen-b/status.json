@@ -1,7 +1,6 @@
 {
- "time": "2026-12-18 13:55:49",
+ "time": "2026-12-18 13:57:49",
  "running": {
-  "crimp_O3b_02": 2,
   "crimp_R4_TW116": 2,
   "crimp_R4_TW128": 2
  },
@@ -54,6 +53,10 @@
   "strength_R4_TW122": {
    "rc": 0,
    "minutes": 22.3
+  },
+  "crimp_O3b_02": {
+   "rc": 0,
+   "minutes": 25.0
   }
  },
  "failed": {}
