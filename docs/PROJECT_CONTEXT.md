@@ -4,6 +4,23 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 18 December: overnight results merged into main
+
+`blob/steps-1-2-2026-12-14`, `blob/gci-5um-2026-12-16` (Run A), `blob/o3b02-sensitivity-2026-12-16` (Run B) and `blob/structural-closeout-2026-12-16` were merged into `main`. The `s12-*` branches were already inside steps 1 and 2; the two `s12-tmp-*` branches were scratch copies of results later written up in `s12-structure` and were left out, as were the EVAR `claude/*` branches.
+
+### 17 December: Run A, three-grid mesh convergence (bare, R2, O3b_02)
+
+Full write-up in `cfd/results/3_lad_waveform/mesh_convergence/README.md`.
+
+* Third grid "fine5": 5 µm cells at the stent, 1.5 M cells. Each design solved one medium cycle, mapped it onto fine5 and solved the second cycle there. GCI by Celik et al. 2008.
+* Pressure drop is converged (GCI under 0.1%). Slow-flow area against bare on fine5: R2 -18.9%, O3b_02 -20.7%, larger than the mesh uncertainty. The 5 to 7% wall-shear gain is inside the mesh uncertainty, so it should not be claimed.
+* Absolute platelet counts keep falling with refinement (bare 19,034, 15,755, 12,842) and are not mesh-converged. Quote only design-vs-bare ratios.
+* Platelets vs bare, coarse / medium / fine5 (5, 10, 5 seeds): R2 -18.4 / -21.8 / -19.3%; O3b_02 -17.6 / -16.2 / -13.5%. The O3b_02 narrowing is within seed noise. The extra-seed run of 18 December (below, once finished) tests it.
+
+### 17 December: Run B, O3b_02 robustness
+
+Write-up in `cfd/results/3_lad_waveform/sensitivity/README.md` (Run B section). Platelets vs bare: baseline -16.3% (10 seeds), hyperemia x3 -14.3%, Newtonian -19.1%, 50 µm embedding -11.7% (3 seeds, p = 0.047, the weakest case), Ito drift -18.0%. Slow-flow area stays 21 to 43% below bare in every check. R2 stays 4 to 6 points ahead of O3b_02 throughout. Not run on O3b_02: 25 µm embedding, kinetics changes, activation radius.
+
 ### 17 December: structural closeout (ring mesh check, O3b_02 tolerance)
 
 Branch `blob/structural-closeout-2026-12-16`.

@@ -47,6 +47,7 @@ Folder: `cfd/results/3_lad_waveform/mesh_convergence/`.
 * Fine mesh (4.0 to 4.4 million cells) was cut: a full run projected 21 to 24 h and about $60 per design. No three-grid GCI (Grid Convergence Index, Celik et al. 2008) was possible; the procedure is coded in `cfd/tools/gci.py` and checked against the paper's Table 1.
 * Coarse to medium: flow metrics change 1 to 6%; adhered platelets drop 17 to 20%. Absolute platelet counts are not mesh-converged.
 * The R2 vs bare gap is stable: platelets -18.7% (coarse) vs -21.8% (medium); slow-flow area -16.8% vs -17.5%.
+* Run A (16 to 17 December) added a 5 µm grid ("fine5", 1.5 M cells) and the three-grid GCI. Platelets vs bare on coarse / medium / fine5: R2 -18.4 / -21.8 / -19.3%, O3b_02 -17.6 / -16.2 / -13.5% (narrowing within seed noise). Slow-flow area vs bare on fine5: R2 -18.9%, O3b_02 -20.7%, beyond the mesh uncertainty. Pressure drop converged; the wall-shear gain is within mesh uncertainty. Details in the folder README.
 
 ## 1D. Sensitivity (bare vs R2, plus H2 and, in Run B on 16 to 17 December, O3b_02; 3 seeds each)
 
