@@ -1,3 +1,5 @@
 17:31:48 start R4_TVW120_90_fine5_mesh on 10 cores
 17:31:48 start R4_TVW120_90_medium_c1 on 20 cores
 17:34:28 done R4_TVW120_90_fine5_mesh rc=0 2.7 min
+18:04:48 done R4_TVW120_90_medium_c1 rc=0 33.0 min
+18:04:48 start R4_TVW120_90_map on 4 cores
