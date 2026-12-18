@@ -1,10 +1,9 @@
 {
- "time": "2026-12-18 18:04:48",
+ "time": "2026-12-18 18:05:48",
  "running": {
-  "R4_TVW120_90_map": 4
+  "R4_TVW120_90_fine5": 28
  },
  "pending": [
-  "R4_TVW120_90_fine5",
   "prep_R4_TVW120_90_fine5",
   "seed_fine5_R4_TVW120_90_1",
   "seed_fine5_R4_TVW120_90_2",
@@ -30,6 +29,10 @@
   "R4_TVW120_90_medium_c1": {
    "rc": 0,
    "minutes": 33.0
+  },
+  "R4_TVW120_90_map": {
+   "rc": 0,
+   "minutes": 0.3
   }
  },
  "failed": {}
