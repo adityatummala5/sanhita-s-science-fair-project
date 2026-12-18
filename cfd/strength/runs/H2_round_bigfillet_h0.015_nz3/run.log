@@ -1,0 +1,122 @@
+{
+ "design": "H2_round_bigfillet",
+ "h_mm": 0.015,
+ "nodes": 80654,
+ "elements": 49311,
+ "volume_mm3": 0.015501443380451424,
+ "strut_width_um": 100.0,
+ "nz": 3,
+ "arm_angle_deg": 18.087453889751348,
+ "bbox": [
+  -0.17298744272166497,
+  0.0,
+  1.2929632860169817,
+  0.5235987755982988
+ ],
+ "elastic_runtime_s": 14.530778646469116,
+ "elastic_hoop_stiffness_N_per_mm": 22.38522,
+ "elastic_radial_stiffness_kPa_per_pct": 60.19386311538334,
+ "elastic_peak_vm_per_N": 20399.24360735923,
+ "elastic_p999_vm_per_N": 10166.188123251231,
+ "full_runtime_s": 3833.993562936783,
+ "crimp_force_N": 0.4498444,
+ "expand_force_N": 0.520318,
+ "u_expand_mm": 0.04908739,
+ "u_released_mm": 0.02424014,
+ "recoil_pct": 4.338720138985982,
+ "crush_force_10pct_N": 0.4750790713459842,
+ "radial_strength_kPa": 233.1867498229699,
+ "peak_vm_MPa_by_step": [
+  1994.167010016182,
+  1985.5869269739942,
+  2294.8301784618943,
+  2276.7507752207985,
+  2297.666224415078,
+  2187.200231633997,
+  2026.1321880263563,
+  1954.7616119880265,
+  1952.7516523469517,
+  1945.0290185328445,
+  1922.4262897368603,
+  1881.2046414524204,
+  1874.2394377353921
+ ],
+ "peak_peeq_by_step": [
+  0.819087,
+  3.28614,
+  3.39598,
+  3.42087,
+  3.44681,
+  3.47301,
+  3.51173,
+  3.5697,
+  3.62978,
+  3.69395,
+  3.79609,
+  3.92279,
+  3.96848
+ ],
+ "fracture_true_strain": 0.371563556432483
+}
+strength/runs/H2_round_bigfillet_h0.015_nz3 {
+"crimp": {
+"time": 1.0,
+"peeq_max": 0.819,
+"peeq_p99_volume": 0.062,
+"peeq_p999_volume": 0.192,
+"volume_pct_over_fracture_strain": 0.02,
+"volume_pct_yielded": 44.547,
+"vm_max_MPa": 1994.167,
+"vm_p99_volume_MPa": 750.153,
+"peak_at_mm": [
+0.0724783495,
+0.00256097821,
+0.0101725509
+]
+},
+"expand": {
+"time": 2.0,
+"peeq_max": 3.286,
+"peeq_p99_volume": 0.116,
+"peeq_p999_volume": 0.359,
+"volume_pct_over_fracture_strain": 0.096,
+"volume_pct_yielded": 47.685,
+"vm_max_MPa": 1985.587,
+"vm_p99_volume_MPa": 902.375,
+"peak_at_mm": [
+0.0740816405,
+0.0,
+0.00833333333
+]
+},
+"release": {
+"time": 3.0,
+"peeq_max": 3.396,
+"peeq_p99_volume": 0.116,
+"peeq_p999_volume": 0.359,
+"volume_pct_over_fracture_strain": 0.096,
+"volume_pct_yielded": 47.693,
+"vm_max_MPa": 2294.83,
+"vm_p99_volume_MPa": 580.532,
+"peak_at_mm": [
+0.0740816405,
+0.0,
+0.00833333333
+]
+},
+"crush": {
+"time": 4.0,
+"peeq_max": 3.968,
+"peeq_p99_volume": 0.127,
+"peeq_p999_volume": 0.396,
+"volume_pct_over_fracture_strain": 0.107,
+"volume_pct_yielded": 47.633,
+"vm_max_MPa": 1874.239,
+"vm_p99_volume_MPa": 938.711,
+"peak_at_mm": [
+0.0740816405,
+0.0,
+0.00833333333
+]
+}
+}
