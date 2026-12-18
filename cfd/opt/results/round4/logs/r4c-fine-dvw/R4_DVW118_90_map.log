@@ -1,0 +1,4 @@
+OpenFOAM backend: docker (opencfd/openfoam-default:2406)
+    mapFields                ok  (   8.6 s)
+    decomposePar             ok  (   2.9 s)
+mapped medium t = 0.9 s onto /workspace/dentiflow/cfd/runs/fine5-pulsatile/R4_DVW118_90 at t = 0.9 s, decomposed for 28 processes
