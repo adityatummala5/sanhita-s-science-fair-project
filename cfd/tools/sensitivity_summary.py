@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One summary table for the sensitivity runs (step 1D): does R2 (and H2) still beat bare under each change?
+"""One summary table for the sensitivity runs (step 1D, plus Run B on O3b_02): do R2, H2 and O3b_02 still beat bare under each change?
 
     python3 tools/sensitivity_summary.py
 
@@ -19,7 +19,7 @@ LAD = os.path.join(CFD, "results", "3_lad_waveform")
 SENS = os.path.join(LAD, "sensitivity")
 FLOW = os.path.join(LAD, "s12_flow_cases", "medium")
 ORDER = ["baseline", "hyperemia", "newtonian", "embed25", "embed50", "kinetics_x0.5", "kinetics_x2",
-         "krs_old", "actradius_5", "actradius_20"]
+         "krs_old", "actradius_5", "actradius_20", "ito_drift"]
 WHAT = {"baseline": "step 1A: rest flow, Carreau, 10 um embedding, Sorensen kinetics (k_rs 3.7e-5 m/s)",
         "hyperemia": "inlet flow x3 (hyperemia), same waveform shape",
         "newtonian": "Newtonian blood, 3.45 mPa s",
@@ -29,8 +29,9 @@ WHAT = {"baseline": "step 1A: rest flow, Carreau, 10 um embedding, Sorensen kine
         "kinetics_x2": "k_rs, k_as, k_aa x2",
         "krs_old": "k_rs 3.7e-6 m/s (the value used before 14 Dec 2026)",
         "actradius_5": "activation radius 5 um",
-        "actradius_20": "activation radius 20 um"}
-BASES = ["bare", "R2_big_round", "H2_round_bigfillet"]
+        "actradius_20": "activation radius 20 um",
+        "ito_drift": "Ito drift term grad(D) added to the shear-enhanced random walk"}
+BASES = ["bare", "R2_big_round", "H2_round_bigfillet", "O3b_02"]
 
 
 def base_of(name):

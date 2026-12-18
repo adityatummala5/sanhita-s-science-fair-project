@@ -1,0 +1,19 @@
+{
+ "time": "2026-12-16 20:40:29",
+ "running": {
+  "O3b_02_medium": 16
+ },
+ "pending": [
+  "prep_O3b_02",
+  "fm_O3b_02_6",
+  "fm_O3b_02_7",
+  "fm_O3b_02_8",
+  "fm_O3b_02_9",
+  "fm_O3b_02_10",
+  "drift_O3b_02_1",
+  "drift_O3b_02_2",
+  "drift_O3b_02_3"
+ ],
+ "done": {},
+ "failed": {}
+}
