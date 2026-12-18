@@ -11,3 +11,7 @@
 14:43:32 start strength_R4_TVW130_90 on 2 cores
 14:43:32 start crimp_R4_TVW130_90 on 2 cores
 15:04:12 done strength_R4_VW120_90 rc=0 20.7 min
+15:04:32 done strength_R4_VW120_80 rc=0 21.0 min
+15:04:52 done strength_R4_VW116_90 rc=0 21.3 min
+15:04:52 done strength_R4_TVW120_90 rc=0 21.3 min
+15:05:32 done strength_R4_TVW125_90 rc=0 22.0 min

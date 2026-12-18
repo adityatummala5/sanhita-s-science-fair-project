@@ -1,14 +1,10 @@
 {
- "time": "2026-12-18 15:04:12",
+ "time": "2026-12-18 15:05:32",
  "running": {
-  "strength_R4_VW116_90": 2,
   "crimp_R4_VW116_90": 2,
   "crimp_R4_VW120_90": 2,
-  "strength_R4_VW120_80": 2,
   "crimp_R4_VW120_80": 2,
-  "strength_R4_TVW120_90": 2,
   "crimp_R4_TVW120_90": 2,
-  "strength_R4_TVW125_90": 2,
   "crimp_R4_TVW125_90": 2,
   "strength_R4_TVW130_90": 2,
   "crimp_R4_TVW130_90": 2
@@ -18,6 +14,22 @@
   "strength_R4_VW120_90": {
    "rc": 0,
    "minutes": 20.7
+  },
+  "strength_R4_VW120_80": {
+   "rc": 0,
+   "minutes": 21.0
+  },
+  "strength_R4_VW116_90": {
+   "rc": 0,
+   "minutes": 21.3
+  },
+  "strength_R4_TVW120_90": {
+   "rc": 0,
+   "minutes": 21.3
+  },
+  "strength_R4_TVW125_90": {
+   "rc": 0,
+   "minutes": 22.0
   }
  },
  "failed": {}
