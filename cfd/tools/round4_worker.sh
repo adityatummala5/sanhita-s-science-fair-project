@@ -43,13 +43,29 @@ push() {
     for png in "$c"/*.png; do [ -f "$png" ] && cp "$png" "$OUT/$d/"; done
     [ -f "geometry_out/$d.json" ] && cp "geometry_out/$d.json" "$OUT/$d/geometry.json"
   done
+  for mesh in coarse fine5; do
+    for m in runs/$mesh-pulsatile/R4_*/metrics.json; do
+      [ -f "$m" ] || continue
+      c=$(dirname "$m"); d=$(basename "$c"); o=results/3_lad_waveform/round4_flow_cases/$mesh/$d
+      mkdir -p "$o"; cp "$m" "$o/"; [ -f "$c/mesh.json" ] && cp "$c/mesh.json" "$o/"
+      grep -h "^ExecutionTime" "$c/log.pimpleFoam" 2>/dev/null | tail -1 > "$o/solver_time.txt" || true
+      for png in "$c"/*.png; do [ -f "$png" ] && cp "$png" "$o/"; done
+    done
+  done
+  for kind in ring fat; do                     # whole-ring and fatigue results: the small json files only
+    [ -d /workspace/${kind}_runs ] || continue
+    dest=results/4_structural/$([ $kind = ring ] && echo ring_round4 || echo fatigue_round4)
+    (cd /workspace/${kind}_runs && find . -name "*.json" -size -2M) | while read f; do mkdir -p "$dest/$(dirname "$f")"; cp "/workspace/${kind}_runs/$f" "$dest/$f"; done
+  done
   L=opt/results/round4/logs/$NAME
   mkdir -p "$L"
   cp "$Q/status.json" "$Q/queue.log" "$Q/pip_freeze.txt" "$Q/versions.txt" "$L/" 2>/dev/null || true
   for f in "$Q"/logs/*.log; do [ -f "$f" ] && tail -c 6000 "$f" > "$L/$(basename "$f")"; done
-  find results/3_lad_waveform/fixed_model_medium \( -name frames.npz -o -name '*.gif' \) -delete 2>/dev/null
+  find results/3_lad_waveform/fixed_model_medium results/3_lad_waveform/mesh_convergence \( -name frames.npz -o -name '*.gif' \) -delete 2>/dev/null
   git add -f -- opt/results/round4 2>/dev/null
-  for p in results/3_lad_waveform/fixed_model_medium/R4_* "$OUT"; do [ -e "$p" ] && git add -f -- "$p"; done
+  for p in results/3_lad_waveform/fixed_model_medium/R4_* "$OUT" results/3_lad_waveform/round4_flow_cases \
+           results/3_lad_waveform/mesh_convergence/platelets/coarse/R4_* results/3_lad_waveform/mesh_convergence/platelets/fine5/R4_* \
+           results/4_structural/ring_round4 results/4_structural/fatigue_round4; do [ -e "$p" ] && git add -f -- "$p"; done
   git commit -qm "Round 4 results ($NAME, $1)" || { echo "nothing to commit"; return 0; }
   for i in 1 2 3 4 5 6; do
     git pull -q --rebase --autostash origin "$BR" 2>/dev/null || git rebase --abort 2>/dev/null

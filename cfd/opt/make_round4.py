@@ -50,6 +50,16 @@ for w in (126, 130, 134):
 for w in (108, 112):
     C.append(entry(f"R4_T90W{w}", w, 40.0, t=90.0, note="Slightly thin, uniform width (protrudes 80 um)."))
 
+# Tolerance sweep of the winner TVW120_90 (crown 120, mid-arm 90, shoulders 38, thickness 85), one
+# dimension at a time, plus "EP2.5": 2.5 um of metal removed from every face, as electropolishing does
+# (widths -5, thickness -5, shoulder radius +2.5).
+for name, wc, wa, rc, t in (("R4t_c117.5", 117.5, 90, 38, 85), ("R4t_c122.5", 122.5, 90, 38, 85),
+                            ("R4t_a85", 120, 85, 38, 85), ("R4t_a95", 120, 95, 38, 85),
+                            ("R4t_t80", 120, 90, 38, 80), ("R4t_t90", 120, 90, 38, 90),
+                            ("R4t_r33", 120, 90, 33, 85), ("R4t_r43", 120, 90, 43, 85),
+                            ("R4t_w-2.5", 117.5, 87.5, 38, 85), ("R4t_EP2.5", 115, 85, 40.5, 80)):
+    C.append(entry(name, wc, rc, t=t, w_arm=wa, note="Tolerance variant of R4_TVW120_90."))
+
 if __name__ == "__main__":
     json.dump(C, open(os.path.join(HERE, "round4_candidates.json"), "w"), indent=1)
     print(len(C), "candidates:", ", ".join(c["name"] for c in C))
