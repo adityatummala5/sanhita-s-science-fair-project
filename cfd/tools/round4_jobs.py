@@ -2,6 +2,7 @@
 """Round 4 (18 Dec 2026) job lists for tools/worker_queue.py.
 
     python3 tools/round4_jobs.py screen-K-N                 strength screen, worker K of N (screen-a/-b: 1 and 2 of 2)
+    python3 tools/round4_jobs.py missing                    screen jobs with no result file yet (reruns)
     python3 tools/round4_jobs.py full DESIGN [SEEDS]        medium pulsatile flow + 10 platelet seeds
 
 Screen: the standard crown test and the crimp test for every round 4 candidate plus bare, R2 and
@@ -48,6 +49,10 @@ if which.startswith("screen"):
     else:
         _, k, n = which.split("-"); k, n = int(k) - 1, int(n)
     jobs = jobs[k::n]
+elif which == "missing":
+    # screen jobs whose result file is not in opt/results/round4/<mode>/ (reruns after a failure)
+    res = os.path.join(HERE, "..", "opt", "results", "round4")
+    jobs = [j for j in screen_jobs() if not os.path.exists(os.path.join(res, j["id"].split("_", 1)[0], j["id"].split("_", 1)[1] + ".json"))]
 elif which == "full":
     d = sys.argv[2]; n_seeds = int(sys.argv[3]) if len(sys.argv) > 3 else 10
     jobs = [timed(F(d, "medium", 16), 8 * 3600), timed(P(d, 8, after=[f"{d}_medium"]), 2 * 3600)]
