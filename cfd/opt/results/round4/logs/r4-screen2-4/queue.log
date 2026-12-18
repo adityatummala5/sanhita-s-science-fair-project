@@ -1,0 +1,16 @@
+14:14:07 start strength_R4_VW112_90 on 2 cores
+14:14:07 start strength_R4_TVW120_90 on 2 cores
+14:14:07 start strength_R4_TW122 on 2 cores
+14:14:07 start strength_R4_VW104_90 on 2 cores
+14:14:07 start strength_R4_TW118 on 2 cores
+14:14:07 start strength_R4_T70W134 on 2 cores
+14:14:07 start crimp_R2_big_round on 2 cores
+14:14:07 start crimp_R4_VW120_90 on 2 cores
+14:14:07 start crimp_R4_TVW130_90 on 2 cores
+14:14:07 start crimp_R4_DVW118_90 on 2 cores
+14:14:07 start crimp_R4_TVW110_90 on 2 cores
+14:14:07 start crimp_R4_T70W126 on 2 cores
+14:14:07 start crimp_R4_T90W112 on 2 cores
+14:14:27 FAILED strength_R4_TVW120_90 rc=1 0.3 min
+14:14:27 FAILED crimp_R4_VW120_90 rc=1 0.3 min
+14:14:27 FAILED crimp_R4_TVW130_90 rc=1 0.3 min
