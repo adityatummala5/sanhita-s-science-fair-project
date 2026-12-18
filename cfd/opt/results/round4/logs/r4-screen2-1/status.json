@@ -1,0 +1,31 @@
+{
+ "time": "2026-12-18 14:14:31",
+ "running": {
+  "strength_bare": 2,
+  "strength_R4_TW128": 2,
+  "strength_R4_VW108_90": 2,
+  "strength_R4_TW126": 2,
+  "strength_R4_T90W108": 2,
+  "crimp_O3b_02": 2,
+  "crimp_R4_TW116": 2,
+  "crimp_R4_DVW122_90": 2,
+  "crimp_R4_TVW115_90": 2,
+  "crimp_R4_T70W130": 2
+ },
+ "pending": [],
+ "done": {},
+ "failed": {
+  "strength_R4_VW116_90": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "strength_R4_TVW125_90": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "crimp_R4_VW120_80": {
+   "rc": 1,
+   "minutes": 0.3
+  }
+ }
+}
