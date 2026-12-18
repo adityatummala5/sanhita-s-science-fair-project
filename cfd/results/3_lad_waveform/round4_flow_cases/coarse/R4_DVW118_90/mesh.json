@@ -1,0 +1,19 @@
+{
+  "cells": 328808,
+  "mesh_ok": false,
+  "failed_checks": 1,
+  "max_non_ortho": 62.842169,
+  "max_skewness": 15.404728,
+  "patch_faces": {
+    "inlet": 658,
+    "outlet": 658,
+    "arteryWall": 33914,
+    "symA": 4980,
+    "symB": 4779,
+    "stent": 33763
+  },
+  "background_cells": 103292,
+  "bg_mm": 0.08,
+  "stent_cell_um": 10.0,
+  "wall_cell_um": 40.0
+}
