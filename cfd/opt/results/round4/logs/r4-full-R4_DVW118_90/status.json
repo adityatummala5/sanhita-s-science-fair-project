@@ -1,0 +1,25 @@
+{
+ "time": "2026-12-18 15:51:12",
+ "running": {
+  "prep_R4_DVW118_90": 8
+ },
+ "pending": [
+  "fm_R4_DVW118_90_1",
+  "fm_R4_DVW118_90_2",
+  "fm_R4_DVW118_90_3",
+  "fm_R4_DVW118_90_4",
+  "fm_R4_DVW118_90_5",
+  "fm_R4_DVW118_90_6",
+  "fm_R4_DVW118_90_7",
+  "fm_R4_DVW118_90_8",
+  "fm_R4_DVW118_90_9",
+  "fm_R4_DVW118_90_10"
+ ],
+ "done": {
+  "R4_DVW118_90_medium": {
+   "rc": 0,
+   "minutes": 64.3
+  }
+ },
+ "failed": {}
+}

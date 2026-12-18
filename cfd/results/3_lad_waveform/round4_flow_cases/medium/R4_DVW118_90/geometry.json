@@ -1,0 +1,44 @@
+{
+  "design": {
+    "name": "R4_DVW118_90",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 50.0,
+      "width_um": 118,
+      "thickness_um": 100.0,
+      "width_arm_um": 90
+    },
+    "description": "round 4: crown width 118 um, mid-arm 90 um, shoulders 50 um, thickness 100 um (protrudes 90 um). Dome + variable width (DVW)."
+  },
+  "triangles": 74710,
+  "watertight": true,
+  "volume_mm3": 0.13181254499824746,
+  "area_mm2": 5.4084990882053825,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.4999980253580683,
+  "r_max_mm": 1.6000000679331472,
+  "max_protrusion_um": 0.00197464193174568,
+  "fairing": {
+    "style": "round",
+    "radius_um": 50.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 0.0,
+    "refine_um": 5.0,
+    "width_um": 118,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+  },
+  "builder": "widened_sector",
+  "footprint_change_pct": 9.845684808890343,
+  "fragments_removed": 0,
+  "volume_change_vs_cad_bare_pct": -2.020233852805864,
+  "rebuilt_bare_volume_mm3": 0.13809098346477067,
+  "volume_change_pct": -4.546595519123764
+}
