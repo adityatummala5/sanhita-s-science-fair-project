@@ -39,6 +39,16 @@ def screen_jobs():
     return jobs
 
 
+if "+" in sys.argv[1:]:                 # several job sets for one worker: SET1 ARGS + SET2 ARGS ...
+    import subprocess
+    parts, cur = [], []
+    for t in sys.argv[1:]:
+        (parts.append(cur), cur := []) if t == "+" else cur.append(t)
+    parts.append(cur)
+    out = []
+    for p_ in parts:
+        out += json.loads(subprocess.run([sys.executable, os.path.abspath(__file__), *p_], capture_output=True, text=True, check=True).stdout)
+    print(json.dumps(out, indent=1)); sys.exit(0)
 which = sys.argv[1]
 if which.startswith("screen"):
     # screen-K-N: worker K of N takes every Nth job (screen-a / screen-b were the first run, 2 workers)
