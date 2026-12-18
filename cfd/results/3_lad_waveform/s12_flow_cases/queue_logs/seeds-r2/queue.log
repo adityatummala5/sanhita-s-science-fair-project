@@ -1,0 +1,4 @@
+13:25:33 start R2_big_round_coarse on 4 cores
+13:25:33 start R2_big_round_fine5_mesh on 10 cores
+13:25:33 start R2_big_round_medium_c1 on 18 cores
+13:29:33 done R2_big_round_fine5_mesh rc=0 4.0 min
