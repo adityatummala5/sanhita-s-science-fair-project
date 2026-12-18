@@ -6,3 +6,5 @@
 14:28:13 start R2_big_round_map on 4 cores
 14:28:33 done R2_big_round_map rc=0 0.3 min
 14:28:33 start R2_big_round_fine5 on 28 cores
+14:34:13 done R2_big_round_coarse rc=0 68.7 min
+14:34:13 start prep_R2_big_round_coarse on 4 cores

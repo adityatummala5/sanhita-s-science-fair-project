@@ -1,11 +1,10 @@
 {
- "time": "2026-12-18 14:28:33",
+ "time": "2026-12-18 14:34:33",
  "running": {
-  "R2_big_round_coarse": 4,
-  "R2_big_round_fine5": 28
+  "R2_big_round_fine5": 28,
+  "prep_R2_big_round_coarse": 4
  },
  "pending": [
-  "prep_R2_big_round_coarse",
   "prep_R2_big_round_fine5",
   "seed_fine5_R2_big_round_6",
   "seed_fine5_R2_big_round_7",
@@ -35,6 +34,10 @@
   "R2_big_round_map": {
    "rc": 0,
    "minutes": 0.3
+  },
+  "R2_big_round_coarse": {
+   "rc": 0,
+   "minutes": 68.7
   }
  },
  "failed": {}
