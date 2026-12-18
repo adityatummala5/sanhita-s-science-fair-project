@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# OpenFOAM cases and generated geometry (rebuilt from cfd/config/experiment.json; see docs/REPRODUCING.md)
+cfd/runs/
+cfd/geometry_out/*.stl
+cfd/geometry_out/_unzipped/
+processor*/
+*.foam
+
+# Large or regenerated outputs
+**/frames.npz
+**/platelet_flowfield_*.npz
+*.tgz
+*.tar.gz
+
+# Scratch from cloud workers and CalculiX
+cfd/strength/runs_tmp*/
+cfd/strength/fatigue_runs_tmp/
+*.frd
+*.sta
+*.cvg
+spooles.out
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+~$*

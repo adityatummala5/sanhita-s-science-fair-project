@@ -1,5 +1,7 @@
 # Platelets in blood: denticle-coated stents and faired struts vs bare stents
 
+The animated GIFs and the per-face `surface_tawss_osi_rrt.csv` files listed below were removed from the repository on 18 December 2026 to keep it small. These runs used the platelet model from before the 7 and 14 December fixes, so their platelet numbers are superseded. `compare_platelets.py` writes the files again, and git history has the originals.
+
 All runs were generated with `python3 compare_platelets.py` from `cfd/`: the denticle designs and their controls on 2026-11-10, the two faired-strut designs (`F1_rounded`, `F2_faired`) on 2026-11-29. Every design uses the same settings:
 - the same 120° two-ring sector
 - the same **coarse** mesh settings
@@ -51,7 +53,7 @@ Because footprint and peak height are unchanged, their control is the plain `bar
 | `<design>/adhered_platelets.csv` | Every deposited parcel: time, x/y/z (mm), site (strut top / side / aggregate), activated flag |
 | `<design>/platelet_timeseries.csv` | Free, adhered, aggregated and injected platelets vs time |
 | `<design>/flow_timeseries.csv` | Per snapshot: inflow, pressure drop, wall/stent WSS, low-WSS area, recirculation |
-| `<design>/surface_tawss_osi_rrt.csv` | TAWSS, OSI and RRT on every wall and stent face |
+| `<design>/surface_tawss_osi_rrt.csv` | TAWSS, OSI and RRT on every wall and stent face (removed from the repository on 18 December 2026 to keep it small; `compare_platelets.py` writes it again, and git history has the original) |
 | `<design>/summary.json`, `flow_metrics.json` | Raw platelet and flow summaries |
 
 ---

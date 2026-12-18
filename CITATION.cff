@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "DentiFlow: coronary stent strut shape, blood flow and platelet adhesion (simulation study)"
+authors:
+  - family-names: Tummala
+    given-names: Sanhita
+  - family-names: Tummala
+    given-names: Aditya
+repository-code: "https://github.com/adityatummala5/sanhita-s-science-fair-project"
+date-released: 2026-12-18
+keywords:
+  - coronary stent
+  - computational fluid dynamics
+  - platelet adhesion
+  - OpenFOAM
+  - CalculiX

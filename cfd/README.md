@@ -81,13 +81,7 @@ python3 run.py --mode steady --preset fine --only bare,D1_baseline
 python3 run.py --mode pulsatile --preset medium --np 8
 ```
 
-5. Preliminary bare-stent check (Newtonian vs Carreau flow, plus platelet adhesion). This early script is archived: run `python3 ../archive/cfd_scripts/preliminary.py` from `cfd/`; its results are in `../archive/results/preliminary/`:
-
-```bash
-python3 ../archive/cfd_scripts/preliminary.py
-```
-
-6. Platelet comparison: denticle stents vs bare stents with the same strut thickness, plus two faired (streamlined) struts vs the bare stent. This writes GIFs and data to `results/1_denticles_generic_waveform/platelet_comparison/`; see the README there. It takes about 8 h of CFD on 3 cores plus ~1 h of platelets per design on 1 core. The two overlap if you run `--stage cfd` and `--stage platelets --wait` side by side. `--stage summary` rebuilds only the tables and GIFs:
+5. Platelet comparison: denticle stents vs bare stents with the same strut thickness, plus two faired (streamlined) struts vs the bare stent. This writes GIFs and data to `results/1_denticles_generic_waveform/platelet_comparison/`; see the README there. It takes about 8 h of CFD on 3 cores plus ~1 h of platelets per design on 1 core. The two overlap if you run `--stage cfd` and `--stage platelets --wait` side by side. `--stage summary` rebuilds only the tables and GIFs:
 
 ```bash
 python3 compare_platelets.py

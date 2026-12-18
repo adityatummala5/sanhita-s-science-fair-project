@@ -1,5 +1,7 @@
 # Medium-mesh check: faired struts vs the bare stent (pulsatile flow + platelets)
 
+The animated GIFs and the per-face `surface_tawss_osi_rrt.csv` files listed below were removed from the repository on 18 December 2026 to keep it small. These runs used the platelet model from before the 7 and 14 December fixes, so their platelet numbers are superseded. `compare_platelets.py` writes the files again, and git history has the originals.
+
 The faired-strut result in `../../1_denticles_generic_waveform/platelet_comparison/README.md` (table 3) was run on the coarse mesh. The platelet model's shear-induced diffusion grows with local shear rate, which spikes at the bare strut's sharp corners and depends on cell size. So the faired designs' platelet advantage could have been partly a mesh artifact. This folder repeats `bare`, `F1_rounded` and `F2_faired` on the medium mesh with everything else unchanged: same geometry, waveform, two cycles, platelet model and random seed. It then adds the hybrid design `H1_hybrid` (section 5).
 
 | | Coarse | Medium |

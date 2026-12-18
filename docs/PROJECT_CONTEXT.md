@@ -4,6 +4,10 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 18 December: repository cleanup
+
+Done as normal commits on `main` (git history keeps every removed file). Removed: `archive/` (the first preliminary bare-stent check), `SETUP.md` (folded into `docs/REPRODUCING.md`), `literature/` (notes on an unpublished review draft with no listed authors, plus EVAR notes), and about 180 MB of regenerable outputs from superseded runs (animated GIFs and per-face `surface_tawss_osi_rrt.csv` files in `1_denticles_generic_waveform/platelet_comparison/`, `2_mesh_check_generic_waveform/platelet_comparison_medium/` and `cfd/opt/results/round1/full_runs/`). `PROJECT_SUMMARY.md` moved to `docs/`. Added a root `.gitignore`, `CITATION.cff`, `cfd/requirements-lock.txt` (exact package versions) and `docs/REPRODUCING.md` (per-experiment commands, settings, versions, hardware, runtime and cost). The README was rewritten. No license has been chosen.
+
 ### 18 December: overnight results merged into main
 
 `blob/steps-1-2-2026-12-14`, `blob/gci-5um-2026-12-16` (Run A), `blob/o3b02-sensitivity-2026-12-16` (Run B) and `blob/structural-closeout-2026-12-16` were merged into `main`. The `s12-*` branches were already inside steps 1 and 2; the two `s12-tmp-*` branches were scratch copies of results later written up in `s12-structure` and were left out, as were the EVAR `claude/*` branches.
@@ -44,7 +48,7 @@ Full numbers in `docs/RESULTS_STEPS_1_2.md`; each results folder has a README. B
 
 ### 14 December: one branch, coronary only
 
-* Everything was merged into `main`: `blob/reorganize-2026-12-06`, `blob/t2-platelet-fix-2026-12-07`, `blob/optimizer-round2-2026-12-07`, `blob/stent-computers-leftovers-2026-12-07`, and the coronary `claude/*` branches (`hopeful-rubin` design sheets, now in `cfd/results/1_denticles_generic_waveform/denticle_designs/`; `friendly-cori` helix swirl screen, now in `cfd/results/1_denticles_generic_waveform/helix_swirl_screen/`; `relaxed-bohr` `SETUP.md`; the coronary literature notes from `confident-ramanujan` in `literature/`). Start every computer from `main`.
+* Everything was merged into `main`: `blob/reorganize-2026-12-06`, `blob/t2-platelet-fix-2026-12-07`, `blob/optimizer-round2-2026-12-07`, `blob/stent-computers-leftovers-2026-12-07`, and the coronary `claude/*` branches (`hopeful-rubin` design sheets, now in `cfd/results/1_denticles_generic_waveform/denticle_designs/`; `friendly-cori` helix swirl screen, now in `cfd/results/1_denticles_generic_waveform/helix_swirl_screen/`; `relaxed-bohr` `SETUP.md`; the coronary literature notes from `confident-ramanujan` in `literature/`; `SETUP.md` and `literature/` were removed in the 18 December cleanup). Start every computer from `main`.
 * The project targets coronary stents: a bare-metal-style 3.2 mm stent in LAD flow, with no graft cover. The aortic stent graft (EVAR) branches (`confident-ramanujan`, `busy-dirac`, `festive-goldberg`, `zealous-darwin`) are out of scope and were not merged. They stay on GitHub untouched.
 
 ### 7 December: platelet model fix (T2)
@@ -57,7 +61,7 @@ The platelet model measured distance to the struts against the nearest face's pl
 
 ## The project in brief
 
-DentiFlow is Sanhita Tummala's science-fair project. Aditya runs the computational side with agents. The original question (from `docs/science_fair/rp2027_.docx`) was whether shark-skin-inspired microtextures (dermal denticles) on a coronary stent reduce platelet adhesion and biofilm compared with an untextured stent. The plan has six phases: literature, CAD and CFD, fabrication of textured PLGA replicas, platelet adhesion tests, bacterial biofilm tests, and (in the abstract drafts only) endothelial cell growth. `PROJECT_SUMMARY.md` has the full plan and a list of problems in the planning documents.
+DentiFlow is Sanhita Tummala's science-fair project. Aditya runs the computational side with agents. The original question (from `docs/science_fair/rp2027_.docx`) was whether shark-skin-inspired microtextures (dermal denticles) on a coronary stent reduce platelet adhesion and biofilm compared with an untextured stent. The plan has six phases: literature, CAD and CFD, fabrication of textured PLGA replicas, platelet adhesion tests, bacterial biofilm tests, and (in the abstract drafts only) endothelial cell growth. `docs/PROJECT_SUMMARY.md` has the full plan and a list of problems in the planning documents.
 
 The computational work so far is phase 2. It found that denticles added on top of a strut make the flow worse, so the work moved to reshaping the strut cross-section itself ("faired" struts). All later work (flow, platelets, strength, crimping, the optimizer) is about strut cross-section shape.
 
@@ -274,7 +278,7 @@ Only F1, R2, F2 and T2 pass. Every design with a base fillet fails for the same 
 * Fatigue: tested 15 December for bare, F1, R2, O3b_01, O3b_02 (safety factor about 0.9 at the worst 0.1% of metal); F2 and T2 not tested. F2 and T2 see 13 to 16 times bare's peak elastic stress at the thin edges.
 * 11 round-1 shapes never screened, and O1_09 never finished.
 * Denticle results were never repeated on the medium mesh or with seeds; an undercut parametric denticle was suggested to test why Sanhita's design is worse.
-* Planning-document problems listed in `PROJECT_SUMMARY.md` section 5 (unrelated *Blakeslea trispora* text in `sf27.docx`, coronary vs aortic target, stent vs stent graft, missing risk and safety section, unspecified biological methods, fabrication resolution). Not recorded whether any have been fixed.
+* Planning-document problems listed in `docs/PROJECT_SUMMARY.md` section 5 (unrelated *Blakeslea trispora* text in `sf27.docx`, coronary vs aortic target, stent vs stent graft, missing risk and safety section, unspecified biological methods, fabrication resolution). Not recorded whether any have been fixed.
 * `cfd/results/optimization_scope.md` exists only on Aditya's Mac, uncommitted, at Aditya's request. It is not on GitHub. Its content as reported in the session is summarized under "Next step" below.
 
 ## Next step on the table: optimizer round 2
@@ -326,8 +330,8 @@ Blob compute was covered by Blob's free allowance on 2 December ($250 a day at t
 
 ## Where everything lives
 
-* Repository: https://github.com/adityatummala5/sanhita-s-science-fair-project (public). Newest layout on `blob/reorganize-2026-12-06` (branched from `optimizer-round1`; includes everything from `optimizer-round1`, `lad-waveform-medium-results` and `claude/dreamy-ptolemy-9bc6pl`). Not merged into main.
-* Layout: `docs/science_fair/` (plan documents), `cad/original/` (`stent fr.stl` and other originals), `cad/denticle_sector/`, `cad/faired_struts/` (F1 and F2 full-stent STLs), `cfd/` (pipeline), `cfd/strength/`, `cfd/opt/` (optimizer and `results/round1/`), `cfd/tools/`, `cfd/results/1_denticles_generic_waveform/`, `2_mesh_check_generic_waveform/`, `3_lad_waveform/`, `4_structural/` (`strength/`, `crimp_expand/`), `deck/`, `archive/` (the first preliminary bare-stent check).
+* Repository: https://github.com/adityatummala5/sanhita-s-science-fair-project (public). Everything lives on `main` (merged 14 and 18 December 2026); results branches are merged there when Aditya asks.
+* Layout: `docs/science_fair/` (plan documents), `cad/original/` (`stent fr.stl` and other originals), `cad/denticle_sector/`, `cad/faired_struts/` (F1 and F2 full-stent STLs), `cfd/` (pipeline), `cfd/strength/`, `cfd/opt/` (optimizer and `results/round1/`), `cfd/tools/`, `cfd/results/1_denticles_generic_waveform/`, `2_mesh_check_generic_waveform/`, `3_lad_waveform/`, `4_structural/` (`strength/`, `crimp_expand/`), `5_validation/`, `deck/`. Per-experiment reproduction steps are in `docs/REPRODUCING.md`.
 * Each results folder has a README with method, numbers and caveats; this file summarizes them.
 * Deck: `deck/DentiFlow_results_deck.pptx` and `.pdf` (24 slides after the strength update; crimp and optimizer results are not in it), with Space copies "dentiflow-results-deck" (PowerPoint) and "dentiflow-results-deck-pdf". Figure data in `deck/DentiFlow_deck_figure_data.xlsx`.
 * Aditya's Mac: checkout at `~/sanhita-s-science-fair-project` (reorganized), plus an older Claude Code clone at `~/Documents/SunnyProject/sanhita-s-science-fair-project` with a Docker setup. The uncommitted `cfd/results/optimization_scope.md` is in the first.
@@ -346,4 +350,4 @@ Several `claude/*` branches from late November hold work that is not in the reor
 * `claude/hopeful-rubin-ztlw37`: design sheets for Sanhita's denticles, D3 and D4.
 * `claude/relaxed-bohr-3w6kh7`: a `SETUP.md` local setup guide.
 
-These relate to the coronary vs aortic question in `PROJECT_SUMMARY.md`; which target the project uses is not recorded as settled, though all work from December on is coronary.
+These relate to the coronary vs aortic question in `docs/PROJECT_SUMMARY.md`; which target the project uses is not recorded as settled, though all work from December on is coronary.
