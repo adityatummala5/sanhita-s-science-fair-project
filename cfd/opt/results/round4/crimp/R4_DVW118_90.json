@@ -1,0 +1,38 @@
+{
+ "design": "R4_DVW118_90",
+ "strut_width_um": 118.0,
+ "strut_width_arm_um": 90.0,
+ "strut_thickness_um": 100.0,
+ "crimp_target_mm": 1.1,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": null,
+ "max_penetration_in_crimp_um": -0.2997875982988507,
+ "reaches_target_without_interference": true,
+ "crimp_force_N": 0.3435081,
+ "strain_crimp": {
+  "p99_9": 0.175484,
+  "p99": 0.0721889,
+  "max": 0.510907,
+  "volume_pct_past_fracture": 0.004011442562751063
+ },
+ "strain_expand": {
+  "p99_9": 0.298301,
+  "p99": 0.126525,
+  "max": 0.998847,
+  "volume_pct_past_fracture": 0.05499704882915237
+ },
+ "pressure_to_nominal_kPa": 209.51033080928536,
+ "pressure_to_nominal_atm": 2.067706200930524,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.1755963737970947,
+ "recoil_pct": 6.600106069634815,
+ "foreshortening_pct": 4.817428506465645,
+ "unit_length_crimped_mm": 1.33808184,
+ "unit_length_released_mm": 1.273620704,
+ "metal_coverage_released_pct": 23.175622878145838,
+ "metal_volume_mm3": 0.013513869946227981,
+ "runtime_s": 1279.1516845226288,
+ "screen_wall_min": 21.603283298015594,
+ "threads": 2,
+ "ccx_timeout_s": 7200.0
+}
