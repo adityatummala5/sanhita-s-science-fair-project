@@ -1,0 +1,72 @@
+# CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s58w120 --mode vessel --threads 2 --out /workspace/out/tol_fat
+{
+ "design": "O3t_s58w120",
+ "mode": "vessel",
+ "h_mm": 0.015,
+ "nz": 3,
+ "nodes": 62363,
+ "crimp_mm": 1.1,
+ "expand_mm": 3.4,
+ "p_dia_mmHg": 80.0,
+ "p_sys_mmHg": 160.0,
+ "compliance_pct_per_100mmHg": 6.0,
+ "vessel_mm": 3.0,
+ "spring_N_per_mm": 0.8814312501131697,
+ "F_dia_N": -0.028844770208333335,
+ "F_sys_N": -0.008076535658333328,
+ "se_MPa": 207.0,
+ "su_MPa": 1449.0,
+ "release_force_N": null,
+ "u_deployed_diastole_mm": -0.003545754,
+ "u_expanded_mm": 0.03272492,
+ "D_expanded_mm": 3.399999978763015,
+ "D_deployed_diastole_mm": 3.1783299477982263,
+ "D_last_systole_mm": 3.188182328362152,
+ "D_last_diastole_mm": 3.1783299477982263,
+ "pulsatile_diameter_change_pct": 0.30998608469680344,
+ "sf_goodman_tensor": {
+  "min": 0.6799106021895154,
+  "p0_1": 1.8445937994395878,
+  "p1": 2.6434229050823252,
+  "median": 17.268740535313004
+ },
+ "sf_goodman_vm": {
+  "min": 0.6485580915993521,
+  "p0_1": 1.8660427234380157,
+  "p1": 2.5729852386794763,
+  "median": 19.478356574948986
+ },
+ "sf_goodman_p1": {
+  "min": 0.6822822591240547,
+  "p0_1": 2.0981480357241478,
+  "p1": 2.725530382843435,
+  "median": 34.10438058985838
+ },
+ "sigma_a_vm_MPa": {
+  "max": 132.9356624572781,
+  "p99_9": 47.19006455231043,
+  "p99": 26.929452498380847
+ },
+ "sigma_m_vm_MPa": {
+  "max": 1633.3872786184238,
+  "p99_9": 635.0117385738058,
+  "p99": 497.52022534772004
+ },
+ "strain_a_eq": {
+  "max": 0.0005000044507246412,
+  "p99_9": 0.0001520081486657128
+ },
+ "worst_node": {
+  "id": 28357,
+  "xyz_mm": [
+   1.1347981005502583,
+   0.5235987755982988,
+   0.006900000000000001
+  ],
+  "sigma_a": 89.65912934881854,
+  "sigma_m": 1606.5730066770418,
+  "peeq": 0.796533
+ },
+ "peeq_after_deploy_max": 1.47953,
+ "runtime_s": 2720.218333005905
+}

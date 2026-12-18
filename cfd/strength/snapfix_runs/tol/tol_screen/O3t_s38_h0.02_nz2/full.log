@@ -1,0 +1,2721 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        27310
+   elements:        15150
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            0
+   concentrated loads:            0
+   single point constraints:          657
+   multiple point constraints:          155
+   terms in all multiple point constraints:          309
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:            8
+   terms in all sets:        30675
+
+   materials:            1
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            2
+
+   orientations:            0
+   amplitudes:            6
+   data points in all amplitudes:            6
+   print requests:           12
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ *INFO reading *STEP: nonlinear geometric
+       effects are turned on
+
+ Static analysis was selected
+
+ Nonlinear material laws are taken into account
+
+ Newton-Raphson iterative procedure is active
+
+ Nonlinear geometric effects are taken into account
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 81557
+ number of nonzero lower triangular matrix elements
+ 2905813
+
+ increment 1 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=0.000000e+00
+ actual step time=5.000000e-02
+ actual total time=5.000000e-02
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001882
+ time avg. forc= 0.001882
+ largest residual force= 0.008765 in node 22704 and dof 1
+ largest increment of disp= 9.878782e-03
+ largest correction to disp= 9.878782e-03 in node 3176 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001757
+ time avg. forc= 0.001757
+ largest residual force= 0.001622 in node 20797 and dof 2
+ largest increment of disp= 9.878782e-03
+ largest correction to disp= 5.248860e-05 in node 2962 and dof 1
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001756
+ time avg. forc= 0.001756
+ largest residual force= 0.000050 in node 4540 and dof 1
+ largest increment of disp= 9.878782e-03
+ largest correction to disp= 1.124476e-06 in node 2985 and dof 1
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001756
+ time avg. forc= 0.001756
+ largest residual force= 0.000000 in node 4540 and dof 2
+ largest increment of disp= 9.878782e-03
+ largest correction to disp= 2.080583e-08 in node 2985 and dof 1
+
+ convergence
+
+ increment 2 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=5.000000e-02
+ actual step time=1.000000e-01
+ actual total time=1.000000e-01
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003317
+ time avg. forc= 0.002537
+ largest residual force= 0.008322 in node 13543 and dof 2
+ largest increment of disp= 9.879427e-03
+ largest correction to disp= 1.396684e-04 in node 22701 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003292
+ time avg. forc= 0.002524
+ largest residual force= 0.001159 in node 18741 and dof 2
+ largest increment of disp= 9.879427e-03
+ largest correction to disp= 1.791623e-05 in node 6251 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003290
+ time avg. forc= 0.002523
+ largest residual force= 0.000053 in node 21278 and dof 1
+ largest increment of disp= 9.879427e-03
+ largest correction to disp= 1.237956e-06 in node 1516 and dof 1
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003290
+ time avg. forc= 0.002523
+ largest residual force= 0.000000 in node 21278 and dof 1
+ largest increment of disp= 9.879427e-03
+ largest correction to disp= 6.693167e-09 in node 1516 and dof 1
+
+ convergence; the increment size is increased to 7.500000e-02
+
+ increment 3 attempt 1 
+ increment size= 7.500000e-02
+ sum of previous increments=1.000000e-01
+ actual step time=1.750000e-01
+ actual total time=1.750000e-01
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004117
+ time avg. forc= 0.003055
+ largest residual force= 0.018091 in node 11273 and dof 1
+ largest increment of disp= 1.483531e-02
+ largest correction to disp= 5.808989e-04 in node 3870 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004135
+ time avg. forc= 0.003061
+ largest residual force= 0.003291 in node 11444 and dof 2
+ largest increment of disp= 1.483531e-02
+ largest correction to disp= 8.465572e-05 in node 907 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004135
+ time avg. forc= 0.003061
+ largest residual force= 0.000222 in node 21029 and dof 1
+ largest increment of disp= 1.483531e-02
+ largest correction to disp= 2.918415e-06 in node 21028 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004135
+ time avg. forc= 0.003061
+ largest residual force= 0.000006 in node 18085 and dof 1
+ largest increment of disp= 1.483531e-02
+ largest correction to disp= 1.177784e-07 in node 26660 and dof 2
+
+ convergence; the increment size is increased to 1.125000e-01
+
+ increment 4 attempt 1 
+ increment size= 1.125000e-01
+ sum of previous increments=1.750000e-01
+ actual step time=2.875000e-01
+ actual total time=2.875000e-01
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004414
+ time avg. forc= 0.003399
+ largest residual force= 0.015277 in node 6660 and dof 1
+ largest increment of disp= 2.240360e-02
+ largest correction to disp= 4.033938e-04 in node 15118 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004411
+ time avg. forc= 0.003398
+ largest residual force= 0.001914 in node 12486 and dof 1
+ largest increment of disp= 2.240360e-02
+ largest correction to disp= 4.009981e-05 in node 21929 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004412
+ time avg. forc= 0.003398
+ largest residual force= 0.000129 in node 19761 and dof 1
+ largest increment of disp= 2.240360e-02
+ largest correction to disp= 2.472664e-06 in node 14779 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004412
+ time avg. forc= 0.003398
+ largest residual force= 0.000001 in node 21498 and dof 1
+ largest increment of disp= 2.240360e-02
+ largest correction to disp= 6.060697e-08 in node 1339 and dof 2
+
+ convergence; the increment size is increased to 1.687500e-01
+
+ increment 5 attempt 1 
+ increment size= 1.687500e-01
+ sum of previous increments=2.875000e-01
+ actual step time=4.562500e-01
+ actual total time=4.562500e-01
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004634
+ time avg. forc= 0.003646
+ largest residual force= 0.010411 in node 12373 and dof 2
+ largest increment of disp= 3.363794e-02
+ largest correction to disp= 9.003860e-04 in node 18838 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004634
+ time avg. forc= 0.003645
+ largest residual force= 0.001688 in node 10510 and dof 1
+ largest increment of disp= 3.363794e-02
+ largest correction to disp= 5.413110e-05 in node 3081 and dof 3
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004634
+ time avg. forc= 0.003645
+ largest residual force= 0.000101 in node 5085 and dof 1
+ largest increment of disp= 3.363794e-02
+ largest correction to disp= 2.043951e-06 in node 24283 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004634
+ time avg. forc= 0.003645
+ largest residual force= 0.000000 in node 3436 and dof 1
+ largest increment of disp= 3.363794e-02
+ largest correction to disp= 2.404404e-08 in node 13003 and dof 1
+
+ convergence; the increment size is increased to 2.531250e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ increment 6 attempt 1 
+ increment size= 2.000000e-01
+ sum of previous increments=4.562500e-01
+ actual step time=6.562500e-01
+ actual total time=6.562500e-01
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004808
+ time avg. forc= 0.003839
+ largest residual force= 0.022572 in node 7935 and dof 1
+ largest increment of disp= 3.977423e-02
+ largest correction to disp= 1.304237e-03 in node 3159 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004816
+ time avg. forc= 0.003841
+ largest residual force= 0.003861 in node 2508 and dof 1
+ largest increment of disp= 3.977423e-02
+ largest correction to disp= 1.364398e-04 in node 8478 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004818
+ time avg. forc= 0.003841
+ largest residual force= 0.000980 in node 10949 and dof 1
+ largest increment of disp= 3.977423e-02
+ largest correction to disp= 1.826340e-05 in node 26288 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004818
+ time avg. forc= 0.003841
+ largest residual force= 0.000019 in node 5858 and dof 1
+ largest increment of disp= 3.977423e-02
+ largest correction to disp= 9.414231e-07 in node 8973 and dof 2
+
+ no convergence
+
+ iteration 5
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004818
+ time avg. forc= 0.003841
+ largest residual force= 0.000000 in node 9105 and dof 1
+ largest increment of disp= 3.977423e-02
+ largest correction to disp= 4.361787e-09 in node 3435 and dof 2
+
+ convergence
+
+ increment 7 attempt 1 
+ increment size= 2.000000e-01
+ sum of previous increments=6.562500e-01
+ actual step time=8.562500e-01
+ actual total time=8.562500e-01
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004951
+ time avg. forc= 0.004000
+ largest residual force= 0.018644 in node 8115 and dof 1
+ largest increment of disp= 3.970368e-02
+ largest correction to disp= 1.329408e-03 in node 3159 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004961
+ time avg. forc= 0.004001
+ largest residual force= 0.005063 in node 6655 and dof 1
+ largest increment of disp= 3.970368e-02
+ largest correction to disp= 1.629728e-04 in node 7158 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004964
+ time avg. forc= 0.004001
+ largest residual force= 0.001848 in node 5853 and dof 1
+ largest increment of disp= 3.970368e-02
+ largest correction to disp= 3.211011e-05 in node 895 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004964
+ time avg. forc= 0.004001
+ largest residual force= 0.000134 in node 10810 and dof 1
+ largest increment of disp= 3.970368e-02
+ largest correction to disp= 2.327203e-06 in node 5857 and dof 2
+
+ no convergence
+
+ iteration 5
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004964
+ time avg. forc= 0.004001
+ largest residual force= 0.000000 in node 10810 and dof 1
+ largest increment of disp= 3.970368e-02
+ largest correction to disp= 2.375858e-08 in node 10946 and dof 2
+
+ convergence
+
+ the increment size exceeds the remainder of the step and is decreased to 1.437500e-01
+
+ increment 8 attempt 1 
+ increment size= 1.437500e-01
+ sum of previous increments=8.562500e-01
+ actual step time=1.000000e+00
+ actual total time=1.000000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005052
+ time avg. forc= 0.004133
+ largest residual force= 0.010443 in node 13868 and dof 1
+ largest increment of disp= 2.850398e-02
+ largest correction to disp= 7.924815e-04 in node 23441 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005054
+ time avg. forc= 0.004133
+ largest residual force= 0.002082 in node 7845 and dof 1
+ largest increment of disp= 2.850398e-02
+ largest correction to disp= 8.621778e-05 in node 3842 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005054
+ time avg. forc= 0.004133
+ largest residual force= 0.000269 in node 8477 and dof 1
+ largest increment of disp= 2.850398e-02
+ largest correction to disp= 6.248948e-06 in node 1231 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005054
+ time avg. forc= 0.004133
+ largest residual force= 0.000000 in node 3752 and dof 2
+ largest increment of disp= 2.850398e-02
+ largest correction to disp= 1.380353e-07 in node 8478 and dof 2
+
+ convergence
+
+ the increment size exceeds the remainder of the step and is decreased to 0.000000e+00
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+
+ STEP            2
+
+ *INFO reading *STEP: nonlinear geometric
+       effects are turned on
+
+ Static analysis was selected
+
+ Nonlinear material laws are taken into account
+
+ Newton-Raphson iterative procedure is active
+
+ Nonlinear geometric effects are taken into account
+
+ Determining the structure of the matrix:
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 81557
+ number of nonzero lower triangular matrix elements
+ 2905813
+
+ increment 1 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=0.000000e+00
+ actual step time=5.000000e-02
+ actual total time=1.050000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.016650
+ time avg. forc= 0.016650
+ largest residual force= 0.087993 in node 6050 and dof 3
+ largest increment of disp= 1.234848e-02
+ largest correction to disp= 1.234848e-02 in node 3176 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003114
+ time avg. forc= 0.003114
+ largest residual force= 0.019450 in node 12805 and dof 1
+ largest increment of disp= 1.234848e-02
+ largest correction to disp= 2.052380e-03 in node 11514 and dof 1
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003098
+ time avg. forc= 0.003098
+ largest residual force= 0.001044 in node 10093 and dof 1
+ largest increment of disp= 1.234848e-02
+ largest correction to disp= 1.663596e-05 in node 1649 and dof 3
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003098
+ time avg. forc= 0.003098
+ largest residual force= 0.000000 in node 10093 and dof 1
+ largest increment of disp= 1.234848e-02
+ largest correction to disp= 5.526032e-08 in node 10093 and dof 1
+
+ convergence
+
+ increment 2 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=5.000000e-02
+ actual step time=1.000000e-01
+ actual total time=1.100000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001436
+ time avg. forc= 0.002267
+ largest residual force= 0.000145 in node 7007 and dof 2
+ largest increment of disp= 1.234413e-02
+ largest correction to disp= 1.330510e-04 in node 3404 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001436
+ time avg. forc= 0.002267
+ largest residual force= 0.000000 in node 7007 and dof 1
+ largest increment of disp= 1.234413e-02
+ largest correction to disp= 6.703786e-08 in node 7007 and dof 2
+
+ convergence; the increment size is increased to 7.500000e-02
+
+ increment 3 attempt 1 
+ increment size= 7.500000e-02
+ sum of previous increments=1.000000e-01
+ actual step time=1.750000e-01
+ actual total time=1.175000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.002771
+ time avg. forc= 0.002435
+ largest residual force= 0.011443 in node 20767 and dof 1
+ largest increment of disp= 1.851635e-02
+ largest correction to disp= 2.743518e-04 in node 3382 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.002756
+ time avg. forc= 0.002430
+ largest residual force= 0.000310 in node 13428 and dof 1
+ largest increment of disp= 1.851635e-02
+ largest correction to disp= 1.013793e-05 in node 13284 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.002756
+ time avg. forc= 0.002430
+ largest residual force= 0.000004 in node 18402 and dof 1
+ largest increment of disp= 1.851635e-02
+ largest correction to disp= 3.515769e-07 in node 1489 and dof 2
+
+ convergence; the increment size is increased to 1.125000e-01
+
+ increment 4 attempt 1 
+ increment size= 1.125000e-01
+ sum of previous increments=1.750000e-01
+ actual step time=2.875000e-01
+ actual total time=1.287500e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004496
+ time avg. forc= 0.002947
+ largest residual force= 0.092665 in node 13436 and dof 2
+ largest increment of disp= 2.778899e-02
+ largest correction to disp= 6.625999e-04 in node 19464 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004506
+ time avg. forc= 0.002949
+ largest residual force= 0.009050 in node 8410 and dof 1
+ largest increment of disp= 2.778899e-02
+ largest correction to disp= 1.003004e-04 in node 23028 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004504
+ time avg. forc= 0.002948
+ largest residual force= 0.000626 in node 10509 and dof 1
+ largest increment of disp= 2.778899e-02
+ largest correction to disp= 8.954992e-06 in node 16536 and dof 3
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004504
+ time avg. forc= 0.002948
+ largest residual force= 0.000042 in node 18598 and dof 1
+ largest increment of disp= 2.778899e-02
+ largest correction to disp= 1.574416e-07 in node 15242 and dof 3
+
+ no convergence
+
+ iteration 5
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004504
+ time avg. forc= 0.002948
+ largest residual force= 0.000000 in node 18597 and dof 1
+ largest increment of disp= 2.778899e-02
+ largest correction to disp= 6.223408e-09 in node 18598 and dof 1
+
+ convergence
+
+ increment 5 attempt 1 
+ increment size= 1.125000e-01
+ sum of previous increments=2.875000e-01
+ actual step time=4.000000e-01
+ actual total time=1.400000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004920
+ time avg. forc= 0.003343
+ largest residual force= 0.049346 in node 9331 and dof 1
+ largest increment of disp= 2.778939e-02
+ largest correction to disp= 9.089576e-04 in node 3159 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004934
+ time avg. forc= 0.003346
+ largest residual force= 0.002747 in node 12341 and dof 1
+ largest increment of disp= 2.778939e-02
+ largest correction to disp= 9.653319e-05 in node 10166 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004935
+ time avg. forc= 0.003346
+ largest residual force= 0.000550 in node 24569 and dof 1
+ largest increment of disp= 2.778939e-02
+ largest correction to disp= 1.114167e-05 in node 1201 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004935
+ time avg. forc= 0.003346
+ largest residual force= 0.000045 in node 24570 and dof 1
+ largest increment of disp= 2.778939e-02
+ largest correction to disp= 3.847275e-07 in node 20933 and dof 2
+
+ no convergence
+
+ iteration 5
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004935
+ time avg. forc= 0.003346
+ largest residual force= 0.000000 in node 24570 and dof 1
+ largest increment of disp= 2.778939e-02
+ largest correction to disp= 9.507961e-09 in node 24575 and dof 1
+
+ convergence
+
+ increment 6 attempt 1 
+ increment size= 1.125000e-01
+ sum of previous increments=4.000000e-01
+ actual step time=5.125000e-01
+ actual total time=1.512500e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005168
+ time avg. forc= 0.003650
+ largest residual force= 0.018679 in node 9327 and dof 1
+ largest increment of disp= 2.783506e-02
+ largest correction to disp= 8.066193e-04 in node 217 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005165
+ time avg. forc= 0.003649
+ largest residual force= 0.001452 in node 9332 and dof 1
+ largest increment of disp= 2.783506e-02
+ largest correction to disp= 2.714056e-05 in node 3373 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005165
+ time avg. forc= 0.003649
+ largest residual force= 0.000118 in node 24200 and dof 1
+ largest increment of disp= 2.783506e-02
+ largest correction to disp= 1.431665e-06 in node 934 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005165
+ time avg. forc= 0.003649
+ largest residual force= 0.000000 in node 13174 and dof 1
+ largest increment of disp= 2.783506e-02
+ largest correction to disp= 3.657410e-08 in node 10175 and dof 2
+
+ convergence
+
+ increment 7 attempt 1 
+ increment size= 1.125000e-01
+ sum of previous increments=5.125000e-01
+ actual step time=6.250000e-01
+ actual total time=1.625000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005352
+ time avg. forc= 0.003892
+ largest residual force= 0.013068 in node 9331 and dof 1
+ largest increment of disp= 2.785367e-02
+ largest correction to disp= 7.247611e-04 in node 19006 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005356
+ time avg. forc= 0.003893
+ largest residual force= 0.001348 in node 9200 and dof 1
+ largest increment of disp= 2.785367e-02
+ largest correction to disp= 5.865081e-05 in node 12242 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005356
+ time avg. forc= 0.003893
+ largest residual force= 0.000029 in node 13488 and dof 1
+ largest increment of disp= 2.785367e-02
+ largest correction to disp= 2.062827e-06 in node 921 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005356
+ time avg. forc= 0.003893
+ largest residual force= 0.000000 in node 26607 and dof 1
+ largest increment of disp= 2.785367e-02
+ largest correction to disp= 5.785100e-09 in node 3298 and dof 1
+
+ convergence; the increment size is increased to 1.687500e-01
+
+ increment 8 attempt 1 
+ increment size= 1.687500e-01
+ sum of previous increments=6.250000e-01
+ actual step time=7.937500e-01
+ actual total time=1.793750e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005590
+ time avg. forc= 0.004105
+ largest residual force= 0.023927 in node 12895 and dof 1
+ largest increment of disp= 4.177990e-02
+ largest correction to disp= 1.399922e-03 in node 19006 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005609
+ time avg. forc= 0.004107
+ largest residual force= 0.004251 in node 9201 and dof 1
+ largest increment of disp= 4.177990e-02
+ largest correction to disp= 1.921606e-04 in node 7307 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005613
+ time avg. forc= 0.004108
+ largest residual force= 0.001666 in node 9332 and dof 1
+ largest increment of disp= 4.177990e-02
+ largest correction to disp= 4.157269e-05 in node 24422 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005613
+ time avg. forc= 0.004108
+ largest residual force= 0.000122 in node 9333 and dof 1
+ largest increment of disp= 4.177990e-02
+ largest correction to disp= 3.156743e-06 in node 8262 and dof 2
+
+ no convergence
+
+ iteration 5
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005613
+ time avg. forc= 0.004108
+ largest residual force= 0.000000 in node 9333 and dof 1
+ largest increment of disp= 4.177990e-02
+ largest correction to disp= 4.595453e-08 in node 9334 and dof 2
+
+ convergence
+
+ increment 9 attempt 1 
+ increment size= 1.687500e-01
+ sum of previous increments=7.937500e-01
+ actual step time=9.625000e-01
+ actual total time=1.962500e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005797
+ time avg. forc= 0.004296
+ largest residual force= 0.031345 in node 12194 and dof 1
+ largest increment of disp= 4.176999e-02
+ largest correction to disp= 1.734600e-03 in node 19006 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005844
+ time avg. forc= 0.004301
+ largest residual force= 0.006103 in node 5843 and dof 1
+ largest increment of disp= 4.176999e-02
+ largest correction to disp= 2.730461e-04 in node 6719 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005848
+ time avg. forc= 0.004301
+ largest residual force= 0.004545 in node 6923 and dof 1
+ largest increment of disp= 4.176999e-02
+ largest correction to disp= 9.054159e-05 in node 7598 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005848
+ time avg. forc= 0.004301
+ largest residual force= 0.000505 in node 10179 and dof 1
+ largest increment of disp= 4.176999e-02
+ largest correction to disp= 1.300389e-05 in node 9338 and dof 2
+
+ no convergence
+
+ iteration 5
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005848
+ time avg. forc= 0.004301
+ largest residual force= 0.000000 in node 9330 and dof 1
+ largest increment of disp= 4.176999e-02
+ largest correction to disp= 3.454746e-07 in node 10183 and dof 2
+
+ convergence
+
+ the increment size exceeds the remainder of the step and is decreased to 3.750000e-02
+
+ increment 10 attempt 1 
+ increment size= 3.750000e-02
+ sum of previous increments=9.625000e-01
+ actual step time=1.000000e+00
+ actual total time=2.000000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005898
+ time avg. forc= 0.004461
+ largest residual force= 0.002106 in node 6017 and dof 1
+ largest increment of disp= 9.279374e-03
+ largest correction to disp= 2.266292e-04 in node 19006 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005898
+ time avg. forc= 0.004461
+ largest residual force= 0.000214 in node 11852 and dof 1
+ largest increment of disp= 9.279374e-03
+ largest correction to disp= 1.979054e-05 in node 11381 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005898
+ time avg. forc= 0.004461
+ largest residual force= 0.000000 in node 8476 and dof 1
+ largest increment of disp= 9.279374e-03
+ largest correction to disp= 2.111695e-07 in node 8565 and dof 2
+
+ convergence
+
+ the increment size exceeds the remainder of the step and is decreased to 0.000000e+00
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+
+ STEP            3
+
+ *INFO reading *STEP: nonlinear geometric
+       effects are turned on
+
+ Static analysis was selected
+
+ Nonlinear material laws are taken into account
+
+ Newton-Raphson iterative procedure is active
+
+ Nonlinear geometric effects are taken into account
+
+ Determining the structure of the matrix:
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 81558
+ number of nonzero lower triangular matrix elements
+ 2907067
+
+ increment 1 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=0.000000e+00
+ actual step time=5.000000e-02
+ actual total time=2.050000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004152
+ time avg. forc= 0.004152
+ largest residual force= 0.029424 in node 24 and dof 2
+ largest increment of disp= 2.994373e-02
+ largest correction to disp= 2.994373e-02 in node 3176 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001313
+ time avg. forc= 0.001313
+ largest residual force= 0.000119 in node 2962 and dof 1
+ largest increment of disp= 2.994373e-02
+ largest correction to disp= 4.259648e-04 in node 25658 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 2962 and dof 1
+ largest increment of disp= 2.994373e-02
+ largest correction to disp= 9.336185e-05 in node 3176 and dof 2
+
+ convergence
+
+ increment 2 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=5.000000e-02
+ actual step time=1.000000e-01
+ actual total time=2.100000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004254
+ time avg. forc= 0.002784
+ largest residual force= 0.270269 in node 24 and dof 2
+ largest increment of disp= 3.046285e-02
+ largest correction to disp= 2.424917e-02 in node 25346 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001469
+ time avg. forc= 0.001392
+ largest residual force= 0.037473 in node 20307 and dof 2
+ largest increment of disp= 3.046285e-02
+ largest correction to disp= 5.255181e-03 in node 4295 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001318
+ time avg. forc= 0.001316
+ largest residual force= 0.032854 in node 20307 and dof 1
+ largest increment of disp= 3.046285e-02
+ largest correction to disp= 1.012523e-03 in node 20315 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001319
+ time avg. forc= 0.001317
+ largest residual force= 0.086808 in node 24 and dof 2
+ largest increment of disp= 3.046285e-02
+ largest correction to disp= 1.800668e-04 in node 2963 and dof 1
+
+ no convergence
+
+ iteration 5
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001322
+ time avg. forc= 0.001319
+ largest residual force= 0.250984 in node 24 and dof 2
+ largest increment of disp= 3.046285e-02
+ largest correction to disp= 7.896376e-04 in node 2963 and dof 1
+
+ divergence; the increment size is decreased to 1.250000e-02
+ the increment is reattempted
+
+ increment 2 attempt 2 
+ increment size= 1.250000e-02
+ sum of previous increments=5.000000e-02
+ actual step time=6.250000e-02
+ actual total time=2.062500e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001416
+ time avg. forc= 0.001366
+ largest residual force= 0.025704 in node 13154 and dof 2
+ largest increment of disp= 7.615712e-03
+ largest correction to disp= 6.959228e-03 in node 3176 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001316
+ time avg. forc= 0.001315
+ largest residual force= 0.002540 in node 27180 and dof 2
+ largest increment of disp= 7.615712e-03
+ largest correction to disp= 6.457765e-04 in node 33 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000035 in node 27171 and dof 2
+ largest increment of disp= 7.615712e-03
+ largest correction to disp= 1.176170e-05 in node 27194 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 7026 and dof 1
+ largest increment of disp= 7.615712e-03
+ largest correction to disp= 3.466819e-09 in node 1514 and dof 2
+
+ convergence
+
+ increment 3 attempt 1 
+ increment size= 1.250000e-02
+ sum of previous increments=6.250000e-02
+ actual step time=7.500000e-02
+ actual total time=2.075000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 7026 and dof 2
+ largest increment of disp= 8.093677e-09
+ largest correction to disp= 8.084493e-09 in node 22700 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 2959 and dof 2
+ largest increment of disp= 8.093677e-09
+ largest correction to disp= 4.929721e-12 in node 22705 and dof 2
+
+ convergence; the increment size is increased to 1.875000e-02
+
+ increment 4 attempt 1 
+ increment size= 1.875000e-02
+ sum of previous increments=7.500000e-02
+ actual step time=9.375000e-02
+ actual total time=2.093750e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 2982 and dof 2
+ largest increment of disp= 3.302344e-11
+ largest correction to disp= 3.302187e-11 in node 7026 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 7024 and dof 2
+ largest increment of disp= 3.302344e-11
+ largest correction to disp= 5.774725e-14 in node 2982 and dof 2
+
+ convergence; the increment size is increased to 2.812500e-02
+
+ increment 5 attempt 1 
+ increment size= 2.812500e-02
+ sum of previous increments=9.375000e-02
+ actual step time=1.218750e-01
+ actual total time=2.121875e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 4.776388e-14
+ largest correction to disp= 4.702700e-14 in node 2960 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 4.776388e-14
+ largest correction to disp= 9.039035e-17 in node 2960 and dof 2
+
+ convergence; the increment size is increased to 4.218750e-02
+
+ increment 6 attempt 1 
+ increment size= 4.218750e-02
+ sum of previous increments=1.218750e-01
+ actual step time=1.640625e-01
+ actual total time=2.164062e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 2.439618e-15
+ largest correction to disp= 2.436694e-15 in node 2985 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 2.439618e-15
+ largest correction to disp= 1.522103e-17 in node 173 and dof 2
+
+ convergence; the increment size is increased to 6.328125e-02
+
+ increment 7 attempt 1 
+ increment size= 6.328125e-02
+ sum of previous increments=1.640625e-01
+ actual step time=2.273438e-01
+ actual total time=2.227344e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 5.724587e-17
+ largest correction to disp= 5.709794e-17 in node 23099 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 6682 and dof 2
+ largest increment of disp= 5.724587e-17
+ largest correction to disp= 3.604530e-17 in node 20 and dof 2
+
+ convergence; the increment size is increased to 9.492188e-02
+
+ increment 8 attempt 1 
+ increment size= 9.492188e-02
+ sum of previous increments=2.273438e-01
+ actual step time=3.222656e-01
+ actual total time=2.322266e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 9.673061e-17
+ largest correction to disp= 9.673061e-17 in node 13694 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 4683 and dof 2
+ largest increment of disp= 9.673061e-17
+ largest correction to disp= 3.515272e-17 in node 1264 and dof 2
+
+ convergence; the increment size is increased to 1.423828e-01
+
+ increment 9 attempt 1 
+ increment size= 1.423828e-01
+ sum of previous increments=3.222656e-01
+ actual step time=4.646484e-01
+ actual total time=2.464648e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 8.847090e-17
+ largest correction to disp= 3.036198e-17 in node 19285 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 1.014115e-16
+ largest correction to disp= 1.014115e-16 in node 21 and dof 2
+
+ convergence; the increment size is increased to 2.135742e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ increment 10 attempt 1 
+ increment size= 2.000000e-01
+ sum of previous increments=4.646484e-01
+ actual step time=6.646484e-01
+ actual total time=2.664648e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 8.113863e-17
+ largest correction to disp= 8.113863e-17 in node 23379 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 8.113863e-17
+ largest correction to disp= 3.428969e-17 in node 3202 and dof 2
+
+ convergence; the increment size is increased to 3.000000e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ increment 11 attempt 1 
+ increment size= 2.000000e-01
+ sum of previous increments=6.646484e-01
+ actual step time=8.646484e-01
+ actual total time=2.864648e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 6.277717e-17
+ largest correction to disp= 6.277717e-17 in node 13523 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 6.277717e-17
+ largest correction to disp= 3.865998e-17 in node 3215 and dof 2
+
+ convergence; the increment size is increased to 3.000000e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ the increment size exceeds the remainder of the step and is decreased to 1.353516e-01
+
+ increment 12 attempt 1 
+ increment size= 1.353516e-01
+ sum of previous increments=8.646484e-01
+ actual step time=1.000000e+00
+ actual total time=3.000000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 1.517849e-16
+ largest correction to disp= 1.517849e-16 in node 14225 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001315
+ time avg. forc= 0.001315
+ largest residual force= 0.000000 in node 24 and dof 2
+ largest increment of disp= 1.517849e-16
+ largest correction to disp= 1.197901e-16 in node 20482 and dof 2
+
+ convergence; the increment size is increased to 2.030273e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ the increment size exceeds the remainder of the step and is decreased to 0.000000e+00
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+
+ STEP            4
+
+ *INFO reading *STEP: nonlinear geometric
+       effects are turned on
+
+ Static analysis was selected
+
+ Nonlinear material laws are taken into account
+
+ Newton-Raphson iterative procedure is active
+
+ Nonlinear geometric effects are taken into account
+
+ Determining the structure of the matrix:
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 81557
+ number of nonzero lower triangular matrix elements
+ 2905813
+
+ increment 1 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=0.000000e+00
+ actual step time=5.000000e-02
+ actual total time=3.050000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001841
+ time avg. forc= 0.001841
+ largest residual force= 0.005608 in node 22704 and dof 1
+ largest increment of disp= 3.457793e-03
+ largest correction to disp= 3.457793e-03 in node 4332 and dof 2
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001564
+ time avg. forc= 0.001564
+ largest residual force= 0.000311 in node 13155 and dof 2
+ largest increment of disp= 3.457793e-03
+ largest correction to disp= 6.812823e-05 in node 22435 and dof 1
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001564
+ time avg. forc= 0.001564
+ largest residual force= 0.000002 in node 27261 and dof 1
+ largest increment of disp= 3.457793e-03
+ largest correction to disp= 1.646149e-07 in node 2962 and dof 1
+
+ convergence
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 2 attempt 1 
+ increment size= 5.000000e-02
+ sum of previous increments=5.000000e-02
+ actual step time=1.000000e-01
+ actual total time=3.100000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001966
+ time avg. forc= 0.001765
+ largest residual force= 0.000411 in node 27225 and dof 1
+ largest increment of disp= 3.457963e-03
+ largest correction to disp= 1.368817e-05 in node 2963 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.001966
+ time avg. forc= 0.001765
+ largest residual force= 0.000000 in node 27225 and dof 2
+ largest increment of disp= 3.457963e-03
+ largest correction to disp= 6.868657e-08 in node 47 and dof 1
+
+ convergence; the increment size is increased to 7.500000e-02
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 3 attempt 1 
+ increment size= 7.500000e-02
+ sum of previous increments=1.000000e-01
+ actual step time=1.750000e-01
+ actual total time=3.175000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.002665
+ time avg. forc= 0.002065
+ largest residual force= 0.001104 in node 20798 and dof 2
+ largest increment of disp= 5.187753e-03
+ largest correction to disp= 2.698155e-05 in node 24 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.002664
+ time avg. forc= 0.002065
+ largest residual force= 0.000006 in node 14219 and dof 2
+ largest increment of disp= 5.187753e-03
+ largest correction to disp= 4.127972e-07 in node 1489 and dof 1
+
+ convergence; the increment size is increased to 1.125000e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 4 attempt 1 
+ increment size= 1.125000e-01
+ sum of previous increments=1.750000e-01
+ actual step time=2.875000e-01
+ actual total time=3.287500e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003670
+ time avg. forc= 0.002466
+ largest residual force= 0.001970 in node 12605 and dof 1
+ largest increment of disp= 7.784219e-03
+ largest correction to disp= 7.678671e-05 in node 22701 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003667
+ time avg. forc= 0.002465
+ largest residual force= 0.000101 in node 12600 and dof 1
+ largest increment of disp= 7.784219e-03
+ largest correction to disp= 1.231699e-06 in node 1488 and dof 1
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.003667
+ time avg. forc= 0.002465
+ largest residual force= 0.000000 in node 19645 and dof 1
+ largest increment of disp= 7.784219e-03
+ largest correction to disp= 1.929328e-08 in node 16563 and dof 1
+
+ convergence; the increment size is increased to 1.687500e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 5 attempt 1 
+ increment size= 1.687500e-01
+ sum of previous increments=2.875000e-01
+ actual step time=4.562500e-01
+ actual total time=3.456250e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004623
+ time avg. forc= 0.002897
+ largest residual force= 0.012572 in node 6306 and dof 2
+ largest increment of disp= 1.167430e-02
+ largest correction to disp= 1.949079e-04 in node 12535 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004619
+ time avg. forc= 0.002896
+ largest residual force= 0.000992 in node 18876 and dof 2
+ largest increment of disp= 1.167430e-02
+ largest correction to disp= 6.095637e-06 in node 3646 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004619
+ time avg. forc= 0.002896
+ largest residual force= 0.000070 in node 6237 and dof 2
+ largest increment of disp= 1.167430e-02
+ largest correction to disp= 3.552011e-07 in node 13953 and dof 2
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.004619
+ time avg. forc= 0.002896
+ largest residual force= 0.000003 in node 13510 and dof 1
+ largest increment of disp= 1.167430e-02
+ largest correction to disp= 1.565760e-08 in node 13507 and dof 2
+
+ convergence; the increment size is increased to 2.531250e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 6 attempt 1 
+ increment size= 2.000000e-01
+ sum of previous increments=4.562500e-01
+ actual step time=6.562500e-01
+ actual total time=3.656250e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005120
+ time avg. forc= 0.003267
+ largest residual force= 0.008334 in node 6940 and dof 2
+ largest increment of disp= 1.381920e-02
+ largest correction to disp= 2.211956e-04 in node 16477 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005119
+ time avg. forc= 0.003267
+ largest residual force= 0.000644 in node 6936 and dof 2
+ largest increment of disp= 1.381920e-02
+ largest correction to disp= 4.418340e-06 in node 1327 and dof 2
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005119
+ time avg. forc= 0.003267
+ largest residual force= 0.000022 in node 15425 and dof 2
+ largest increment of disp= 1.381920e-02
+ largest correction to disp= 1.291336e-07 in node 277 and dof 1
+
+ no convergence
+
+ iteration 4
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005119
+ time avg. forc= 0.003267
+ largest residual force= 0.000000 in node 23619 and dof 2
+ largest increment of disp= 1.381920e-02
+ largest correction to disp= 2.017552e-09 in node 15425 and dof 2
+
+ convergence; the increment size is increased to 3.000000e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 7 attempt 1 
+ increment size= 2.000000e-01
+ sum of previous increments=6.562500e-01
+ actual step time=8.562500e-01
+ actual total time=3.856250e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005378
+ time avg. forc= 0.003568
+ largest residual force= 0.005572 in node 7171 and dof 1
+ largest increment of disp= 1.382261e-02
+ largest correction to disp= 2.080515e-04 in node 16981 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005377
+ time avg. forc= 0.003568
+ largest residual force= 0.000319 in node 9998 and dof 2
+ largest increment of disp= 1.382261e-02
+ largest correction to disp= 3.935434e-06 in node 18860 and dof 1
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005377
+ time avg. forc= 0.003568
+ largest residual force= 0.000002 in node 10222 and dof 1
+ largest increment of disp= 1.382261e-02
+ largest correction to disp= 5.838360e-08 in node 1991 and dof 2
+
+ convergence; the increment size is increased to 3.000000e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ the increment size exceeds the remainder of the step and is decreased to 1.437500e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 8 attempt 1 
+ increment size= 1.437500e-01
+ sum of previous increments=8.562500e-01
+ actual step time=1.000000e+00
+ actual total time=4.000000e+00
+
+ iteration 1
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005494
+ time avg. forc= 0.003809
+ largest residual force= 0.002383 in node 10904 and dof 1
+ largest increment of disp= 9.940472e-03
+ largest correction to disp= 1.217942e-04 in node 15101 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005493
+ time avg. forc= 0.003809
+ largest residual force= 0.000225 in node 12799 and dof 1
+ largest increment of disp= 9.940472e-03
+ largest correction to disp= 3.359984e-06 in node 18864 and dof 1
+
+ no convergence
+
+ iteration 3
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.005493
+ time avg. forc= 0.003809
+ largest residual force= 0.000000 in node 12799 and dof 1
+ largest increment of disp= 9.940472e-03
+ largest correction to disp= 6.387758e-08 in node 100 and dof 2
+
+ convergence; the increment size is increased to 2.156250e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.000000e-01
+
+ the increment size exceeds the remainder of the step and is decreased to 0.000000e+00
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 455.552079
+________________________________________
