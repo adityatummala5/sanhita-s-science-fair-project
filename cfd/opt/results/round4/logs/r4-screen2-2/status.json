@@ -1,8 +1,6 @@
 {
- "time": "2026-12-18 14:36:50",
- "running": {
-  "crimp_R4_T70W134": 2
- },
+ "time": "2026-12-18 14:42:50",
+ "running": {},
  "pending": [],
  "done": {
   "strength_R2_big_round": {
@@ -40,6 +38,10 @@
   "crimp_R4_TW118": {
    "rc": 0,
    "minutes": 22.7
+  },
+  "crimp_R4_T70W134": {
+   "rc": 0,
+   "minutes": 29.0
   }
  },
  "failed": {
