@@ -5,3 +5,5 @@
 18:04:48 start R4_TVW120_90_map on 4 cores
 18:05:08 done R4_TVW120_90_map rc=0 0.3 min
 18:05:08 start R4_TVW120_90_fine5 on 28 cores
+18:51:48 done R4_TVW120_90_fine5 rc=0 46.7 min
+18:51:48 start prep_R4_TVW120_90_fine5 on 20 cores
