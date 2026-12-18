@@ -1,0 +1,43 @@
+{
+  "design": {
+    "name": "R4_TW118",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 30.0,
+      "width_um": 118,
+      "thickness_um": 80.0
+    },
+    "description": "round 4: width 118 um, shoulders 30 um, thickness 80 um (protrudes 70 um). Thin, uniform width (TW)."
+  },
+  "triangles": 42176,
+  "watertight": true,
+  "volume_mm3": 0.12732521348554163,
+  "area_mm2": 5.416525147215727,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.5199972168858644,
+  "r_max_mm": 1.600000074278187,
+  "max_protrusion_um": -19.99721688586442,
+  "fairing": {
+    "style": "round",
+    "radius_um": 30.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 0.0,
+    "refine_um": 5.0,
+    "width_um": 118,
+    "thickness_um": 80.0,
+    "width_arm_um": 0.0
+  },
+  "builder": "widened_sector",
+  "footprint_change_pct": 20.99578532647286,
+  "fragments_removed": 0,
+  "volume_change_vs_cad_bare_pct": -5.355786567046361,
+  "rebuilt_bare_volume_mm3": 0.13809098346477067,
+  "volume_change_pct": -7.796142593173416
+}

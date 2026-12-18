@@ -1,0 +1,25 @@
+{
+ "time": "2026-12-18 15:45:01",
+ "running": {
+  "prep_R4_TW118": 8
+ },
+ "pending": [
+  "fm_R4_TW118_1",
+  "fm_R4_TW118_2",
+  "fm_R4_TW118_3",
+  "fm_R4_TW118_4",
+  "fm_R4_TW118_5",
+  "fm_R4_TW118_6",
+  "fm_R4_TW118_7",
+  "fm_R4_TW118_8",
+  "fm_R4_TW118_9",
+  "fm_R4_TW118_10"
+ ],
+ "done": {
+  "R4_TW118_medium": {
+   "rc": 0,
+   "minutes": 59.0
+  }
+ },
+ "failed": {}
+}
