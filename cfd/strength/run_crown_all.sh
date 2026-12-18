@@ -25,7 +25,7 @@ one() {
     && $PY strength/postprocess.py "$wd" >> "$wd/run.log" 2>&1
   rc=$?
   echo "$d h$h nz$nz rc=$rc $(( ($(date +%s) - t0) / 60 )) min" | tee -a strength/runs/timing.txt
-  rm -f "$wd"/*.frd "$wd"/*.dat "$wd"/*.msh "$wd"/spooles.out
+  find "$wd" -type f ! -name "*.json" ! -name "*.png" ! -name "run.log" -delete
   return $rc
 }
 export -f one; export PY THREADS
