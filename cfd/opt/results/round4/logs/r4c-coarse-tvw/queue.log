@@ -13,3 +13,8 @@
 17:45:34 start strength_R4t_EP2.5 on 2 cores
 17:45:34 start crimp_R4t_c117.5 on 2 cores
 17:45:34 start crimp_R4t_c122.5 on 2 cores
+17:50:54 done prep_R4_TVW120_90_coarse rc=0 5.3 min
+17:50:54 start seed_coarse_R4_TVW120_90_1 on 2 cores
+17:50:54 start seed_coarse_R4_TVW120_90_2 on 2 cores
+17:50:54 start seed_coarse_R4_TVW120_90_3 on 2 cores
+17:50:54 start seed_coarse_R4_TVW120_90_4 on 2 cores

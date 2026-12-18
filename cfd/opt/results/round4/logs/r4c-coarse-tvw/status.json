@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18 17:45:34",
+ "time": "2026-12-18 17:50:54",
  "running": {
   "strength_R4t_c117.5": 2,
   "strength_R4t_c122.5": 2,
@@ -9,17 +9,16 @@
   "strength_R4t_t90": 2,
   "strength_R4t_r33": 2,
   "strength_R4t_r43": 2,
-  "prep_R4_TVW120_90_coarse": 8,
   "strength_R4t_w-2.5": 2,
   "strength_R4t_EP2.5": 2,
   "crimp_R4t_c117.5": 2,
-  "crimp_R4t_c122.5": 2
+  "crimp_R4t_c122.5": 2,
+  "seed_coarse_R4_TVW120_90_1": 2,
+  "seed_coarse_R4_TVW120_90_2": 2,
+  "seed_coarse_R4_TVW120_90_3": 2,
+  "seed_coarse_R4_TVW120_90_4": 2
  },
  "pending": [
-  "seed_coarse_R4_TVW120_90_1",
-  "seed_coarse_R4_TVW120_90_2",
-  "seed_coarse_R4_TVW120_90_3",
-  "seed_coarse_R4_TVW120_90_4",
   "seed_coarse_R4_TVW120_90_5",
   "seed_coarse_R4_TVW120_90_6",
   "seed_coarse_R4_TVW120_90_7",
@@ -48,6 +47,10 @@
   "R4_TVW120_90_coarse": {
    "rc": 0,
    "minutes": 13.7
+  },
+  "prep_R4_TVW120_90_coarse": {
+   "rc": 0,
+   "minutes": 5.3
   }
  },
  "failed": {}
