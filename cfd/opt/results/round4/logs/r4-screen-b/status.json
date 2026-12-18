@@ -1,8 +1,6 @@
 {
- "time": "2026-12-18 13:58:49",
- "running": {
-  "crimp_R4_TW128": 2
- },
+ "time": "2026-12-18 14:08:49",
+ "running": {},
  "pending": [],
  "done": {
   "strength_R4_VW112_90": {
@@ -60,6 +58,10 @@
   "crimp_R4_TW116": {
    "rc": 0,
    "minutes": 25.3
+  },
+  "crimp_R4_TW128": {
+   "rc": 0,
+   "minutes": 36.0
   }
  },
  "failed": {}
