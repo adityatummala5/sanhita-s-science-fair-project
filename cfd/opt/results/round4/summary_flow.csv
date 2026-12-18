@@ -1,0 +1,4 @@
+design,slow_flow_area_mm2,wall_TAWSS_Pa,recirc_mm3,pressure_drop_Pa,stent_area_mm2,slow_flow_vs_bare_pct
+bare,3.365,0.638,0.0028061229963890623,11.4,4.433,0.0
+R2_big_round,2.777,0.668,0.0012793248657773347,11.33,3.861,-17.5
+O3b_02,2.569,0.675,0.0011657881323856414,11.34,4.021,-23.7

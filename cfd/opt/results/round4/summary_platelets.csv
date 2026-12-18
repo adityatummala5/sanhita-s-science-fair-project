@@ -1,0 +1,4 @@
+design,seeds,parcel_weight,adhered_mean,adhered_sd,luminal_face_mean,strut_sides_mean,wetted_area_mm2,deposits_per_mm2,vs_R2_big_round_pct,vs_R2_big_round_ci95,p_vs_R2_big_round,vs_O3b_02_pct,vs_O3b_02_ci95,p_vs_O3b_02,vs_bare_pct,vs_bare_ci95,p_vs_bare
+bare,10,8.0,15755,409,6773,8982,4.102,4816,27.9,25.0 to 30.8,2.8e-13,19.5,16.5 to 22.6,2.1e-11,,,
+R2_big_round,10,8.0,12318,274,7146,5172,3.533,4066,,,,-6.6,-8.8 to -4.3,2e-05,-21.8,-23.6 to -20.0,2.8e-13
+O3b_02,10,8.0,13186,375,7973,5213,3.717,4121,7.0,4.5 to 9.6,2e-05,,,,-16.3,-18.4 to -14.1,2.1e-11
