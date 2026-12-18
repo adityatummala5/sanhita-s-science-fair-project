@@ -1,8 +1,6 @@
 {
- "time": "2026-12-18 14:38:51",
- "running": {
-  "crimp_R4_T70W130": 2
- },
+ "time": "2026-12-18 14:39:51",
+ "running": {},
  "pending": [],
  "done": {
   "strength_bare": {
@@ -40,6 +38,10 @@
   "crimp_O3b_02": {
    "rc": 0,
    "minutes": 25.0
+  },
+  "crimp_R4_T70W130": {
+   "rc": 0,
+   "minutes": 26.0
   }
  },
  "failed": {

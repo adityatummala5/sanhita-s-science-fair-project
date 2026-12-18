@@ -23,3 +23,5 @@
 14:37:11 done strength_R4_TW128 rc=0 23.3 min
 14:37:11 done crimp_R4_TW116 rc=0 23.3 min
 14:38:51 done crimp_O3b_02 rc=0 25.0 min
+14:39:51 done crimp_R4_T70W130 rc=0 26.0 min
+queue finished: 10 done, 3 failed
