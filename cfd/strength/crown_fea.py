@@ -49,6 +49,13 @@ SU_TRUE = 1103.0 * 1.40
 EP_U = math.log(1.40) - SU_TRUE / E_MPA
 FRACTURE_TRUE_STRAIN = math.log(1.45)
 
+# Outline vertices this close to a crown-tip plane are moved onto it, so the whole cut face gets the
+# symmetry condition. Until 18 Dec 2026 the tolerance was 0.01 um, while shapely's buffer leaves the
+# outer corner of the cut about 0.5 um off the plane: the outer half of each crown-tip face was then
+# left free, which softened every crown and crimp result run before that date. 1 um fixes it;
+# DENTIFLOW_APEX_SNAP_UM=0.01 reproduces the earlier runs.
+APEX_SNAP_UM = float(os.environ.get("DENTIFLOW_APEX_SNAP_UM", "1.0"))
+
 
 def design_params(name):
     cfg = json.load(open(os.path.join(CFD, "config", "experiment.json")))
@@ -166,8 +173,9 @@ def build_mesh(d, h, nz, msh_path=None):
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.add(d["name"])
     geo = gmsh.model.geo
     xy = np.asarray(dom.exterior.coords)[:-1].copy()
-    xy[np.abs(xy[:, 1]) < 1e-5, 1] = 0.0                    # snap the cut lines onto the symmetry planes
-    xy[np.abs(xy[:, 1] - DS) < 1e-5, 1] = DS
+    snap = APEX_SNAP_UM / 1e3                                # snap the cut lines onto the symmetry planes
+    xy[np.abs(xy[:, 1]) < snap, 1] = 0.0
+    xy[np.abs(xy[:, 1] - DS) < snap, 1] = DS
     keep = np.hypot(*(xy - np.roll(xy, -1, axis=0)).T) > 1e-6  # drop points the snap made coincide (round 4 level-set outlines)
     xy = xy[keep]
     pt = [geo.addPoint(x, s, 0) for x, s in xy]
@@ -378,7 +386,7 @@ def main():
     res = {"design": a.design, "h_mm": a.h, "nodes": int(len(ntag)), "elements": int(len(etag)), "volume_mm3": volume,
            "strut_width_um": strut_width(d) * 1e3,
            "strut_width_arm_um": (strut_width_arm(d) or 0.0) * 1e3, "strut_thickness_um": strut_thickness(d) * 1e3,
-           "nz": a.nz, "arm_angle_deg": phi, "bbox": bb}
+           "apex_snap_um": APEX_SNAP_UM, "nz": a.nz, "arm_angle_deg": phi, "bbox": bb}
     # linear-elastic job: small hoop opening
     du = 1e-4
     write_inp(os.path.join(wd, "elastic.inp"), ntag, X, etag, conn, [("open", "disp", du)], linear=True)

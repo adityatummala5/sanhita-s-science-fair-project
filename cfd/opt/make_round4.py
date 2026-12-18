@@ -37,6 +37,18 @@ for w in (116, 122, 128):
     C.append(entry(f"R4_TW{w}", w, 30.0, t=80.0, note="Thin, uniform width (TW)."))
 for wc in (118, 122):
     C.append(entry(f"R4_DVW{wc}_90", wc, 50.0, w_arm=90, note="Dome + variable width (DVW)."))
+# Added after the crown-tip constraint fix (18 Dec 2026, crown_fea.APEX_SNAP_UM): the fix changes
+# every crush value, so the sweeps are widened to bracket bare's crush resistance again.
+for wc in (104, 108):
+    C.append(entry(f"R4_VW{wc}_90", wc, 45.0, w_arm=90, note="Variable width (VW)."))
+for wc in (110, 115):
+    C.append(entry(f"R4_TVW{wc}_90", wc, 38.0, t=85.0, w_arm=90, note="Thin + variable width (TVW)."))
+for w in (118, 126):
+    C.append(entry(f"R4_TW{w}", w, 30.0, t=80.0, note="Thin, uniform width (TW)."))
+for w in (126, 130, 134):
+    C.append(entry(f"R4_T70W{w}", w, 25.0, t=70.0, note="Thinner, uniform width (protrudes 60 um)."))
+for w in (108, 112):
+    C.append(entry(f"R4_T90W{w}", w, 40.0, t=90.0, note="Slightly thin, uniform width (protrudes 80 um)."))
 
 if __name__ == "__main__":
     json.dump(C, open(os.path.join(HERE, "round4_candidates.json"), "w"), indent=1)

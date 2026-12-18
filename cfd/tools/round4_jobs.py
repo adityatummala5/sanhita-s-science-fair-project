@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Round 4 (18 Dec 2026) job lists for tools/worker_queue.py.
 
-    python3 tools/round4_jobs.py screen-a|screen-b          strength screen, half of the shapes each
+    python3 tools/round4_jobs.py screen-K-N                 strength screen, worker K of N (screen-a/-b: 1 and 2 of 2)
     python3 tools/round4_jobs.py full DESIGN [SEEDS]        medium pulsatile flow + 10 platelet seeds
 
 Screen: the standard crown test and the crimp test for every round 4 candidate plus bare, R2 and
@@ -34,16 +34,20 @@ def screen_jobs():
     for n in names:
         for mode in ("strength", "crimp"):
             jobs.append({"id": f"{mode}_{n}", "cores": 2, "after": [],
-                         "cmd": f"cd /workspace/dentiflow/cfd && timeout 9000 {PY} opt/round4_screen.py {mode} {n} --threads 2"})
+                         "cmd": f"cd /workspace/dentiflow/cfd && DENTIFLOW_APEX_SNAP_UM=1.0 timeout 9000 {PY} opt/round4_screen.py {mode} {n} --threads 2"})
     return jobs
 
 
 which = sys.argv[1]
 if which.startswith("screen"):
+    # screen-K-N: worker K of N takes every Nth job (screen-a / screen-b were the first run, 2 workers)
     jobs = screen_jobs()
     jobs = jobs[0::2] + jobs[1::2]          # crown tests first, then crimp tests (the crown tests decide the finalists)
-    # alternate so each worker gets a mix of references and candidates
-    jobs = jobs[0::2] if which == "screen-a" else jobs[1::2]
+    if which in ("screen-a", "screen-b"):
+        k, n = (0 if which == "screen-a" else 1), 2
+    else:
+        _, k, n = which.split("-"); k, n = int(k) - 1, int(n)
+    jobs = jobs[k::n]
 elif which == "full":
     d = sys.argv[2]; n_seeds = int(sys.argv[3]) if len(sys.argv) > 3 else 10
     jobs = [timed(F(d, "medium", 16), 8 * 3600), timed(P(d, 8, after=[f"{d}_medium"]), 2 * 3600)]
