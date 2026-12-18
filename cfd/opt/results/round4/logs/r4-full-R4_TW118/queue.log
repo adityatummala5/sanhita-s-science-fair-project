@@ -13,3 +13,13 @@
 15:53:01 start fm_R4_TW118_9 on 3 cores
 15:53:01 start fm_R4_TW118_10 on 3 cores
 17:09:02 done fm_R4_TW118_3 rc=0 76.0 min
+17:09:22 done fm_R4_TW118_2 rc=0 76.3 min
+17:09:22 done fm_R4_TW118_4 rc=0 76.3 min
+17:09:22 done fm_R4_TW118_5 rc=0 76.3 min
+17:09:22 done fm_R4_TW118_7 rc=0 76.3 min
+17:09:42 done fm_R4_TW118_6 rc=0 76.7 min
+17:09:42 done fm_R4_TW118_8 rc=0 76.7 min
+17:09:42 done fm_R4_TW118_9 rc=0 76.7 min
+17:09:42 done fm_R4_TW118_10 rc=0 76.7 min
+17:10:02 done fm_R4_TW118_1 rc=0 77.0 min
+queue finished: 12 done, 0 failed
