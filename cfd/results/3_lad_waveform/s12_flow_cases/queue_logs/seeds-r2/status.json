@@ -1,8 +1,6 @@
 {
- "time": "2026-12-18 18:34:36",
+ "time": "2026-12-18 18:35:56",
  "running": {
-  "s2_coarse_R2_big_round_9": 2,
-  "s2_coarse_R2_big_round_10": 2,
   "s2_fine5_R2_big_round_6": 2,
   "s2_fine5_R2_big_round_7": 2,
   "s2_fine5_R2_big_round_8": 2,
@@ -55,6 +53,14 @@
   "s2_coarse_R2_big_round_8": {
    "rc": 0,
    "minutes": 150.0
+  },
+  "s2_coarse_R2_big_round_9": {
+   "rc": 0,
+   "minutes": 150.4
+  },
+  "s2_coarse_R2_big_round_10": {
+   "rc": 0,
+   "minutes": 151.0
   }
  },
  "failed": {
