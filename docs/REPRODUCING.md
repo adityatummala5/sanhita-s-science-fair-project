@@ -386,6 +386,8 @@ Outputs: `cfd/results/5_validation/karino_goldsmith1979/seeds/hct20_<tag>_seed1/
 
 Purpose: measure what each strut shape costs or gains in radial strength (4 December).
 
+Crown-tip snap fix (18 December 2026): until then `crown_fea.py` snapped outline vertices onto the crown-tip symmetry planes only within 0.01 µm, but the outer corner of each cut sits about 0.5 µm off the plane, so the outer half of each cut face was unconstrained and every crown, crimp, fatigue, ring and tolerance result was too soft. The tolerance is now 1 µm (`APEX_SNAP_UM`); `DENTIFLOW_APEX_SNAP_UM=0.01` reproduces the earlier runs. Every result JSON written since records `apex_snap_um`. The strength and crimp tables were rerun with the fix (`bash strength/run_crown_all.sh 4 4`, `bash strength/run_crimp_all.sh 4 4`, from `cfd/`); fatigue, the whole ring, the ring mesh check and the O3b_02 tolerance study were not, so their numbers still come from the old model.
+
 | Item | Value |
 |---|---|
 | Model | `cfd/strength/crown_fea.py`: flattened crown unit (half crown, one arm, half crown), mirror planes at the crown tips; crown centre-line radius 75 µm, 9 crowns per side, 18° arms; C3D10 tetrahedra from a height field |
@@ -409,11 +411,13 @@ python3 strength/postprocess.py strength/runs/bare_h0.02_nz2 strength/runs/bare_
 python3 strength/summarize.py
 ```
 
-Outputs: `cfd/results/4_structural/strength/summary.csv`, `mesh_check.csv`, `crush_curves.png`, `crown_strain_maps.png` (from `strength/summarize.py`). The per-run files in `cfd/strength/runs/` (`result.json`, `strain.json`) are not in the repository, so they must be regenerated as above. `deck/build_deck.py` reads `strength/summary.csv` and `deck/make_strength_figures.py` reads `cfd/strength/runs/`.
+Outputs: `cfd/results/4_structural/strength/summary.csv`, `mesh_check.csv`, `crush_curves.png`, `crown_strain_maps.png` (from `strength/summarize.py`). The per-run files in `cfd/strength/runs/` (`result.json`, `strain.json`) were never committed for the 4 December runs (a `runs/` pattern in `cfd/.gitignore` caught them); the 18 December reruns commit them. `deck/build_deck.py` reads `strength/summary.csv` and `deck/make_strength_figures.py` reads `cfd/strength/runs/`.
 
 ## Crimp and expand
 
 Purpose: check that each design can be crimped onto a balloon and opened like bare (6 December).
+
+The crown-tip snap fix described under the strength crown test applies here too.
 
 | Item | Value |
 |---|---|
