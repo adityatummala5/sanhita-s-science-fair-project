@@ -38,6 +38,7 @@ PRESETS = {
     "coarse": dict(bg=0.080, wall=1, stent=3),   # 10.0 um at the stent
     "medium": dict(bg=0.060, wall=1, stent=3),   #  7.5 um
     "fine":   dict(bg=0.050, wall=2, stent=4),   #  3.1 um
+    "fine5":  dict(bg=0.040, wall=1, stent=3),   #  5.0 um (third grid for the GCI, 16 Dec 2026)
 }
 
 

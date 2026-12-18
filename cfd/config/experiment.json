@@ -332,6 +332,19 @@
       },
       "embed_um": 50.0,
       "description": "SENSITIVITY (step 1D): H2_round_bigfillet with struts embedded 50 um in the wall (protrusion 50 um; lumen radius kept 1.59 mm)"
+    },
+    {
+      "name": "O3b_02",
+      "type": "faired",
+      "params": {
+        "style": "combo",
+        "radius_um": 48.6,
+        "taper_um": 0.0,
+        "edge_thickness_um": 25.0,
+        "fillet_um": 0.0,
+        "width_um": 115.4
+      },
+      "description": "optimizer round 3: width 115.4 um, shoulder 48.6 um, taper 0.0 um to 25.0 um"
     }
   ]
 }

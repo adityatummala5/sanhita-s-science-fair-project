@@ -1,0 +1,89 @@
+{
+ "time": "2026-12-17 00:52:11",
+ "running": {},
+ "pending": [],
+ "done": {
+  "O3b_02_fine5_mesh": {
+   "rc": 0,
+   "minutes": 3.3
+  },
+  "O3b_02_medium_c1": {
+   "rc": 0,
+   "minutes": 42.0
+  },
+  "O3b_02_map": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "O3b_02_coarse": {
+   "rc": 0,
+   "minutes": 46.7
+  },
+  "prep_O3b_02_coarse": {
+   "rc": 0,
+   "minutes": 9.3
+  },
+  "O3b_02_fine5": {
+   "rc": 0,
+   "minutes": 197.7
+  },
+  "prep_O3b_02_fine5_p20": {
+   "rc": 0,
+   "minutes": 23.0
+  },
+  "seed_coarse_O3b_02_4": {
+   "rc": 0,
+   "minutes": 268.1
+  },
+  "seed_coarse_O3b_02_3": {
+   "rc": 0,
+   "minutes": 268.4
+  },
+  "seed_coarse_O3b_02_1": {
+   "rc": 0,
+   "minutes": 270.7
+  },
+  "seed_coarse_O3b_02_2": {
+   "rc": 0,
+   "minutes": 271.1
+  },
+  "seed_coarse_O3b_02_5_t": {
+   "rc": 0,
+   "minutes": 90.4
+  },
+  "seed_fine5_O3b_02_2_p20_t": {
+   "rc": 0,
+   "minutes": 74.0
+  },
+  "seed_fine5_O3b_02_3_p20_t": {
+   "rc": 0,
+   "minutes": 74.7
+  },
+  "seed_fine5_O3b_02_4_p20_t": {
+   "rc": 0,
+   "minutes": 74.7
+  },
+  "seed_fine5_O3b_02_5_p20_t": {
+   "rc": 0,
+   "minutes": 74.7
+  },
+  "seed_fine5_O3b_02_1_p20_t": {
+   "rc": 0,
+   "minutes": 75.0
+  }
+ },
+ "failed": {
+  "prep_O3b_02_fine5": "cancelled",
+  "seed_fine5_O3b_02_1": "dependency failed",
+  "seed_fine5_O3b_02_2": "dependency failed",
+  "seed_fine5_O3b_02_3": "dependency failed",
+  "seed_fine5_O3b_02_4": "dependency failed",
+  "seed_fine5_O3b_02_5": "dependency failed",
+  "seed_fine5_O3b_02_3_p20": "cancelled",
+  "seed_fine5_O3b_02_5_p20": "cancelled",
+  "seed_fine5_O3b_02_1_p20": "cancelled",
+  "seed_fine5_O3b_02_4_p20": "cancelled",
+  "seed_coarse_O3b_02_5": "cancelled",
+  "seed_fine5_O3b_02_2_p20": "cancelled"
+ }
+}

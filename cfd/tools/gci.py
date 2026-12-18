@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Grid Convergence Index (GCI) for bare and R2 on the coarse, medium and fine meshes (step 1C).
+"""Grid Convergence Index (GCI) on the coarse, medium and fine meshes (step 1C; Run A, 16 Dec 2026).
 
-    python3 tools/gci.py
+    python3 tools/gci.py [--fine fine5] [--designs bare,R2_big_round,O3b_02]
+
+Run A uses the "fine5" preset (5.0 um at the stent) as grid 1, for bare, R2 and O3b_02. Quantities: wall
+TAWSS, slow-flow area (wall + strut), pressure drop, mean adhered platelets and, for each design but bare,
+the platelet ratio against bare (mean / bare mean on the same mesh).
 
 Method: Celik, Ghia, Roache and Freitas 2008, "Procedure for estimation and reporting of uncertainty due to
 discretization in CFD applications", J Fluids Eng 130:078001.
@@ -18,10 +22,14 @@ GCI_medium32 = 1.25 e_a32 / (r32^p - 1), e_a32 = |(phi2 - phi3)/phi2| (Eq. 7 app
 reported. Oscillatory convergence (e32/e21 < 0) is flagged; the paper's procedure still applies, using the
 absolute value in Eq. 3.
 
-Inputs: results/3_lad_waveform/s12_flow_cases/<coarse|medium|fine>/<design>/{metrics,mesh}.json for flow and
-cell counts; platelets from mesh_convergence/platelets/<coarse|fine>/<design>/seed*/summary.json and
-fixed_model_medium/<design>/seed*/summary.json (medium).
-Writes mesh_convergence/gci.csv and mesh_convergence/bare_vs_R2.csv.
+Inputs: results/3_lad_waveform/s12_flow_cases/<coarse|medium|fine5>/<design>/{metrics,mesh}.json for flow and
+cell counts; platelets from mesh_convergence/platelets/<coarse|fine5>/<design>/seed*/summary.json and
+fixed_model_medium/<design>/seed*/summary.json (medium). O3b_02 was solved on the medium mesh by the round 3
+optimizer, so its medium flow numbers come from opt/results/round3/full/O3b_02_flow.json and its medium cell
+count from the one-cycle medium mesh Run A built (s12_flow_cases/medium_c1map/O3b_02/mesh.json, same preset).
+Seed noise: each platelet row also gives the standard error (SEM) on every mesh; when a mesh-to-mesh change
+is under twice the combined SEM, the row is flagged noise_limited (the apparent order is then unreliable).
+Writes mesh_convergence/gci.csv and mesh_convergence/design_vs_bare.csv.
 """
 import csv, glob, json, math, os
 import numpy as np
@@ -30,8 +38,8 @@ CFD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAD = os.path.join(CFD, "results", "3_lad_waveform")
 OUT = os.path.join(LAD, "mesh_convergence")
 FLOW = os.path.join(LAD, "s12_flow_cases")
-DESIGNS = ["bare", "R2_big_round"]
-GRIDS = ["fine", "medium", "coarse"]           # grid 1, 2, 3
+DESIGNS = ["bare", "R2_big_round", "O3b_02"]
+GRIDS = ["fine5", "medium", "coarse"]          # grid 1, 2, 3
 
 
 def apparent_order(e21, e32, r21, r32, tol=1e-10, it=500):
@@ -84,33 +92,67 @@ def platelets(design, grid):
         pat = os.path.join(LAD, "fixed_model_medium", design, "seed*", "summary.json")
     else:
         pat = os.path.join(OUT, "platelets", grid, design, "seed*", "summary.json")
-    v = np.array([json.load(open(p))["platelets_adhered_to_stent"] for p in glob.glob(pat)])
-    return v
+    return np.array([json.load(open(p))["platelets_adhered_to_stent"] for p in sorted(glob.glob(pat))])
+
+
+def flow(design, grid):
+    """(cells, wall TAWSS, slow-flow area, pressure drop) of one case."""
+    mj = os.path.join(FLOW, grid, design, "mesh.json")
+    if not os.path.exists(mj):
+        mj = os.path.join(FLOW, f"{grid}_c1map", design, "mesh.json")
+    cells = json.load(open(mj))["cells"]
+    mt = os.path.join(FLOW, grid, design, "metrics.json")
+    if os.path.exists(mt):
+        m = json.load(open(mt))
+        return cells, m["wall_stented_TAWSS_mean_Pa"], slow_flow(m), m["pressure_drop_Pa"]
+    r = json.load(open(os.path.join(CFD, "opt", "results", "round3", "full", f"{design}_flow.json")))
+    return cells, r["wall_TAWSS_Pa"], r["lowshear_wall_plus_strut_mm2"], r["pressure_drop_Pa"]
+
+
+def sem(v):
+    return float(v.std(ddof=1) / math.sqrt(len(v))) if len(v) > 1 else float("nan")
 
 
 def main():
+    global GRIDS
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fine", default="fine5")
+    ap.add_argument("--designs", default=",".join(DESIGNS))
+    a = ap.parse_args()
+    GRIDS = [a.fine, "medium", "coarse"]
+    designs = a.designs.split(",")
+    fine = GRIDS[0]
     check_against_paper()
     rows, vals = [], {}
-    for d in DESIGNS:
-        cells = {g: json.load(open(os.path.join(FLOW, g, d, "mesh.json")))["cells"] for g in GRIDS}
-        met = {g: json.load(open(os.path.join(FLOW, g, d, "metrics.json"))) for g in GRIDS}
-        r21 = (cells["fine"] / cells["medium"]) ** (1 / 3)
+    pl = {(d, g): platelets(d, g) for d in designs for g in GRIDS}
+    for d in designs:
+        fl = {g: flow(d, g) for g in GRIDS}
+        cells = {g: fl[g][0] for g in GRIDS}
+        r21 = (cells[fine] / cells["medium"]) ** (1 / 3)
         r32 = (cells["medium"] / cells["coarse"]) ** (1 / 3)
-        pl = {g: platelets(d, g) for g in GRIDS}
         quantities = {
-            "wall_TAWSS_Pa": {g: met[g]["wall_stented_TAWSS_mean_Pa"] for g in GRIDS},
-            "slow_flow_area_mm2": {g: slow_flow(met[g]) for g in GRIDS},
-            "platelets_adhered_mean": {g: float(pl[g].mean()) if len(pl[g]) else float("nan") for g in GRIDS},
+            "wall_TAWSS_Pa": {g: fl[g][1] for g in GRIDS},
+            "slow_flow_area_mm2": {g: fl[g][2] for g in GRIDS},
+            "pressure_drop_Pa": {g: fl[g][3] for g in GRIDS},
+            "platelets_adhered_mean": {g: float(pl[(d, g)].mean()) for g in GRIDS},
         }
+        noise = {"platelets_adhered_mean": {g: sem(pl[(d, g)]) for g in GRIDS}}
+        if d != "bare":
+            quantities["platelet_ratio_vs_bare"] = {g: float(pl[(d, g)].mean() / pl[("bare", g)].mean()) for g in GRIDS}
+            noise["platelet_ratio_vs_bare"] = {g: quantities["platelet_ratio_vs_bare"][g] * math.hypot(
+                sem(pl[(d, g)]) / pl[(d, g)].mean(), sem(pl[("bare", g)]) / pl[("bare", g)].mean()) for g in GRIDS}
         for q, v in quantities.items():
-            g = gci(v["fine"], v["medium"], v["coarse"], r21, r32)
-            row = {"design": d, "quantity": q, "cells_fine": cells["fine"], "cells_medium": cells["medium"],
+            g = gci(v[fine], v["medium"], v["coarse"], r21, r32)
+            row = {"design": d, "quantity": q, "cells_fine": cells[fine], "cells_medium": cells["medium"],
                    "cells_coarse": cells["coarse"], **g}
-            if q == "platelets_adhered_mean":
+            if q in noise:
+                n_ = noise[q]
                 for gr in GRIDS:
-                    n = len(pl[gr])
-                    row[f"seeds_{gr}"] = n
-                    row[f"sem_{gr}"] = float(pl[gr].std(ddof=1) / math.sqrt(n)) if n > 1 else float("nan")
+                    row[f"seeds_{gr}"] = len(pl[(d, gr)])
+                    row[f"sem_{gr}"] = n_[gr]
+                row["noise_limited"] = bool(abs(v["medium"] - v[fine]) < 2 * math.hypot(n_[fine], n_["medium"]) or
+                                            abs(v["coarse"] - v["medium"]) < 2 * math.hypot(n_["medium"], n_["coarse"]))
             rows.append(row)
             vals[(d, q)] = row
     fields = list(dict.fromkeys(k for r in rows for k in r))
@@ -120,21 +162,34 @@ def main():
         w.writeheader()
         for r in rows:
             w.writerow({k: (round(v, 6) if isinstance(v, float) else v) for k, v in r.items()})
-    # bare vs R2: is the difference larger than the discretization uncertainty on each mesh?
+    # each design vs bare: is the difference larger than the discretization uncertainty on each mesh?
     brow = []
-    for q in ("wall_TAWSS_Pa", "slow_flow_area_mm2", "platelets_adhered_mean"):
-        b, r = vals[("bare", q)], vals[("R2_big_round", q)]
-        for grid, key, gkey in (("fine", "phi_fine", "GCI_fine21_pct"), ("medium", "phi_medium", "GCI_medium32_pct")):
-            if gkey not in b or gkey not in r:
-                continue
-            ub, ur = b[gkey] / 100 * abs(b[key]), r[gkey] / 100 * abs(r[key])
-            diff = r[key] - b[key]
-            band = math.hypot(ub, ur)
-            brow.append({"quantity": q, "mesh": grid, "bare": round(b[key], 5), "R2": round(r[key], 5),
-                         "R2_vs_bare_pct": round(100 * diff / b[key], 2),
-                         "U_bare": round(ub, 5), "U_R2": round(ur, 5), "combined_U": round(band, 5),
-                         "difference_exceeds_U": abs(diff) > band})
-    with open(os.path.join(OUT, "bare_vs_R2.csv"), "w", newline="") as fh:
+    for d in designs:
+        if d == "bare":
+            continue
+        for q in ("wall_TAWSS_Pa", "slow_flow_area_mm2", "pressure_drop_Pa", "platelets_adhered_mean"):
+            b, r = vals[("bare", q)], vals[(d, q)]
+            for grid, key, gkey in (("fine", "phi_fine", "GCI_fine21_pct"), ("medium", "phi_medium", "GCI_medium32_pct")):
+                if gkey not in b or gkey not in r:
+                    continue
+                ub, ur = b[gkey] / 100 * abs(b[key]), r[gkey] / 100 * abs(r[key])
+                diff = r[key] - b[key]
+                band = math.hypot(ub, ur)
+                brow.append({"design": d, "quantity": q, "mesh": fine if grid == "fine" else grid,
+                             "bare": round(b[key], 5), "design_value": round(r[key], 5),
+                             "vs_bare_pct": round(100 * diff / b[key], 2),
+                             "U_bare": round(ub, 5), "U_design": round(ur, 5), "combined_U": round(band, 5),
+                             "difference_exceeds_U": abs(diff) > band})
+            if q == "platelets_adhered_mean":
+                rr = vals[(d, "platelet_ratio_vs_bare")]
+                for grid, key, gkey in (("fine", "phi_fine", "GCI_fine21_pct"), ("medium", "phi_medium", "GCI_medium32_pct")):
+                    if gkey in rr:
+                        u = rr[gkey] / 100 * rr[key]
+                        brow.append({"design": d, "quantity": "platelet_ratio_vs_bare", "mesh": fine if grid == "fine" else grid,
+                                     "bare": 1.0, "design_value": round(rr[key], 5), "vs_bare_pct": round(100 * (rr[key] - 1), 2),
+                                     "U_bare": 0.0, "U_design": round(u, 5), "combined_U": round(u, 5),
+                                     "difference_exceeds_U": abs(rr[key] - 1) > u})
+    with open(os.path.join(OUT, "design_vs_bare.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(brow[0]))
         w.writeheader()
         w.writerows(brow)
