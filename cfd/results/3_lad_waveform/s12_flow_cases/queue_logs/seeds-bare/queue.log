@@ -6,3 +6,5 @@
 14:22:34 start bare_map on 4 cores
 14:22:54 done bare_map rc=0 0.3 min
 14:22:54 start bare_fine5 on 28 cores
+14:35:14 done bare_coarse rc=0 70.0 min
+14:35:14 start prep_bare_coarse on 4 cores
