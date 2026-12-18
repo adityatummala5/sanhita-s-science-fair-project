@@ -1,10 +1,9 @@
 {
- "time": "2026-12-18 14:30:27",
+ "time": "2026-12-18 14:32:27",
  "running": {
   "strength_R4_TW122": 2,
   "strength_R4_TW118": 2,
   "strength_R4_T70W134": 2,
-  "crimp_R2_big_round": 2,
   "crimp_R4_DVW118_90": 2,
   "crimp_R4_TVW110_90": 2,
   "crimp_R4_T70W126": 2,
@@ -19,6 +18,10 @@
   "strength_R4_VW112_90": {
    "rc": 0,
    "minutes": 16.3
+  },
+  "crimp_R2_big_round": {
+   "rc": 0,
+   "minutes": 18.0
   }
  },
  "failed": {
