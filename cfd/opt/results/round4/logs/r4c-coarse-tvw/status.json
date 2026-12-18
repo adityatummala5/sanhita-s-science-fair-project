@@ -1,11 +1,7 @@
 {
- "time": "2026-12-18 17:52:54",
+ "time": "2026-12-18 17:53:54",
  "running": {
-  "strength_R4t_c117.5": 2,
   "strength_R4t_c122.5": 2,
-  "strength_R4t_a95": 2,
-  "strength_R4t_t80": 2,
-  "strength_R4t_r33": 2,
   "strength_R4t_w-2.5": 2,
   "strength_R4t_EP2.5": 2,
   "crimp_R4t_c117.5": 2,
@@ -16,13 +12,13 @@
   "seed_coarse_R4_TVW120_90_4": 2,
   "seed_coarse_R4_TVW120_90_5": 2,
   "seed_coarse_R4_TVW120_90_6": 2,
-  "seed_coarse_R4_TVW120_90_7": 2
+  "seed_coarse_R4_TVW120_90_7": 2,
+  "seed_coarse_R4_TVW120_90_8": 2,
+  "seed_coarse_R4_TVW120_90_9": 2,
+  "seed_coarse_R4_TVW120_90_10": 2,
+  "seed_coarse_R4_TVW120_90_11": 2
  },
  "pending": [
-  "seed_coarse_R4_TVW120_90_8",
-  "seed_coarse_R4_TVW120_90_9",
-  "seed_coarse_R4_TVW120_90_10",
-  "seed_coarse_R4_TVW120_90_11",
   "seed_coarse_R4_TVW120_90_12",
   "seed_coarse_R4_TVW120_90_13",
   "seed_coarse_R4_TVW120_90_14",
@@ -60,6 +56,22 @@
   "strength_R4t_t90": {
    "rc": 0,
    "minutes": 21.0
+  },
+  "strength_R4t_r33": {
+   "rc": 0,
+   "minutes": 21.3
+  },
+  "strength_R4t_c117.5": {
+   "rc": 0,
+   "minutes": 21.7
+  },
+  "strength_R4t_a95": {
+   "rc": 0,
+   "minutes": 22.0
+  },
+  "strength_R4t_t80": {
+   "rc": 0,
+   "minutes": 22.0
   }
  },
  "failed": {}

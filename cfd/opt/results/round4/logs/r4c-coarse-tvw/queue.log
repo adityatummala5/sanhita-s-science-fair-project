@@ -24,3 +24,11 @@
 17:52:34 start seed_coarse_R4_TVW120_90_6 on 2 cores
 17:52:54 done strength_R4t_t90 rc=0 21.0 min
 17:52:54 start seed_coarse_R4_TVW120_90_7 on 2 cores
+17:53:14 done strength_R4t_r33 rc=0 21.3 min
+17:53:14 start seed_coarse_R4_TVW120_90_8 on 2 cores
+17:53:34 done strength_R4t_c117.5 rc=0 21.7 min
+17:53:34 start seed_coarse_R4_TVW120_90_9 on 2 cores
+17:53:54 done strength_R4t_a95 rc=0 22.0 min
+17:53:54 done strength_R4t_t80 rc=0 22.0 min
+17:53:54 start seed_coarse_R4_TVW120_90_10 on 2 cores
+17:53:54 start seed_coarse_R4_TVW120_90_11 on 2 cores
