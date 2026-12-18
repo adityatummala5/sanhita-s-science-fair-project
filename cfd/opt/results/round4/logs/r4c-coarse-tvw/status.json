@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18 18:11:14",
+ "time": "2026-12-18 18:36:16",
  "running": {
   "seed_coarse_R4_TVW120_90_1": 2,
   "seed_coarse_R4_TVW120_90_2": 2,
@@ -16,10 +16,9 @@
   "seed_coarse_R4_TVW120_90_13": 2,
   "seed_coarse_R4_TVW120_90_14": 2,
   "seed_coarse_R4_TVW120_90_15": 2,
-  "crimp_R4t_a85": 2
+  "crimp_R4t_a95": 2
  },
  "pending": [
-  "crimp_R4t_a95",
   "crimp_R4t_t80",
   "crimp_R4t_t90",
   "crimp_R4t_r33",
@@ -87,6 +86,10 @@
   "crimp_R4t_c122.5": {
    "rc": 0,
    "minutes": 25.3
+  },
+  "crimp_R4t_a85": {
+   "rc": 0,
+   "minutes": 25.4
   }
  },
  "failed": {}

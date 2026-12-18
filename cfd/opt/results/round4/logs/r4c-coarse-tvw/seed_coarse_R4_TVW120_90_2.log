@@ -3,3 +3,4 @@
       t = 0.18 s  free parcels  35802  adhered     0  aggregated     0  (195 s)
       t = 0.38 s  free parcels  58515  adhered    15  aggregated     0  (674 s)
       t = 0.58 s  free parcels  69783  adhered   100  aggregated     9  (1230 s)
+      t = 0.78 s  free parcels  75169  adhered   320  aggregated    38  (1935 s)
