@@ -1,8 +1,7 @@
 {
- "time": "2026-12-18 16:29:34",
+ "time": "2026-12-18 17:28:35",
  "running": {
   "seed_coarse_R2_big_round_6": 2,
-  "seed_coarse_R2_big_round_7": 2,
   "s2_coarse_R2_big_round_8": 2,
   "s2_coarse_R2_big_round_9": 2,
   "s2_coarse_R2_big_round_10": 2,
@@ -46,6 +45,10 @@
   "prep_R2_big_round_fine5": {
    "rc": 0,
    "minutes": 24.7
+  },
+  "seed_coarse_R2_big_round_7": {
+   "rc": 0,
+   "minutes": 162.0
   }
  },
  "failed": {
