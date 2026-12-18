@@ -1,0 +1,4 @@
+13:25:30 start O3b_02_coarse on 4 cores
+13:25:30 start O3b_02_fine5_mesh on 10 cores
+13:25:30 start O3b_02_medium_c1 on 18 cores
+13:28:30 done O3b_02_fine5_mesh rc=0 3.0 min
