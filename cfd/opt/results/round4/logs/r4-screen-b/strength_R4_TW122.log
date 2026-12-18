@@ -1,0 +1,1 @@
+/workspace/dentiflow/cfd/../.venv/bin/python strength/crown_fea.py --design R4_TW122 --h 0.015 --nz 3 --threads 2 --out /workspace/r4work/strength
