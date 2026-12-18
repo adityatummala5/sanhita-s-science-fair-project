@@ -1,0 +1,18 @@
+OpenFOAM backend: docker (opencfd/openfoam-default:2406)
+
+=== O3t_s38w110 (faired) ===
+    geometry                 ok  (  11.4 s)  48684 tris, watertight=True, protrusion=0.0 um
+    blockMesh                ok  (   1.2 s)
+    surfaceFeatureExtract    ok  (   1.3 s)
+    decomposePar.mesh        ok  (   1.2 s)
+    snappyHexMesh            ok  ( 249.7 s)
+    reconstructParMesh       ok  (   2.4 s)
+    transformPoints          ok  (   1.4 s)
+    checkMesh                ok  (   3.1 s)
+    mesh: 337,171 cells, checkMesh 1 failed checks
+    decomposePar             ok  (   2.0 s)
+    simpleFoam               ok  (1440.5 s)
+    reconstructPar           ok  (   2.3 s)
+    done in 28.8 min
+
+Results: /workspace/dentiflow/cfd/results/3_lad_waveform/coarse-steady_lad

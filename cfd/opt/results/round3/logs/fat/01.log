@@ -1,0 +1,75 @@
+# CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s58 --mode vessel --threads 1 --out /workspace/fat; rc=$?; bash opt/closeout_push.sh fat job02_rc$rc; exit $rc
+{
+ "design": "O3t_s58",
+ "mode": "vessel",
+ "h_mm": 0.015,
+ "nz": 3,
+ "nodes": 61670,
+ "crimp_mm": 1.1,
+ "expand_mm": 3.4,
+ "p_dia_mmHg": 80.0,
+ "p_sys_mmHg": 160.0,
+ "compliance_pct_per_100mmHg": 6.0,
+ "vessel_mm": 3.0,
+ "spring_N_per_mm": 0.8814312501131697,
+ "F_dia_N": -0.028844770208333335,
+ "F_sys_N": -0.008076535658333328,
+ "se_MPa": 207.0,
+ "su_MPa": 1449.0,
+ "release_force_N": 0.22682206714545347,
+ "u_deployed_diastole_mm": -0.0005850037,
+ "u_expanded_mm": 0.03272492,
+ "D_expanded_mm": 3.399999978763015,
+ "D_deployed_diastole_mm": 3.1964247207456498,
+ "D_last_systole_mm": 3.2125992227397058,
+ "D_last_diastole_mm": 3.1964247207456498,
+ "pulsatile_diameter_change_pct": 0.5060185490707532,
+ "sf_goodman_tensor": {
+  "min": 0.1908915887221587,
+  "p0_1": 0.8857639605254026,
+  "p1": 2.4098473059678716,
+  "median": 23.906616879320016
+ },
+ "sf_goodman_vm": {
+  "min": 0.2754085875796362,
+  "p0_1": 0.9765160909213829,
+  "p1": 2.371136444300534,
+  "median": 24.456586594480154
+ },
+ "sf_goodman_p1": {
+  "min": 0.19330932907953238,
+  "p0_1": 1.1170013280279194,
+  "p1": 3.049837980343621,
+  "median": 77.08893391924755
+ },
+ "sigma_a_vm_MPa": {
+  "max": 498.9809005975126,
+  "p99_9": 97.43269107374934,
+  "p99": 49.828221125256945
+ },
+ "sigma_m_vm_MPa": {
+  "max": 2081.521831939435,
+  "p99_9": 989.4388619742394,
+  "p99": 388.4459984803904
+ },
+ "strain_a_eq": {
+  "max": 0.003243919665740456,
+  "p99_9": 0.00036530520268826126
+ },
+ "worst_node": {
+  "id": 7036,
+  "xyz_mm": [
+   1.195,
+   0.5235987755982988,
+   0.041400000000000006
+  ],
+  "sigma_a": 454.2502883471842,
+  "sigma_m": 2081.521831939435,
+  "peeq": 3.64351
+ },
+ "peeq_after_deploy_max": 4.63052,
+ "runtime_s": 2771.675043106079
+}
+Created autostash: 7a30449
+Applied autostash.
+PUSHED job02_rc0

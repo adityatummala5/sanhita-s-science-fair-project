@@ -1,0 +1,6 @@
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s38 --mode vessel --threads 1 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s58 --mode vessel --threads 1 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w110 --mode vessel --threads 1 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w120 --mode vessel --threads 1 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s38w110 --mode vessel --threads 1 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s58w120 --mode vessel --threads 1 --out /workspace/fat

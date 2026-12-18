@@ -1,0 +1,21 @@
+# O3b_02 tolerance: full evaluation of the 38.6 um shoulder variant, then screens, crimp and fatigue of all 6
+python3 opt/evaluate.py fullflow O3t_s38 --np 4 && python3 opt/evaluate.py fullplatelets O3t_s38 --seed-list 1-3 --weight 8 --jobs 3
+CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3b_02
+CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s58
+CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_w110
+CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_w120
+CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s38w110
+CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s58w120
+CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_s38
+CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_s38
+CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_s58
+CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_w110
+CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_w120
+CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_s38w110
+CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_s58w120
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s38 --mode vessel --threads 2 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s58 --mode vessel --threads 2 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w110 --mode vessel --threads 2 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_w120 --mode vessel --threads 2 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s38w110 --mode vessel --threads 2 --out /workspace/fat
+CCX_TIMEOUT_S=14400 python3 strength/fatigue.py --design O3t_s58w120 --mode vessel --threads 2 --out /workspace/fat

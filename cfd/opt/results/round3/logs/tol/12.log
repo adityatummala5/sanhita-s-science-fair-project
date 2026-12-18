@@ -1,0 +1,5 @@
+# CCX_TIMEOUT_S=14400 python3 opt/evaluate.py crimp O3t_s38w110; rc=$?; bash opt/closeout_push.sh tol job13_rc$rc; exit $rc
+{"design": "O3t_s38w110", "strut_width_um": 110.4, "crimp_target_mm": 1.1, "crimp_reached_mm": 1.0999999785263581, "first_interference_mm": null, "max_penetration_in_crimp_um": -0.165185488, "reaches_target_without_interference": true, "crimp_force_N": 0.1905048, "strain_crimp": {"p99_9": 0.32407, "p99": 0.134027, "max": 1.71776, "volume_pct_past_fracture": 0.06957920853918871}, "strain_expand": {"p99_9": 0.676831, "p99": 0.249009, "max": 3.88045, "volume_pct_past_fracture": 0.352871026202918}, "pressure_to_nominal_kPa": 110.69054705170961, "pressure_to_nominal_atm": 1.0924307629085577, "expanded_mm": 3.399999978763015, "released_mm": 3.2170613141518376, "recoil_pct": 5.380548992760106, "foreshortening_pct": 6.410797266231816, "unit_length_crimped_mm": 1.3603128500000001, "unit_length_released_mm": 1.273105951, "metal_coverage_released_pct": 23.625039907492337, "metal_volume_mm3": 0.014606834620869704, "runtime_s": 2937.7945375442505}
+Created autostash: aa8ba1c
+Applied autostash.
+PUSHED job13_rc0

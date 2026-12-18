@@ -1,0 +1,5 @@
+# CCX_TIMEOUT_S=5400 python3 opt/evaluate.py screen O3t_w120; rc=$?; bash opt/closeout_push.sh tol job05_rc$rc; exit $rc
+{"name": "O3t_w120", "fidelity": "screen", "params": {"w": 120.4, "r_top": 48.6, "L": 0.0, "e": 25.0}, "cfd_min": 31.0212504307429, "metal_change_pct": 11.376067862845707, "lowshear_wall_plus_strut_mm2": 2.661473540881917, "wall_lowWSS_pct": 19.581716030295226, "wall_TAWSS_Pa": 0.6342382113480054, "recirc_mm3": 0.0010283488370439727, "pressure_drop_Pa": 11.404886514, "exposed_wall_mm2": 6.622736100862579, "stent_area_mm2": 4.043127622373414, "stent_lowWSS_pct": 33.75179543242047, "crush_kPa": 108.19756271963374, "stiffness_kPa_per_pct": 25.02582119910979, "recoil_pct": 4.419245918671653, "crown_metal_mm3": 0.015403185272871716, "fea_min": 19.516306972503664, "fabrication_score": 1.0, "thinnest_feature_um": 100.0}
+Created autostash: 1197974
+Applied autostash.
+PUSHED job05_rc0

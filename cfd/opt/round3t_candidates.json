@@ -1,0 +1,140 @@
+[
+ {
+  "name": "O3t_s38",
+  "params": {
+   "w": 115.4,
+   "r_top": 38.6,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3t_s38",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 38.6,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 115.4
+   },
+   "description": "O3b_02 tolerance variant: width 115.4 um, shoulder 38.6 um, no taper (nominal 115.4, 48.6)"
+  }
+ },
+ {
+  "name": "O3t_s58",
+  "params": {
+   "w": 115.4,
+   "r_top": 58.6,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3t_s58",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 58.6,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 115.4
+   },
+   "description": "O3b_02 tolerance variant: width 115.4 um, shoulder 58.6 um, no taper (nominal 115.4, 48.6)"
+  }
+ },
+ {
+  "name": "O3t_w110",
+  "params": {
+   "w": 110.4,
+   "r_top": 48.6,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3t_w110",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 48.6,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 110.4
+   },
+   "description": "O3b_02 tolerance variant: width 110.4 um, shoulder 48.6 um, no taper (nominal 115.4, 48.6)"
+  }
+ },
+ {
+  "name": "O3t_w120",
+  "params": {
+   "w": 120.4,
+   "r_top": 48.6,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3t_w120",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 48.6,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 120.4
+   },
+   "description": "O3b_02 tolerance variant: width 120.4 um, shoulder 48.6 um, no taper (nominal 115.4, 48.6)"
+  }
+ },
+ {
+  "name": "O3t_s38w110",
+  "params": {
+   "w": 110.4,
+   "r_top": 38.6,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3t_s38w110",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 38.6,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 110.4
+   },
+   "description": "O3b_02 tolerance variant: width 110.4 um, shoulder 38.6 um, no taper (nominal 115.4, 48.6)"
+  }
+ },
+ {
+  "name": "O3t_s58w120",
+  "params": {
+   "w": 120.4,
+   "r_top": 58.6,
+   "L": 0.0,
+   "e": 25.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "O3t_s58w120",
+   "type": "faired",
+   "params": {
+    "style": "combo",
+    "radius_um": 58.6,
+    "taper_um": 0.0,
+    "edge_thickness_um": 25.0,
+    "fillet_um": 0.0,
+    "width_um": 120.4
+   },
+   "description": "O3b_02 tolerance variant: width 120.4 um, shoulder 58.6 um, no taper (nominal 115.4, 48.6)"
+  }
+ }
+]
