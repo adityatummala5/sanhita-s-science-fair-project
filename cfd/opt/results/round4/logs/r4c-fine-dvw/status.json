@@ -1,0 +1,33 @@
+{
+ "time": "2026-12-18 18:02:03",
+ "running": {
+  "R4_DVW118_90_medium_c1": 20
+ },
+ "pending": [
+  "R4_DVW118_90_map",
+  "R4_DVW118_90_fine5",
+  "prep_R4_DVW118_90_fine5",
+  "seed_fine5_R4_DVW118_90_1",
+  "seed_fine5_R4_DVW118_90_2",
+  "seed_fine5_R4_DVW118_90_3",
+  "seed_fine5_R4_DVW118_90_4",
+  "seed_fine5_R4_DVW118_90_5",
+  "seed_fine5_R4_DVW118_90_6",
+  "seed_fine5_R4_DVW118_90_7",
+  "seed_fine5_R4_DVW118_90_8",
+  "seed_fine5_R4_DVW118_90_9",
+  "seed_fine5_R4_DVW118_90_10",
+  "seed_fine5_R4_DVW118_90_11",
+  "seed_fine5_R4_DVW118_90_12",
+  "seed_fine5_R4_DVW118_90_13",
+  "seed_fine5_R4_DVW118_90_14",
+  "seed_fine5_R4_DVW118_90_15"
+ ],
+ "done": {
+  "R4_DVW118_90_fine5_mesh": {
+   "rc": 0,
+   "minutes": 3.3
+  }
+ },
+ "failed": {}
+}
