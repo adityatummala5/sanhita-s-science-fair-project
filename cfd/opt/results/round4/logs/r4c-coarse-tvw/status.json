@@ -1,7 +1,6 @@
 {
- "time": "2026-12-18 18:06:14",
+ "time": "2026-12-18 18:10:14",
  "running": {
-  "crimp_R4t_c117.5": 2,
   "crimp_R4t_c122.5": 2,
   "seed_coarse_R4_TVW120_90_1": 2,
   "seed_coarse_R4_TVW120_90_2": 2,
@@ -16,10 +15,10 @@
   "seed_coarse_R4_TVW120_90_11": 2,
   "seed_coarse_R4_TVW120_90_12": 2,
   "seed_coarse_R4_TVW120_90_13": 2,
-  "seed_coarse_R4_TVW120_90_14": 2
+  "seed_coarse_R4_TVW120_90_14": 2,
+  "seed_coarse_R4_TVW120_90_15": 2
  },
  "pending": [
-  "seed_coarse_R4_TVW120_90_15",
   "crimp_R4t_a85",
   "crimp_R4t_a95",
   "crimp_R4t_t80",
@@ -81,6 +80,10 @@
   "strength_R4t_w-2.5": {
    "rc": 0,
    "minutes": 20.3
+  },
+  "crimp_R4t_c117.5": {
+   "rc": 0,
+   "minutes": 24.3
   }
  },
  "failed": {}
