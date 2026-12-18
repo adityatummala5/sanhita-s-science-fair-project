@@ -2,8 +2,10 @@
 """Goodman diagrams and safety-factor table from finished fatigue.py runs.
 
 Run from cfd/:
-  python3 strength/summarize_fatigue.py --runs /workspace/fatigue --se 207 --su 1103 \
+  python3 strength/summarize_fatigue.py --runs /workspace/fatigue --se 207 --su 1449 \
       --out results/4_structural/fatigue
+(The reported results use --su 1449, the true tensile strength from Marrey et al. 2006; --su 1103, the
+engineering value, is the sensitivity case in results/4_structural/fatigue/README.md.)
 Reads <runs>/<design>_h<h>_nz<nz>/<mode>/fatigue.json and nodes.npz; writes summary.csv,
 safety_factors.json, goodman_<mode>.png and a copy of each run's fatigue.json (without the
 per-increment history) and a reduced nodes file (the 2% of metal volume nearest failure).

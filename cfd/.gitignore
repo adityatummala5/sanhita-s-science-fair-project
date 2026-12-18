@@ -1,5 +1,5 @@
 # OpenFOAM cases are large and fully reproducible from the config
-runs/
+/runs/
 geometry_out/_unzipped/
 __pycache__/
 *.pyc

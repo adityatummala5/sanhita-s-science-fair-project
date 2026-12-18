@@ -91,7 +91,7 @@ What Sorensen 1999 validated against: parallel-plate flow of whole blood over co
 
 * A 0.917 mm tube opening into a 3.00 mm collagen-coated glass tube (step 1.04 mm). Reynolds number 38 in the small tube.
 * Washed human platelets (Sorensen used 4.5 × 10⁸ resting and 0.5 × 10⁸ activated per mL) with red cells at 0% or 20% hematocrit, apyrase, no plasma proteins, 1 minute.
-* Viscosity 0.0110 Pa·s (0%) and 0.0230 Pa·s (20%), mean inlet velocity 4.3 and 9.0 cm/s.
+* Viscosity 0.00110 Pa·s (0%) and 0.00230 Pa·s (20%), that is 0.0110 and 0.0230 poise, mean inlet velocity 4.3 and 9.0 cm/s. With density 1,050 kg/m³ and the 0.917 mm tube these give Re 38, and they are the values `validation/karino_goldsmith.py` uses.
 * At 20% hematocrit: reattachment at 5.0 mm, adhesion peaks at about 4.0 per 1000 µm² at z = 2 to 3 mm, falls to a minimum of 2.0 at the reattachment point, then levels off at 2.5 to 2.7 downstream.
 
 ### Our setup
