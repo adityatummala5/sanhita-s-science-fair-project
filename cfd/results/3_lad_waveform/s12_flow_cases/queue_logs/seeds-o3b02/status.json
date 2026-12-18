@@ -1,25 +1,24 @@
 {
- "time": "2026-12-18 14:25:30",
+ "time": "2026-12-18 17:03:31",
  "running": {
   "O3b_02_fine5": 28,
   "seed_coarse_O3b_02_6": 2,
-  "seed_coarse_O3b_02_7": 2
+  "s2_coarse_O3b_02_8": 2
  },
  "pending": [
   "prep_O3b_02_fine5",
-  "seed_fine5_O3b_02_6",
-  "seed_fine5_O3b_02_7",
-  "seed_fine5_O3b_02_8",
-  "seed_fine5_O3b_02_9",
-  "seed_fine5_O3b_02_10",
-  "seed_fine5_O3b_02_11",
-  "seed_fine5_O3b_02_12",
-  "seed_fine5_O3b_02_13",
-  "seed_fine5_O3b_02_14",
-  "seed_fine5_O3b_02_15",
-  "seed_coarse_O3b_02_8",
-  "seed_coarse_O3b_02_9",
-  "seed_coarse_O3b_02_10"
+  "s2_fine5_O3b_02_6",
+  "s2_fine5_O3b_02_7",
+  "s2_fine5_O3b_02_8",
+  "s2_fine5_O3b_02_9",
+  "s2_fine5_O3b_02_10",
+  "s2_fine5_O3b_02_11",
+  "s2_fine5_O3b_02_12",
+  "s2_fine5_O3b_02_13",
+  "s2_fine5_O3b_02_14",
+  "s2_fine5_O3b_02_15",
+  "s2_coarse_O3b_02_9",
+  "s2_coarse_O3b_02_10"
  ],
  "done": {
   "O3b_02_fine5_mesh": {
@@ -41,7 +40,32 @@
   "prep_O3b_02_coarse": {
    "rc": 0,
    "minutes": 10.0
+  },
+  "seed_coarse_O3b_02_7": {
+   "rc": 0,
+   "minutes": 158.0
   }
  },
- "failed": {}
+ "failed": {
+  "seed_coarse_O3b_02_9": "cancelled",
+  "seed_fine5_O3b_02_12": "cancelled",
+  "seed_fine5_O3b_02_6": "cancelled",
+  "seed_coarse_O3b_02_8": "cancelled",
+  "seed_fine5_O3b_02_8": "cancelled",
+  "seed_fine5_O3b_02_9": "cancelled",
+  "seed_fine5_O3b_02_10": "cancelled",
+  "seed_fine5_O3b_02_7": "cancelled",
+  "seed_fine5_O3b_02_11": "cancelled",
+  "seed_fine5_O3b_02_13": "cancelled",
+  "seed_fine5_O3b_02_14": "cancelled",
+  "seed_fine5_O3b_02_15": "cancelled",
+  "seed_coarse_O3b_02_10": "cancelled",
+  "seed4t_fine5_11": "cancelled",
+  "seed4t_fine5_12": "cancelled",
+  "seed4t_fine5_7": "cancelled",
+  "seed4t_fine5_6": "cancelled",
+  "seed4t_fine5_9": "cancelled",
+  "seed4t_fine5_8": "cancelled",
+  "seed4t_fine5_10": "cancelled"
+ }
 }

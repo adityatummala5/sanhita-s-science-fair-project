@@ -11,3 +11,5 @@
 14:24:50 done prep_O3b_02_coarse rc=0 10.0 min
 14:24:50 start seed_coarse_O3b_02_6 on 2 cores
 14:24:50 start seed_coarse_O3b_02_7 on 2 cores
+17:02:51 done seed_coarse_O3b_02_7 rc=0 158.0 min
+17:02:51 start s2_coarse_O3b_02_8 on 2 cores
