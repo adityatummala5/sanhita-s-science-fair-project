@@ -20,7 +20,13 @@ Stages (run from cfd/):
   python3 validation/karino_goldsmith.py flow --hct 0.2         # build + solve the wedge case
   python3 validation/karino_goldsmith.py grid --hct 0.2         # resample the flow onto a (z, r) grid
   python3 validation/karino_goldsmith.py track --hct 0.2 --krs 3.7e-6 --seed 1 --tag coded
-  python3 validation/karino_goldsmith.py summary
+  python3 validation/karino_goldsmith.py summary [--hct 0.2]  # normalised table of every finished run
+
+The summary stage needs only numpy and the committed files: seeds/hct<H>_<tag>_seed<N>/profile.csv and
+summary.json, and digitized_sorensen2002.csv. Each profile is divided by its own plateau (mean over
+z = 10 to 18 mm); the peak is the highest value and the minimum the lowest value from the first point
+after the step up to the start of the plateau. Writes summary.csv in the results folder and prints the
+README table.
 """
 from __future__ import annotations
 
@@ -415,9 +421,67 @@ def track(hct, krs, seed, tag, t_end=60.0, dt=2e-3, n_fill=300_000, inj_per_s=40
     print(json.dumps(summ), flush=True)
 
 
+# ----------------------------------------------------------------------------------------------
+PLATEAU_MM = (10.0, 18.0)            # plateau window along the large tube (mm)
+MEASURED = {0.0: "KG1979_0Hct_Re38_exp", 0.2: "KG1979_20Hct_Re38_exp"}   # datasets in digitized_sorensen2002.csv
+LABELS = {"project": "k_rs {k} (project)", "old_coded": "k_rs {k} (old)",
+          "low_k": "k_rs {k} (Sorensen's fit for this suspension)"}
+
+
+def profile_shape(z, v):
+    """Step, peak and minimum of a deposition profile, each divided by the plateau mean."""
+    z, v = np.asarray(z, float), np.asarray(v, float)
+    plateau = v[(z >= PLATEAU_MM[0]) & (z <= PLATEAU_MM[1])].mean()
+    n = v / plateau
+    up = z < PLATEAU_MM[0]
+    ipk = int(np.argmax(np.where(up, n, -np.inf)))
+    imn = int(np.argmin(np.where(up & (np.arange(len(z)) > 0), n, np.inf)))
+    return {"step_ratio": n[0], "step_z_mm": z[0], "peak_ratio": n[ipk], "peak_z_mm": z[ipk],
+            "min_ratio": n[imn], "min_z_mm": z[imn], "plateau_per_1000um2": plateau}
+
+
+def stage_summary(hct):
+    rows = []
+    dig = [r for r in csv.DictReader(l for l in open(os.path.join(OUT, "digitized_sorensen2002.csv")) if not l.startswith("#"))
+           if r["dataset"] == MEASURED[hct]]
+    sh = profile_shape([float(r["x_mm"]) for r in dig], [float(r["platelets_per_1000um2"]) for r in dig])
+    rows.append({"case": "measured", "label": "Measured", "k_rs_m_s": "", "seed": "", **sh, "plateau_parcels_per_bin": "",
+                 "reattachment_mm": 5.0 if hct == 0.2 else ""})
+    hdir = f"hct{int(round(hct * 100))}_"
+    runs = []
+    for f in glob.glob(os.path.join(OUT, "seeds", hdir + "*", "summary.json")):
+        sm = json.load(open(f))
+        runs.append((-sm["k_rs_m_s"], sm["seed"], sm, os.path.dirname(f)))
+    for _, _, sm, d in sorted(runs, key=lambda t: t[:2]):
+        pr = list(csv.DictReader(open(os.path.join(d, "profile.csv"))))
+        z = [float(r["z_mm"]) for r in pr]
+        sh = profile_shape(z, [float(r["per_1000um2_60s"]) for r in pr])
+        par = [int(r["parcels"]) for r, zz in zip(pr, z) if PLATEAU_MM[0] <= zz <= PLATEAU_MM[1]]
+        k = f"{sm['k_rs_m_s']:g}".replace("e-0", "e-")
+        rows.append({"case": os.path.basename(d), "label": LABELS.get(sm["tag"], "k_rs {k} (" + sm["tag"] + ")").format(k=k),
+                     "k_rs_m_s": sm["k_rs_m_s"], "seed": sm["seed"], **sh,
+                     "plateau_parcels_per_bin": round(float(np.mean(par)), 1),
+                     "reattachment_mm": sm["grid_info"]["reattachment_mm"]})
+    for r in rows:
+        for k in ("step_ratio", "peak_ratio", "min_ratio", "plateau_per_1000um2"):
+            r[k] = round(float(r[k]), 4)
+    out = os.path.join(OUT, "summary.csv" if hct == 0.2 else f"summary_hct{int(round(hct * 100))}.csv")
+    with open(out, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"wrote {os.path.relpath(out, CFD)}\n")
+    print("| | At the step | Peak (position) | Minimum (position) | Plateau, per 1000 µm² |")
+    print("|---|---|---|---|---|")
+    for r in rows:
+        pl_ = f"{r['plateau_per_1000um2']:.2f}" if r["case"] == "measured" else f"{r['plateau_per_1000um2']:.1f}"
+        print(f"| {r['label']} | {r['step_ratio']:.2f} (z = {r['step_z_mm']:g} mm) | {r['peak_ratio']:.2f} ({r['peak_z_mm']:g} mm) "
+              f"| {r['min_ratio']:.2f} ({r['min_z_mm']:g} mm) | {pl_} |")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["flow", "grid", "track"])
+    ap.add_argument("stage", choices=["flow", "grid", "track", "summary"])
     ap.add_argument("--hct", type=float, default=0.2)
     ap.add_argument("--krs", type=float, default=3.7e-6)
     ap.add_argument("--seed", type=int, default=1)
@@ -431,5 +495,7 @@ if __name__ == "__main__":
         stage_flow(a.hct)
     elif a.stage == "grid":
         stage_grid(a.hct)
+    elif a.stage == "summary":
+        stage_summary(a.hct)
     else:
         track(a.hct, a.krs, a.seed, a.tag, t_end=a.t_end, n_fill=a.n_fill, inj_per_s=a.inj)

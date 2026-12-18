@@ -377,9 +377,10 @@ python3 validation/karino_goldsmith.py grid --hct 0.2
 python3 validation/karino_goldsmith.py track --hct 0.2 --krs 3.7e-5 --seed 1 --tag project
 python3 validation/karino_goldsmith.py track --hct 0.2 --krs 3.7e-6 --seed 1 --tag old_coded
 python3 validation/karino_goldsmith.py track --hct 0.2 --krs 1e-7   --seed 1 --tag low_k
+python3 validation/karino_goldsmith.py summary --hct 0.2
 ```
 
-Outputs: `cfd/results/5_validation/karino_goldsmith1979/seeds/hct20_<tag>_seed1/` (`profile.csv`, `summary.json`), `flow/`, and the digitised measurements `digitized_sorensen2002.csv`. The docstring lists a `summary` stage, but the script accepts only `flow`, `grid` and `track`; the normalised table in the README has no script in the repository. The 0% hematocrit runs did not finish. No deck script reads either validation folder.
+Outputs: `cfd/results/5_validation/karino_goldsmith1979/seeds/hct20_<tag>_seed1/` (`profile.csv`, `summary.json`), `flow/`, the digitised measurements `digitized_sorensen2002.csv`, and `summary.csv` from the `summary` stage. The `summary` stage needs only numpy and the committed files. It divides each profile by its own plateau (mean over z = 10 to 18 mm), takes the peak and minimum between the first point after the step and z = 10 mm, writes `summary.csv` and prints the normalised table. Its output matches the committed table (section 2 of `cfd/results/5_validation/README.md`) to every printed digit. For the measured profile it prints the positions of the digitised points (1.97 and 5.05 mm), where that table gives ranges (2 to 3 mm, 4.5 to 5 mm). The 0% hematocrit runs did not finish. No deck script reads either validation folder.
 
 ## Strength crown test
 
@@ -428,9 +429,10 @@ Purpose: check that each design can be crimped onto a balloon and opened like ba
 ```bash
 python3 strength/crimp_expand.py --design H2_round_bigfillet --out /workspace/crimp
 cp /workspace/crimp/H2_round_bigfillet/crimp_expand.json results/4_structural/crimp_expand/H2_round_bigfillet.json
+python3 tools/build_tables.py crimp_expand
 ```
 
-Outputs: `cfd/results/4_structural/crimp_expand/<design>.json` and `summary.csv`. The script that built `summary.csv` is not in the repository. No deck script reads this folder.
+Outputs: `cfd/results/4_structural/crimp_expand/<design>.json` and `summary.csv`. `tools/build_tables.py crimp_expand` rebuilds `summary.csv` from the 14 JSON files and prints the README table, with the verdict from the pass rule (limit 1.1 times bare's value, plus 0.5 points for recoil and foreshortening). Both match the committed CSV and README table exactly. No deck script reads this folder.
 
 ## Optimizer rounds 1 to 3
 
@@ -457,7 +459,15 @@ python3 opt/propose.py --q 8                       # -> opt/results/round1/propo
 python3 opt/evaluate.py full O1_17 --seeds 3       # each picked shape
 ```
 
-Outputs: `cfd/opt/results/round1/screen/`, `full/`, `full_runs/` (per-shape flow, platelet and strength files), `proposal.json`, `full_summary.csv`, `wss_maps/`. No script in the repository builds `full_summary.csv`. `propose.py` reads `cfd/results/3_lad_waveform/new_designs_medium_lad/summary.csv` and `cfd/results/4_structural/strength/summary.csv` for the existing designs.
+To rebuild `full_summary.csv` (numpy only):
+
+```bash
+python3 tools/build_tables.py round1
+```
+
+It reads `full_runs/<shape>/` (flow `metrics.json` and `geometry.json`, the seed `summary.json` files, strength `result.json`), checks them against `full/<shape>.json`, and takes H2's five platelet runs from `cfd/results/3_lad_waveform/platelet_comparison_medium_lad/` and `seeds_medium_lad/` for the Welch t-test. As in the committed table, the H2 and bare reference values are the published, rounded numbers in `new_designs_medium_lad/summary.csv` (slow-flow area 1.86 mm², 4,230 platelets, 1,005 per mm², recirculation 0.00059 mm³, 6,827 bare platelets) and `cfd/results/4_structural/strength/summary.csv` (233 and 92.7 kPa). The output matches the committed file exactly. With full-precision references, five entries would move by 1 or 2 points: `slow_vs_H2` for O1_25 (0 to -1) and `recirc_vs_H2` for O1_03 (6 to 5), O1_14 (91 to 89), O1_15 (-37 to -38) and O1_25 (40 to 39); the script prints these.
+
+Outputs: `cfd/opt/results/round1/screen/`, `full/`, `full_runs/` (per-shape flow, platelet and strength files), `proposal.json`, `full_summary.csv`, `wss_maps/`. `propose.py` reads `cfd/results/3_lad_waveform/new_designs_medium_lad/summary.csv` and `cfd/results/4_structural/strength/summary.csv` for the existing designs.
 
 ### Round 2 (7 December, inset fillet)
 
@@ -467,9 +477,10 @@ Outputs: `cfd/opt/results/round1/screen/`, `full/`, `full_runs/` (per-shape flow
 python3 opt/make_round2.py
 python3 opt/evaluate.py screen O2_C15 O2_C17 O2_01    # ...
 python3 opt/evaluate.py crimp  O2_C15 O2_C17 O2_01    # ...
+python3 tools/build_tables.py round2
 ```
 
-Outputs: `cfd/opt/results/round2/screen/` and `crimp/`. There is no round 2 README or summary script; the result is described in `docs/PROJECT_CONTEXT.md` (7 December update).
+Outputs: `cfd/opt/results/round2/screen/`, `crimp/`, `summary.csv` and `README.md`. `tools/build_tables.py round2` builds `summary.csv` and the README table, with bare and R2 as reference rows from the round 1 screen and `cfd/results/4_structural/crimp_expand/`. Round 2 had no table before; the ranges it gives (metal -8 to -56%, screen crush 11 to 62 kPa, all 18 crimp to 1.1 mm) agree with `docs/PROJECT_CONTEXT.md` (7 December update). O2_14, O2_15 and O2_16 have no screen or crimp files anywhere in the git history.
 
 ### Round 3 (14 to 15 December, strut width; O3b_02 winner)
 
@@ -490,7 +501,24 @@ python3 opt/evaluate.py fullplatelets O3b_02 --seed-list 1-5 --weight 8 --jobs 5
 python3 tools/fixed_model_summary.py
 ```
 
-On the workers these ran through `bash opt/worker_round3.sh NAME JOBS_BASE64 8` (`opt/run_jobs.py`, 8 jobs at a time). Outputs: `cfd/opt/results/round3/screen/`, `crimp/`, `full/<name>.json` and `<name>_flow.json`, `proposal.json`, `proposal_3b.json`, `width_check.json`, `logs/`; seeds in `cfd/results/3_lad_waveform/fixed_model_medium/<name>/`. The README tables have no summary script. No deck script reads round 1 to 3 results.
+On the workers these ran through `bash opt/worker_round3.sh NAME JOBS_BASE64 8` (`opt/run_jobs.py`, 8 jobs at a time). Outputs: `cfd/opt/results/round3/screen/`, `crimp/`, `full/<name>.json` and `<name>_flow.json`, `proposal.json`, `proposal_3b.json`, `width_check.json`, `logs/`; seeds in `cfd/results/3_lad_waveform/fixed_model_medium/<name>/`. No deck script reads round 1 to 3 results.
+
+To rebuild the README's screen and full-evaluation tables (numpy only):
+
+```bash
+python3 tools/build_tables.py round3
+```
+
+It writes `screen_summary.csv` and `full_summary.csv` in `cfd/opt/results/round3/` and prints both tables and the pairwise Welch t-tests. The screen table (with its crimp columns) uses the 27 shapes in `opt/round3_candidates.json`, refits the screen-to-full slow-flow line from round 1 data and checks it against `proposal.json`. The full table uses platelet seeds 1 to 5 only, as the README does; O3b_02 has had 10 seeds since Run B (17 December). The screen table matches the README exactly. In the full table, two shapes differ in the last digit, and the JSON files (unchanged since they were first committed) are right:
+
+| Shape | Column | README | From the JSON |
+|---|---|---|---|
+| O3b_03 | slow-flow area | 2.58 mm² | 2.57 mm² (2.5746) |
+| O3b_03 | recoil (crimp test) | 5.2% | 5.1% (5.149) |
+| O3_24 | slow-flow area | 2.66 mm² | 2.65 mm² (2.6549) |
+| O3_24 | recoil (crimp test) | 5.2% | 5.1% (5.147) |
+
+The row order does not change. The README's statement that the five 3b shapes cannot be told apart at "p = 0.27 to 0.97" does not match the seeds either: the 10 pairwise p-values among them run from 0.08 (O3b_02 against O3b_06) to 0.97. The O3_24 comparisons (p = 0.004 to 0.046) match. The README itself has not been changed.
 
 ## Fatigue, whole-ring contact and structural closeout
 
@@ -526,7 +554,7 @@ Outputs: `cfd/results/4_structural/ring_contact/` (`summary.csv`, `crush_curves.
 
 ### Structural closeout (branch `blob/structural-closeout-2026-12-16`)
 
-Ring mesh check: bare and O3b_02 at h 0.04 / nz 2 (about 155,000 nodes), `CCX_TIMEOUT_S=36000`, one thread, job list `cfd/opt/jobs_closeout_ring.txt`. Runtime: bare 253 min, O3b_02 342 min (both jobs), unit 2 to 3 min. Outputs: `cfd/results/4_structural/ring_mesh_check/` (JSON copied by `opt/closeout_push.sh`; the table is in the README, no summary script).
+Ring mesh check: bare and O3b_02 at h 0.04 / nz 2 (about 155,000 nodes), `CCX_TIMEOUT_S=36000`, one thread, job list `cfd/opt/jobs_closeout_ring.txt`. Runtime: bare 253 min, O3b_02 342 min (both jobs), unit 2 to 3 min. Outputs: `cfd/results/4_structural/ring_mesh_check/` (JSON copied by `opt/closeout_push.sh`). `python3 tools/build_tables.py ring_mesh_check` writes `summary.csv` there and prints the README table, taking the 60 µm columns from `cfd/results/4_structural/ring_contact/` (`ring_<design>.json`, `unit_<design>_h0.06_nz1.json`). It matches the README except for O3b_02 at 60 µm × 1: the README gives 0.44 and 0.97 for ring strain after crimp and after expansion, which are the crown unit's values (`unit_strain_*_p99_9` in `ring_contact/summary.csv`); the ring's own values in `ring_O3b_02.json` are 0.41 and 0.84. So O3b_02's expansion strain rises 4% with refinement (0.84 to 0.88), not falls from 0.97, and the README's "10 to 18%" applies to bare only. The README's percentage changes were computed from rounded table values, so a few differ by 0.1 from the raw ones (bare ring crush -4.0%, unit -1.2%; O3b_02 gap -0.4 µm).
 
 O3b_02 tolerance: variants in `cfd/opt/round3t_candidates.json` (width 110.4 / 115.4 / 120.4 µm, shoulder 38.6 / 48.6 / 58.6 µm; six variants plus O3b_02). Each got the screen (`CCX_TIMEOUT_S=5400`), the crimp test (`CCX_TIMEOUT_S=14400`) and fatigue in vessel mode; O3t_s38 also got `fullflow --np 4` and `fullplatelets` with 3 seeds at W = 8. Job lists `cfd/opt/jobs_closeout_tol.txt` and `cfd/opt/jobs_closeout_fat.txt`. The fatigue results come from the `fat` worker (1 thread each, 73 to 95 min); the duplicate fatigue lines in the `tol` list finished in 0.0 min per its status log. Other runtimes: screens 25 to 51 min, crimps 49 to 71 min, O3t_s38 full evaluation 652 min. Hardware: Blob cloud workers set up by `opt/worker_closeout.sh` (default 4 jobs at a time); size not recorded. Cost not recorded.
 
@@ -536,7 +564,7 @@ python3 opt/run_jobs.py opt/jobs_closeout_tol.txt 4              # needs /worksp
 python3 strength/summarize_fatigue.py --runs /workspace/fat --se 207 --su 1449 --out results/4_structural/fatigue_tolerance
 ```
 
-Outputs: `cfd/opt/results/round3/screen/`, `crimp/`, `full/O3t_s38*.json`; `cfd/results/4_structural/fatigue_tolerance/` (from `strength/summarize_fatigue.py`); `cfd/opt/results/round3/tolerance/summary.csv` (no script in the repository); O3t_s38 seeds in `cfd/results/3_lad_waveform/fixed_model_medium/O3t_s38/`. No deck script reads any of these.
+Outputs: `cfd/opt/results/round3/screen/`, `crimp/`, `full/O3t_s38*.json`; `cfd/results/4_structural/fatigue_tolerance/` (from `strength/summarize_fatigue.py`); `cfd/opt/results/round3/tolerance/summary.csv` (from `python3 tools/build_tables.py tolerance`, which matches the committed CSV and README table exactly; it reads the round 3 screen and crimp JSON and the fatigue safety factors from the per-run JSON files in `fatigue_tolerance/` and, for bare and O3b_02, `cfd/results/4_structural/fatigue/`); O3t_s38 seeds in `cfd/results/3_lad_waveform/fixed_model_medium/O3t_s38/`. No deck script reads any of these.
 
 ## Optimizer round 4 and new designs
 
@@ -574,15 +602,15 @@ deck/export_pdf.sh                         # PowerPoint on a Mac, through osascr
 | Step 1D sensitivity | `cfd/results/3_lad_waveform/sensitivity/` | `tools/sensitivity_summary.py` | flows 59 to 217 min, seeds 56 to 328 min | part of about $322 |
 | Run B O3b_02 robustness | `.../sensitivity/`, `.../fixed_model_medium/O3b_02/` | `tools/sensitivity_summary.py` | 7.1 h on one worker | not recorded |
 | Validation, Kolandaivelu | `cfd/results/5_validation/kolandaivelu2011/` | `validation/kolandaivelu.py summary` | flow 90 to 172 min, seeds about 65 min | part of about $322 |
-| Validation, Karino and Goldsmith | `cfd/results/5_validation/karino_goldsmith1979/` | none in the repository | flow 34 min, tracking 167 to 173 min | part of about $322 |
+| Validation, Karino and Goldsmith | `cfd/results/5_validation/karino_goldsmith1979/` | `validation/karino_goldsmith.py summary` | flow 34 min, tracking 167 to 173 min | part of about $322 |
 | Strength crown test | `cfd/results/4_structural/strength/` | `strength/summarize.py` | about 25 min per design | not recorded |
-| Crimp and expand | `cfd/results/4_structural/crimp_expand/` | none in the repository | 17 to 161 min per design | about $10 |
-| Optimizer round 1 | `cfd/opt/results/round1/` | `opt/propose.py` (proposal); none for `full_summary.csv` | screen about 12 min, full 3 to 4 h per shape | about $45 |
-| Optimizer round 2 | `cfd/opt/results/round2/` | none | screen flow 4 to 52 min plus crown 4 to 53 min, crimp 21 to 79 min per shape | not recorded |
-| Optimizer round 3 | `cfd/opt/results/round3/`, `.../fixed_model_medium/` | `opt/propose.py --round 3/3b`, `tools/fixed_model_summary.py` | screen workers 70 to 96 min; full about 7.5 h on 2 workers | about $60 |
+| Crimp and expand | `cfd/results/4_structural/crimp_expand/` | `tools/build_tables.py crimp_expand` | 17 to 161 min per design | about $10 |
+| Optimizer round 1 | `cfd/opt/results/round1/` | `opt/propose.py` (proposal); `tools/build_tables.py round1` (`full_summary.csv`) | screen about 12 min, full 3 to 4 h per shape | about $45 |
+| Optimizer round 2 | `cfd/opt/results/round2/` | `tools/build_tables.py round2` | screen flow 4 to 52 min plus crown 4 to 53 min, crimp 21 to 79 min per shape | not recorded |
+| Optimizer round 3 | `cfd/opt/results/round3/`, `.../fixed_model_medium/` | `opt/propose.py --round 3/3b`, `tools/fixed_model_summary.py`, `tools/build_tables.py round3` (README tables) | screen workers 70 to 96 min; full about 7.5 h on 2 workers | about $60 |
 | Fatigue | `cfd/results/4_structural/fatigue/` | `strength/summarize_fatigue.py` | 25 to 35 min per run | part of about $322 |
 | Whole ring with contact | `cfd/results/4_structural/ring_contact/` | `strength/summarize_ring.py` | about 40 to 45 min per design | part of about $322 |
-| Ring mesh check | `cfd/results/4_structural/ring_mesh_check/` | none | 4.2 to 5.7 h per design | not recorded |
-| O3b_02 tolerance | `cfd/opt/results/round3/tolerance/`, `cfd/results/4_structural/fatigue_tolerance/` | `strength/summarize_fatigue.py` (fatigue); none for `tolerance/summary.csv` | screen 25 to 51 min, crimp 49 to 71 min, fatigue 73 to 95 min, O3t_s38 full 652 min | not recorded |
+| Ring mesh check | `cfd/results/4_structural/ring_mesh_check/` | `tools/build_tables.py ring_mesh_check` | 4.2 to 5.7 h per design | not recorded |
+| O3b_02 tolerance | `cfd/opt/results/round3/tolerance/`, `cfd/results/4_structural/fatigue_tolerance/` | `strength/summarize_fatigue.py` (fatigue); `tools/build_tables.py tolerance` (`tolerance/summary.csv`) | screen 25 to 51 min, crimp 49 to 71 min, fatigue 73 to 95 min, O3t_s38 full 652 min | not recorded |
 | Optimizer round 4 | `cfd/opt/results/round4/` (separate branch) | | | |
 | Deck | `deck/` | `deck/build_deck.py` | not recorded | none |

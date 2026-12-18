@@ -86,17 +86,18 @@ Each of the 6 shapes got: medium-mesh pulsatile flow with the LAD waveform (Case
 | Shape | Width, shoulder, taper (µm) | Slow-flow area (mm²) | Wall shear, mean (Pa) | Exposed wall below 0.4 Pa | Recirculation (mm³) | Platelets adhered, 5 seeds (mean ± SD) | Deposits per mm² | Crush (kPa) | Metal vs bare | Crimps to 1.1 mm | Strain after crimp / expand | Recoil (crimp test) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | O3b_01 | 118.6, 48.9, 9.5 | 2.56 | 0.688 | 18.0% | 0.00125 | 13,410 ± 455 | 4,198 | 93.0 | +6.7% | yes | 0.34 / 0.68 | 5.1% |
-| O3b_03 | 117.2, 49.4, 4.9 | 2.58 | 0.682 | 18.0% | 0.00114 | 13,366 ± 459 | 4,195 | 93.2 | +6.1% | yes | 0.34 / 0.66 | 5.2% |
+| O3b_03 | 117.2, 49.4, 4.9 | 2.57 | 0.682 | 18.0% | 0.00114 | 13,366 ± 459 | 4,195 | 93.2 | +6.1% | yes | 0.34 / 0.66 | 5.1% |
 | O3b_02 | 115.4, 48.6, 0 | 2.59 | 0.672 | 18.3% | 0.00118 | 13,205 ± 335 | 4,154 | 97.0 | +5.8% | yes | 0.32 / 0.68 | 5.2% |
 | O3b_04 | 118.1, 47.9, 4.1 | 2.60 | 0.674 | 18.2% | 0.00115 | 13,424 ± 599 | 4,137 | 96.4 | +7.8% | yes | 0.33 / 0.67 | 5.2% |
-| O3_24 | 118.7, 38.5, 10.3 | 2.66 | 0.681 | 18.6% | 0.00141 | 13,979 ± 192 | 4,249 | 95.8 | +9.4% | yes | 0.33 / 0.68 | 5.2% |
+| O3_24 | 118.7, 38.5, 10.3 | 2.65 | 0.681 | 18.6% | 0.00141 | 13,979 ± 192 | 4,249 | 95.8 | +9.4% | yes | 0.33 / 0.68 | 5.1% |
 | O3b_06 | 117.5, 43.9, 6.4 | 2.67 | 0.683 | 18.7% | 0.00136 | 13,784 ± 536 | 4,227 | 96.6 | +8.5% | yes | 0.33 / 0.65 | 5.2% |
 
 Earlier medium-mesh LAD runs (flow is unaffected by the platelet fix): bare 3.37 mm² slow-flow area and 0.638 Pa wall shear, R2 2.78 mm² and 0.673 Pa. Crimp test: bare 0.30 / 0.66 strain, recoil 5.8%. Pressure drop is 11.35 to 11.37 Pa for every round 3 shape. The standard crown test gives 4.4 to 4.5% recoil for every round 3 shape (bare 5.0%).
 
 * All 6 meet every constraint. The four 3b shapes predicted at 94 to 102 kPa came out at 93.0 to 97.0 kPa on the standard crown test; O3b_01 and O3b_03 clear bare's 92.7 kPa by only 0.3 to 0.5%, inside the screen's error.
 * Slow-flow area is 21 to 24% below bare's earlier 3.37 mm² and 4 to 8% below R2's 2.78 mm².
-* Platelets: the five 3b shapes cannot be told apart (pairwise Welch t-tests, p = 0.27 to 0.97, 15 tests with no correction). O3_24, with smaller shoulders and the longest taper, has 4 to 6% more platelets than O3b_01, O3b_02 and O3b_03 (p = 0.004 to 0.046, uncorrected). Platelet counts at k_rs = 3.7e-5 and parcel weight 8 are about 3 times the pre-fix numbers in `PROJECT_CONTEXT.md`, so only comparisons made with the same settings mean anything.
+* Platelets: the five 3b shapes cannot be told apart (pairwise Welch t-tests, p = 0.08 to 0.97, 15 tests with no correction). O3_24, with smaller shoulders and the longest taper, has 4 to 6% more platelets than O3b_01, O3b_02 and O3b_03 (p = 0.004 to 0.046, uncorrected). Platelet counts at k_rs = 3.7e-5 and parcel weight 8 are about 3 times the pre-fix numbers in `PROJECT_CONTEXT.md`, so only comparisons made with the same settings mean anything.
+* The tables above are rebuilt by `python3 tools/build_tables.py round3` (from `cfd/`), which writes `screen_summary.csv` and `full_summary.csv`. On 18 December 2026 this corrected four rounded cells (O3b_03 and O3_24 slow-flow area and crimp recoil) and the p range above.
 * 58 to 63% of adhered platelets sit on the luminal face and the rest on the strut sides (7,931 to 8,803 against 5,142 to 5,853).
 
 ## Winners

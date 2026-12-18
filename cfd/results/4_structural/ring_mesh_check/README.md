@@ -30,12 +30,12 @@ Run time on one core: bare 2.0 h (crimp job) plus 2.2 h (crush job), O3b_02 3.0 
 | Ring / unit crush | 1.20 | 1.16 | 1.23 | 1.19 |
 | Ring recoil | 5.47% | 5.35% | 5.08% | 4.85% |
 | Ring foreshortening | 6.10% | 6.20% | 6.12% | 6.27% |
-| Ring strain after crimp, 99.9th percentile | 0.39 | 0.40 | 0.44 | 0.43 |
-| Ring strain after expansion, 99.9th percentile | 0.69 | 0.81 | 0.97 | 0.88 |
+| Ring strain after crimp, 99.9th percentile | 0.39 | 0.40 | 0.41 | 0.43 |
+| Ring strain after expansion, 99.9th percentile | 0.69 | 0.81 | 0.84 | 0.88 |
 
 * Crimp: the gap at 1.1 mm barely moves with refinement (bare +0.1 µm, O3b_02 -0.5 µm). CalculiX's contact search found no contact in either ring.
 * Crush: refinement lowers the ring's crush by 4.1% for bare and 5.5% for O3b_02, and the unit's by 1.1% and 2.6%. O3b_02 against bare goes from +7.8% to +6.1% in the ring and from +5.0% to +3.5% in the unit. The ranking does not change. The ring still reads 16 to 19% above the unit, from how it is squeezed (see `../ring_contact/README.md`).
-* Strain after expansion moves 10 to 18% with refinement, up for bare (0.69 to 0.81) and down for O3b_02 (0.97 to 0.88). This is the crown-tip hot spot, which is mesh-sensitive in every model so far, so it is not used to rank designs.
+* Strain after expansion rises with refinement, by 18% for bare (0.69 to 0.81) and 4% for O3b_02 (0.84 to 0.88). An earlier version of this table showed O3b_02's crown-unit strains (0.44 and 0.97) in the 60 µm column; the ring values are in `../ring_contact/ring_O3b_02.json`. This is the crown-tip hot spot, which is mesh-sensitive in every model so far, so it is not used to rank designs.
 
 ## Files
 
@@ -45,3 +45,6 @@ Run time on one core: bare 2.0 h (crimp job) plus 2.2 h (crush job), O3b_02 3.0 
 ## Caveats
 
 Two mesh levels only, so this is a convergence check, not a converged value: crush may drop a few percent more on a finer mesh. The other caveats in `../ring_contact/README.md` still apply (one ring, no connectors, prescribed radial displacement in place of a crimp head or balloon).
+
+
+The table is rebuilt by `python3 tools/build_tables.py ring_mesh_check` (from `cfd/`), which writes `summary.csv`.

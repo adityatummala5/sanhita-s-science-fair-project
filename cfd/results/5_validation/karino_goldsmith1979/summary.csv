@@ -1,0 +1,5 @@
+case,label,k_rs_m_s,seed,step_ratio,step_z_mm,peak_ratio,peak_z_mm,min_ratio,min_z_mm,plateau_per_1000um2,plateau_parcels_per_bin,reattachment_mm
+measured,Measured,,,0.6071,0.0,1.5196,1.97,0.7504,5.05,2.652,,5.0
+hct20_project_seed1,k_rs 3.7e-5 (project),3.7e-05,1,0.3748,0.25,1.642,2.25,0.6455,3.75,13.7159,769.6,3.74
+hct20_old_coded_seed1,k_rs 3.7e-6 (old),3.7e-06,1,0.3382,0.25,1.4399,1.75,0.6824,3.75,13.1081,735.2,3.74
+hct20_low_k_seed1,k_rs 1e-7 (Sorensen's fit for this suspension),1e-07,1,0.534,0.25,1.1031,7.75,0.5498,3.75,5.7975,331.5,3.74
