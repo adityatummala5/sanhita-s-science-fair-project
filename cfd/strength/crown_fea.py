@@ -176,7 +176,15 @@ def build_mesh(d, h, nz, msh_path=None):
     snap = APEX_SNAP_UM / 1e3                                # snap the cut lines onto the symmetry planes
     xy[np.abs(xy[:, 1]) < snap, 1] = 0.0
     xy[np.abs(xy[:, 1] - DS) < snap, 1] = DS
-    keep = np.hypot(*(xy - np.roll(xy, -1, axis=0)).T) > 1e-6  # drop points the snap made coincide (round 4 level-set outlines)
+    # the snap can fold an edge back along a plane (two near-plane vertices landing out of order);
+    # rebuild the outline as a valid polygon and drop repeated and collinear vertices
+    from shapely.geometry import Polygon as _Poly
+    g = _Poly(xy).buffer(0)
+    if g.geom_type != "Polygon":
+        g = max(g.geoms, key=lambda q: q.area)
+    g = shapely.simplify(g, 1e-7)
+    xy = np.asarray(g.exterior.coords)[:-1].copy()
+    keep = np.hypot(*(xy - np.roll(xy, -1, axis=0)).T) > 1e-6
     xy = xy[keep]
     pt = [geo.addPoint(x, s, 0) for x, s in xy]
     ln = [geo.addLine(pt[i], pt[(i + 1) % len(pt)]) for i in range(len(pt))]
