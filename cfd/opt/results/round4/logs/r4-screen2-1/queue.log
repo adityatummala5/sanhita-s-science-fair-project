@@ -16,3 +16,4 @@
 14:14:11 FAILED crimp_R4_VW120_80 rc=1 0.3 min
 14:29:11 done strength_bare rc=0 15.3 min
 14:31:11 done strength_R4_VW108_90 rc=0 17.3 min
+14:33:31 done strength_R4_T90W108 rc=0 19.7 min
