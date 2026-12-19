@@ -56,3 +56,9 @@
 19:42:37 start crimp_R4t_w-2.5 on 2 cores
 19:42:57 done seed_coarse_R4_TVW120_90_2 rc=0 112.0 min
 19:42:57 start crimp_R4t_EP2.5 on 2 cores
+19:43:57 done seed_coarse_R4_TVW120_90_7 rc=0 111.0 min
+19:43:57 start fatigue_R4_TVW120_90 on 2 cores
+19:44:17 done seed_coarse_R4_TVW120_90_6 rc=0 111.7 min
+19:44:17 start fatigue_bare on 2 cores
+19:44:37 done seed_coarse_R4_TVW120_90_5 rc=0 112.4 min
+19:44:37 start fatigue_R2_big_round on 2 cores

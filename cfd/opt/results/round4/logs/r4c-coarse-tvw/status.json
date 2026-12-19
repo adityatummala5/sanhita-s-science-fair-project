@@ -1,9 +1,6 @@
 {
- "time": "2026-12-18 19:43:37",
+ "time": "2026-12-18 19:44:37",
  "running": {
-  "seed_coarse_R4_TVW120_90_5": 2,
-  "seed_coarse_R4_TVW120_90_6": 2,
-  "seed_coarse_R4_TVW120_90_7": 2,
   "seed_coarse_R4_TVW120_90_8": 2,
   "seed_coarse_R4_TVW120_90_9": 2,
   "seed_coarse_R4_TVW120_90_10": 2,
@@ -16,12 +13,12 @@
   "crimp_R4t_r33": 2,
   "crimp_R4t_r43": 2,
   "crimp_R4t_w-2.5": 2,
-  "crimp_R4t_EP2.5": 2
+  "crimp_R4t_EP2.5": 2,
+  "fatigue_R4_TVW120_90": 2,
+  "fatigue_bare": 2,
+  "fatigue_R2_big_round": 2
  },
  "pending": [
-  "fatigue_R4_TVW120_90",
-  "fatigue_bare",
-  "fatigue_R2_big_round",
   "fatigue_O3b_02"
  ],
  "done": {
@@ -108,6 +105,18 @@
   "seed_coarse_R4_TVW120_90_2": {
    "rc": 0,
    "minutes": 112.0
+  },
+  "seed_coarse_R4_TVW120_90_7": {
+   "rc": 0,
+   "minutes": 111.0
+  },
+  "seed_coarse_R4_TVW120_90_6": {
+   "rc": 0,
+   "minutes": 111.7
+  },
+  "seed_coarse_R4_TVW120_90_5": {
+   "rc": 0,
+   "minutes": 112.4
   }
  },
  "failed": {}
