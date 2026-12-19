@@ -180,11 +180,13 @@ def crimp_expand():
     C = {d: J(folder, f"{d}.json") for d in designs}
     b = C["bare"]
     rows, table = [], []
+    fixed = "apex_snap_um" in b      # bare run with the 18 Dec crown-tip fix
     for d in designs:
         c = C[d]
-        done = not c.get("expansion_failed", False)
+        old = fixed and "apex_snap_um" not in c   # not rerun with the fix: only its collision diameter is shown
+        done = not c.get("expansion_failed", False) and not old
         g = lambda key, sub=None: None if not done else (c[key][sub] if sub else c[key])
-        rows.append({"design": d,
+        rows.append({"design": d, "crown_model": "fixed (1 um snap)" if "apex_snap_um" in c else "before 18 Dec fix",
                      "reaches_1p1mm_without_interference": c["reaches_target_without_interference"],
                      "first_interference_mm": r_(c["first_interference_mm"], 2),
                      "crimp_strain_p999": r_(g("strain_crimp", "p99_9"), 3),
@@ -197,7 +199,7 @@ def crimp_expand():
                      "crimp_force_N": r_(g("crimp_force_N"), 3),
                      "expansion_completed": done})
         reach = "yes" if c["reaches_target_without_interference"] else f"no, collides at {c['first_interference_mm']:.2f} mm"
-        fails = crimp_fails(c, b)
+        fails = ["crimp target (earlier model)"] if old else crimp_fails(c, b)
         if d == "bare":
             cells = [f"{b['strain_crimp']['p99_9']:.2f}", f"{b['strain_expand']['p99_9']:.2f}",
                      f"{b['pressure_to_nominal_kPa']:.0f} kPa"]
@@ -207,6 +209,9 @@ def crimp_expand():
                      spct(pct(c["strain_expand"]["p99_9"], b["strain_expand"]["p99_9"]), 0, MINUS),
                      spct(pct(c["pressure_to_nominal_kPa"], b["pressure_to_nominal_kPa"]), 0, MINUS)]
             verdict = "fail" if fails else "pass"
+        elif old:
+            cells = ["not rerun"] * 3
+            verdict = "fail (collision; earlier model, rerun timed out)"
         else:
             cells = ["n/a"] * 3
             verdict = "fail (expansion run diverged)"

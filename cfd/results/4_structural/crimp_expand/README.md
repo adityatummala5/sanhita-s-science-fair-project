@@ -2,6 +2,34 @@
 
 Each design's crown unit (the same model as the strength test, `strength/crown_fea.py`) was crimped from 3.2 mm to 1.1 mm, expanded to 3.4 mm, and released (`strength/crimp_expand.py`). Run on 6 December 2026 for the 7 original designs and the 7 round-1 shapes, on 8 cloud computers, standard crown mesh (15 µm, 3 layers).
 
+## Rerun with the crown-tip snap fix (18 December 2026)
+
+The 6 December results further down used the crown model before the 18 December fix (see `../strength/README.md`), which left half of each crown-tip cut face free and made every crimp result too soft. The 7 designs without base fillets plus H1 and O3b_02 were rerun with the fix (`bash strength/run_crimp_all.sh 4 4` from `cfd/`, one 16-vCPU computer, about $1.70). The filleted round 1 shapes and H2 ran past the 90-minute CalculiX limit with the fix and were not rerun; H1's rerun shows the fillet collision is unchanged (2.26 mm, against 2.27 before), so their earlier collision diameters are kept and marked. `python3 tools/build_tables.py crimp_expand` writes `summary.csv` (with a `crown_model` column) and this table.
+
+| Design | Reaches 1.1 mm crimp? | Strain, crimp | Strain, expand | Pressure to 3.2 mm | Recoil | Foreshortening | Wall coverage | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| bare | yes | 0.18 | 0.30 | 178 kPa | 6.7% | 4.9% | 22% | reference |
+| F1 | yes | 0% | 0% | −6% | 6.8% | 4.9% | 22% | pass |
+| R2 | yes | +7% | +4% | −17% | 6.9% | 4.9% | 22% | pass |
+| F2 | yes | +77% | +91% | −75% | 6.3% | 6.2% | 22% | fail |
+| T2 | yes | +101% | +107% | −81% | 6.9% | 5.9% | 22% | fail |
+| H1 | no, collides at 2.26 mm | +24% | +20% | +16% | 6.1% | 5.4% | 34% | fail |
+| H2 | no, collides at 2.47 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O1_17 | no, collides at 2.53 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O1_15 | no, collides at 2.44 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O1_01 | no, collides at 2.40 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O1_05 | no, collides at 2.40 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O1_25 | no, collides at 2.32 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O1_03 | no, collides at 2.46 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O1_14 | no, collides at 2.38 mm | not rerun | not rerun | not rerun | n/a | n/a | n/a | fail (collision; earlier model, rerun timed out) |
+| O3b_02 | yes | +16% | +14% | +15% | 6.2% | 5.1% | 25% | fail |
+
+
+* Bare now needs 178 kPa to reach 3.2 mm (107 before) and recoils 6.7% (5.8%).
+* F1 and R2 still pass. F2 and T2 now fail: their thin tapered edges carry 77 to 107% more permanent strain than bare once the crown tips are held properly (they were 22 to 34% below bare before).
+* O3b_02 now fails three measures: crimp strain +16%, expansion strain +14%, balloon pressure +15%.
+* The round 4 shapes (`../../../opt/results/round4/`) were crimp-tested with the same fixed model; TVW120_90 passes every measure there (crimp strain +0.5%, balloon pressure +8.6%).
+
 ## Pass rule
 
 A design passes ("at least almost as well as bare") when none of these is more than 10% worse than bare:
@@ -15,7 +43,7 @@ Better than bare always passes. The single highest strain at the crown tip is ab
 
 A strut "runs into its neighbour" when any point passes more than 3 µm through one of the crown-tip mirror planes, where the neighbouring strut sits. The model has no contact, so results after that point are not physical.
 
-## Results
+## Results from 6 December (before the snap fix; superseded)
 
 | Design | Reaches 1.1 mm crimp? | Strain, crimp | Strain, expand | Pressure to 3.2 mm | Recoil | Foreshortening | Wall coverage | Verdict |
 |---|---|---|---|---|---|---|---|---|

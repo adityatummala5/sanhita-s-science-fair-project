@@ -34,7 +34,7 @@ The effect is large and not uniform across designs (standard crown test, h 0.015
 | R2 | 72.6 | 116.6 | −21% | −18% |
 | O3b_02 | 97.0 | 163.5 | +5% | +15% |
 
-A check with O3b_02's exact shape drawn by the level-set outline (which happened to put its vertices on the planes) gave 165 kPa against 99 kPa from the buffer outline on the coarse mesh, which is how the bug was found. The first round 4 screen ran with the old constraint and is kept in `screen_apexsnap_0.01um/` for the record; every number below uses the fixed constraint. The whole-ring model (`ring_fea.py`) builds its ring from the same crown mesh, so it had the same fault (see the confirmation section, where it is rerun). O3b_02's tolerance study (±2.5 µm width) was run with the old constraint and should be redone.
+A check with O3b_02's exact shape drawn by the level-set outline (which happened to put its vertices on the planes) gave 165 kPa against 99 kPa from the buffer outline on the coarse mesh, which is how the bug was found. The first round 4 screen ran with the old constraint and is kept in `screen_apexsnap_0.01um/` for the record; every number below uses the fixed constraint. The whole-ring model (`ring_fea.py`) builds its ring from the same crown mesh, so it had the same fault (see the confirmation section, where it is rerun). O3b_02's tolerance study (±2.5 µm width) was run with the old constraint; it was redone with the fix on 18 December (`../round3/tolerance/README.md`): O3b_02 and every variant then fail the crimp-strain rule.
 
 ## Strength screen (26 shapes, fixed constraint)
 
@@ -104,18 +104,23 @@ Run after the finalists, with the crown-tip fix throughout. Summaries: `summary_
 
 ### Mesh check (coarse, medium, 5 µm fine)
 
-Run A's settings: coarse re-solved from scratch; fine5 (5 µm at the stent, 20 µm at the wall) started from one medium cycle mapped at t = 0.9 s, cycle 2 solved on fine5. 15 seeds per design on coarse and fine5, parcel weight 8. bare, R2 and O3b_02 use Run A's 5 seeds per mesh (10 on medium).
+Run A's settings: coarse re-solved from scratch; fine5 (5 µm at the stent, 20 µm at the wall) started from one medium cycle mapped at t = 0.9 s, cycle 2 solved on fine5. 15 seeds per design on coarse and fine5, parcel weight 8. The references use the 18 December extra seeds: bare, R2 and O3b_02 have 10 seeds on coarse, 10 on medium and 15 on fine5 (`../../../results/3_lad_waveform/mesh_convergence/README.md`). `python3 tools/round4_mesh_summary.py` rebuilds the table; `python3 tools/seed_ratio_ci.py` gives the trend tests.
 
-| Mesh | Design | Seeds | Platelets vs bare (95% CI) | vs R2 (95% CI, p) | vs O3b_02 | Slow-flow area vs bare |
+| Mesh | Design | Seeds | Platelets vs bare (95% CI) | vs R2 (95% CI, p) | vs O3b_02 (95% CI) | Slow-flow area vs bare |
 |---|---|---|---|---|---|---|
-| coarse | TVW120_90 | 15 | −27.8% (−29.3 to −26.4) | −11.6% (−16.5 to −6.0, p = 0.004) | −12.4% | −31.1% |
-| medium | TVW120_90 | 10 | −29.8% (−32.1 to −27.4) | −10.2% (−13.1 to −7.2, p = 3e-6) | −16.1% | −31.2% |
-| fine5 | TVW120_90 | 15 | −26.0% (−29.0 to −22.8) | −8.3% (−13.5 to −2.5, p = 0.016) | −14.5% | −28.3% |
-| coarse | DVW118_90 | 15 | −18.6% (−20.3 to −16.9) | −0.2% (−5.8 to 6.0, p = 0.92) | −1.2% | −22.6% |
-| medium | DVW118_90 | 10 | −21.8% (−24.3 to −19.3) | 0.0% (−3.1 to 3.2, p = 0.99) | −6.6% | −22.9% |
-| fine5 | DVW118_90 | 15 | −20.4% (−23.8 to −16.8) | −1.3% (−7.0 to 4.9, p = 0.61) | −8.0% | −18.4% |
+| coarse | TVW120_90 | 15 | −27.7% (−29.1 to −26.2) | −11.8% (−14.9 to −8.7, p = 5e-6) | −12.2% (−14.4 to −9.9) | −31.1% |
+| medium | TVW120_90 | 10 | −29.8% (−32.1 to −27.4) | −10.2% (−13.1 to −7.2, p = 3e-6) | −16.1% (−18.9 to −13.2) | −31.2% |
+| fine5 | TVW120_90 | 15 | −24.4% (−26.2 to −22.5) | −8.5% (−11.0 to −5.8, p = 2e-6) | −13.8% (−16.0 to −11.6) | −28.3% |
+| coarse | DVW118_90 | 15 | −18.4% (−20.2 to −16.7) | −0.6% (−4.0 to 3.1, p = 0.74) | −0.9% (−3.5 to 1.7) | −22.6% |
+| medium | DVW118_90 | 10 | −21.8% (−24.3 to −19.3) | 0.0% (−3.1 to 3.2, p = 0.99) | −6.6% (−9.6 to −3.5) | −22.9% |
+| fine5 | DVW118_90 | 15 | −18.6% (−21.1 to −16.1) | −1.5% (−4.8 to 1.8, p = 0.36) | −7.3% (−10.1 to −4.3) | −18.4% |
 
-For reference, R2 against bare is −18.4%, −21.8% and −19.3% and O3b_02 −17.6%, −16.3% and −13.5% on coarse, medium and fine5. TVW120_90 has the fewest platelets and the least slow-flow area on every mesh; its margin over R2 is 8 to 12% and does not shrink beyond seed noise with refinement. DVW118_90 ties R2 on every mesh (within 1.3%) and beats O3b_02 by 1 to 8%. The reference CIs on coarse and fine5 are wide because they rest on 5 seeds; the other session's extra reference seeds were not on GitHub when this was written.
+For reference, R2 against bare is −18.0%, −21.8% and −17.4% and O3b_02 −17.7%, −16.3% and −12.2% on coarse, medium and fine5.
+
+* TVW120_90 has the fewest platelets and the least slow-flow area on every mesh.
+* Its advantage over bare narrows somewhat with refinement, like O3b_02's: the ratio rises 4.6% from coarse to fine5 (95% CI 1.5 to 7.9%, p = 0.005). Its margin over R2 goes −11.8, −10.2, −8.5%; that narrowing is not significant (fine5 against coarse p = 0.09), and on the finest mesh it still has 8.5% fewer platelets than R2 (95% CI 5.8 to 11.0%).
+* DVW118_90 ties R2 on every mesh (within 1.5%), shows no trend with mesh (p = 0.91), and beats O3b_02 by 1 to 7%.
+* (Rebuilt on 18 December with the extra reference seeds; the first version of this table used 5 reference seeds on coarse and fine5.)
 
 ### Whole ring with contact (40 µm, 2 layers)
 
