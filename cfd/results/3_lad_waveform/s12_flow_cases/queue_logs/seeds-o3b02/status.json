@@ -1,0 +1,117 @@
+{
+ "time": "2026-12-18 19:35:13",
+ "running": {},
+ "pending": [],
+ "done": {
+  "O3b_02_fine5_mesh": {
+   "rc": 0,
+   "minutes": 3.0
+  },
+  "O3b_02_medium_c1": {
+   "rc": 0,
+   "minutes": 48.3
+  },
+  "O3b_02_map": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "O3b_02_coarse": {
+   "rc": 0,
+   "minutes": 49.3
+  },
+  "prep_O3b_02_coarse": {
+   "rc": 0,
+   "minutes": 10.0
+  },
+  "seed_coarse_O3b_02_7": {
+   "rc": 0,
+   "minutes": 158.0
+  },
+  "seed_coarse_O3b_02_6": {
+   "rc": 0,
+   "minutes": 159.0
+  },
+  "O3b_02_fine5": {
+   "rc": 0,
+   "minutes": 171.7
+  },
+  "prep_O3b_02_fine5": {
+   "rc": 0,
+   "minutes": 20.7
+  },
+  "s2_coarse_O3b_02_8": {
+   "rc": 0,
+   "minutes": 108.3
+  },
+  "s2_coarse_O3b_02_9": {
+   "rc": 0,
+   "minutes": 107.3
+  },
+  "s2_coarse_O3b_02_10": {
+   "rc": 0,
+   "minutes": 108.3
+  },
+  "s2_fine5_O3b_02_9": {
+   "rc": 0,
+   "minutes": 126.4
+  },
+  "s2_fine5_O3b_02_7": {
+   "rc": 0,
+   "minutes": 126.7
+  },
+  "s2_fine5_O3b_02_15": {
+   "rc": 0,
+   "minutes": 126.7
+  },
+  "s2_fine5_O3b_02_14": {
+   "rc": 0,
+   "minutes": 127.0
+  },
+  "s2_fine5_O3b_02_8": {
+   "rc": 0,
+   "minutes": 127.4
+  },
+  "s2_fine5_O3b_02_10": {
+   "rc": 0,
+   "minutes": 127.7
+  },
+  "s2_fine5_O3b_02_11": {
+   "rc": 0,
+   "minutes": 128.0
+  },
+  "s2_fine5_O3b_02_12": {
+   "rc": 0,
+   "minutes": 128.4
+  },
+  "s2_fine5_O3b_02_13": {
+   "rc": 0,
+   "minutes": 128.4
+  },
+  "s2_fine5_O3b_02_6": {
+   "rc": 0,
+   "minutes": 128.7
+  }
+ },
+ "failed": {
+  "seed_coarse_O3b_02_9": "cancelled",
+  "seed_fine5_O3b_02_12": "cancelled",
+  "seed_fine5_O3b_02_6": "cancelled",
+  "seed_coarse_O3b_02_8": "cancelled",
+  "seed_fine5_O3b_02_8": "cancelled",
+  "seed_fine5_O3b_02_9": "cancelled",
+  "seed_fine5_O3b_02_10": "cancelled",
+  "seed_fine5_O3b_02_7": "cancelled",
+  "seed_fine5_O3b_02_11": "cancelled",
+  "seed_fine5_O3b_02_13": "cancelled",
+  "seed_fine5_O3b_02_14": "cancelled",
+  "seed_fine5_O3b_02_15": "cancelled",
+  "seed_coarse_O3b_02_10": "cancelled",
+  "seed4t_fine5_11": "cancelled",
+  "seed4t_fine5_12": "cancelled",
+  "seed4t_fine5_7": "cancelled",
+  "seed4t_fine5_6": "cancelled",
+  "seed4t_fine5_9": "cancelled",
+  "seed4t_fine5_8": "cancelled",
+  "seed4t_fine5_10": "cancelled"
+ }
+}
