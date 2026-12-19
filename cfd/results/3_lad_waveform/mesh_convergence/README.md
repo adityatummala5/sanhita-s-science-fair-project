@@ -58,10 +58,37 @@ Slow-flow area against bare: R2 -17.0% / -17.5% / -18.9%, O3b_02 -21.8% / -23.1%
 
 ## Files
 
-* `gci.csv`, `design_vs_bare.csv`: output of `python3 tools/gci.py`.
+* `gci.csv`, `design_vs_bare.csv`: output of `python3 tools/gci.py` (rebuilt 18 December with all seeds).
+* `seed_ratio_ci.csv`: output of `python3 tools/seed_ratio_ci.py`.
 * `platelets/coarse/`, `platelets/fine5/`: seed summaries (medium seeds are in `../fixed_model_medium/`).
 * `../s12_flow_cases/fine5/`, `../s12_flow_cases/coarse/`: flow metrics and mesh info; `../s12_flow_cases/medium_c1map/`: the one-cycle medium solutions used for the mapped start.
 * `fine_attempt.json`: the abandoned 3.1 um fine mesh from step 1C.
+
+## Extra seeds: does O3b_02's margin narrow with mesh? (18 December 2026)
+
+Run A had 5 seeds on coarse and fine5, too few to tell whether O3b_02's narrowing margin was real. This run added seeds 6 to 15 on fine5 and 6 to 10 on coarse for bare, R2 and O3b_02, so every design has 10 seeds on coarse, 10 on medium (step 1A and Run B) and 15 on fine5. Same platelet model and settings as Run A (fixed model, parcel weight 8, 1.8 s).
+
+* Flow: Run A's flow fields had not been kept, so each worker regenerated its design's coarse and fine5 cases with Run A's exact pipeline (`tools/seeds_jobs.py`, which reuses `tools/s12_jobs_lib.py gci_queue`). The regenerated flow metrics are identical to Run A's in every digit (`s12_flow_cases/`; only the solver times differ). The cases are kept, compressed, in the Blob volume `dentiflow-flows-1218` (one folder per design: `coarse-pulsatile.tgz`, `medium-pulsatile-c1map.tgz`, `fine5-pulsatile.tgz`, 8.6 to 9.4 GB per design; extract from `cfd/` so they land in `runs/`; the fine5 and coarse cases include the platelet flow-field cache, so seeds can start without `seeds.py --prepare`).
+* Hardware and time: one dedicated 32-vCPU, 64 GiB Blob computer per design (`tools/seeds_worker.sh`). Medium cycle 1 on 18 MPI ranks 50 to 60 min, fine5 cycle 2 on 28 ranks 125 to 171 min, flow-field cache 20 to 25 min, then 15 seeds at once with 2 k-d tree threads each (30 of 32 vCPUs): 107 to 167 min per seed. 5 h 52 min to 6 h 12 min per worker, about $58 in total (computers only).
+* Analysis: `python3 tools/seed_ratio_ci.py` writes `seed_ratio_ci.csv`. The ratio is mean(design) / mean(bare) on the same mesh; its 95% CI comes from the delta method on the log ratio with Welch degrees of freedom and agrees with a percentile bootstrap. `python3 tools/gci.py` rebuilds `gci.csv` and `design_vs_bare.csv` with all seeds.
+
+| Design | Mesh | Seeds (design / bare) | Platelets vs bare | 95% CI | Welch p |
+|---|---|---|---|---|---|
+| R2 | coarse | 10 / 10 | -18.0% | -20.7 to -15.2% | 5e-9 |
+| R2 | medium | 10 / 10 | -21.8% | -23.6 to -20.0% | 3e-13 |
+| R2 | fine5 | 15 / 15 | -17.4% | -19.8 to -14.8% | 2e-13 |
+| O3b_02 | coarse | 10 / 10 | -17.7% | -19.6 to -15.7% | 3e-12 |
+| O3b_02 | medium | 10 / 10 | -16.3% | -18.4 to -14.1% | 2e-11 |
+| O3b_02 | fine5 | 15 / 15 | -12.2% | -14.6 to -9.8% | 2e-10 |
+
+* O3b_02's narrowing is real. Its ratio rises by 6.6% from coarse to fine5 (95% CI +2.9 to +10.4%, p = 0.0007), and the weighted slope of log ratio against stent cell size is clearly nonzero (p = 0.0004). Its advantage over bare shrinks from about 18% to 12% as the mesh is refined and has not levelled off. A straight-line extrapolation to zero cell size gives about -7%; with three grids that number is only a rough guide.
+* R2 shows no trend: -18.0, -21.8 and -17.4% (fine5 minus coarse +0.8%, 95% CI -3.5 to +5.2%, p = 0.73). Its 17 to 22% advantage holds on every mesh.
+* On coarse the two designs are tied (O3b_02 +0.4% vs R2, p = 0.83); on medium and fine5 O3b_02 has 7.0% and 6.2% more platelets than R2 (p = 2e-5 and 4e-4).
+* Both designs still have significantly fewer platelets than bare on every mesh (p below 1e-9).
+* The formal GCI of the O3b_02 ratio (`gci.csv`) gives apparent order 1.9, GCI on fine5 7.4% and an extrapolated ratio of 0.93 (-7%), matching the slope fit. `gci.py` still flags it noise-limited because the coarse-to-medium step (1.4 points) is within twice the seed noise; the fine5-versus-coarse test above does not depend on that step. For R2 the ratio converges oscillatorily and its GCI (50%) is a loose bound.
+* `tools/gci.py` now takes `--o3b-medium round3|runb`. The default (`round3`, the round 3 optimizer solve) reproduces Run A. Run B's re-solve of the same medium case gives a slow-flow area 0.7% lower (2.569 against 2.588 mm²), and with it O3b_02's slow-flow apparent order drops from 1.1 to 0.15 and its GCI becomes meaningless (165%). O3b_02's slow-flow GCI is therefore not robust; its slow-flow advantage over bare (-21.8, -23.1, -20.7% on the three meshes) is steady, but the formal uncertainty cannot confirm it.
+
+The Run A tables above use 5 seeds on coarse and fine5; the table in this section supersedes their platelet rows.
 
 ## Step 1C: coarse vs medium (14-15 December 2026)
 

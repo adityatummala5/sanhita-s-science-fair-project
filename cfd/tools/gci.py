@@ -95,6 +95,9 @@ def platelets(design, grid):
     return np.array([json.load(open(p))["platelets_adhered_to_stent"] for p in sorted(glob.glob(pat))])
 
 
+O3B_MEDIUM = "round3"
+
+
 def flow(design, grid):
     """(cells, wall TAWSS, slow-flow area, pressure drop) of one case."""
     mj = os.path.join(FLOW, grid, design, "mesh.json")
@@ -102,7 +105,10 @@ def flow(design, grid):
         mj = os.path.join(FLOW, f"{grid}_c1map", design, "mesh.json")
     cells = json.load(open(mj))["cells"]
     mt = os.path.join(FLOW, grid, design, "metrics.json")
-    if os.path.exists(mt):
+    if design == "O3b_02" and grid == "medium" and O3B_MEDIUM == "round3":
+        mt = ""          # Run A used the round 3 optimizer solve; Run B's re-solve (0.7% lower slow-flow area) is --o3b-medium runb
+        cells = json.load(open(os.path.join(FLOW, "medium_c1map", design, "mesh.json")))["cells"]
+    if mt and os.path.exists(mt):
         m = json.load(open(mt))
         return cells, m["wall_stented_TAWSS_mean_Pa"], slow_flow(m), m["pressure_drop_Pa"]
     r = json.load(open(os.path.join(CFD, "opt", "results", "round3", "full", f"{design}_flow.json")))
@@ -119,8 +125,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fine", default="fine5")
     ap.add_argument("--designs", default=",".join(DESIGNS))
+    ap.add_argument("--o3b-medium", choices=("round3", "runb"), default="round3",
+                    help="which medium O3b_02 flow solve to use: the round 3 optimizer run (Run A's choice) or Run B's re-solve")
     a = ap.parse_args()
     GRIDS = [a.fine, "medium", "coarse"]
+    global O3B_MEDIUM
+    O3B_MEDIUM = a.o3b_medium
     designs = a.designs.split(",")
     fine = GRIDS[0]
     check_against_paper()
