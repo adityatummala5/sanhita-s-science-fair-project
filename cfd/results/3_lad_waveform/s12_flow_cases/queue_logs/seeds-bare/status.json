@@ -1,10 +1,6 @@
 {
- "time": "2026-12-18 19:35:18",
+ "time": "2026-12-18 19:36:18",
  "running": {
-  "s2_fine5_bare_6": 2,
-  "s2_fine5_bare_8": 2,
-  "s2_fine5_bare_10": 2,
-  "s2_fine5_bare_14": 2,
   "s2_fine5_bare_15": 2
  },
  "pending": [],
@@ -76,6 +72,22 @@
   "s2_fine5_bare_12": {
    "rc": 0,
    "minutes": 155.1
+  },
+  "s2_fine5_bare_6": {
+   "rc": 0,
+   "minutes": 155.4
+  },
+  "s2_fine5_bare_8": {
+   "rc": 0,
+   "minutes": 155.4
+  },
+  "s2_fine5_bare_14": {
+   "rc": 0,
+   "minutes": 155.4
+  },
+  "s2_fine5_bare_10": {
+   "rc": 0,
+   "minutes": 155.7
   }
  },
  "failed": {
