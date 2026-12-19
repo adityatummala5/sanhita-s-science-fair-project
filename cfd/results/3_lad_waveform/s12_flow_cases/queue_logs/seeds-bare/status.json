@@ -1,0 +1,117 @@
+{
+ "time": "2026-12-18 19:36:38",
+ "running": {},
+ "pending": [],
+ "done": {
+  "bare_fine5_mesh": {
+   "rc": 0,
+   "minutes": 3.7
+  },
+  "bare_medium_c1": {
+   "rc": 0,
+   "minutes": 57.3
+  },
+  "bare_map": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "bare_coarse": {
+   "rc": 0,
+   "minutes": 70.0
+  },
+  "prep_bare_coarse": {
+   "rc": 0,
+   "minutes": 11.0
+  },
+  "bare_fine5": {
+   "rc": 0,
+   "minutes": 133.3
+  },
+  "prep_bare_fine5": {
+   "rc": 0,
+   "minutes": 24.0
+  },
+  "seed_coarse_bare_7": {
+   "rc": 0,
+   "minutes": 155.4
+  },
+  "seed_coarse_bare_6": {
+   "rc": 0,
+   "minutes": 156.0
+  },
+  "s2_coarse_bare_9": {
+   "rc": 0,
+   "minutes": 137.7
+  },
+  "s2_coarse_bare_10": {
+   "rc": 0,
+   "minutes": 137.7
+  },
+  "s2_coarse_bare_8": {
+   "rc": 0,
+   "minutes": 138.0
+  },
+  "s2_fine5_bare_7": {
+   "rc": 0,
+   "minutes": 154.4
+  },
+  "s2_fine5_bare_9": {
+   "rc": 0,
+   "minutes": 154.4
+  },
+  "s2_fine5_bare_13": {
+   "rc": 0,
+   "minutes": 154.7
+  },
+  "s2_fine5_bare_11": {
+   "rc": 0,
+   "minutes": 155.1
+  },
+  "s2_fine5_bare_12": {
+   "rc": 0,
+   "minutes": 155.1
+  },
+  "s2_fine5_bare_6": {
+   "rc": 0,
+   "minutes": 155.4
+  },
+  "s2_fine5_bare_8": {
+   "rc": 0,
+   "minutes": 155.4
+  },
+  "s2_fine5_bare_14": {
+   "rc": 0,
+   "minutes": 155.4
+  },
+  "s2_fine5_bare_10": {
+   "rc": 0,
+   "minutes": 155.7
+  },
+  "s2_fine5_bare_15": {
+   "rc": 0,
+   "minutes": 156.4
+  }
+ },
+ "failed": {
+  "seed_fine5_bare_8": "cancelled",
+  "seed_fine5_bare_10": "cancelled",
+  "seed_coarse_bare_8": "cancelled",
+  "seed_fine5_bare_13": "cancelled",
+  "seed_fine5_bare_15": "cancelled",
+  "seed_coarse_bare_9": "cancelled",
+  "seed_fine5_bare_11": "cancelled",
+  "seed_coarse_bare_10": "cancelled",
+  "seed_fine5_bare_9": "cancelled",
+  "seed_fine5_bare_7": "cancelled",
+  "seed_fine5_bare_14": "cancelled",
+  "seed_fine5_bare_6": "cancelled",
+  "seed_fine5_bare_12": "cancelled",
+  "seed4t_fine5_11": "cancelled",
+  "seed4t_fine5_12": "cancelled",
+  "seed4t_fine5_7": "cancelled",
+  "seed4t_fine5_6": "cancelled",
+  "seed4t_fine5_9": "cancelled",
+  "seed4t_fine5_8": "cancelled",
+  "seed4t_fine5_10": "cancelled"
+ }
+}

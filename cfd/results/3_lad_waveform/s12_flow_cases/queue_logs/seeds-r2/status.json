@@ -1,0 +1,117 @@
+{
+ "time": "2026-12-18 19:16:17",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R2_big_round_fine5_mesh": {
+   "rc": 0,
+   "minutes": 4.0
+  },
+  "R2_big_round_medium_c1": {
+   "rc": 0,
+   "minutes": 62.7
+  },
+  "R2_big_round_map": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "R2_big_round_coarse": {
+   "rc": 0,
+   "minutes": 68.7
+  },
+  "prep_R2_big_round_coarse": {
+   "rc": 0,
+   "minutes": 12.0
+  },
+  "R2_big_round_fine5": {
+   "rc": 0,
+   "minutes": 96.0
+  },
+  "prep_R2_big_round_fine5": {
+   "rc": 0,
+   "minutes": 24.7
+  },
+  "seed_coarse_R2_big_round_7": {
+   "rc": 0,
+   "minutes": 162.0
+  },
+  "seed_coarse_R2_big_round_6": {
+   "rc": 0,
+   "minutes": 163.7
+  },
+  "s2_coarse_R2_big_round_8": {
+   "rc": 0,
+   "minutes": 150.0
+  },
+  "s2_coarse_R2_big_round_9": {
+   "rc": 0,
+   "minutes": 150.4
+  },
+  "s2_coarse_R2_big_round_10": {
+   "rc": 0,
+   "minutes": 151.0
+  },
+  "s2_fine5_R2_big_round_11": {
+   "rc": 0,
+   "minutes": 164.7
+  },
+  "s2_fine5_R2_big_round_6": {
+   "rc": 0,
+   "minutes": 165.0
+  },
+  "s2_fine5_R2_big_round_7": {
+   "rc": 0,
+   "minutes": 165.4
+  },
+  "s2_fine5_R2_big_round_15": {
+   "rc": 0,
+   "minutes": 165.4
+  },
+  "s2_fine5_R2_big_round_8": {
+   "rc": 0,
+   "minutes": 166.0
+  },
+  "s2_fine5_R2_big_round_12": {
+   "rc": 0,
+   "minutes": 166.0
+  },
+  "s2_fine5_R2_big_round_10": {
+   "rc": 0,
+   "minutes": 166.4
+  },
+  "s2_fine5_R2_big_round_13": {
+   "rc": 0,
+   "minutes": 166.4
+  },
+  "s2_fine5_R2_big_round_9": {
+   "rc": 0,
+   "minutes": 167.0
+  },
+  "s2_fine5_R2_big_round_14": {
+   "rc": 0,
+   "minutes": 167.0
+  }
+ },
+ "failed": {
+  "seed_fine5_R2_big_round_13": "cancelled",
+  "seed_fine5_R2_big_round_15": "cancelled",
+  "seed_fine5_R2_big_round_8": "cancelled",
+  "seed_coarse_R2_big_round_8": "cancelled",
+  "seed_fine5_R2_big_round_10": "cancelled",
+  "seed_coarse_R2_big_round_9": "cancelled",
+  "seed_fine5_R2_big_round_9": "cancelled",
+  "seed_fine5_R2_big_round_12": "cancelled",
+  "seed_fine5_R2_big_round_7": "cancelled",
+  "seed_fine5_R2_big_round_11": "cancelled",
+  "seed_fine5_R2_big_round_14": "cancelled",
+  "seed_fine5_R2_big_round_6": "cancelled",
+  "seed_coarse_R2_big_round_10": "cancelled",
+  "seed4t_fine5_11": "cancelled",
+  "seed4t_fine5_12": "cancelled",
+  "seed4t_fine5_7": "cancelled",
+  "seed4t_fine5_6": "cancelled",
+  "seed4t_fine5_9": "cancelled",
+  "seed4t_fine5_8": "cancelled",
+  "seed4t_fine5_10": "cancelled"
+ }
+}
