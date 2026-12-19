@@ -1,10 +1,6 @@
 {
- "time": "2026-12-18 21:32:49",
- "running": {
-  "seed_fine5_R4_TVW120_90_2": 2,
-  "seed_fine5_R4_TVW120_90_5": 2,
-  "seed_fine5_R4_TVW120_90_12": 2
- },
+ "time": "2026-12-18 21:33:29",
+ "running": {},
  "pending": [],
  "done": {
   "R4_TVW120_90_fine5_mesh": {
@@ -74,6 +70,18 @@
   "seed_fine5_R4_TVW120_90_11": {
    "rc": 0,
    "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_2": {
+   "rc": 0,
+   "minutes": 141.0
+  },
+  "seed_fine5_R4_TVW120_90_12": {
+   "rc": 0,
+   "minutes": 141.0
+  },
+  "seed_fine5_R4_TVW120_90_5": {
+   "rc": 0,
+   "minutes": 141.4
   }
  },
  "failed": {}
