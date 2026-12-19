@@ -1,0 +1,62 @@
+{
+ "crimp": {
+  "time": 1.0,
+  "peeq_max": 1.26655,
+  "peeq_p99_volume": 0.0339095,
+  "peeq_p999_volume": 0.213328,
+  "volume_pct_over_fracture_strain": 0.025094174665564246,
+  "volume_pct_yielded": 4.580647012039386,
+  "vm_max_MPa": 1836.7714894882813,
+  "vm_p99_volume_MPa": 678.063776841493,
+  "peak_at_mm": [
+   -0.107346347,
+   0.0,
+   0.00700946846
+  ]
+ },
+ "expand": {
+  "time": 2.0,
+  "peeq_max": 2.44993,
+  "peeq_p99_volume": 0.0806198,
+  "peeq_p999_volume": 0.381556,
+  "volume_pct_over_fracture_strain": 0.10607374206475585,
+  "volume_pct_yielded": 10.298062086023016,
+  "vm_max_MPa": 2154.7055241528456,
+  "vm_p99_volume_MPa": 822.3557362364538,
+  "peak_at_mm": [
+   -0.11028836,
+   0.0,
+   0.0070113474
+  ]
+ },
+ "release": {
+  "time": 3.0,
+  "peeq_max": 2.48066,
+  "peeq_p99_volume": 0.0809057,
+  "peeq_p999_volume": 0.381556,
+  "volume_pct_over_fracture_strain": 0.10607374206475585,
+  "volume_pct_yielded": 10.297441845433452,
+  "vm_max_MPa": 2263.602048262649,
+  "vm_p99_volume_MPa": 454.04553802321414,
+  "peak_at_mm": [
+   -0.11028836,
+   0.0,
+   0.0070113474
+  ]
+ },
+ "crush": {
+  "time": 4.0,
+  "peeq_max": 2.99539,
+  "peeq_p99_volume": 0.0889706,
+  "peeq_p999_volume": 0.410033,
+  "volume_pct_over_fracture_strain": 0.1249519308294071,
+  "volume_pct_yielded": 9.874515887922716,
+  "vm_max_MPa": 1878.7638217727103,
+  "vm_p99_volume_MPa": 841.8345120901674,
+  "peak_at_mm": [
+   -0.113230372,
+   0.0,
+   0.00701322635
+  ]
+ }
+}

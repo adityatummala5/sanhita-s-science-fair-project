@@ -1,0 +1,9 @@
+bare h0.015 nz3 rc=0 24 min
+F1_rounded h0.015 nz3 rc=0 24 min
+F2_faired h0.015 nz3 rc=0 28 min
+R2_big_round h0.015 nz3 rc=0 17 min
+H1_hybrid h0.015 nz3 rc=0 42 min
+bare h0.02 nz2 rc=0 4 min
+T2_long_taper h0.015 nz3 rc=0 20 min
+H2_round_bigfillet h0.015 nz3 rc=0 58 min
+bare h0.01 nz4 rc=0 161 min
