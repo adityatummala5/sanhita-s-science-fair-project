@@ -65,3 +65,6 @@
 19:45:17 done seed_coarse_R4_TVW120_90_9 rc=0 111.7 min
 19:45:17 start fatigue_O3b_02 on 2 cores
 19:45:37 done seed_coarse_R4_TVW120_90_8 rc=0 112.4 min
+19:45:57 done seed_coarse_R4_TVW120_90_11 rc=0 112.0 min
+19:46:17 done seed_coarse_R4_TVW120_90_10 rc=0 112.4 min
+19:46:37 done seed_coarse_R4_TVW120_90_12 rc=0 112.4 min
