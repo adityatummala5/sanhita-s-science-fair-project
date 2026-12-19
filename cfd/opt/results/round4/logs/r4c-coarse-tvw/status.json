@@ -1,7 +1,6 @@
 {
- "time": "2026-12-18 19:56:37",
+ "time": "2026-12-18 19:58:37",
  "running": {
-  "seed_coarse_R4_TVW120_90_14": 2,
   "seed_coarse_R4_TVW120_90_15": 2,
   "crimp_R4t_t90": 2,
   "crimp_R4t_r33": 2,
@@ -134,6 +133,10 @@
   "seed_coarse_R4_TVW120_90_13": {
    "rc": 0,
    "minutes": 111.7
+  },
+  "seed_coarse_R4_TVW120_90_14": {
+   "rc": 0,
+   "minutes": 112.7
   }
  },
  "failed": {}
