@@ -113,9 +113,9 @@ Run A's settings: coarse re-solved from scratch; fine5 (5 µm at the stent, 20 �
 | fine5 | TVW120_90 | 15 | −26.0% (−29.0 to −22.8) | −8.3% (−13.5 to −2.5, p = 0.016) | −14.5% | −28.3% |
 | coarse | DVW118_90 | 15 | −18.6% (−20.3 to −16.9) | −0.2% (−5.8 to 6.0, p = 0.92) | −1.2% | −22.6% |
 | medium | DVW118_90 | 10 | −21.8% (−24.3 to −19.3) | 0.0% (−3.1 to 3.2, p = 0.99) | −6.6% | −22.9% |
-| fine5 | DVW118_90 | 15 | DVW_FINE | DVW_FINE_R2 | DVW_FINE_O3 | DVW_FINE_SF |
+| fine5 | DVW118_90 | 15 | −20.4% (−23.8 to −16.8) | −1.3% (−7.0 to 4.9, p = 0.61) | −8.0% | −18.4% |
 
-For reference, R2 against bare is −18.4%, −21.8% and −19.3% and O3b_02 −17.6%, −16.3% and −13.5% on coarse, medium and fine5. TVW120_90 has the fewest platelets and the least slow-flow area on every mesh; its margin over R2 is 8 to 12% and does not shrink beyond seed noise with refinement. The reference CIs on coarse and fine5 are wide because they rest on 5 seeds; the other session's extra reference seeds were not on GitHub when this was written.
+For reference, R2 against bare is −18.4%, −21.8% and −19.3% and O3b_02 −17.6%, −16.3% and −13.5% on coarse, medium and fine5. TVW120_90 has the fewest platelets and the least slow-flow area on every mesh; its margin over R2 is 8 to 12% and does not shrink beyond seed noise with refinement. DVW118_90 ties R2 on every mesh (within 1.3%) and beats O3b_02 by 1 to 8%. The reference CIs on coarse and fine5 are wide because they rest on 5 seeds; the other session's extra reference seeds were not on GitHub when this was written.
 
 ### Whole ring with contact (40 µm, 2 layers)
 
@@ -172,4 +172,4 @@ Every variant crimps to 1.1 mm and keeps crimp strain within 2.1% of bare. Crush
 
 ## Cost
 
-About $43 of Blob spend for this session, including the agent's model calls: the two strength screens and reruns on 32-vCPU workers (about $10), then four 32-vCPU workers for 2.4 to 2.7 hours each for the flow and platelet runs. Every worker was destroyed as soon as its job list finished.
+About $95 of Blob spend for this session, including the agent's model calls: about $43 for the screens and the four finalists (two strength screens and reruns, then four 32-vCPU workers for 2.4 to 2.7 hours each), and about $52 for the confirmation (five 32-vCPU workers for 2.3 to 4.8 hours and one 16-vCPU ring worker for 4.9 hours). Every worker was destroyed as soon as its job list finished.
