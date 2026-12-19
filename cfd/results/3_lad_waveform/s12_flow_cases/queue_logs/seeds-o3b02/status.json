@@ -1,16 +1,12 @@
 {
- "time": "2026-12-18 18:54:32",
+ "time": "2026-12-18 19:33:33",
  "running": {
   "s2_fine5_O3b_02_6": 2,
-  "s2_fine5_O3b_02_7": 2,
   "s2_fine5_O3b_02_8": 2,
-  "s2_fine5_O3b_02_9": 2,
   "s2_fine5_O3b_02_10": 2,
   "s2_fine5_O3b_02_11": 2,
   "s2_fine5_O3b_02_12": 2,
-  "s2_fine5_O3b_02_13": 2,
-  "s2_fine5_O3b_02_14": 2,
-  "s2_fine5_O3b_02_15": 2
+  "s2_fine5_O3b_02_13": 2
  },
  "pending": [],
  "done": {
@@ -61,6 +57,22 @@
   "s2_coarse_O3b_02_10": {
    "rc": 0,
    "minutes": 108.3
+  },
+  "s2_fine5_O3b_02_9": {
+   "rc": 0,
+   "minutes": 126.4
+  },
+  "s2_fine5_O3b_02_7": {
+   "rc": 0,
+   "minutes": 126.7
+  },
+  "s2_fine5_O3b_02_15": {
+   "rc": 0,
+   "minutes": 126.7
+  },
+  "s2_fine5_O3b_02_14": {
+   "rc": 0,
+   "minutes": 127.0
   }
  },
  "failed": {
