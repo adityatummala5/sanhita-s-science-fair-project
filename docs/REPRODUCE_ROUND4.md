@@ -82,3 +82,25 @@ python3 tools/round4_summary.py
 ```
 
 Writes `opt/results/round4/summary_strength.csv`, `summary_platelets.csv` (mean, SD, percentage change with Fieller 95% CI, Welch p against bare, R2 and O3b_02) and `summary_flow.csv`. Exposed strut area per design (used to pick finalists) was computed from `geometry_out/<design>.stl` as the area of strut faces inside r < 1.59 mm, excluding the sector's cut faces.
+
+## Confirmation runs (18 December, evening)
+
+Code at commit `3fbb2d5` (Run A's branch `blob/gci-5um-2026-12-16` merged for the fine5 preset, `config/c1map.json` and `tools/map_to_fine.py`). Six 32-vCPU workers except the ring worker (16 vCPUs, 32 GiB):
+
+```bash
+bash /tmp/r4w.sh r4c-coarse-tvw mesh-coarse R4_TVW120_90 15 + tolerance   # coarse mesh + tolerance + fatigue
+bash /tmp/r4w.sh r4c-fine-tvw mesh-fine R4_TVW120_90 15
+bash /tmp/r4w.sh r4c-coarse-dvw mesh-coarse R4_DVW118_90 15
+bash /tmp/r4w.sh r4c-fine-dvw mesh-fine R4_DVW118_90 15
+bash /tmp/r4w.sh r4c-ring ring
+```
+
+`python3 tools/round4_jobs.py <set> ...` prints each job list; the commands it holds are:
+
+* Coarse: `run.py --preset coarse --mode pulsatile --only D --np 16 --cycles 2 --snapshots 20 --keep-snapshots --skip-existing --resume`, then `seeds.py --design D --prepare 8 --case runs/coarse-pulsatile/D`, then seeds 1 to 15, each `seeds.py --design D --seeds K --jobs 1 --weight 8 --no-media --out-root results/3_lad_waveform/mesh_convergence/platelets/coarse --case runs/coarse-pulsatile/D --threads 2` with OMP/OpenBLAS/MKL/Numba threads set to 2.
+* Fine5: `run.py --preset fine5 ... --np 10 --mesh-only` beside `run.py --config config/c1map.json --preset medium --mode pulsatile --only D --np 20 --cycles 1 --snapshots 2`; copy the medium polyMesh, boundaryData, system and the t = 0.9 U and p to a source case and `tools/map_to_fine.py --fine runs/fine5-pulsatile/D --src SRC --src-time 0.9 --np 28`; `run.py --preset fine5 --mode pulsatile --only D --np 28 --cycles 2 --snapshots 20 --keep-snapshots --skip-existing --resume` (solves cycle 2 only); `seeds.py --prepare 20`; 15 seeds as for coarse into `.../platelets/fine5`. Fine5 meshes: about 1.5 million cells (`results/3_lad_waveform/round4_flow_cases/fine5/D/mesh.json`). Fine5 seeds took 140 minutes each, coarse 111 to 115.
+* Whole ring: `DENTIFLOW_APEX_SNAP_UM=1.0 CCX_TIMEOUT_S=36000 strength/ring_fea.py --design D --h 0.04 --nz 2 --threads 4 --out /workspace/ring_runs` for bare, R2_big_round, O3b_02 and R4_TVW120_90 (4.5 to 4.9 hours each). Results: `results/4_structural/ring_round4/D_h0.04_nz2/ring/ring.json`.
+* Fatigue: `DENTIFLOW_APEX_SNAP_UM=1.0 CCX_TIMEOUT_S=14400 strength/fatigue.py --design D --mode vessel --threads 2 --out /workspace/fat_runs` for the same four designs (defaults: 80/160 mmHg, compliance 6% per 100 mmHg, vessel 3.0 mm, 3 cycles, fatigue limit 207 MPa). Results: `results/4_structural/fatigue_round4/D_h0.015_nz3/vessel/fatigue.json` (the per-node `nodes.npz` files were not kept).
+* Tolerance: the `R4t_*` entries in `opt/round4_candidates.json` (written by `opt/make_round4.py`), each through `opt/round4_screen.py strength` and `crimp` as in the screen.
+
+Summaries: `python3 tools/round4_mesh_summary.py` (mesh check), `python3 tools/round4_summary.py` (strength, medium platelets, flow).

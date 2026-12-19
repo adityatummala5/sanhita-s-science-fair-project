@@ -34,7 +34,7 @@ The effect is large and not uniform across designs (standard crown test, h 0.015
 | R2 | 72.6 | 116.6 | −21% | −18% |
 | O3b_02 | 97.0 | 163.5 | +5% | +15% |
 
-A check with O3b_02's exact shape drawn by the level-set outline (which happened to put its vertices on the planes) gave 165 kPa against 99 kPa from the buffer outline on the coarse mesh, which is how the bug was found. The first round 4 screen ran with the old constraint and is kept in `screen_apexsnap_0.01um/` for the record; every number below uses the fixed constraint. The whole-ring model (`ring_fea.py`) is a separate code and was not checked. O3b_02's tolerance study (±2.5 µm width) was run with the old constraint and should be redone.
+A check with O3b_02's exact shape drawn by the level-set outline (which happened to put its vertices on the planes) gave 165 kPa against 99 kPa from the buffer outline on the coarse mesh, which is how the bug was found. The first round 4 screen ran with the old constraint and is kept in `screen_apexsnap_0.01um/` for the record; every number below uses the fixed constraint. The whole-ring model (`ring_fea.py`) builds its ring from the same crown mesh, so it had the same fault (see the confirmation section, where it is rerun). O3b_02's tolerance study (±2.5 µm width) was run with the old constraint and should be redone.
 
 ## Strength screen (26 shapes, fixed constraint)
 
@@ -98,12 +98,76 @@ Pressure drop is 11.20 to 11.34 Pa for every design (bare 11.40).
 * DVW118_90 matches R2 on platelets (difference 0.0%, CI −3.1 to 3.2) while holding 17% more crush resistance than bare, where R2 is 18% below. It beats O3b_02 by 6.6% on platelets.
 * Platelets follow the exposed strut area: the thin shapes cut it 20 to 22% against bare (R2 18%, O3b_02 12%), mostly from shorter side walls. Thin struts put fewer platelets on the strut sides (T70W126 3,038 and TVW120_90 3,710, against bare's 8,982 and R2's 5,172), while the luminal face count stays near R2's.
 
+## Confirmation of TVW120_90 (18 December, evening)
+
+Run after the finalists, with the crown-tip fix throughout. Summaries: `summary_mesh_platelets.csv` (`tools/round4_mesh_summary.py`), `summary_strength.csv` (tolerance rows `R4t_*`), `cfd/results/4_structural/ring_round4/` and `fatigue_round4/`.
+
+### Mesh check (coarse, medium, 5 µm fine)
+
+Run A's settings: coarse re-solved from scratch; fine5 (5 µm at the stent, 20 µm at the wall) started from one medium cycle mapped at t = 0.9 s, cycle 2 solved on fine5. 15 seeds per design on coarse and fine5, parcel weight 8. bare, R2 and O3b_02 use Run A's 5 seeds per mesh (10 on medium).
+
+| Mesh | Design | Seeds | Platelets vs bare (95% CI) | vs R2 (95% CI, p) | vs O3b_02 | Slow-flow area vs bare |
+|---|---|---|---|---|---|---|
+| coarse | TVW120_90 | 15 | −27.8% (−29.3 to −26.4) | −11.6% (−16.5 to −6.0, p = 0.004) | −12.4% | −31.1% |
+| medium | TVW120_90 | 10 | −29.8% (−32.1 to −27.4) | −10.2% (−13.1 to −7.2, p = 3e-6) | −16.1% | −31.2% |
+| fine5 | TVW120_90 | 15 | −26.0% (−29.0 to −22.8) | −8.3% (−13.5 to −2.5, p = 0.016) | −14.5% | −28.3% |
+| coarse | DVW118_90 | 15 | −18.6% (−20.3 to −16.9) | −0.2% (−5.8 to 6.0, p = 0.92) | −1.2% | −22.6% |
+| medium | DVW118_90 | 10 | −21.8% (−24.3 to −19.3) | 0.0% (−3.1 to 3.2, p = 0.99) | −6.6% | −22.9% |
+| fine5 | DVW118_90 | 15 | DVW_FINE | DVW_FINE_R2 | DVW_FINE_O3 | DVW_FINE_SF |
+
+For reference, R2 against bare is −18.4%, −21.8% and −19.3% and O3b_02 −17.6%, −16.3% and −13.5% on coarse, medium and fine5. TVW120_90 has the fewest platelets and the least slow-flow area on every mesh; its margin over R2 is 8 to 12% and does not shrink beyond seed noise with refinement. The reference CIs on coarse and fine5 are wide because they rest on 5 seeds; the other session's extra reference seeds were not on GitHub when this was written.
+
+### Whole ring with contact (40 µm, 2 layers)
+
+`strength/ring_fea.py`, crimp to 1.1 mm, expand to 3.4 mm, release, then 12% radial crush read at 10%, with the crown-tip fix. The fix matters more here: with the old 0.01 µm snap the outer half of every crown-tip cut was left unmerged between neighbouring units (154,800 nodes in the bare ring against 154,080 merged), so the 17 December ring results ran with a slit at each crown tip.
+
+| Design | Crimps to 1.1 mm with contact | Closest gap at 1.1 mm | Ring crush at 10% (kPa) | vs bare | Recoil | Foreshortening |
+|---|---|---|---|---|---|---|
+| bare | yes | 15.6 µm | 182.8 | | 6.09% | 4.98% |
+| R2 | yes | 15.1 µm | 147.2 | −19.5% | 6.26% | 4.81% |
+| O3b_02 | yes | 12.2 µm | 207.3 | +13.4% | 5.68% | 4.78% |
+| TVW120_90 | yes | 12.8 µm | 193.0 | +5.6% | 5.98% | 4.67% |
+
+The ring agrees with the crown unit on the ranking (crown unit: TVW120_90 +8.8%, O3b_02 +14.7%, R2 −18.2%). No arm touches its neighbour while crimping.
+
+### Fatigue (crown unit, vessel mode)
+
+`strength/fatigue.py --mode vessel` (crimp, expand, deploy in a 3.0 mm artery with 6% per 100 mmHg compliance, 80/160 mmHg cycles), Goodman with the run's defaults (fatigue limit 207 MPa, 1,449 MPa). Safety factor from the tensor-based Goodman measure:
+
+| Design | Worst 0.1% of metal | Worst 1% | Single worst node | Diameter change per beat |
+|---|---|---|---|---|
+| bare | 2.23 | 2.70 | 1.09 | 0.39% |
+| R2 | 1.99 | 2.58 | 0.76 | 0.48% |
+| O3b_02 | 1.93 | 2.68 | 0.77 | 0.32% |
+| TVW120_90 | 2.19 | 2.72 | 0.96 | 0.35% |
+
+TVW120_90 is within 2% of bare at the worst 0.1% of metal and above R2 and O3b_02. These factors are about twice the 0.89 to 0.94 reported on 15 December. The crown-tip fix is the likely reason (the earlier runs had half of each crown-tip face free), but the earlier summary also used a different ultimate strength (1,103 MPa) and recomputed the factors from per-node files that were not kept here, so the two sets should not be compared directly; compare designs within one set.
+
+### Tolerance (TVW120_90, crown test and crimp test)
+
+| Variant | Crown, arm (µm) | Thickness | Shoulder | Crush vs bare | Crimp strain vs bare | Balloon pressure vs bare |
+|---|---|---|---|---|---|---|
+| nominal | 120, 90 | 85 | 38 | +8.8% | +0.5% | +8.6% |
+| crown −2.5 | 117.5, 90 | 85 | 38 | +3.7% | +0.8% | +3.7% |
+| crown +2.5 | 122.5, 90 | 85 | 38 | +14.0% | +1.9% | +13.6% |
+| crown −5 (TVW115_90) | 115, 90 | 85 | 38 | −1.3% | +1.7% | −1.1% |
+| arm −5 | 120, 85 | 85 | 38 | +7.3% | −2.1% | +7.5% |
+| arm +5 | 120, 95 | 85 | 38 | +10.1% | +1.9% | +9.5% |
+| thickness −5 | 120, 90 | 80 | 38 | +1.3% | +1.3% | +1.2% |
+| thickness +5 | 120, 90 | 90 | 38 | +16.2% | 0.0% | +16.0% |
+| shoulder −5 | 120, 90 | 85 | 33 | +12.3% | +0.9% | +11.8% |
+| shoulder +5 | 120, 90 | 85 | 43 | +4.9% | +1.1% | +5.1% |
+| all widths −2.5 | 117.5, 87.5 | 85 | 38 | +3.0% | +0.3% | +3.2% |
+| 2.5 µm off every face | 115, 85 | 80 | 40.5 | −11.1% | −0.2% | −10.4% |
+
+Every variant crimps to 1.1 mm and keeps crimp strain within 2.1% of bare. Crush stays at or above bare's for crown width down to about 4 µm under nominal, any arm width from 85 to 95 µm, thickness down to 80 µm and shoulders from 33 to 43 µm, against ±2.5 µm width for O3b_02 in the 17 December study (old constraint). Uniform metal loss of 2.5 µm on every face fails by 11%, so the nominal shape should be specified as the finished size after polishing. Oversized variants (crown +2.5, thickness +5, shoulder −5) pass crush but exceed the 10% balloon-pressure rule, which penalizes extra strength.
+
 ## Caveats
 
-* Medium mesh only. The three-mesh study (Run A) showed design-vs-bare platelet gaps within seed noise between meshes for R2 and O3b_02, but the new shapes were not run on other meshes.
-* The crown-unit model has no contact; "crimps to 1.1 mm" means no strut passed 3 µm through a neighbour's mirror plane. Wider crowns sit closer when crimped; the whole-ring model with contact was not run for the new shapes.
+* Only TVW120_90 and DVW118_90 were run on the coarse and fine5 meshes; TW118 and T70W126 are medium-mesh results.
+* The crown-unit model has no contact; "crimps to 1.1 mm" means no strut passed 3 µm through a neighbour's mirror plane. The whole-ring model with contact was run for TVW120_90 only among the new shapes.
 * Thin struts need a different tube wall (85 µm or 80 µm instead of 100 µm). Commercial cobalt-chromium stents are made at 80 µm and thinner, but electropolishing removes metal from every face, and crush resistance is roughly proportional to thickness (about 1.8 kPa per µm for TVW120_90, an estimate from beam theory, not simulated).
-* No fatigue check for the new shapes; narrowing the arms raises their bending stress where the moment is small.
+* Fatigue was checked for TVW120_90 only among the new shapes.
 * Absolute platelet counts are not mesh-converged; compare designs only.
 
 ## Cost
