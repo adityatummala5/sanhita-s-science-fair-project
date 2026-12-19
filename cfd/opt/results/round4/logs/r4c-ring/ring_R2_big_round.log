@@ -44,3 +44,55 @@
   "volume_pct_past_fracture": 0.061353875963613934
  }
 }
+{
+ "design": "R2_big_round",
+ "model": "ring",
+ "h_mm": 0.04,
+ "nz": 2,
+ "crimp_target_mm": 1.1,
+ "expand_mm": 3.4,
+ "contact": true,
+ "k_penalty_MPa_per_mm": 10000000.0,
+ "release_ramped": false,
+ "job1_runtime_s": 8711.469555139542,
+ "nodes": 154080,
+ "elements": 81648,
+ "contact_faces_even": 12456,
+ "contact_faces_odd": 12450,
+ "abluminal_metal_area_mm2": 2.7174022909079874,
+ "metal_volume_ring_mm3": 0.23342948551393053,
+ "metal_volume_unit_flat_mm3": 0.012506543982670202,
+ "mesh_s": 4.1902711391448975,
+ "first_contact_D_mm": null,
+ "min_gap_at_crimp_um": 15.119627086746293,
+ "crimp_reached_mm": 1.1000008602150537,
+ "crimp_force_radial_N": 1.1972194032990409,
+ "crimp_pressure_equiv_kPa": 284.6708899505237,
+ "expand_force_radial_N": 2.1754490893273015,
+ "expanded_mm": 3.4000000000000004,
+ "released_mm": 3.1873274562867384,
+ "recoil_pct": 6.25507481509594,
+ "ring_length_crimped_mm": 1.4411553748674226,
+ "ring_length_released_mm": 1.3717736608674227,
+ "foreshortening_pct": 4.814311850752568,
+ "released_abluminal_radius_spread_um": 3.9077750404752365,
+ "strain_crimp": {
+  "p99_9": 0.199013,
+  "p99": 0.0725375,
+  "max": 0.36338,
+  "volume_pct_past_fracture": 0.0
+ },
+ "strain_expand": {
+  "p99_9": 0.330805,
+  "p99": 0.130448,
+  "max": 0.672539,
+  "volume_pct_past_fracture": 0.061353875963613934
+ },
+ "crush_runtime_s": 8793.99404168129,
+ "crush_step_failed": null,
+ "grip_force_radial_N": 0.00010340079343195904,
+ "grip_outputs": 1,
+ "crush_max_fraction": 0.12,
+ "radial_strength_kPa": 147.15957562034959,
+ "crush_pressure_at_max_fraction_kPa": 153.52305049140094
+}
