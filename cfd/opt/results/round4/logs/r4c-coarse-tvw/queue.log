@@ -78,3 +78,6 @@
 20:09:17 done crimp_R4t_r43 rc=0 27.3 min
 20:13:37 done fatigue_bare rc=0 29.3 min
 20:14:17 done fatigue_R2_big_round rc=0 29.7 min
+20:17:17 done fatigue_O3b_02 rc=0 32.0 min
+20:17:37 done fatigue_R4_TVW120_90 rc=0 33.7 min
+queue finished: 41 done, 0 failed
