@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/workspace/dentiflow/cfd/strength/crown_fea.py", line 299, in run_ccx
+    r = subprocess.run(["ccx", "-i", job], cwd=cwd, env=env, capture_output=True, text=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['ccx', '-i', 'ce']' timed out after 5400.0 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/dentiflow/cfd/strength/crimp_expand.py", line 160, in <module>
+    main()
+  File "/workspace/dentiflow/cfd/strength/crimp_expand.py", line 106, in main
+    runtime = cf.run_ccx("ce", wd, a.threads)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dentiflow/cfd/strength/crown_fea.py", line 302, in run_ccx
+    raise RuntimeError(f"ccx {job} took longer than CCX_TIMEOUT_S")
+RuntimeError: ccx ce took longer than CCX_TIMEOUT_S
