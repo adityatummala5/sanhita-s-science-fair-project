@@ -39,3 +39,7 @@
 19:33:53 done s2_fine5_O3b_02_8 rc=0 127.4 min
 19:34:13 done s2_fine5_O3b_02_10 rc=0 127.7 min
 19:34:33 done s2_fine5_O3b_02_11 rc=0 128.0 min
+19:34:53 done s2_fine5_O3b_02_12 rc=0 128.4 min
+19:34:53 done s2_fine5_O3b_02_13 rc=0 128.4 min
+19:35:13 done s2_fine5_O3b_02_6 rc=0 128.7 min
+queue finished: 22 done, 20 failed
