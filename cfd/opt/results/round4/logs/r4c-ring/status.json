@@ -1,7 +1,6 @@
 {
- "time": "2026-12-18 22:02:56",
+ "time": "2026-12-18 22:05:56",
  "running": {
-  "ring_R4_TVW120_90": 4,
   "ring_R2_big_round": 4,
   "ring_O3b_02": 4
  },
@@ -10,6 +9,10 @@
   "ring_bare": {
    "rc": 0,
    "minutes": 270.4
+  },
+  "ring_R4_TVW120_90": {
+   "rc": 0,
+   "minutes": 273.4
   }
  },
  "failed": {}
