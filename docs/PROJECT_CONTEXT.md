@@ -4,6 +4,15 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 18 December: extra platelet seeds (O3b_02 narrowing is real)
+
+Branch `blob/extra-seeds-2026-12-18`, merged into `main`. Write-up in `cfd/results/3_lad_waveform/mesh_convergence/README.md`.
+
+* Run A's flow fields had not been kept, so the coarse and fine5 flows were regenerated with Run A's exact pipeline (metrics identical in every digit) and then saved, compressed, in the Blob volume `dentiflow-flows-1218` (one folder per design; extract from `cfd/` into `runs/`) for later runs.
+* Seeds now 10 coarse, 10 medium and 15 fine5 per design. Platelets vs bare, coarse / medium / fine5: R2 -18.0 / -21.8 / -17.4% (no trend, p = 0.73); O3b_02 -17.7 / -16.3 / -12.2% (fine5 95% CI -14.6 to -9.8%). O3b_02's ratio rises 6.6% from coarse to fine5 (95% CI 2.9 to 10.4%, p = 0.0007): its advantage shrinks with refinement and has not levelled off (straight-line extrapolation to zero cell size about -7%, a rough guide). O3b_02 has 6 to 7% more platelets than R2 on medium and fine5.
+* `tools/seed_ratio_ci.py` gives the CIs and trend test. `tools/gci.py` takes `--o3b-medium round3|runb`; the default reproduces Run A. O3b_02's slow-flow GCI is fragile (Run B's medium re-solve, 0.7% different, makes it meaningless).
+* Cost about $58 (3 dedicated 32-vCPU workers, about 6 h each).
+
 ### 18 December: repository cleanup
 
 Done as normal commits on `main` (git history keeps every removed file). Removed: `archive/` (the first preliminary bare-stent check), `SETUP.md` (folded into `docs/REPRODUCING.md`), `literature/` (notes on an unpublished review draft with no listed authors, plus EVAR notes), and about 180 MB of regenerable outputs from superseded runs (animated GIFs and per-face `surface_tawss_osi_rrt.csv` files in `1_denticles_generic_waveform/platelet_comparison/`, `2_mesh_check_generic_waveform/platelet_comparison_medium/` and `cfd/opt/results/round1/full_runs/`). `PROJECT_SUMMARY.md` moved to `docs/`. Added a root `.gitignore`, `CITATION.cff`, `cfd/requirements-lock.txt` (exact package versions) and `docs/REPRODUCING.md` (per-experiment commands, settings, versions, hardware, runtime and cost). The README was rewritten. No license has been chosen.
@@ -19,7 +28,7 @@ Full write-up in `cfd/results/3_lad_waveform/mesh_convergence/README.md`.
 * Third grid "fine5": 5 µm cells at the stent, 1.5 M cells. Each design solved one medium cycle, mapped it onto fine5 and solved the second cycle there. GCI by Celik et al. 2008.
 * Pressure drop is converged (GCI under 0.1%). Slow-flow area against bare on fine5: R2 -18.9%, O3b_02 -20.7%, larger than the mesh uncertainty. The 5 to 7% wall-shear gain is inside the mesh uncertainty, so it should not be claimed.
 * Absolute platelet counts keep falling with refinement (bare 19,034, 15,755, 12,842) and are not mesh-converged. Quote only design-vs-bare ratios.
-* Platelets vs bare, coarse / medium / fine5 (5, 10, 5 seeds): R2 -18.4 / -21.8 / -19.3%; O3b_02 -17.6 / -16.2 / -13.5%. The O3b_02 narrowing is within seed noise. The extra-seed run of 18 December (below, once finished) tests it.
+* Platelets vs bare, coarse / medium / fine5 (5, 10, 5 seeds): R2 -18.4 / -21.8 / -19.3%; O3b_02 -17.6 / -16.2 / -13.5%. With 5 seeds the O3b_02 narrowing was within seed noise; the 18 December extra seeds show it is real (see above).
 
 ### 17 December: Run B, O3b_02 robustness
 

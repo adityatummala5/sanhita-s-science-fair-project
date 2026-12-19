@@ -281,9 +281,28 @@ Outputs: `cfd/results/3_lad_waveform/mesh_convergence/gci.csv` and `design_vs_ba
 
 ## Extra platelet seeds (18 December 2026)
 
-This section is a placeholder until the run finishes.
+Purpose: enough seeds (10 coarse, 10 medium, 15 fine5) to tell whether O3b_02's platelet margin narrows with mesh.
 
-Seeds 6-15 on fine5 and 6-10 on coarse for bare, R2 and O3b_02, on regenerated flow (same pipeline as Run A). Job list `cfd/tools/seeds_jobs.py`, worker `cfd/tools/seeds_worker.sh`. Results and runtime: TO BE FILLED.
+| Item | Value |
+|---|---|
+| Flow | regenerated with Run A's exact jobs (coarse 2 cycles on 4 ranks; medium cycle 1 on 18 ranks, `config/c1map.json`; map to fine5 at t = 0.9 s; fine5 cycle 2 on 28 ranks); metrics identical to Run A's |
+| Platelets | fixed model, W = 8, 1.8 s; seeds 6-15 on fine5 and 6-10 on coarse; `--threads 2` each, 15 seeds at once on 30 of 32 vCPUs |
+| Hardware | one dedicated 32-vCPU, 64 GiB Blob computer per design, Ubuntu 24.04.5, packages as in `cfd/requirements-lock.txt` |
+| Runtime | medium cycle 1 50 to 60 min, fine5 cycle 2 125 to 171 min, flow-field cache 20 to 25 min, seeds 107 to 167 min; 5.9 to 6.2 h per worker |
+| Cost | about $58 (computers) |
+| Saved flow | Blob volume `dentiflow-flows-1218`: `<design>/coarse-pulsatile.tgz`, `medium-pulsatile-c1map.tgz`, `fine5-pulsatile.tgz` (gzip -1, 8.6 to 9.4 GB per design, with the platelet flow-field cache; extract from `cfd/`) |
+
+```bash
+# one worker per design (bare, R2_big_round, O3b_02); writes the closed job queue and runs it
+bash cfd/tools/seeds_worker.sh seeds-bare bare
+# or, with the saved flow extracted into cfd/runs/, seeds only:
+cd cfd && python3 seeds.py --design O3b_02 --seeds 6-15 --jobs 15 --threads 2 --weight 8 --no-media \
+  --out-root results/3_lad_waveform/mesh_convergence/platelets/fine5 --case runs/fine5-pulsatile/O3b_02
+python3 tools/seed_ratio_ci.py      # ratios, 95% CIs, mesh-trend test -> mesh_convergence/seed_ratio_ci.csv
+python3 tools/gci.py                # GCI with all seeds (--o3b-medium runb uses Run B's medium O3b_02 solve)
+```
+
+The workers' seed list was changed while they ran (first cut to 7 fine5 seeds at 4 threads for budget, then restored); the final runs are the 15 fine5 and 10 coarse seeds above, with the job ids in `s12_flow_cases/queue_logs/seeds-*/`.
 
 Both files are on branch `blob/extra-seeds-2026-12-18`, not yet on `main`. The regenerated coarse, medium-cycle-1 and fine5 OpenFOAM cases are saved compressed in the Blob volume `dentiflow-flows-1218`, one folder per design (`coarse-pulsatile.tgz`, `medium-pulsatile-c1map.tgz`, `fine5-pulsatile.tgz`). Extract them from `cfd/` so they land in `runs/`:
 
@@ -602,7 +621,7 @@ deck/export_pdf.sh                         # PowerPoint on a Mac, through osascr
 | Step 1A fixed-model rerun | `cfd/results/3_lad_waveform/fixed_model_medium/` | `tools/fixed_model_summary.py` | flow 131 to 247 min, seeds 87 to 323 min | part of about $322 (steps 1 and 2) |
 | Step 1C coarse vs medium | `cfd/results/3_lad_waveform/mesh_convergence/` | `tools/mesh_compare.py` | coarse flow 149 to 156 min, seeds 233 to 239 min | part of about $322; abandoned fine mesh about $30 |
 | Run A three-grid GCI | `cfd/results/3_lad_waveform/mesh_convergence/` | `tools/gci.py` | 5.2 to 5.6 h per worker | not recorded |
-| Extra seeds (18 Dec) | TO BE FILLED | TO BE FILLED | TO BE FILLED | TO BE FILLED |
+| Extra seeds (18 Dec) | `cfd/results/3_lad_waveform/mesh_convergence/` | `tools/seed_ratio_ci.py`, `tools/gci.py` | 5.9 to 6.2 h per worker | about $58 |
 | Step 1D sensitivity | `cfd/results/3_lad_waveform/sensitivity/` | `tools/sensitivity_summary.py` | flows 59 to 217 min, seeds 56 to 328 min | part of about $322 |
 | Run B O3b_02 robustness | `.../sensitivity/`, `.../fixed_model_medium/O3b_02/` | `tools/sensitivity_summary.py` | 7.1 h on one worker | not recorded |
 | Validation, Kolandaivelu | `cfd/results/5_validation/kolandaivelu2011/` | `validation/kolandaivelu.py summary` | flow 90 to 172 min, seeds about 65 min | part of about $322 |
