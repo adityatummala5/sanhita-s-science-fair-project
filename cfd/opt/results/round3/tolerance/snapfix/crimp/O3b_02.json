@@ -1,0 +1,34 @@
+{
+ "design": "O3b_02",
+ "strut_width_um": 115.4,
+ "apex_snap_um": 1.0,
+ "crimp_target_mm": 1.1,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": null,
+ "max_penetration_in_crimp_um": -0.7332100899999999,
+ "reaches_target_without_interference": true,
+ "crimp_force_N": 0.3285278,
+ "strain_crimp": {
+  "p99_9": 0.204163,
+  "p99": 0.0772637,
+  "max": 0.600082,
+  "volume_pct_past_fracture": 0.014832508172112853
+ },
+ "strain_expand": {
+  "p99_9": 0.342933,
+  "p99": 0.135415,
+  "max": 1.1162,
+  "volume_pct_past_fracture": 0.08382110627014965
+ },
+ "pressure_to_nominal_kPa": 204.1533650447622,
+ "pressure_to_nominal_atm": 2.014837059410434,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.187623292677499,
+ "recoil_pct": 6.2463731591781535,
+ "foreshortening_pct": 5.052338354215182,
+ "unit_length_crimped_mm": 1.34205309,
+ "unit_length_released_mm": 1.274248027,
+ "metal_coverage_released_pct": 24.92299307023479,
+ "metal_volume_mm3": 0.014755001932849843,
+ "runtime_s": 1834.1020267009735
+}

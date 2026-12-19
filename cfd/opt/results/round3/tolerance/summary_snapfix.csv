@@ -1,0 +1,9 @@
+design,width_um,shoulder_um,slowflow_screen_mm2,crush_screen_kPa,metal_pct,crimp_reaches_1p1,crimp_strain_vs_bare_pct,expand_strain_vs_bare_pct,pressure_vs_bare_pct,recoil_pct,foreshortening_pct,fatigue_SF_p0_1,fails
+O3b_02,115.4,48.6,2.657,163.4,5.78,True,15.5,14.2,14.5,6.25,5.05,,crimp strain; expand strain; balloon pressure
+O3t_s38,115.4,38.6,2.826,175.8,9.94,True,13.3,13.0,22.5,6.19,5.04,2.021,crimp strain; expand strain; balloon pressure
+O3t_s58,115.4,58.6,2.476,149.5,0.68,True,18.8,17.8,5.4,6.3,5.08,1.863,crimp strain; expand strain
+O3t_w110,110.4,48.6,2.659,145.8,0.16,True,15.7,13.9,2.9,6.43,5.01,2.002,crimp strain; expand strain
+O3t_w120,120.4,48.6,2.661,181.7,11.38,True,17.5,16.3,26.7,6.08,5.09,1.883,metal; crimp strain; expand strain; balloon pressure
+O3t_s38w110,110.4,38.6,2.828,157.2,4.33,True,12.9,13.1,10.3,6.38,5.0,2.077,crimp strain; expand strain; balloon pressure
+O3t_s58w120,120.4,58.6,2.475,166.6,6.27,True,21.1,19.5,16.8,6.13,5.12,1.845,crimp strain; expand strain; balloon pressure
+bare,100.0,0.0,3.4,142.6,0.0,True,0.0,0.0,0.0,6.65,4.93,,none

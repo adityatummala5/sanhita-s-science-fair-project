@@ -486,6 +486,60 @@ def tolerance():
     print(f"deepest mirror-plane crossing {max(pen):.2f} to {min(pen):.2f} um (negative = none)\n")
 
 
+def tolerance_snapfix():
+    """O3b_02 tolerance rerun with the 1 um crown-tip snap (18 Dec 2026). Crown (screen fidelity), crimp and
+    fatigue come from opt/results/round3/tolerance/snapfix/; slow-flow area and metal are geometric or flow
+    quantities the fix does not touch, so they come from the 16 December screen JSONs. Fatigue for bare and
+    O3b_02 is read from results/4_structural/fatigue/ when a run with apex_snap_um = 1 is there, else left blank."""
+    R3 = os.path.join(OPT, "round3"); F = os.path.join(R3, "tolerance", "snapfix")
+    S0 = {d: J(R3, "screen", f"{d}.json") for d in TOL}
+    K = {d: J(F, "screen", f"{d}.json") for d in TOL}
+    C = {d: J(F, "crimp", f"{d}.json") for d in TOL}
+
+    def sf_of(d):
+        for p in (os.path.join(F, "fatigue", f"{d}_vessel_h0.015_nz3.json"),
+                  os.path.join(STRUCT, "fatigue", f"{d}_vessel_h0.015_nz3.json")):
+            if os.path.exists(p):
+                j = J(p)
+                if j.get("apex_snap_um", 0.01) >= 1.0 or "snapfix" in p:
+                    return j["sf_goodman_tensor"]["p0_1"]
+        return None
+    cb, kb, fb = C["bare"], K["bare"], sf_of("bare")
+    rows, table = [], []
+    for d in TOL:
+        s0, k, c, sf = S0[d], K[d], C[d], sf_of(d)
+        w, r, _ = _wst(s0["params"])
+        fails = []
+        if k["radial_strength_kPa"] < kb["radial_strength_kPa"]:
+            fails.append("crush")
+        if s0["metal_change_pct"] > 10.0:
+            fails.append("metal")
+        fails += crimp_fails(c, cb)
+        if sf is not None and fb is not None and sf < 0.9 * fb:
+            fails.append("fatigue")
+        rows.append({"design": d, "width_um": w, "shoulder_um": r,
+                     "slowflow_screen_mm2": round(s0["lowshear_wall_plus_strut_mm2"], 3),
+                     "crush_screen_kPa": round(k["radial_strength_kPa"], 1), "metal_pct": round(s0["metal_change_pct"], 2),
+                     "crimp_reaches_1p1": c["reaches_target_without_interference"],
+                     "crimp_strain_vs_bare_pct": round(pct(c["strain_crimp"]["p99_9"], cb["strain_crimp"]["p99_9"]), 1),
+                     "expand_strain_vs_bare_pct": round(pct(c["strain_expand"]["p99_9"], cb["strain_expand"]["p99_9"]), 1),
+                     "pressure_vs_bare_pct": round(pct(c["pressure_to_nominal_kPa"], cb["pressure_to_nominal_kPa"]), 1),
+                     "recoil_pct": round(c["recoil_pct"], 2), "foreshortening_pct": round(c["foreshortening_pct"], 2),
+                     "fatigue_SF_p0_1": r_(sf, 3), "fails": "; ".join(fails) or "none"})
+    for row in [rows[-1]] + rows[:-1]:
+        sfs = "" if row["fatigue_SF_p0_1"] is None else f"{row['fatigue_SF_p0_1']:.3f}"
+        if row["design"] == "bare":
+            table.append(["bare", f"{row['slowflow_screen_mm2']:.2f}", f"{row['crush_screen_kPa']:.1f}", "0", "", "", "", sfs, ""])
+        else:
+            table.append([row["design"], f"{row['slowflow_screen_mm2']:.2f}", f"{row['crush_screen_kPa']:.1f}",
+                          f"{row['metal_pct']:+.1f}%", f"{row['crimp_strain_vs_bare_pct']:+.1f}%",
+                          f"{row['expand_strain_vs_bare_pct']:+.1f}%", f"{row['pressure_vs_bare_pct']:+.1f}%", sfs,
+                          row["fails"].replace("; ", ", ")])
+    write_csv(os.path.join(R3, "tolerance", "summary_snapfix.csv"), rows)
+    md(["Design", "Slow-flow area, screen (mm²)", "Crush, screen (kPa)", "Metal vs bare", "Crimp strain vs bare",
+        "Expand strain vs bare", "Balloon pressure vs bare", "Fatigue SF, 0.1%", "Fails"], table)
+
+
 # ---------------------------------------------------------------------------------------------- 6. ring mesh check
 def ring_mesh_check():
     cases = [("bare", "60 µm × 1", os.path.join(STRUCT, "ring_contact", "ring_bare.json"),
@@ -537,7 +591,7 @@ def ring_mesh_check():
 
 
 TABLES = {"crimp_expand": crimp_expand, "round1": round1, "round2": round2, "round3": round3,
-          "tolerance": tolerance, "ring_mesh_check": ring_mesh_check}
+          "tolerance": tolerance, "tolerance_snapfix": tolerance_snapfix, "ring_mesh_check": ring_mesh_check}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in list(TABLES) + ["all"]:

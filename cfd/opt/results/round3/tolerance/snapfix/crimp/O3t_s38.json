@@ -1,0 +1,34 @@
+{
+ "design": "O3t_s38",
+ "strut_width_um": 115.4,
+ "apex_snap_um": 1.0,
+ "crimp_target_mm": 1.1,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": null,
+ "max_penetration_in_crimp_um": -0.74987909,
+ "reaches_target_without_interference": true,
+ "crimp_force_N": 0.3510306,
+ "strain_crimp": {
+  "p99_9": 0.200345,
+  "p99": 0.0754744,
+  "max": 0.551801,
+  "volume_pct_past_fracture": 0.010591011197800702
+ },
+ "strain_expand": {
+  "p99_9": 0.339361,
+  "p99": 0.135356,
+  "max": 1.01591,
+  "volume_pct_past_fracture": 0.078683245532183
+ },
+ "pressure_to_nominal_kPa": 218.44911067510253,
+ "pressure_to_nominal_atm": 2.1559250991868,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.189400244120781,
+ "recoil_pct": 6.194109881108121,
+ "foreshortening_pct": 5.038875387751488,
+ "unit_length_crimped_mm": 1.3412779400000001,
+ "unit_length_released_mm": 1.273692616,
+ "metal_coverage_released_pct": 24.90910740361496,
+ "metal_volume_mm3": 0.015315632647661023,
+ "runtime_s": 1788.3347473144531
+}

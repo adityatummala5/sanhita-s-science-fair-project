@@ -80,3 +80,22 @@ So O3b_02 holds within about ±2.5 µm of width and ±5 µm of shoulder radius. 
 * Screen crush uses the coarse crown mesh; it reads 0.9 kPa above the standard test for bare (93.5 against 92.7 kPa) and 1.3 kPa above for O3b_02 (98.3 against 97.0 kPa).
 * One variable per side at a time plus two corners; the opposite corners (narrow with large shoulders, wide with sharp shoulders) were not run. From the slopes, narrow with large shoulders would fail crush by about 14 kPa and wide with sharp shoulders would fail metal by about 6 points.
 * O3t_s38 has 3 platelet seeds, not 5.
+
+## Rerun with the crown-tip snap fix (18 December 2026)
+
+The results above came from the crown model before the 18 December fix, which left the outer half of each crown-tip cut face unconstrained and made every crown, crimp and fatigue result too soft (see `docs/REPRODUCING.md`, strength crown test). The structural part was rerun with the fix (`opt/jobs_snapfix_tol.txt`, one 16-vCPU computer, 1 h 24 min, under $1). Flow and metal are unaffected and reused. Per-run files are in `snapfix/`; `python3 tools/build_tables.py tolerance_snapfix` writes `summary_snapfix.csv` and prints this table.
+
+| Design | Slow-flow area, screen (mm²) | Crush, screen (kPa) | Metal vs bare | Crimp strain vs bare | Expand strain vs bare | Balloon pressure vs bare | Fatigue SF, 0.1% | Fails |
+|---|---|---|---|---|---|---|---|---|
+| bare | 3.40 | 142.6 | 0 | | | | | |
+| O3b_02 | 2.66 | 163.4 | +5.8% | +15.5% | +14.2% | +14.5% | | crimp strain, expand strain, balloon pressure |
+| O3t_s38 | 2.83 | 175.8 | +9.9% | +13.3% | +13.0% | +22.5% | 2.021 | crimp strain, expand strain, balloon pressure |
+| O3t_s58 | 2.48 | 149.5 | +0.7% | +18.8% | +17.8% | +5.4% | 1.863 | crimp strain, expand strain |
+| O3t_w110 | 2.66 | 145.8 | +0.2% | +15.7% | +13.9% | +2.9% | 2.002 | crimp strain, expand strain |
+| O3t_w120 | 2.66 | 181.7 | +11.4% | +17.5% | +16.3% | +26.7% | 1.883 | metal, crimp strain, expand strain, balloon pressure |
+| O3t_s38w110 | 2.83 | 157.2 | +4.3% | +12.9% | +13.1% | +10.3% | 2.077 | crimp strain, expand strain, balloon pressure |
+| O3t_s58w120 | 2.48 | 166.6 | +6.3% | +21.1% | +19.5% | +16.8% | 1.845 | crimp strain, expand strain, balloon pressure |
+
+* With the fix every design is stiffer: bare's screen crush rises from 93.5 to 142.6 kPa, and every variant now clears it, so crush no longer limits the window.
+* The crimp rule now fails for O3b_02 itself and for every variant: permanent strain after crimping and after expansion is 13 to 21% above bare's, past the 10% limit. Balloon pressure also fails for O3b_02 (+14.5%) and the wider or sharper variants. Under the fixed model O3b_02 does not meet bare's crimp limits as drawn.
+* Fatigue safety factors of the variants roughly double (1.85 to 2.08 against 0.87 to 0.93 before). Bare's and O3b_02's fixed-model fatigue runs are on branch `blob/new-designs-2026-12-18`; the fatigue column fills in for them once those are merged into `results/4_structural/fatigue/`.
