@@ -1,14 +1,9 @@
 {
- "time": "2026-12-18 18:54:17",
+ "time": "2026-12-18 19:35:18",
  "running": {
   "s2_fine5_bare_6": 2,
-  "s2_fine5_bare_7": 2,
   "s2_fine5_bare_8": 2,
-  "s2_fine5_bare_9": 2,
   "s2_fine5_bare_10": 2,
-  "s2_fine5_bare_11": 2,
-  "s2_fine5_bare_12": 2,
-  "s2_fine5_bare_13": 2,
   "s2_fine5_bare_14": 2,
   "s2_fine5_bare_15": 2
  },
@@ -61,6 +56,26 @@
   "s2_coarse_bare_8": {
    "rc": 0,
    "minutes": 138.0
+  },
+  "s2_fine5_bare_7": {
+   "rc": 0,
+   "minutes": 154.4
+  },
+  "s2_fine5_bare_9": {
+   "rc": 0,
+   "minutes": 154.4
+  },
+  "s2_fine5_bare_13": {
+   "rc": 0,
+   "minutes": 154.7
+  },
+  "s2_fine5_bare_11": {
+   "rc": 0,
+   "minutes": 155.1
+  },
+  "s2_fine5_bare_12": {
+   "rc": 0,
+   "minutes": 155.1
   }
  },
  "failed": {
