@@ -1,8 +1,7 @@
 {
- "time": "2026-12-18 20:13:57",
+ "time": "2026-12-18 20:14:57",
  "running": {
   "fatigue_R4_TVW120_90": 2,
-  "fatigue_R2_big_round": 2,
   "fatigue_O3b_02": 2
  },
  "pending": [],
@@ -158,6 +157,10 @@
   "fatigue_bare": {
    "rc": 0,
    "minutes": 29.3
+  },
+  "fatigue_R2_big_round": {
+   "rc": 0,
+   "minutes": 29.7
   }
  },
  "failed": {}
