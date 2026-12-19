@@ -145,8 +145,10 @@ The ring agrees with the crown unit on the ranking (crown unit: TVW120_90 +8.8%,
 | R2 | 1.99 | 2.58 | 0.76 | 0.48% |
 | O3b_02 | 1.93 | 2.68 | 0.77 | 0.32% |
 | TVW120_90 | 2.19 | 2.72 | 0.96 | 0.35% |
+| F1 | 2.24 | 2.65 | 1.00 | |
+| O3b_01 | 1.46 | 2.60 | 0.50 | |
 
-TVW120_90 is within 2% of bare at the worst 0.1% of metal and above R2 and O3b_02. These factors are about twice the 0.89 to 0.94 reported on 15 December. The crown-tip fix is the likely reason (the earlier runs had half of each crown-tip face free), but the earlier summary also used a different ultimate strength (1,103 MPa) and recomputed the factors from per-node files that were not kept here, so the two sets should not be compared directly; compare designs within one set.
+F1 and O3b_01 were added the same evening with the same command and fix (`opt/jobs_snapfix_ring_fat.txt`; files in `cfd/results/4_structural/fatigue_round4/`, both loading modes). TVW120_90 is within 2% of bare at the worst 0.1% of metal and above R2 and O3b_02. These factors are about twice the 0.89 to 0.94 reported on 15 December. The crown-tip fix is the likely reason (the earlier runs had half of each crown-tip face free), but the earlier summary also used a different ultimate strength (1,103 MPa) and recomputed the factors from per-node files that were not kept here, so the two sets should not be compared directly; compare designs within one set.
 
 ### Tolerance (TVW120_90, crown test and crimp test)
 

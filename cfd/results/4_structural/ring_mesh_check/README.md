@@ -48,3 +48,7 @@ Two mesh levels only, so this is a convergence check, not a converged value: cru
 
 
 The table is rebuilt by `python3 tools/build_tables.py ring_mesh_check` (from `cfd/`), which writes `summary.csv`.
+
+## With the crown-tip snap fix (18 December 2026)
+
+Everything above used the crown builder before the 18 December fix, which also left the outer half of every crown-tip cut unmerged between neighbouring units in the ring. The 40 µm, 2-layer ring was rerun with the fix twice: on branch `blob/new-designs-2026-12-18` (`../ring_round4/`: bare 182.8, R2 147.2, O3b_02 207.3, TVW120_90 193.0 kPa) and again here (`opt/jobs_snapfix_ring_fat.txt`, files in `snapfix_40um/`). The second run reproduced bare exactly (182.8 kPa, closest gap at 1.1 mm 15.6 µm, recoil 6.09%) and O3b_02's crimp exactly (gap 12.2 µm, recoil 5.68%); its O3b_02 crush step was stopped half-way as redundant. Crown-unit references at the same mesh: bare 160.6, O3b_02 177.8 kPa. The 60 µm ring was not rerun with the fix, so the 60 against 40 µm comparison above has not been repeated on the corrected model.
