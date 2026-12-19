@@ -296,6 +296,39 @@ def strut_profiles():
     save(f, "strut_profiles_1218")
 
 
+VARIANTS = [("baseline", "Baseline"), ("hyperemia", "Hyperemia (3x flow)"), ("newtonian", "Newtonian blood"),
+            ("embed25", "Strut 25 µm into wall"), ("embed50", "Strut 50 µm into wall"), ("kinetics_x0.5", "Adhesion rates x0.5"),
+            ("kinetics_x2", "Adhesion rates x2"), ("actradius_5", "Activation radius 5 µm"), ("actradius_20", "Activation radius 20 µm"),
+            ("ito_drift", "Diffusion drift term")]
+
+
+def forest():
+    """Fig. 6: R2 and O3b_02 vs bare under each sensitivity change (sensitivity/summary.csv)."""
+    sm = pd.read_csv(f"{LAD}/sensitivity/summary.csv")
+    def ci(r, b):
+        sA, sB, nA, nB = r.adhered_sd, b.adhered_sd, r.seeds, b.seeds
+        se = np.sqrt(sA ** 2 / nA + sB ** 2 / nB); df = se ** 4 / ((sA ** 2 / nA) ** 2 / (nA - 1) + (sB ** 2 / nB) ** 2 / (nB - 1))
+        t = stats.t.ppf(0.975, df); d = r.adhered_mean - b.adhered_mean
+        return 100 * d / b.adhered_mean, 100 * (d - t * se) / b.adhered_mean, 100 * (d + t * se) / b.adhered_mean
+    f = fig(780, 500)
+    ax = f.add_axes([0.40, 0.16, 0.57, 0.83])
+    n = len(VARIANTS); ax.set_ylim(-0.7, n - 0.3); ax.set_xlim(-42, 0.5)
+    for i, (v, lab) in enumerate(VARIANTS):
+        yy = n - 1 - i
+        g = sm[sm.variant == v].set_index("design")
+        if i % 2 == 0: ax.axhspan(yy - 0.5, yy + 0.5, color="#F4F2EE", lw=0, zorder=0)
+        for d, col, mk, dy in (("R2_big_round", R2C, "o", 0.17), ("O3b_02", OPT, "s", -0.17)):
+            if d not in g.index: continue
+            p, lo, hi = ci(g.loc[d], g.loc["bare"])
+            ax.plot([lo, hi], [yy + dy] * 2, color=col, lw=2.4); ax.scatter(p, yy + dy, s=110, marker=mk, color=col, zorder=3)
+        f.text(0.385, ax.transData.transform((0, yy))[1] / f.dpi / f.get_figheight(), lab, ha="right", va="center", fontsize=18.5)
+    ax.axvline(0, color=INK, lw=1.3)
+    ax.set_yticks([]); ax.set_xticks([-40, -30, -20, -10, 0]); ax.set_xticklabels(["−40%", "−30%", "−20%", "−10%", "0"], fontsize=18)
+    ax.set_xlabel("Platelets vs bare (95% confidence interval)", fontsize=18)
+    for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
+    save(f, "forest_1218")
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["strut_profiles", "platelet_bars", "strength_vs_platelets", "crush", "mesh", "tolerance"]:
+    for n in sys.argv[1:] or ["strut_profiles", "platelet_bars", "strength_vs_platelets", "crush", "mesh", "tolerance", "forest"]:
         globals()[n]()
