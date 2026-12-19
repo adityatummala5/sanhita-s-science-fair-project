@@ -40,3 +40,6 @@
 19:15:17 done s2_fine5_R2_big_round_12 rc=0 166.0 min
 19:15:37 done s2_fine5_R2_big_round_10 rc=0 166.4 min
 19:15:37 done s2_fine5_R2_big_round_13 rc=0 166.4 min
+19:16:17 done s2_fine5_R2_big_round_9 rc=0 167.0 min
+19:16:17 done s2_fine5_R2_big_round_14 rc=0 167.0 min
+queue finished: 22 done, 20 failed

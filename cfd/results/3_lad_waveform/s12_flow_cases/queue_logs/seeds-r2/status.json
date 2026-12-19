@@ -1,9 +1,6 @@
 {
- "time": "2026-12-18 19:15:57",
- "running": {
-  "s2_fine5_R2_big_round_9": 2,
-  "s2_fine5_R2_big_round_14": 2
- },
+ "time": "2026-12-18 19:16:17",
+ "running": {},
  "pending": [],
  "done": {
   "R2_big_round_fine5_mesh": {
@@ -85,6 +82,14 @@
   "s2_fine5_R2_big_round_13": {
    "rc": 0,
    "minutes": 166.4
+  },
+  "s2_fine5_R2_big_round_9": {
+   "rc": 0,
+   "minutes": 167.0
+  },
+  "s2_fine5_R2_big_round_14": {
+   "rc": 0,
+   "minutes": 167.0
   }
  },
  "failed": {
