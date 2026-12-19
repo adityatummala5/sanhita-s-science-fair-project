@@ -141,7 +141,9 @@ def main():
     L0 = cf.DX + 2 * cf.RHO
     L_crimp, L_rel = L0 + uBx[i1], L0 + uBx[i3]
     foot = cf.footprint(d)[1].area      # strut footprint on the artery wall (fillets included), mm^2
-    res = {"design": a.design, "strut_width_um": cf.strut_width(d) * 1e3, "apex_snap_um": cf.APEX_SNAP_UM,
+    res = {"design": a.design, "strut_width_um": cf.strut_width(d) * 1e3,
+           "strut_width_arm_um": (cf.strut_width_arm(d) or 0.0) * 1e3, "strut_thickness_um": cf.strut_thickness(d) * 1e3,
+           "apex_snap_um": cf.APEX_SNAP_UM,
            "crimp_target_mm": a.crimp_mm, "crimp_reached_mm": float(D[i1]),
            "first_interference_mm": contact_D, "max_penetration_in_crimp_um": max_pen_crimp * 1000,
            "reaches_target_without_interference": contact_D is None,

@@ -1,0 +1,10 @@
+OpenFOAM backend: docker (opencfd/openfoam-default:2406)
+
+=== R4_DVW118_90 (faired) ===
+    geometry                 ok  (   7.2 s)  74710 tris, watertight=True, protrusion=0.0 um
+    resuming from t = 0.9 s (saved by an interrupted run)
+    pimpleFoam               ok  (5389.5 s)
+    reconstructPar           ok  (  16.2 s)
+    done in 90.8 min (after resuming)
+
+Results: /workspace/dentiflow/cfd/results/3_lad_waveform/fine5-pulsatile_lad

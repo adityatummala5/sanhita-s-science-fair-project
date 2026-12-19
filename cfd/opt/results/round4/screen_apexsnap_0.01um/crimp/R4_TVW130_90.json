@@ -1,0 +1,38 @@
+{
+ "design": "R4_TVW130_90",
+ "strut_width_um": 130.0,
+ "strut_width_arm_um": 90.0,
+ "strut_thickness_um": 85.0,
+ "crimp_target_mm": 1.1,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": null,
+ "max_penetration_in_crimp_um": -0.12238759829885648,
+ "reaches_target_without_interference": true,
+ "crimp_force_N": 0.3757938,
+ "strain_crimp": {
+  "p99_9": 0.177664,
+  "p99": 0.0756883,
+  "max": 0.920956,
+  "volume_pct_past_fracture": 0.012044191193633223
+ },
+ "strain_expand": {
+  "p99_9": 0.296681,
+  "p99": 0.129235,
+  "max": 1.89326,
+  "volume_pct_past_fracture": 0.054168254112794946
+ },
+ "pressure_to_nominal_kPa": 230.3665163719554,
+ "pressure_to_nominal_atm": 2.2735407487979806,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.1871681655627966,
+ "recoil_pct": 6.259759250870658,
+ "foreshortening_pct": 4.853806842599545,
+ "unit_length_crimped_mm": 1.33802774,
+ "unit_length_released_mm": 1.273082458,
+ "metal_coverage_released_pct": 24.656321535860425,
+ "metal_volume_mm3": 0.01277459395646414,
+ "runtime_s": 1359.8704061508179,
+ "screen_wall_min": 22.94128934144974,
+ "threads": 2,
+ "ccx_timeout_s": 7200.0
+}

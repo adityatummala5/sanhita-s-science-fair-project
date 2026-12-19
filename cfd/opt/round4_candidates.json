@@ -1,0 +1,718 @@
+[
+ {
+  "name": "R4_VW112_90",
+  "params": {
+   "w": 112,
+   "w_arm": 90,
+   "r_top": 45.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_VW112_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 45.0,
+    "width_um": 112,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 112 um, mid-arm 90 um, shoulders 45 um, thickness 100 um (protrudes 90 um). Variable width (VW)."
+  }
+ },
+ {
+  "name": "R4_VW116_90",
+  "params": {
+   "w": 116,
+   "w_arm": 90,
+   "r_top": 45.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_VW116_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 45.0,
+    "width_um": 116,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 116 um, mid-arm 90 um, shoulders 45 um, thickness 100 um (protrudes 90 um). Variable width (VW)."
+  }
+ },
+ {
+  "name": "R4_VW120_90",
+  "params": {
+   "w": 120,
+   "w_arm": 90,
+   "r_top": 45.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_VW120_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 45.0,
+    "width_um": 120,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 120 um, mid-arm 90 um, shoulders 45 um, thickness 100 um (protrudes 90 um). Variable width (VW)."
+  }
+ },
+ {
+  "name": "R4_VW120_80",
+  "params": {
+   "w": 120,
+   "w_arm": 80,
+   "r_top": 45.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_VW120_80",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 45.0,
+    "width_um": 120,
+    "thickness_um": 100.0,
+    "width_arm_um": 80
+   },
+   "description": "round 4: crown width 120 um, mid-arm 80 um, shoulders 45 um, thickness 100 um (protrudes 90 um). Variable width (VW)."
+  }
+ },
+ {
+  "name": "R4_TVW120_90",
+  "params": {
+   "w": 120,
+   "w_arm": 90,
+   "r_top": 38.0,
+   "t": 85.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TVW120_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 120,
+    "thickness_um": 85.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 120 um, mid-arm 90 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Thin + variable width (TVW)."
+  }
+ },
+ {
+  "name": "R4_TVW125_90",
+  "params": {
+   "w": 125,
+   "w_arm": 90,
+   "r_top": 38.0,
+   "t": 85.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TVW125_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 125,
+    "thickness_um": 85.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 125 um, mid-arm 90 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Thin + variable width (TVW)."
+  }
+ },
+ {
+  "name": "R4_TVW130_90",
+  "params": {
+   "w": 130,
+   "w_arm": 90,
+   "r_top": 38.0,
+   "t": 85.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TVW130_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 130,
+    "thickness_um": 85.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 130 um, mid-arm 90 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Thin + variable width (TVW)."
+  }
+ },
+ {
+  "name": "R4_TW116",
+  "params": {
+   "w": 116,
+   "w_arm": 0.0,
+   "r_top": 30.0,
+   "t": 80.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TW116",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 30.0,
+    "width_um": 116,
+    "thickness_um": 80.0
+   },
+   "description": "round 4: width 116 um, shoulders 30 um, thickness 80 um (protrudes 70 um). Thin, uniform width (TW)."
+  }
+ },
+ {
+  "name": "R4_TW122",
+  "params": {
+   "w": 122,
+   "w_arm": 0.0,
+   "r_top": 30.0,
+   "t": 80.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TW122",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 30.0,
+    "width_um": 122,
+    "thickness_um": 80.0
+   },
+   "description": "round 4: width 122 um, shoulders 30 um, thickness 80 um (protrudes 70 um). Thin, uniform width (TW)."
+  }
+ },
+ {
+  "name": "R4_TW128",
+  "params": {
+   "w": 128,
+   "w_arm": 0.0,
+   "r_top": 30.0,
+   "t": 80.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TW128",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 30.0,
+    "width_um": 128,
+    "thickness_um": 80.0
+   },
+   "description": "round 4: width 128 um, shoulders 30 um, thickness 80 um (protrudes 70 um). Thin, uniform width (TW)."
+  }
+ },
+ {
+  "name": "R4_DVW118_90",
+  "params": {
+   "w": 118,
+   "w_arm": 90,
+   "r_top": 50.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_DVW118_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 50.0,
+    "width_um": 118,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 118 um, mid-arm 90 um, shoulders 50 um, thickness 100 um (protrudes 90 um). Dome + variable width (DVW)."
+  }
+ },
+ {
+  "name": "R4_DVW122_90",
+  "params": {
+   "w": 122,
+   "w_arm": 90,
+   "r_top": 50.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_DVW122_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 50.0,
+    "width_um": 122,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 122 um, mid-arm 90 um, shoulders 50 um, thickness 100 um (protrudes 90 um). Dome + variable width (DVW)."
+  }
+ },
+ {
+  "name": "R4_VW104_90",
+  "params": {
+   "w": 104,
+   "w_arm": 90,
+   "r_top": 45.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_VW104_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 45.0,
+    "width_um": 104,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 104 um, mid-arm 90 um, shoulders 45 um, thickness 100 um (protrudes 90 um). Variable width (VW)."
+  }
+ },
+ {
+  "name": "R4_VW108_90",
+  "params": {
+   "w": 108,
+   "w_arm": 90,
+   "r_top": 45.0,
+   "t": 100.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_VW108_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 45.0,
+    "width_um": 108,
+    "thickness_um": 100.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 108 um, mid-arm 90 um, shoulders 45 um, thickness 100 um (protrudes 90 um). Variable width (VW)."
+  }
+ },
+ {
+  "name": "R4_TVW110_90",
+  "params": {
+   "w": 110,
+   "w_arm": 90,
+   "r_top": 38.0,
+   "t": 85.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TVW110_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 110,
+    "thickness_um": 85.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 110 um, mid-arm 90 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Thin + variable width (TVW)."
+  }
+ },
+ {
+  "name": "R4_TVW115_90",
+  "params": {
+   "w": 115,
+   "w_arm": 90,
+   "r_top": 38.0,
+   "t": 85.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TVW115_90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 115,
+    "thickness_um": 85.0,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 115 um, mid-arm 90 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Thin + variable width (TVW)."
+  }
+ },
+ {
+  "name": "R4_TW118",
+  "params": {
+   "w": 118,
+   "w_arm": 0.0,
+   "r_top": 30.0,
+   "t": 80.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TW118",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 30.0,
+    "width_um": 118,
+    "thickness_um": 80.0
+   },
+   "description": "round 4: width 118 um, shoulders 30 um, thickness 80 um (protrudes 70 um). Thin, uniform width (TW)."
+  }
+ },
+ {
+  "name": "R4_TW126",
+  "params": {
+   "w": 126,
+   "w_arm": 0.0,
+   "r_top": 30.0,
+   "t": 80.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_TW126",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 30.0,
+    "width_um": 126,
+    "thickness_um": 80.0
+   },
+   "description": "round 4: width 126 um, shoulders 30 um, thickness 80 um (protrudes 70 um). Thin, uniform width (TW)."
+  }
+ },
+ {
+  "name": "R4_T70W126",
+  "params": {
+   "w": 126,
+   "w_arm": 0.0,
+   "r_top": 25.0,
+   "t": 70.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_T70W126",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 25.0,
+    "width_um": 126,
+    "thickness_um": 70.0
+   },
+   "description": "round 4: width 126 um, shoulders 25 um, thickness 70 um (protrudes 60 um). Thinner, uniform width (protrudes 60 um)."
+  }
+ },
+ {
+  "name": "R4_T70W130",
+  "params": {
+   "w": 130,
+   "w_arm": 0.0,
+   "r_top": 25.0,
+   "t": 70.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_T70W130",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 25.0,
+    "width_um": 130,
+    "thickness_um": 70.0
+   },
+   "description": "round 4: width 130 um, shoulders 25 um, thickness 70 um (protrudes 60 um). Thinner, uniform width (protrudes 60 um)."
+  }
+ },
+ {
+  "name": "R4_T70W134",
+  "params": {
+   "w": 134,
+   "w_arm": 0.0,
+   "r_top": 25.0,
+   "t": 70.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_T70W134",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 25.0,
+    "width_um": 134,
+    "thickness_um": 70.0
+   },
+   "description": "round 4: width 134 um, shoulders 25 um, thickness 70 um (protrudes 60 um). Thinner, uniform width (protrudes 60 um)."
+  }
+ },
+ {
+  "name": "R4_T90W108",
+  "params": {
+   "w": 108,
+   "w_arm": 0.0,
+   "r_top": 40.0,
+   "t": 90.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_T90W108",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 40.0,
+    "width_um": 108,
+    "thickness_um": 90.0
+   },
+   "description": "round 4: width 108 um, shoulders 40 um, thickness 90 um (protrudes 80 um). Slightly thin, uniform width (protrudes 80 um)."
+  }
+ },
+ {
+  "name": "R4_T90W112",
+  "params": {
+   "w": 112,
+   "w_arm": 0.0,
+   "r_top": 40.0,
+   "t": 90.0
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4_T90W112",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 40.0,
+    "width_um": 112,
+    "thickness_um": 90.0
+   },
+   "description": "round 4: width 112 um, shoulders 40 um, thickness 90 um (protrudes 80 um). Slightly thin, uniform width (protrudes 80 um)."
+  }
+ },
+ {
+  "name": "R4t_c117.5",
+  "params": {
+   "w": 117.5,
+   "w_arm": 90,
+   "r_top": 38,
+   "t": 85
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_c117.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38,
+    "width_um": 117.5,
+    "thickness_um": 85,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 117.5 um, mid-arm 90 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_c122.5",
+  "params": {
+   "w": 122.5,
+   "w_arm": 90,
+   "r_top": 38,
+   "t": 85
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_c122.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38,
+    "width_um": 122.5,
+    "thickness_um": 85,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 122.5 um, mid-arm 90 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_a85",
+  "params": {
+   "w": 120,
+   "w_arm": 85,
+   "r_top": 38,
+   "t": 85
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_a85",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38,
+    "width_um": 120,
+    "thickness_um": 85,
+    "width_arm_um": 85
+   },
+   "description": "round 4: crown width 120 um, mid-arm 85 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_a95",
+  "params": {
+   "w": 120,
+   "w_arm": 95,
+   "r_top": 38,
+   "t": 85
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_a95",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38,
+    "width_um": 120,
+    "thickness_um": 85,
+    "width_arm_um": 95
+   },
+   "description": "round 4: crown width 120 um, mid-arm 95 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_t80",
+  "params": {
+   "w": 120,
+   "w_arm": 90,
+   "r_top": 38,
+   "t": 80
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_t80",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38,
+    "width_um": 120,
+    "thickness_um": 80,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 120 um, mid-arm 90 um, shoulders 38 um, thickness 80 um (protrudes 70 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_t90",
+  "params": {
+   "w": 120,
+   "w_arm": 90,
+   "r_top": 38,
+   "t": 90
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_t90",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38,
+    "width_um": 120,
+    "thickness_um": 90,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 120 um, mid-arm 90 um, shoulders 38 um, thickness 90 um (protrudes 80 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_r33",
+  "params": {
+   "w": 120,
+   "w_arm": 90,
+   "r_top": 33,
+   "t": 85
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_r33",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 33,
+    "width_um": 120,
+    "thickness_um": 85,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 120 um, mid-arm 90 um, shoulders 33 um, thickness 85 um (protrudes 75 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_r43",
+  "params": {
+   "w": 120,
+   "w_arm": 90,
+   "r_top": 43,
+   "t": 85
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_r43",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 43,
+    "width_um": 120,
+    "thickness_um": 85,
+    "width_arm_um": 90
+   },
+   "description": "round 4: crown width 120 um, mid-arm 90 um, shoulders 43 um, thickness 85 um (protrudes 75 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_w-2.5",
+  "params": {
+   "w": 117.5,
+   "w_arm": 87.5,
+   "r_top": 38,
+   "t": 85
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_w-2.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38,
+    "width_um": 117.5,
+    "thickness_um": 85,
+    "width_arm_um": 87.5
+   },
+   "description": "round 4: crown width 117.5 um, mid-arm 87.5 um, shoulders 38 um, thickness 85 um (protrudes 75 um). Tolerance variant of R4_TVW120_90."
+  }
+ },
+ {
+  "name": "R4t_EP2.5",
+  "params": {
+   "w": 115,
+   "w_arm": 85,
+   "r_top": 40.5,
+   "t": 80
+  },
+  "seed_design": false,
+  "entry": {
+   "name": "R4t_EP2.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 40.5,
+    "width_um": 115,
+    "thickness_um": 80,
+    "width_arm_um": 85
+   },
+   "description": "round 4: crown width 115 um, mid-arm 85 um, shoulders 40.5 um, thickness 80 um (protrudes 70 um). Tolerance variant of R4_TVW120_90."
+  }
+ }
+]

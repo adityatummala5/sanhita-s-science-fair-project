@@ -1,0 +1,56 @@
+{
+ "time": "2026-12-18 17:24:23",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R4_T70W126_medium": {
+   "rc": 0,
+   "minutes": 70.3
+  },
+  "prep_R4_T70W126": {
+   "rc": 0,
+   "minutes": 8.3
+  },
+  "fm_R4_T70W126_2": {
+   "rc": 0,
+   "minutes": 79.0
+  },
+  "fm_R4_T70W126_4": {
+   "rc": 0,
+   "minutes": 79.0
+  },
+  "fm_R4_T70W126_7": {
+   "rc": 0,
+   "minutes": 79.0
+  },
+  "fm_R4_T70W126_8": {
+   "rc": 0,
+   "minutes": 79.0
+  },
+  "fm_R4_T70W126_9": {
+   "rc": 0,
+   "minutes": 79.0
+  },
+  "fm_R4_T70W126_1": {
+   "rc": 0,
+   "minutes": 79.3
+  },
+  "fm_R4_T70W126_3": {
+   "rc": 0,
+   "minutes": 79.3
+  },
+  "fm_R4_T70W126_5": {
+   "rc": 0,
+   "minutes": 79.3
+  },
+  "fm_R4_T70W126_10": {
+   "rc": 0,
+   "minutes": 79.3
+  },
+  "fm_R4_T70W126_6": {
+   "rc": 0,
+   "minutes": 79.7
+  }
+ },
+ "failed": {}
+}

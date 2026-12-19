@@ -1,0 +1,9 @@
+17:31:54 start ring_R4_TVW120_90 on 4 cores
+17:31:54 start ring_bare on 4 cores
+17:31:54 start ring_R2_big_round on 4 cores
+17:31:54 start ring_O3b_02 on 4 cores
+22:02:16 done ring_bare rc=0 270.4 min
+22:05:16 done ring_R4_TVW120_90 rc=0 273.4 min
+22:23:56 done ring_O3b_02 rc=0 292.0 min
+22:24:36 done ring_R2_big_round rc=0 292.7 min
+queue finished: 4 done, 0 failed

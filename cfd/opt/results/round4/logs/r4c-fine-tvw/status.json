@@ -1,0 +1,88 @@
+{
+ "time": "2026-12-18 21:33:29",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R4_TVW120_90_fine5_mesh": {
+   "rc": 0,
+   "minutes": 2.7
+  },
+  "R4_TVW120_90_medium_c1": {
+   "rc": 0,
+   "minutes": 33.0
+  },
+  "R4_TVW120_90_map": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "R4_TVW120_90_fine5": {
+   "rc": 0,
+   "minutes": 46.7
+  },
+  "prep_R4_TVW120_90_fine5": {
+   "rc": 0,
+   "minutes": 20.3
+  },
+  "seed_fine5_R4_TVW120_90_15": {
+   "rc": 0,
+   "minutes": 139.7
+  },
+  "seed_fine5_R4_TVW120_90_3": {
+   "rc": 0,
+   "minutes": 140.0
+  },
+  "seed_fine5_R4_TVW120_90_14": {
+   "rc": 0,
+   "minutes": 140.0
+  },
+  "seed_fine5_R4_TVW120_90_4": {
+   "rc": 0,
+   "minutes": 140.4
+  },
+  "seed_fine5_R4_TVW120_90_13": {
+   "rc": 0,
+   "minutes": 140.4
+  },
+  "seed_fine5_R4_TVW120_90_1": {
+   "rc": 0,
+   "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_6": {
+   "rc": 0,
+   "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_7": {
+   "rc": 0,
+   "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_8": {
+   "rc": 0,
+   "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_9": {
+   "rc": 0,
+   "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_10": {
+   "rc": 0,
+   "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_11": {
+   "rc": 0,
+   "minutes": 140.7
+  },
+  "seed_fine5_R4_TVW120_90_2": {
+   "rc": 0,
+   "minutes": 141.0
+  },
+  "seed_fine5_R4_TVW120_90_12": {
+   "rc": 0,
+   "minutes": 141.0
+  },
+  "seed_fine5_R4_TVW120_90_5": {
+   "rc": 0,
+   "minutes": 141.4
+  }
+ },
+ "failed": {}
+}

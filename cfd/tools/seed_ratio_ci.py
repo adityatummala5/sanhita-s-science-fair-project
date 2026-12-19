@@ -19,7 +19,7 @@ from scipy import stats
 HERE = os.path.dirname(os.path.abspath(__file__)); CFD = os.path.dirname(HERE)
 LAD = os.path.join(CFD, "results", "3_lad_waveform"); MC = os.path.join(LAD, "mesh_convergence")
 STENT_CELL_UM = {"coarse": 10.0, "medium": 7.5, "fine5": 5.0}   # cell size at the stent (pipeline/case.py presets)
-MESHES = ["coarse", "medium", "fine5"]; DESIGNS = ["R2_big_round", "O3b_02"]
+MESHES = ["coarse", "medium", "fine5"]; DESIGNS = ["R2_big_round", "O3b_02", "R4_TVW120_90", "R4_DVW118_90"]
 
 
 def seeds(mesh, d):

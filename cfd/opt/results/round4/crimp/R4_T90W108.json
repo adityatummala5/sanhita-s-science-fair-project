@@ -1,0 +1,39 @@
+{
+ "design": "R4_T90W108",
+ "strut_width_um": 108.0,
+ "strut_width_arm_um": 0.0,
+ "strut_thickness_um": 90.0,
+ "apex_snap_um": 1.0,
+ "crimp_target_mm": 1.1,
+ "crimp_reached_mm": 1.0999999785263581,
+ "first_interference_mm": null,
+ "max_penetration_in_crimp_um": -0.8638395982988878,
+ "reaches_target_without_interference": true,
+ "crimp_force_N": 0.2634871,
+ "strain_crimp": {
+  "p99_9": 0.202167,
+  "p99": 0.0748846,
+  "max": 0.452723,
+  "volume_pct_past_fracture": 0.004941611798337276
+ },
+ "strain_expand": {
+  "p99_9": 0.338166,
+  "p99": 0.131619,
+  "max": 0.846718,
+  "volume_pct_past_fracture": 0.07886830519476103
+ },
+ "pressure_to_nominal_kPa": 163.12874257401717,
+ "pressure_to_nominal_atm": 1.6099555151642453,
+ "expanded_mm": 3.399999978763015,
+ "released_mm": 3.179270313633569,
+ "recoil_pct": 6.492049014945916,
+ "foreshortening_pct": 4.994213483361346,
+ "unit_length_crimped_mm": 1.34134238,
+ "unit_length_released_mm": 1.274352878,
+ "metal_coverage_released_pct": 23.386319874617513,
+ "metal_volume_mm3": 0.012672138449380256,
+ "runtime_s": 1170.486158132553,
+ "screen_wall_min": 19.6052578608195,
+ "threads": 2,
+ "ccx_timeout_s": 7200.0
+}

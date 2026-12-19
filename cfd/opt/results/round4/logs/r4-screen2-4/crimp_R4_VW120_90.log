@@ -1,0 +1,11 @@
+/workspace/dentiflow/cfd/../.venv/bin/python strength/crimp_expand.py --design R4_VW120_90 --threads 2 --out /workspace/r4work/crimp
+Traceback (most recent call last):
+  File "/workspace/dentiflow/cfd/strength/crimp_expand.py", line 162, in <module>
+    main()
+  File "/workspace/dentiflow/cfd/strength/crimp_expand.py", line 99, in main
+    ntag, X, etag, conn, volume, bb, phi = cf.build_mesh(d, a.h, a.nz)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dentiflow/cfd/strength/crown_fea.py", line 200, in build_mesh
+    tri = en[list(et).index(2)].reshape(-1, 3)
+             ^^^^^^^^^^^^^^^^^
+ValueError: 2 is not in list

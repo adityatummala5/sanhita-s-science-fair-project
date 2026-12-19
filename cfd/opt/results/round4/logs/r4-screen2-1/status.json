@@ -1,0 +1,61 @@
+{
+ "time": "2026-12-18 14:39:51",
+ "running": {},
+ "pending": [],
+ "done": {
+  "strength_bare": {
+   "rc": 0,
+   "minutes": 15.3
+  },
+  "strength_R4_VW108_90": {
+   "rc": 0,
+   "minutes": 17.3
+  },
+  "strength_R4_T90W108": {
+   "rc": 0,
+   "minutes": 19.7
+  },
+  "crimp_R4_TVW115_90": {
+   "rc": 0,
+   "minutes": 22.0
+  },
+  "strength_R4_TW126": {
+   "rc": 0,
+   "minutes": 22.3
+  },
+  "crimp_R4_DVW122_90": {
+   "rc": 0,
+   "minutes": 22.7
+  },
+  "strength_R4_TW128": {
+   "rc": 0,
+   "minutes": 23.3
+  },
+  "crimp_R4_TW116": {
+   "rc": 0,
+   "minutes": 23.3
+  },
+  "crimp_O3b_02": {
+   "rc": 0,
+   "minutes": 25.0
+  },
+  "crimp_R4_T70W130": {
+   "rc": 0,
+   "minutes": 26.0
+  }
+ },
+ "failed": {
+  "strength_R4_VW116_90": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "strength_R4_TVW125_90": {
+   "rc": 1,
+   "minutes": 0.3
+  },
+  "crimp_R4_VW120_80": {
+   "rc": 1,
+   "minutes": 0.3
+  }
+ }
+}

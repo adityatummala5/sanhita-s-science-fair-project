@@ -1,0 +1,68 @@
+{
+ "time": "2026-12-18 14:08:49",
+ "running": {},
+ "pending": [],
+ "done": {
+  "strength_R4_VW112_90": {
+   "rc": 0,
+   "minutes": 15.3
+  },
+  "strength_R4_VW120_90": {
+   "rc": 0,
+   "minutes": 15.7
+  },
+  "strength_R4_DVW118_90": {
+   "rc": 0,
+   "minutes": 16.0
+  },
+  "strength_R2_big_round": {
+   "rc": 0,
+   "minutes": 16.3
+  },
+  "strength_R4_TVW120_90": {
+   "rc": 0,
+   "minutes": 16.3
+  },
+  "crimp_R4_VW116_90": {
+   "rc": 0,
+   "minutes": 18.3
+  },
+  "crimp_bare": {
+   "rc": 0,
+   "minutes": 19.0
+  },
+  "crimp_R4_DVW122_90": {
+   "rc": 0,
+   "minutes": 19.0
+  },
+  "strength_R4_TVW130_90": {
+   "rc": 0,
+   "minutes": 19.3
+  },
+  "crimp_R4_VW120_80": {
+   "rc": 0,
+   "minutes": 19.3
+  },
+  "crimp_R4_TVW125_90": {
+   "rc": 0,
+   "minutes": 21.0
+  },
+  "strength_R4_TW122": {
+   "rc": 0,
+   "minutes": 22.3
+  },
+  "crimp_O3b_02": {
+   "rc": 0,
+   "minutes": 25.0
+  },
+  "crimp_R4_TW116": {
+   "rc": 0,
+   "minutes": 25.3
+  },
+  "crimp_R4_TW128": {
+   "rc": 0,
+   "minutes": 36.0
+  }
+ },
+ "failed": {}
+}

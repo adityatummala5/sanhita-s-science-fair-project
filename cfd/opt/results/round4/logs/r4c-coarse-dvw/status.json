@@ -1,0 +1,76 @@
+{
+ "time": "2026-12-18 19:48:18",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R4_DVW118_90_coarse": {
+   "rc": 0,
+   "minutes": 16.3
+  },
+  "prep_R4_DVW118_90_coarse": {
+   "rc": 0,
+   "minutes": 5.3
+  },
+  "seed_coarse_R4_DVW118_90_3": {
+   "rc": 0,
+   "minutes": 113.0
+  },
+  "seed_coarse_R4_DVW118_90_7": {
+   "rc": 0,
+   "minutes": 113.0
+  },
+  "seed_coarse_R4_DVW118_90_4": {
+   "rc": 0,
+   "minutes": 113.3
+  },
+  "seed_coarse_R4_DVW118_90_15": {
+   "rc": 0,
+   "minutes": 113.3
+  },
+  "seed_coarse_R4_DVW118_90_5": {
+   "rc": 0,
+   "minutes": 113.7
+  },
+  "seed_coarse_R4_DVW118_90_9": {
+   "rc": 0,
+   "minutes": 113.7
+  },
+  "seed_coarse_R4_DVW118_90_13": {
+   "rc": 0,
+   "minutes": 113.7
+  },
+  "seed_coarse_R4_DVW118_90_2": {
+   "rc": 0,
+   "minutes": 114.0
+  },
+  "seed_coarse_R4_DVW118_90_6": {
+   "rc": 0,
+   "minutes": 114.0
+  },
+  "seed_coarse_R4_DVW118_90_8": {
+   "rc": 0,
+   "minutes": 114.0
+  },
+  "seed_coarse_R4_DVW118_90_10": {
+   "rc": 0,
+   "minutes": 114.0
+  },
+  "seed_coarse_R4_DVW118_90_1": {
+   "rc": 0,
+   "minutes": 114.3
+  },
+  "seed_coarse_R4_DVW118_90_12": {
+   "rc": 0,
+   "minutes": 114.3
+  },
+  "seed_coarse_R4_DVW118_90_11": {
+   "rc": 0,
+   "minutes": 114.7
+  },
+  "seed_coarse_R4_DVW118_90_14": {
+   "rc": 0,
+   "minutes": 114.7
+  }
+ },
+ "failed": {}
+}

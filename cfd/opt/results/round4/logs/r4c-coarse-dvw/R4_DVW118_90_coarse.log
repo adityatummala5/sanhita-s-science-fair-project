@@ -1,0 +1,18 @@
+OpenFOAM backend: docker (opencfd/openfoam-default:2406)
+
+=== R4_DVW118_90 (faired) ===
+    geometry                 ok  (   7.8 s)  74710 tris, watertight=True, protrusion=0.0 um
+    blockMesh                ok  (   1.8 s)
+    surfaceFeatureExtract    ok  (   1.1 s)
+    decomposePar.mesh        ok  (   1.1 s)
+    snappyHexMesh            ok  (  26.1 s)
+    reconstructParMesh       ok  (   1.8 s)
+    transformPoints          ok  (   1.0 s)
+    checkMesh                ok  (   2.1 s)
+    mesh: 328,808 cells, checkMesh 1 failed checks
+    decomposePar             ok  (   1.5 s)
+    pimpleFoam               ok  ( 913.5 s)
+    reconstructPar           ok  (   3.8 s)
+    done in 16.2 min
+
+Results: /workspace/dentiflow/cfd/results/3_lad_waveform/coarse-pulsatile_lad

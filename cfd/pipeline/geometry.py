@@ -324,7 +324,12 @@ class FairingParams:
     fillet_overlap_um: float = 2.0
     inset_fillet_um: float = 0.0
     refine_um: float = 5.0        # surface resolution of the reshaped strut
-    width_um: float = 100.0       # strut width; 100 = the CAD strut (W_NOMINAL_UM)
+    width_um: float = 100.0       # strut width; 100 = the CAD strut (W_NOMINAL_UM). With width_arm_um set,
+                                  # this is the width at the crowns
+    thickness_um: float = 100.0   # strut thickness, abluminal to luminal (round 4). The abluminal face stays
+                                  # 10 um inside the artery wall, so the strut protrudes thickness_um - 10 um
+    width_arm_um: float = 0.0     # round 4: > 0 makes the width vary along each ring, width_um at the crowns
+                                  # and width_arm_um at the middle of every arm (see strut_width_at_x)
 
     def fillet_thickness(self, d_out_mm: np.ndarray, t_wall_mm: float) -> np.ndarray:
         """Strut thickness (from the abluminal face) of the base fillet at distance d_out outside
@@ -382,7 +387,7 @@ def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Wind
     (0 = abluminal, 1 = luminal) and T(d) the new local thickness as a function of the
     in-plane distance d to the strut edge. The abluminal face and footprint are unchanged.
     A width other than the nominal 100 um goes to widened_sector instead."""
-    if abs(p.width_um - W_NOMINAL_UM) > 1e-9:
+    if abs(p.width_um - W_NOMINAL_UM) > 1e-9 or abs(p.thickness_um - 100.0) > 1e-9 or p.width_arm_um > 0:
         return widened_sector(stent_stl, bare, p, win)
     # strut edges from a padded window, so the sector's cut lines are not mistaken for edges
     pad = Window(win.x0 - 0.3, win.x1 + 0.3, win.theta0_deg - 20.0, win.theta1_deg + 20.0)
@@ -427,7 +432,75 @@ def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Wind
     return StentResult(tm, info)
 
 
-def _strut_footprint(stent_stl: str, win: Window, width_um: float):
+# Round 4 (18 Dec 2026): strut width that varies along each ring. Measured on stent fr.stl (unrolled
+# luminal footprint, cfd/opt/round4_measure.py): the crown apexes on the strut centreline of the ring
+# that starts in the CFD sector are at x = 1.3249 mm (left crowns) and 2.4357 mm (right crowns); rings
+# repeat every 1.2530 mm. u = (x - left apex) / ring length runs 0 to 1 across a ring.
+RING_X0_MM, RING_LEN_MM, RING_PITCH_MM = 1.3249, 1.1108, 1.2530
+CROWN_ZONE_U = 0.08      # u within this of a ring end keeps the crown width (the crown arc ends near
+                         # u = 0.04; the extra ~50 um covers the start of the arm, where the bending
+                         # moment is still above 85% of the crown's)
+
+
+def strut_width_at_u(u, w_crown_um: float, w_arm_um: float):
+    """Strut width (um) at fractional ring position u: w_crown in the crown zones (u < CROWN_ZONE_U or
+    u > 1 - CROWN_ZONE_U, and outside the ring, i.e. at the connectors), falling linearly to w_arm at
+    the middle of the arm (u = 0.5). The crown's bending moment falls linearly from the crown to zero
+    at mid-arm, so the arm needs less width there for the same stress."""
+    u = np.asarray(u, dtype=float)
+    a = np.clip((np.abs(u - 0.5)) / (0.5 - CROWN_ZONE_U), 0.0, 1.0)
+    w = w_arm_um + (w_crown_um - w_arm_um) * a
+    return np.where((u < 0.0) | (u > 1.0), w_crown_um, w)
+
+
+def strut_width_at_x(x_mm, w_crown_um: float, w_arm_um: float):
+    """strut_width_at_u at axial position x (mm) of the CFD geometry (stent fr.stl rings)."""
+    x = np.asarray(x_mm, dtype=float)
+    k = np.floor((x - RING_X0_MM) / RING_PITCH_MM)
+    u = (x - RING_X0_MM - k * RING_PITCH_MM) / RING_LEN_MM
+    return strut_width_at_u(u, w_crown_um, w_arm_um)
+
+
+def level_set_polygon(xs, ys, f):
+    """Polygon {f <= 0} from a field f sampled on the grid xs (columns) by ys (rows): marching squares
+    (skimage) at level 0, with the grid border forced outside so every contour closes; rings are
+    combined by even-odd fill (symmetric difference), which gives holes their right sense."""
+    from skimage import measure
+    from shapely.geometry import Polygon
+    g = np.array(f, dtype=float)
+    g[0, :] = g[-1, :] = g[:, 0] = g[:, -1] = abs(np.nanmax(g)) + 1.0
+    out = None
+    for c in measure.find_contours(g, 0.0):
+        if len(c) < 4:
+            continue
+        ring = Polygon(np.c_[np.interp(c[:, 1], np.arange(len(xs)), xs), np.interp(c[:, 0], np.arange(len(ys)), ys)]).buffer(0)
+        if ring.area <= 0:
+            continue
+        out = ring if out is None else out.symmetric_difference(ring)
+    return out
+
+
+def variable_width_footprint(poly0, w_crown_um: float, w_arm_um: float, step_mm: float = 0.002):
+    """CAD footprint poly0 (100 um struts) re-drawn with the round 4 variable width: a point belongs to
+    the strut if its signed distance to poly0's edge (positive outside) is at most (w(x) - 100) / 2,
+    with w(x) from strut_width_at_x at the point's own axial position. For a 100 um strut that is the
+    same as 'within w(x) / 2 of the centreline', the rule crown_fea.footprint uses."""
+    import shapely
+    x0, y0, x1, y1 = poly0.bounds
+    pad = max(w_crown_um, 100.0) / 2e3 + 4 * step_mm
+    xs = np.arange(x0 - pad, x1 + pad, step_mm); ys = np.arange(y0 - pad, y1 + pad, step_mm)
+    X, Y = np.meshgrid(xs, ys)
+    gs = list(poly0.geoms) if poly0.geom_type != "Polygon" else [poly0]
+    rings = [r for g in gs for r in [g.exterior, *g.interiors]]
+    tree = cKDTree(np.vstack([np.asarray(r.segmentize(2.5e-4).coords) for r in rings]))
+    dist, _ = tree.query(np.c_[X.ravel(), Y.ravel()], workers=-1)
+    inside = shapely.contains_xy(poly0, X.ravel(), Y.ravel())
+    sd = np.where(inside, -dist, dist).reshape(X.shape)
+    half_extra = (strut_width_at_x(X, w_crown_um, w_arm_um) - W_NOMINAL_UM) / 2e3
+    return level_set_polygon(xs, ys, sd - half_extra)
+
+
+def _strut_footprint(stent_stl: str, win: Window, width_um: float, width_arm_um: float = 0.0):
     """Unrolled strut footprint (x, s = R_LUMINAL * theta) over a window padded past the sector,
     offset to strut width width_um, a KD-tree of points on its edges (2.5e-4 mm apart), and the
     nominal (CAD) footprint."""
@@ -435,7 +508,9 @@ def _strut_footprint(stent_stl: str, win: Window, width_um: float):
     padded = to_trimesh(load_solid(stent_stl) ^ pad.solid())
     poly0 = poly = _luminal_polygon(padded)
     dw = (width_um - W_NOMINAL_UM) / 2e3
-    if abs(dw) > 0:
+    if width_arm_um > 0:
+        poly = variable_width_footprint(poly0, width_um, width_arm_um).simplify(2e-4)
+    elif abs(dw) > 0:
         poly = poly.buffer(dw, quad_segs=16).simplify(2e-4)
     gs = list(poly.geoms) if poly.geom_type != "Polygon" else [poly]
     rings = [r for g in gs for r in [g.exterior, *g.interiors]]
@@ -456,7 +531,7 @@ def widened_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Win
     this builder and as the metal reference; faired_sector keeps the original in-place reshaping
     at 100 um). info["volume_change_pct"] is against bare rebuilt by this builder (see below)."""
     from shapely.geometry.polygon import orient
-    poly, tree, poly0 = _strut_footprint(stent_stl, win, p.width_um)
+    poly, tree, poly0 = _strut_footprint(stent_stl, win, p.width_um, p.width_arm_um)
     gs = list(poly.geoms) if poly.geom_type != "Polygon" else [poly]
     contours = []
     for g in gs:
@@ -464,7 +539,7 @@ def widened_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Win
         contours += [np.asarray(g.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in g.interiors]
     cs = _cross_section([c.tolist() for c in contours])
     m = mf.Manifold.extrude(cs, depth_mm).refine_to_length(p.refine_um / 1e3)
-    t_full = R_ABLUMINAL - R_LUMINAL
+    t_full = p.thickness_um / 1e3          # 100 um (R_ABLUMINAL - R_LUMINAL) unless round 4 sets it
 
     def warp(v: np.ndarray) -> np.ndarray:
         v = np.array(v, dtype=np.float64)

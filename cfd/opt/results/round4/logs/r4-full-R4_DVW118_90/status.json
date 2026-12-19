@@ -1,0 +1,56 @@
+{
+ "time": "2026-12-18 17:22:32",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R4_DVW118_90_medium": {
+   "rc": 0,
+   "minutes": 64.3
+  },
+  "prep_R4_DVW118_90": {
+   "rc": 0,
+   "minutes": 8.3
+  },
+  "fm_R4_DVW118_90_4": {
+   "rc": 0,
+   "minutes": 82.7
+  },
+  "fm_R4_DVW118_90_9": {
+   "rc": 0,
+   "minutes": 82.7
+  },
+  "fm_R4_DVW118_90_1": {
+   "rc": 0,
+   "minutes": 83.0
+  },
+  "fm_R4_DVW118_90_2": {
+   "rc": 0,
+   "minutes": 83.0
+  },
+  "fm_R4_DVW118_90_3": {
+   "rc": 0,
+   "minutes": 83.0
+  },
+  "fm_R4_DVW118_90_5": {
+   "rc": 0,
+   "minutes": 83.0
+  },
+  "fm_R4_DVW118_90_7": {
+   "rc": 0,
+   "minutes": 83.0
+  },
+  "fm_R4_DVW118_90_8": {
+   "rc": 0,
+   "minutes": 83.0
+  },
+  "fm_R4_DVW118_90_6": {
+   "rc": 0,
+   "minutes": 83.7
+  },
+  "fm_R4_DVW118_90_10": {
+   "rc": 0,
+   "minutes": 83.7
+  }
+ },
+ "failed": {}
+}
