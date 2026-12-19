@@ -5,3 +5,5 @@
 18:34:43 start R4_DVW118_90_map on 4 cores
 18:35:03 done R4_DVW118_90_map rc=0 0.3 min
 18:35:03 start R4_DVW118_90_fine5 on 28 cores
+20:06:03 done R4_DVW118_90_fine5 rc=0 91.0 min
+20:06:03 start prep_R4_DVW118_90_fine5 on 20 cores
