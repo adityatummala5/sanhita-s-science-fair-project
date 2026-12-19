@@ -4,6 +4,26 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 18 December: round 4, new lead design TVW120_90
+
+Branch `blob/new-designs-2026-12-18`, merged into `main`. Write-up in `cfd/opt/results/round4/README.md`; exact steps in `docs/REPRODUCE_ROUND4.md`.
+
+* New geometry options: strut thickness (`FairingParams.thickness_um`) and crown-to-arm variable width (`width_arm_um`), in both the flow geometry and the crown model. 26 shapes screened for strength and crimping with the corrected crown model; 4 run in full (medium-mesh flow, 10 platelet seeds).
+* TVW120_90 (85 µm thick, crowns 120 µm, arms narrowing to 90 µm, 38 µm shoulders) is the best shape that passes every rule: platelets vs bare −29.8% (medium), −27.7 / −24.4% (coarse / fine5, 15 seeds each); vs R2 −10.2% (medium), −8.5% (fine5); slow-flow area −31%; crown crush +8.8%, whole-ring crush +5.6% (40 µm, contact, crimps to 1.1 mm); crimp strain +0.5%, balloon pressure +8.6%; fatigue safety factor 2.19 against bare's 2.23 (fixed-model set only). Tolerance: keeps bare's crush for crowns down to about 4 µm narrower, arms 85 to 95 µm, thickness down to 80 µm, shoulders 33 to 43 µm; 2.5 µm off every face fails by 11%.
+* Its advantage over bare narrows with refinement (p = 0.005), like O3b_02's; the narrowing of its margin over R2 is not significant (p = 0.09).
+* DVW118_90 (100 µm thick dome, variable width) ties R2 on platelets and is 17% stronger than bare, but needs 18% more balloon pressure. T70W126 and TW118 have the fewest platelets after TVW120_90 but exceed the crimp-strain rule (+19%, +16%).
+* Not yet done for TVW120_90: the sensitivity checks (hyperemia, Newtonian blood, embedding and so on), a whole-stent model, any lab test.
+
+### 18 December: crown-tip snap fix and structural reruns
+
+Found on the round 4 branch: `crown_fea.py` snapped outline vertices onto the crown-tip mirror planes only within 0.01 µm, but the outer corner of each cut sits about 0.5 µm off the plane, so half of each crown-tip face was unconstrained and every crown, crimp, fatigue, ring and tolerance result since 4 December was too soft. The snap is now 1 µm (`APEX_SNAP_UM`; `DENTIFLOW_APEX_SNAP_UM=0.01` reproduces the old runs; result JSONs record `apex_snap_um`).
+
+* Crown strength rerun (`strength/run_crown_all.sh`): bare 92.7 → 142.5 kPa; R2 −21% → −18%; F1 −8% → −6%; H1 and H2 barely change, so their margins shrink (+76% → +15%, +152% → +63%). Mesh check converged. The elastic peak stress per unit force is no longer usable (singular at the snapped corner). The old model rerun with the same script reproduced the 4 December table to within 1% (branch `blob/crown-rerun-2026-12-18`, not merged).
+* Crimp rerun (`strength/run_crimp_all.sh`): F1 and R2 pass; F2 and T2 now fail (strain +77 to +107%); O3b_02 now fails crimp strain (+16%), expansion strain (+14%) and balloon pressure (+15%). Filleted shapes timed out with the fix and keep their earlier collision results (H1's rerun collides at 2.26 mm, as before).
+* O3b_02 tolerance rerun: every variant now clears bare's crush, but O3b_02 and all six variants fail the crimp-strain rule. Fatigue safety factors roughly double in the fixed model (about 1.9 to 2.2); compare designs only within one model.
+* Whole ring, fatigue and tolerance for bare, R2, O3b_02 and TVW120_90 were rerun on the round 4 branch. F1 and O3b_01 fatigue and the 40 µm ring mesh check for bare and O3b_02 were rerun on 18 December (`opt/jobs_snapfix_ring_fat.txt`).
+* Poster and deck: the poster was updated on 18 December; the deck still shows 4 December numbers.
+
 ### 18 December: extra platelet seeds (O3b_02 narrowing is real)
 
 Branch `blob/extra-seeds-2026-12-18`, merged into `main`. Write-up in `cfd/results/3_lad_waveform/mesh_convergence/README.md`.
@@ -163,6 +183,8 @@ What worked:
 * To move results off a computer, tar them into one `.tgz` alone in a folder and `blob space save` that folder; saving a folder of many files makes one Space item per file. Delete the transfer items afterwards. Never extract tarballs with the same folder names from several computers on top of each other.
 
 ## Results to date
+
+The sections below are the history as each step reported it. Where they disagree with the 18 December entries at the top of this file (corrected crown model, extra seeds, round 4), the entries at the top hold.
 
 ### 1. Denticles (coarse mesh, generic waveform, November 2026)
 

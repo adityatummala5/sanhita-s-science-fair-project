@@ -430,6 +430,8 @@ python3 strength/postprocess.py strength/runs/bare_h0.02_nz2 strength/runs/bare_
 python3 strength/summarize.py
 ```
 
+To rerun everything above in one go with 4 runs at once and 4 CalculiX threads each: `bash strength/run_crown_all.sh 4 4` (3 h 25 min on one 16-vCPU computer, about $1.30, 18 December, corrected model; the fine bare mesh needs the default `CCX_TIMEOUT_S` of 5,400 s or more).
+
 Outputs: `cfd/results/4_structural/strength/summary.csv`, `mesh_check.csv`, `crush_curves.png`, `crown_strain_maps.png` (from `strength/summarize.py`). The per-run files in `cfd/strength/runs/` (`result.json`, `strain.json`) were never committed for the 4 December runs (a `runs/` pattern in `cfd/.gitignore` caught them); the 18 December reruns commit them. `deck/build_deck.py` reads `strength/summary.csv` and `deck/make_strength_figures.py` reads `cfd/strength/runs/`.
 
 ## Crimp and expand
@@ -591,7 +593,11 @@ Outputs: `cfd/opt/results/round3/screen/`, `crimp/`, `full/O3t_s38*.json`; `cfd/
 
 ## Optimizer round 4 and new designs
 
-Results will go in `cfd/opt/results/round4/` from a separate branch.
+Purpose: thinner struts and crown-to-arm variable width (18 December), leading to TVW120_90. Every step (candidate generation `opt/make_round4.py`, the strength and crimp screen `opt/round4_screen.py`, the four full evaluations, the coarse and fine5 mesh check, the whole ring, fatigue and tolerance), with commands, settings, hardware, runtimes and costs, is in `docs/REPRODUCE_ROUND4.md`. Results and tables: `cfd/opt/results/round4/README.md` (`tools/round4_summary.py`, `tools/round4_mesh_summary.py`), `cfd/results/3_lad_waveform/round4_flow_cases/`, `cfd/results/4_structural/ring_round4/` and `fatigue_round4/`. `python3 tools/seed_ratio_ci.py` gives the mesh-trend tests for TVW120_90 and DVW118_90 beside R2 and O3b_02. All of it uses the corrected crown model (1 µm snap).
+
+## Poster figures
+
+`python3 poster/make_figs.py` redraws the poster figures changed on 18 December from the files above (`poster/README.md`). The unchanged figures (wall shear maps, sensitivity forest plot, stent image) came from `poster/make_figs_17dec.py`.
 
 ## Rebuilding the deck and figures
 
