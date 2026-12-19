@@ -48,3 +48,9 @@
 19:05:36 start crimp_R4t_t80 on 2 cores
 19:38:57 done crimp_R4t_t80 rc=0 33.3 min
 19:38:57 start crimp_R4t_t90 on 2 cores
+19:41:57 done seed_coarse_R4_TVW120_90_3 rc=0 111.0 min
+19:41:57 done seed_coarse_R4_TVW120_90_4 rc=0 111.0 min
+19:41:57 start crimp_R4t_r33 on 2 cores
+19:41:57 start crimp_R4t_r43 on 2 cores
+19:42:37 done seed_coarse_R4_TVW120_90_1 rc=0 111.7 min
+19:42:37 start crimp_R4t_w-2.5 on 2 cores
