@@ -1,8 +1,7 @@
 {
- "time": "2026-12-18 20:09:57",
+ "time": "2026-12-18 20:13:57",
  "running": {
   "fatigue_R4_TVW120_90": 2,
-  "fatigue_bare": 2,
   "fatigue_R2_big_round": 2,
   "fatigue_O3b_02": 2
  },
@@ -155,6 +154,10 @@
   "crimp_R4t_r43": {
    "rc": 0,
    "minutes": 27.3
+  },
+  "fatigue_bare": {
+   "rc": 0,
+   "minutes": 29.3
   }
  },
  "failed": {}
