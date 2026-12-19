@@ -1,8 +1,6 @@
 {
- "time": "2026-12-18 19:36:18",
- "running": {
-  "s2_fine5_bare_15": 2
- },
+ "time": "2026-12-18 19:36:38",
+ "running": {},
  "pending": [],
  "done": {
   "bare_fine5_mesh": {
@@ -88,6 +86,10 @@
   "s2_fine5_bare_10": {
    "rc": 0,
    "minutes": 155.7
+  },
+  "s2_fine5_bare_15": {
+   "rc": 0,
+   "minutes": 156.4
   }
  },
  "failed": {
