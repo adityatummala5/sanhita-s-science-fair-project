@@ -1,0 +1,46 @@
+{"nodes": 158220, "elements": 84240, "contact_faces_even": 11448, "contact_faces_odd": 11447, "abluminal_metal_area_mm2": 2.9373458409345283, "metal_volume_ring_mm3": 0.22052782330097973, "metal_volume_unit_flat_mm3": 0.011771408745740272, "mesh_s": 10.940417766571045}
+{
+ "design": "R4_TVW120_90",
+ "model": "ring",
+ "h_mm": 0.04,
+ "nz": 2,
+ "crimp_target_mm": 1.1,
+ "expand_mm": 3.4,
+ "contact": true,
+ "k_penalty_MPa_per_mm": 10000000.0,
+ "release_ramped": false,
+ "job1_runtime_s": 8016.0595507621765,
+ "nodes": 158220,
+ "elements": 84240,
+ "contact_faces_even": 11448,
+ "contact_faces_odd": 11447,
+ "abluminal_metal_area_mm2": 2.9373458409345283,
+ "metal_volume_ring_mm3": 0.22052782330097973,
+ "metal_volume_unit_flat_mm3": 0.011771408745740272,
+ "mesh_s": 10.940417766571045,
+ "first_contact_D_mm": null,
+ "min_gap_at_crimp_um": 12.80388439571007,
+ "crimp_reached_mm": 1.1000010322580642,
+ "crimp_force_radial_N": 1.679462055272301,
+ "crimp_pressure_equiv_kPa": 399.33689833286996,
+ "expand_force_radial_N": 2.7215527363662426,
+ "expanded_mm": 3.4000000000000004,
+ "released_mm": 3.196667346236559,
+ "recoil_pct": 5.980372169512977,
+ "ring_length_crimped_mm": 1.4597988572509306,
+ "ring_length_released_mm": 1.3916255472509305,
+ "foreshortening_pct": 4.670048182417612,
+ "released_abluminal_radius_spread_um": 2.993957148614834,
+ "strain_crimp": {
+  "p99_9": 0.182542,
+  "p99": 0.0705376,
+  "max": 0.522002,
+  "volume_pct_past_fracture": 0.010184123977239331
+ },
+ "strain_expand": {
+  "p99_9": 0.315455,
+  "p99": 0.130905,
+  "max": 0.98641,
+  "volume_pct_past_fracture": 0.072336287408114
+ }
+}

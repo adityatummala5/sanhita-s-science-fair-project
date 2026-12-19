@@ -1,0 +1,16 @@
+{
+ "time": "2026-12-18 22:02:56",
+ "running": {
+  "ring_R4_TVW120_90": 4,
+  "ring_R2_big_round": 4,
+  "ring_O3b_02": 4
+ },
+ "pending": [],
+ "done": {
+  "ring_bare": {
+   "rc": 0,
+   "minutes": 270.4
+  }
+ },
+ "failed": {}
+}

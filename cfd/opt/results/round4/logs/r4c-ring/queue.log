@@ -1,0 +1,5 @@
+17:31:54 start ring_R4_TVW120_90 on 4 cores
+17:31:54 start ring_bare on 4 cores
+17:31:54 start ring_R2_big_round on 4 cores
+17:31:54 start ring_O3b_02 on 4 cores
+22:02:16 done ring_bare rc=0 270.4 min
