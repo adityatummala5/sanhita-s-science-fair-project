@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18 20:26:24",
+ "time": "2026-12-18 22:44:24",
  "running": {
   "seed_fine5_R4_DVW118_90_1": 2,
   "seed_fine5_R4_DVW118_90_2": 2,
@@ -14,8 +14,7 @@
   "seed_fine5_R4_DVW118_90_11": 2,
   "seed_fine5_R4_DVW118_90_12": 2,
   "seed_fine5_R4_DVW118_90_13": 2,
-  "seed_fine5_R4_DVW118_90_14": 2,
-  "seed_fine5_R4_DVW118_90_15": 2
+  "seed_fine5_R4_DVW118_90_14": 2
  },
  "pending": [],
  "done": {
@@ -38,6 +37,10 @@
   "prep_R4_DVW118_90_fine5": {
    "rc": 0,
    "minutes": 20.3
+  },
+  "seed_fine5_R4_DVW118_90_15": {
+   "rc": 0,
+   "minutes": 138.0
   }
  },
  "failed": {}
