@@ -1,25 +1,23 @@
 {
- "time": "2026-12-18 18:51:48",
+ "time": "2026-12-18 19:12:48",
  "running": {
-  "prep_R4_TVW120_90_fine5": 20
+  "seed_fine5_R4_TVW120_90_1": 2,
+  "seed_fine5_R4_TVW120_90_2": 2,
+  "seed_fine5_R4_TVW120_90_3": 2,
+  "seed_fine5_R4_TVW120_90_4": 2,
+  "seed_fine5_R4_TVW120_90_5": 2,
+  "seed_fine5_R4_TVW120_90_6": 2,
+  "seed_fine5_R4_TVW120_90_7": 2,
+  "seed_fine5_R4_TVW120_90_8": 2,
+  "seed_fine5_R4_TVW120_90_9": 2,
+  "seed_fine5_R4_TVW120_90_10": 2,
+  "seed_fine5_R4_TVW120_90_11": 2,
+  "seed_fine5_R4_TVW120_90_12": 2,
+  "seed_fine5_R4_TVW120_90_13": 2,
+  "seed_fine5_R4_TVW120_90_14": 2,
+  "seed_fine5_R4_TVW120_90_15": 2
  },
- "pending": [
-  "seed_fine5_R4_TVW120_90_1",
-  "seed_fine5_R4_TVW120_90_2",
-  "seed_fine5_R4_TVW120_90_3",
-  "seed_fine5_R4_TVW120_90_4",
-  "seed_fine5_R4_TVW120_90_5",
-  "seed_fine5_R4_TVW120_90_6",
-  "seed_fine5_R4_TVW120_90_7",
-  "seed_fine5_R4_TVW120_90_8",
-  "seed_fine5_R4_TVW120_90_9",
-  "seed_fine5_R4_TVW120_90_10",
-  "seed_fine5_R4_TVW120_90_11",
-  "seed_fine5_R4_TVW120_90_12",
-  "seed_fine5_R4_TVW120_90_13",
-  "seed_fine5_R4_TVW120_90_14",
-  "seed_fine5_R4_TVW120_90_15"
- ],
+ "pending": [],
  "done": {
   "R4_TVW120_90_fine5_mesh": {
    "rc": 0,
@@ -36,6 +34,10 @@
   "R4_TVW120_90_fine5": {
    "rc": 0,
    "minutes": 46.7
+  },
+  "prep_R4_TVW120_90_fine5": {
+   "rc": 0,
+   "minutes": 20.3
   }
  },
  "failed": {}
