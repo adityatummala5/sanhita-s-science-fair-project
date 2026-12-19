@@ -1,9 +1,6 @@
 {
- "time": "2026-12-18 22:45:24",
- "running": {
-  "seed_fine5_R4_DVW118_90_6": 2,
-  "seed_fine5_R4_DVW118_90_13": 2
- },
+ "time": "2026-12-18 22:46:04",
+ "running": {},
  "pending": [],
  "done": {
   "R4_DVW118_90_fine5_mesh": {
@@ -77,6 +74,14 @@
   "seed_fine5_R4_DVW118_90_10": {
    "rc": 0,
    "minutes": 139.0
+  },
+  "seed_fine5_R4_DVW118_90_13": {
+   "rc": 0,
+   "minutes": 139.3
+  },
+  "seed_fine5_R4_DVW118_90_6": {
+   "rc": 0,
+   "minutes": 139.7
   }
  },
  "failed": {}
