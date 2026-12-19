@@ -1,8 +1,6 @@
 {
- "time": "2026-12-18 19:44:37",
+ "time": "2026-12-18 19:45:37",
  "running": {
-  "seed_coarse_R4_TVW120_90_8": 2,
-  "seed_coarse_R4_TVW120_90_9": 2,
   "seed_coarse_R4_TVW120_90_10": 2,
   "seed_coarse_R4_TVW120_90_11": 2,
   "seed_coarse_R4_TVW120_90_12": 2,
@@ -16,11 +14,10 @@
   "crimp_R4t_EP2.5": 2,
   "fatigue_R4_TVW120_90": 2,
   "fatigue_bare": 2,
-  "fatigue_R2_big_round": 2
+  "fatigue_R2_big_round": 2,
+  "fatigue_O3b_02": 2
  },
- "pending": [
-  "fatigue_O3b_02"
- ],
+ "pending": [],
  "done": {
   "R4_TVW120_90_coarse": {
    "rc": 0,
@@ -115,6 +112,14 @@
    "minutes": 111.7
   },
   "seed_coarse_R4_TVW120_90_5": {
+   "rc": 0,
+   "minutes": 112.4
+  },
+  "seed_coarse_R4_TVW120_90_9": {
+   "rc": 0,
+   "minutes": 111.7
+  },
+  "seed_coarse_R4_TVW120_90_8": {
    "rc": 0,
    "minutes": 112.4
   }
