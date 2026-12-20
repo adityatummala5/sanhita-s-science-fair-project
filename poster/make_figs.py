@@ -208,7 +208,7 @@ def mesh():
         return None
     f = fig(780, 360)
     for k, title in enumerate(["Platelets vs bare", "Slow-flow area vs bare"]):
-        ax = f.add_axes([0.12 + k * 0.47, 0.24, 0.38, 0.60])
+        ax = f.add_axes([0.11 + k * 0.51, 0.24, 0.34, 0.60])
         for d, col, mk in (("R2_big_round", R2C, "o"), ("O3b_02", OPT, "s"), ("R4_TVW120_90", NEW, "D")):
             xs = [sizes[m] for m in sizes]
             if k == 0:
@@ -329,6 +329,73 @@ def forest():
     save(f, "forest_1218")
 
 
+# Every strut shape run in full, colored by its structural verdict (as in platelet_bars).
+GALLERY = [  # (label, sub, FairingParams kwargs, thickness um, verdict, footnote)
+    ("Bare", "square corners", None, 100, "bare", "100 µm wide"),
+    ("F1", "small rounded edges", dict(style="round", radius_um=25), 100, "weak", "100 µm wide"),
+    ("R2", "big rounded shoulders", dict(style="round", radius_um=45), 100, "weak", "100 µm wide"),
+    ("F2", "tapered sides", dict(style="taper", taper_um=40, edge_thickness_um=7), 100, "strain", "100 µm wide"),
+    ("T2", "long taper", dict(style="taper", taper_um=60, edge_thickness_um=7), 100, "strain", "100 µm wide"),
+    ("H1", "rounded + base fillet", dict(style="round", radius_um=25, fillet_um=30), 100, "collide", "100 µm + fillet"),
+    ("H2", "rounded + big fillet", dict(style="round", radius_um=45, fillet_um=50), 100, "collide", "100 µm + fillet"),
+    ("O1_17", "fillet + taper", dict(style="combo", radius_um=35.33, taper_um=27.91, edge_thickness_um=25, fillet_um=57.63), 100, "collide", "100 µm + fillet"),
+    ("O3b_02", "rounded, widened", dict(style="combo", radius_um=48.6, taper_um=0, edge_thickness_um=25, width_um=115.4), 100, "strain", "115.4 µm wide"),
+    ("TW118", "thin, uniform", dict(style="round", radius_um=30, width_um=118), 80, "strain", "118 µm wide, 80 thick"),
+    ("T70W126", "thinnest, uniform", dict(style="round", radius_um=25, width_um=126), 70, "strain", "126 µm wide, 70 thick"),
+    ("DVW118_90", "dome, wide crowns", dict(style="round", radius_um=50, width_um=90), 100, "pass", "118 → 90 µm wide"),
+    ("TVW120_90", "thin, wide crowns", dict(style="round", radius_um=38, width_um=90), 85, "pass", "120 → 90 µm, 85 thick"),
+]
+
+
+def gallery(cols=5, w=1720, name="strut_gallery", fs=1.0, ratio=0.80):
+    sys.path.insert(0, CFD)
+    from pipeline.geometry import FairingParams
+    WALL = 0.010
+    col = {"bare": BARE, "pass": NEW, "strain": "#E8C27A", "weak": R2C, "collide": "#C4C9CF"}
+    rows_n = -(-len(GALLERY) // cols)
+    cw = w / cols; ch = cw * ratio
+    f = fig(w, rows_n * ch)
+    H = rows_n * ch
+    for i, (lab, sub, kw, T_um, st, foot) in enumerate(GALLERY):
+        r, c = divmod(i, cols)
+        n_in_row = min(cols, len(GALLERY) - r * cols)
+        x0 = (c + (cols - n_in_row) / 2) * cw; y0 = H - (r + 1) * ch
+        T = T_um / 1e3
+        W = (kw or {}).get("width_um", 100.0) / 1e3
+        y = np.linspace(-0.07, W + 0.07, 4000)
+        d_in = np.minimum(y, W - y)
+        if kw is None:
+            t = np.where(d_in >= 0, T, 0.0)
+        else:
+            p = FairingParams(**kw)
+            t = np.where(d_in >= 0, p.thickness(np.maximum(d_in, 0), T), 0.0)
+            if p.fillet_um > 0:
+                d_out = -d_in + p.fillet_overlap_um / 1e3
+                tf = np.where(d_out > 0, p.fillet_thickness(d_out, WALL), np.where(d_in <= 0.010, WALL + p.fillet_um / 1e3, 0.0))
+                t = np.maximum(t, tf)
+        h = np.maximum((t - WALL) * 1e3, 0); x = (y - W / 2) * 1e3
+        ax = f.add_axes([(x0 + cw * 0.04) / w, (y0 + ch * 0.20) / H, cw * 0.92 / w, ch * 0.50 / H])
+        ax.fill_between(x, 0, h, color=col[st], lw=0, hatch="//" if st == "collide" else None, edgecolor="white")
+        ax.plot(x, h, color=INK, lw=1.2)
+        ax.axhspan(-10, 0, color="#EBD3CF", lw=0); ax.axhline(0, color=RED, lw=1.8)
+        ax.set_xlim(-125, 125); ax.set_ylim(-10, 95); ax.set_aspect("equal", adjustable="box"); ax.axis("off")
+        lead = lab == "TVW120_90"
+        cx = (x0 + cw / 2) / w
+        f.text(cx, (y0 + ch * 0.92) / H, lab, ha="center", va="center", fontsize=21 * fs, weight=700, color=NEW if lead else INK)
+        f.text(cx, (y0 + ch * 0.80) / H, sub, ha="center", va="center", fontsize=16 * fs, color=MUTE)
+        f.text(cx, (y0 + ch * 0.10) / H, foot, ha="center", va="center", fontsize=16 * fs)
+    save(f, name)
+
+
+def gallery_slides():
+    gallery(7, 1696, "strut_gallery", fs=1.15, ratio=1.0)
+
+
+def gallery_poster():
+    gallery(4, 832, "strut_gallery_poster", fs=0.7, ratio=0.74)
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["strut_profiles", "platelet_bars", "strength_vs_platelets", "crush", "mesh", "tolerance", "forest"]:
+    for n in sys.argv[1:] or ["strut_profiles", "platelet_bars", "strength_vs_platelets", "crush", "mesh", "tolerance",
+                              "forest", "gallery_slides", "gallery_poster"]:
         globals()[n]()

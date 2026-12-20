@@ -1,5 +1,7 @@
 # Results deck
 
+> Superseded: the current talk and poster (18 December results) are in `../presentation/`.
+
 `DentiFlow_results_deck.pptx` (and its PDF export) presents the medium-mesh results with the real LAD waveform (all seven strut designs, five platelet runs each) and the strength test of one stent crown for every design. Every chart is a native PowerPoint chart with its numbers embedded (right-click a chart, then Edit Data). `DentiFlow_deck_figure_data.xlsx` has the same numbers, one sheet per chart.
 
 ## Rebuilding
