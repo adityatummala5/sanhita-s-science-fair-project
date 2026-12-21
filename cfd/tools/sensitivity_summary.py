@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One summary table for the sensitivity runs (step 1D, plus Run B on O3b_02): do R2, H2 and O3b_02 still beat bare under each change?
+"""One summary table for the sensitivity runs (step 1D, Run B on O3b_02, and the 21 Dec TVW120_90 checks): do R2, H2 and O3b_02 still beat bare under each change?
 
     python3 tools/sensitivity_summary.py
 
@@ -18,6 +18,7 @@ CFD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAD = os.path.join(CFD, "results", "3_lad_waveform")
 SENS = os.path.join(LAD, "sensitivity")
 FLOW = os.path.join(LAD, "s12_flow_cases", "medium")
+FLOW_R4 = os.path.join(LAD, "round4_flow_cases", "medium")   # round 4 designs and their variants (21 Dec)
 ORDER = ["baseline", "hyperemia", "newtonian", "embed25", "embed50", "kinetics_x0.5", "kinetics_x2",
          "krs_old", "actradius_5", "actradius_20", "ito_drift"]
 WHAT = {"baseline": "step 1A: rest flow, Carreau, 10 um embedding, Sorensen kinetics (k_rs 3.7e-5 m/s)",
@@ -31,7 +32,7 @@ WHAT = {"baseline": "step 1A: rest flow, Carreau, 10 um embedding, Sorensen kine
         "actradius_5": "activation radius 5 um",
         "actradius_20": "activation radius 20 um",
         "ito_drift": "Ito drift term grad(D) added to the shear-enhanced random walk"}
-BASES = ["bare", "R2_big_round", "H2_round_bigfillet", "O3b_02"]
+BASES = ["bare", "R2_big_round", "H2_round_bigfillet", "O3b_02", "R4_TVW120_90"]
 
 
 def base_of(name):
@@ -80,6 +81,8 @@ def main():
                 bd = arr["bare"][1]
                 row["deposits_per_mm2_vs_bare_pct"] = round(100 * (dens.mean() / bd.mean() - 1), 1)
             mp = os.path.join(FLOW, case, "metrics.json")
+            if not os.path.exists(mp):
+                mp = os.path.join(FLOW_R4, case, "metrics.json")
             if os.path.exists(mp):
                 m = json.load(open(mp))
                 row.update({"wall_TAWSS_Pa": round(m["wall_stented_TAWSS_mean_Pa"], 4),
