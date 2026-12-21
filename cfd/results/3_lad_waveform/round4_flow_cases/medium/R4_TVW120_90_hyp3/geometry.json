@@ -1,0 +1,48 @@
+{
+  "design": {
+    "name": "R4_TVW120_90_hyp3",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 38.0,
+      "width_um": 120,
+      "thickness_um": 85.0,
+      "width_arm_um": 90
+    },
+    "inlet": {
+      "mean_mL_min": 126.6,
+      "peak_mL_min": 237.3
+    },
+    "description": "SENSITIVITY (21 Dec 2026): R4_TVW120_90 (round 4 lead: 85 um thick, crowns 120 um, arms 90 um, 38 um shoulders) with hyperemic flow, 3 x rest (mean 126.6, peak 237.3 mL/min, same waveform shape)"
+  },
+  "triangles": 67684,
+  "watertight": true,
+  "volume_mm3": 0.11853164797257726,
+  "area_mm2": 5.150646088065276,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.5149969973064232,
+  "r_max_mm": 1.6000000706992412,
+  "max_protrusion_um": -14.996997306423232,
+  "fairing": {
+    "style": "round",
+    "radius_um": 38.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 0.0,
+    "refine_um": 5.0,
+    "width_um": 120,
+    "thickness_um": 85.0,
+    "width_arm_um": 90
+  },
+  "builder": "widened_sector",
+  "footprint_change_pct": 11.377895873972221,
+  "fragments_removed": 0,
+  "volume_change_vs_cad_bare_pct": -11.892277403876317,
+  "rebuilt_bare_volume_mm3": 0.13809098346477067,
+  "volume_change_pct": -14.16409312283834
+}
