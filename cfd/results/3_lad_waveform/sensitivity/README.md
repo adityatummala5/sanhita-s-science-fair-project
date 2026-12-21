@@ -1,4 +1,4 @@
-# Sensitivity: does R2 still beat bare? (step 1D)
+# Sensitivity: does R2 still beat bare? (step 1D, Run B, TVW120_90)
 
 Run 14-15 December 2026 by Blobbert. Bare vs R2, with H2 added; medium mesh; 3 seeds per design and variant; parcel weight W = 8 and k_rs = 3.7e-5 m/s as in step 1A. The baseline rows are the step-1A results (bare and R2 10 seeds, H2 5). Full table: `summary.csv` (from `tools/sensitivity_summary.py`).
 
@@ -48,9 +48,42 @@ O3b_02, the recommended round-3 design (R2 widened to 115.4 um, 48.6 um shoulder
 * The weakest case is 50 um embedding: -11.7%, p = 0.047 with 3 seeds, a smaller margin than R2's -17.5% and H2's -13.6% there.
 * O3b_02 sits 4 to 6 points behind R2 in every check, the same gap as at baseline (R2 -21.8%), in exchange for bare-level crush resistance.
 
+## TVW120_90 robustness (21 December 2026)
+
+TVW120_90, the round 4 lead design (85 um thick, crowns 120 um, arms narrowing to 90 um, 38 um shoulders), had no robustness checks. This run gave it the three flow checks that Run B gave O3b_02: hyperemia x3, Newtonian blood and 50 um embedding. Settings match Run B and step 1D: medium mesh, W = 8, fixed platelet model (k_rs 3.7e-5 m/s, edge distance, reflecting walls, no drift term), 3 seeds per check. The bare arm of each check is step 1D's; the baseline row is round 4's 10 medium seeds. The flow and platelet models are the same as round 4's (the 18 December crown fix changes only the structural model). Designs `R4_TVW120_90_hyp3`, `_newt` and `_emb50` are in `config/experiment.json`; the job list is `tools/tvw_sens_jobs.py`; `tools/tvw_sens_summary.py` writes `tvw_summary.csv`.
+
+Platelets vs bare under the same check, with 95% CIs (delta method on the log ratio, Welch degrees of freedom) and Welch p:
+
+| Check | TVW120_90 | R2 | O3b_02 |
+|---|---|---|---|
+| Baseline (10 seeds) | -29.8% (-32.1 to -27.4) | -21.8% (-23.6 to -20.0) | -16.3% (-18.4 to -14.1) |
+| Hyperemia x3 | -25.9% (-31.4 to -20.0), p < 0.001 | -18.1% (-20.5 to -15.7) | -14.3% (-18.4 to -10.0) |
+| Newtonian | -31.7% (-33.7 to -29.6), p < 0.001 | -23.1% (-37.9 to -4.9) | -19.1% (-24.8 to -13.1) |
+| Embedding 50 um | -21.9% (-24.5 to -19.2), p < 0.001 | -17.5% (-25.0 to -9.3) | -11.7% (-22.3 to +0.4) |
+
+TVW120_90 against the other two designs under each check:
+
+| Check | vs R2 | vs O3b_02 |
+|---|---|---|
+| Baseline | -10.2% (-13.1 to -7.2), p < 0.001 | -16.1% (-18.9 to -13.2), p < 0.001 |
+| Hyperemia x3 | -9.5% (-17.0 to -1.3), p = 0.03 | -13.6% (-19.6 to -7.1), p = 0.004 |
+| Newtonian | -11.1% (-28.2 to +10.1), p = 0.16 | -15.5% (-21.5 to -9.1), p = 0.01 |
+| Embedding 50 um | -5.3% (-13.0 to +2.9), p = 0.13 | -11.6% (-21.4 to -0.5), p = 0.054 |
+
+Slow-flow area vs bare: TVW120_90 -31% at baseline, -30% at hyperemia (1.13 vs 1.62 mm2), -30% Newtonian (2.91 vs 4.18 mm2), -64% at 50 um embedding (0.62 vs 1.71 mm2).
+
+* TVW120_90 beats bare under every check, with every CI well clear of zero. Its margin is 22 to 32% against 30% at baseline.
+* The margin shrinks at hyperemia (about 4 points) and at 50 um embedding (about 8 points). R2 and O3b_02 lose about the same amount in those checks, so the ranking against bare holds.
+* Against R2, TVW120_90 has fewer platelets in every check (5 to 11%), but with 3 seeds that difference is significant only at hyperemia. The Newtonian and embedding CIs include zero. R2's Newtonian arm is noisy (SD 1,066), which widens that interval.
+* Against O3b_02, TVW120_90 has 12 to 16% fewer platelets. The 50 um embedding comparison is borderline (p = 0.054; its CI just excludes zero).
+* At 50 um embedding, TVW120_90's thinner strut protrudes 35 um against bare's 50 um, so part of its larger slow-flow gain there comes from protruding less.
+
+Run: one dedicated 32-vCPU worker (`tvw-sens-w1`), 4 h 38 min queue start to end; flows 78 min (emb50, 8 ranks), 90 min (Newtonian, 8) and 169 min (hyperemia, 14); cache 9 to 11 min; seeds 97 to 117 min at 3 k-d tree threads each. Worker cost about $14.70.
+
 ## Caveats
 
 * Three seeds per arm; seed-to-seed spread is 1 to 9%.
+* All checks are on the medium mesh. TVW120_90's margin over bare narrows on finer meshes (-24.4% on fine5 at rest), so its margins under these checks may also be a few points smaller on a finer mesh. Not tested.
 * Hyperemia keeps the resting waveform shape scaled by 3; a real hyperemic waveform differs in shape.
 * Embedding widens each strut's arc by up to 2.6%, a small confound.
 

@@ -4,6 +4,10 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 21 December: TVW120_90 robustness
+
+Branch `blob/tvw-sensitivity-2026-12-21` (not merged). Write-up in `cfd/results/3_lad_waveform/sensitivity/README.md` (TVW120_90 section). Run B's three flow checks on TVW120_90, medium mesh, 3 seeds each, against step 1D's bare. Platelets vs bare: baseline -29.8%, hyperemia x3 -25.9% (95% CI -31.4 to -20.0), Newtonian -31.7% (-33.7 to -29.6), 50 um embedding -21.9% (-24.5 to -19.2). Same checks for R2: -18.1, -23.1, -17.5%; O3b_02: -14.3, -19.1, -11.7%. TVW120_90 has the fewest platelets in every check; against R2 the gap (5 to 11%) is significant only at hyperemia with 3 seeds, and against O3b_02 (12 to 16%) it is borderline at 50 um embedding (p = 0.054). Slow-flow area stays 30 to 64% below bare. At 50 um embedding its thinner strut protrudes 35 um against bare's 50. Not run on TVW120_90: 25 um embedding, kinetics changes, activation radius, Ito drift, any check on a finer mesh. Cost about $15.
+
 ### 18 December: round 4, new lead design TVW120_90
 
 Branch `blob/new-designs-2026-12-18`, merged into `main`. Write-up in `cfd/opt/results/round4/README.md`; exact steps in `docs/REPRODUCE_ROUND4.md`.
@@ -12,7 +16,7 @@ Branch `blob/new-designs-2026-12-18`, merged into `main`. Write-up in `cfd/opt/r
 * TVW120_90 (85 µm thick, crowns 120 µm, arms narrowing to 90 µm, 38 µm shoulders) is the best shape that passes every rule: platelets vs bare −29.8% (medium), −27.7 / −24.4% (coarse / fine5, 15 seeds each); vs R2 −10.2% (medium), −8.5% (fine5); slow-flow area −31%; crown crush +8.8%, whole-ring crush +5.6% (40 µm, contact, crimps to 1.1 mm); crimp strain +0.5%, balloon pressure +8.6%; fatigue safety factor 2.19 against bare's 2.23 (fixed-model set only). Tolerance: keeps bare's crush for crowns down to about 4 µm narrower, arms 85 to 95 µm, thickness down to 80 µm, shoulders 33 to 43 µm; 2.5 µm off every face fails by 11%.
 * Its advantage over bare narrows with refinement (p = 0.005), like O3b_02's; the narrowing of its margin over R2 is not significant (p = 0.09).
 * DVW118_90 (100 µm thick dome, variable width) ties R2 on platelets and is 17% stronger than bare, but needs 18% more balloon pressure. T70W126 and TW118 have the fewest platelets after TVW120_90 but exceed the crimp-strain rule (+19%, +16%).
-* Not yet done for TVW120_90: the sensitivity checks (hyperemia, Newtonian blood, embedding and so on), a whole-stent model, any lab test.
+* Not yet done for TVW120_90: a whole-stent model, any lab test. The hyperemia, Newtonian and 50 um embedding checks were run on 21 December (see above).
 
 ### 18 December: crown-tip snap fix and structural reruns
 

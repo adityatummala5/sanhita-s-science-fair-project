@@ -354,6 +354,21 @@ python3 tools/sensitivity_summary.py
 
 Outputs: seeds under `cfd/results/3_lad_waveform/sensitivity/<variant>/<design>/seed<N>/` (Run B rest seeds 6 to 10 in `fixed_model_medium/O3b_02/`), flow metrics in `s12_flow_cases/medium/<case>/`. `tools/sensitivity_summary.py` writes `sensitivity/summary.csv`. No deck script reads it.
 
+### TVW120_90 robustness (21 December 2026)
+
+Same protocol as Run B, on `R4_TVW120_90`: designs `R4_TVW120_90_hyp3`, `_newt`, `_emb50` (in `config/experiment.json`), medium mesh, W = 8, fixed model, 3 seeds each; bare arms from step 1D, baseline from round 4's `fixed_model_medium/R4_TVW120_90/`. Branch `blob/tvw-sensitivity-2026-12-21`, code at commit `6ce3dfd`. One dedicated 32-vCPU, 64 GiB worker; flows on 14 (hyperemia) and 8 ranks, seeds at 3 k-d tree threads with OMP/BLAS pinned to 3. Worker versions and queue logs: `cfd/results/3_lad_waveform/sensitivity/logs_tvw/tvw-sens-w1/`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/adityatummala5/sanhita-s-science-fair-project/blob/tvw-sensitivity-2026-12-21/cfd/tools/tvw_sens_worker.sh -o /tmp/tvw_worker.sh
+bash /tmp/tvw_worker.sh tvw-sens-w1      # setup, manifold3d < 4 check, queue (tools/tvw_sens_jobs.py), push after each job
+# without push rights, on a worker set up by cloud_setup.sh:
+../.venv/bin/python tools/tvw_sens_jobs.py > /workspace/q/jobs/tvw.json && touch /workspace/q/CLOSED
+../.venv/bin/python tools/worker_queue.py /workspace/q --cores "$(nproc)"
+python3 tools/tvw_sens_summary.py        # sensitivity/tvw_summary.csv: TVW120_90, R2, O3b_02 vs bare, CIs
+```
+
+Outputs: seeds in `sensitivity/<variant>/R4_TVW120_90_<suffix>/seed<N>/`, flow metrics and geometry in `round4_flow_cases/medium/R4_TVW120_90_<suffix>/`. Runtime 4 h 38 min (flows 78 to 169 min, seeds 97 to 117 min); worker cost about $14.70.
+
 ## Validation
 
 Purpose: compare the fixed platelet model with two published experiments (14 December, helper B).
@@ -630,6 +645,7 @@ deck/export_pdf.sh                         # PowerPoint on a Mac, through osascr
 | Extra seeds (18 Dec) | `cfd/results/3_lad_waveform/mesh_convergence/` | `tools/seed_ratio_ci.py`, `tools/gci.py` | 5.9 to 6.2 h per worker | about $58 |
 | Step 1D sensitivity | `cfd/results/3_lad_waveform/sensitivity/` | `tools/sensitivity_summary.py` | flows 59 to 217 min, seeds 56 to 328 min | part of about $322 |
 | Run B O3b_02 robustness | `.../sensitivity/`, `.../fixed_model_medium/O3b_02/` | `tools/sensitivity_summary.py` | 7.1 h on one worker | not recorded |
+| TVW120_90 robustness (21 Dec) | `.../sensitivity/<variant>/R4_TVW120_90_*` | `tools/tvw_sens_summary.py` | 4.6 h on one worker | about $14.70 |
 | Validation, Kolandaivelu | `cfd/results/5_validation/kolandaivelu2011/` | `validation/kolandaivelu.py summary` | flow 90 to 172 min, seeds about 65 min | part of about $322 |
 | Validation, Karino and Goldsmith | `cfd/results/5_validation/karino_goldsmith1979/` | `validation/karino_goldsmith.py summary` | flow 34 min, tracking 167 to 173 min | part of about $322 |
 | Strength crown test | `cfd/results/4_structural/strength/` | `strength/summarize.py` | about 25 min per design | not recorded |
