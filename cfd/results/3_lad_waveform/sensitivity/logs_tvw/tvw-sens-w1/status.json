@@ -1,7 +1,6 @@
 {
- "time": "2026-12-21 16:02:46",
+ "time": "2026-12-21 16:03:46",
  "running": {
-  "embed50_R4_TVW120_90_emb50_1": 3,
   "newtonian_R4_TVW120_90_newt_1": 3,
   "newtonian_R4_TVW120_90_newt_2": 3,
   "newtonian_R4_TVW120_90_newt_3": 3,
@@ -42,6 +41,10 @@
   "embed50_R4_TVW120_90_emb50_3": {
    "rc": 0,
    "minutes": 116.7
+  },
+  "embed50_R4_TVW120_90_emb50_1": {
+   "rc": 0,
+   "minutes": 117.3
   }
  },
  "failed": {}
