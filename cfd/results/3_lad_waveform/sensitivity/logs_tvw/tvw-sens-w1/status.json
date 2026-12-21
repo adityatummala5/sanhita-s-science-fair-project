@@ -1,9 +1,7 @@
 {
- "time": "2026-12-21 15:38:45",
+ "time": "2026-12-21 16:02:46",
  "running": {
   "embed50_R4_TVW120_90_emb50_1": 3,
-  "embed50_R4_TVW120_90_emb50_2": 3,
-  "embed50_R4_TVW120_90_emb50_3": 3,
   "newtonian_R4_TVW120_90_newt_1": 3,
   "newtonian_R4_TVW120_90_newt_2": 3,
   "newtonian_R4_TVW120_90_newt_3": 3,
@@ -36,6 +34,14 @@
   "prep_R4_TVW120_90_hyp3": {
    "rc": 0,
    "minutes": 11.0
+  },
+  "embed50_R4_TVW120_90_emb50_2": {
+   "rc": 0,
+   "minutes": 116.7
+  },
+  "embed50_R4_TVW120_90_emb50_3": {
+   "rc": 0,
+   "minutes": 116.7
   }
  },
  "failed": {}

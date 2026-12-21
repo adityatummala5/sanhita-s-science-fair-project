@@ -7,3 +7,6 @@
       t = 0.98 s  free parcels  79196  adhered   236  aggregated    10  (3189 s)
       t = 1.18 s  free parcels  77408  adhered   341  aggregated    20  (4154 s)
       t = 1.38 s  free parcels  76260  adhered   487  aggregated    24  (4936 s)
+      t = 1.58 s  free parcels  80620  adhered   723  aggregated    55  (5722 s)
+      t = 1.78 s  free parcels  81258  adhered   951  aggregated    88  (6896 s)
+R4_TVW120_90_emb50 2 done
