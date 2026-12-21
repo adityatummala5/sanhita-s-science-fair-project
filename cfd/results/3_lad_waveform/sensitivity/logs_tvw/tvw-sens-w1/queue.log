@@ -1,0 +1,5 @@
+12:38:24 start R4_TVW120_90_hyp3_medium on 14 cores
+12:38:24 start R4_TVW120_90_newt_medium on 8 cores
+12:38:24 start R4_TVW120_90_emb50_medium on 8 cores
+13:56:25 done R4_TVW120_90_emb50_medium rc=0 78.0 min
+13:56:25 start prep_R4_TVW120_90_emb50 on 8 cores
