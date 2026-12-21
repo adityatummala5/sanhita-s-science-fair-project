@@ -7,3 +7,5 @@
 14:05:45 start embed50_R4_TVW120_90_emb50_1 on 3 cores
 14:05:45 start embed50_R4_TVW120_90_emb50_2 on 3 cores
 14:05:45 start embed50_R4_TVW120_90_emb50_3 on 3 cores
+14:08:45 done R4_TVW120_90_newt_medium rc=0 90.3 min
+14:08:45 start prep_R4_TVW120_90_newt on 8 cores
