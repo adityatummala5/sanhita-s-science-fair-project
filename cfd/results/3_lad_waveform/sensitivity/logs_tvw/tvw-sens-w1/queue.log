@@ -15,3 +15,7 @@
 14:20:05 start newtonian_R4_TVW120_90_newt_3 on 3 cores
 15:27:25 done R4_TVW120_90_hyp3_medium rc=0 169.0 min
 15:27:25 start prep_R4_TVW120_90_hyp3 on 8 cores
+15:38:25 done prep_R4_TVW120_90_hyp3 rc=0 11.0 min
+15:38:25 start hyperemia_R4_TVW120_90_hyp3_1 on 3 cores
+15:38:25 start hyperemia_R4_TVW120_90_hyp3_2 on 3 cores
+15:38:25 start hyperemia_R4_TVW120_90_hyp3_3 on 3 cores

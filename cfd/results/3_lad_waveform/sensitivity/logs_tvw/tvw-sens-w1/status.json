@@ -1,5 +1,5 @@
 {
- "time": "2026-12-21 15:27:25",
+ "time": "2026-12-21 15:38:45",
  "running": {
   "embed50_R4_TVW120_90_emb50_1": 3,
   "embed50_R4_TVW120_90_emb50_2": 3,
@@ -7,13 +7,11 @@
   "newtonian_R4_TVW120_90_newt_1": 3,
   "newtonian_R4_TVW120_90_newt_2": 3,
   "newtonian_R4_TVW120_90_newt_3": 3,
-  "prep_R4_TVW120_90_hyp3": 8
+  "hyperemia_R4_TVW120_90_hyp3_1": 3,
+  "hyperemia_R4_TVW120_90_hyp3_2": 3,
+  "hyperemia_R4_TVW120_90_hyp3_3": 3
  },
- "pending": [
-  "hyperemia_R4_TVW120_90_hyp3_1",
-  "hyperemia_R4_TVW120_90_hyp3_2",
-  "hyperemia_R4_TVW120_90_hyp3_3"
- ],
+ "pending": [],
  "done": {
   "R4_TVW120_90_emb50_medium": {
    "rc": 0,
@@ -34,6 +32,10 @@
   "R4_TVW120_90_hyp3_medium": {
    "rc": 0,
    "minutes": 169.0
+  },
+  "prep_R4_TVW120_90_hyp3": {
+   "rc": 0,
+   "minutes": 11.0
   }
  },
  "failed": {}
