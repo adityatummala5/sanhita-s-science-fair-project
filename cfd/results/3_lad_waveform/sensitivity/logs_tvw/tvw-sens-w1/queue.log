@@ -25,3 +25,7 @@
 16:12:06 done newtonian_R4_TVW120_90_newt_2 rc=0 112.0 min
 16:12:06 done newtonian_R4_TVW120_90_newt_3 rc=0 112.0 min
 16:13:06 done newtonian_R4_TVW120_90_newt_1 rc=0 113.0 min
+17:15:26 done hyperemia_R4_TVW120_90_hyp3_3 rc=0 97.0 min
+17:15:46 done hyperemia_R4_TVW120_90_hyp3_1 rc=0 97.3 min
+17:15:46 done hyperemia_R4_TVW120_90_hyp3_2 rc=0 97.3 min
+queue finished: 15 done, 0 failed
