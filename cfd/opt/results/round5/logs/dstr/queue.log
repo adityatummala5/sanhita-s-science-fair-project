@@ -9,3 +9,5 @@
 13:16:16 start strength_R5D_both on 3 cores
 13:16:16 start crimp_R5D_both on 3 cores
 13:16:36 FAILED strength_R4_TVW120_90 rc=1 0.3 min
+13:36:56 start strength_R4_TVW120_90_retry on 2 cores
+14:43:57 done strength_bare rc=0 87.7 min
