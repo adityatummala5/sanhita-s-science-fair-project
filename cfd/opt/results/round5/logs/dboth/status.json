@@ -1,25 +1,23 @@
 {
- "time": "2026-12-26 14:35:19",
+ "time": "2026-12-26 14:55:19",
  "running": {
-  "prep_R5D_both_fine5": 20
+  "seed_fine5_R5D_both_1": 2,
+  "seed_fine5_R5D_both_2": 2,
+  "seed_fine5_R5D_both_3": 2,
+  "seed_fine5_R5D_both_4": 2,
+  "seed_fine5_R5D_both_5": 2,
+  "seed_fine5_R5D_both_6": 2,
+  "seed_fine5_R5D_both_7": 2,
+  "seed_fine5_R5D_both_8": 2,
+  "seed_fine5_R5D_both_9": 2,
+  "seed_fine5_R5D_both_10": 2,
+  "seed_fine5_R5D_both_11": 2,
+  "seed_fine5_R5D_both_12": 2,
+  "seed_fine5_R5D_both_13": 2,
+  "seed_fine5_R5D_both_14": 2,
+  "seed_fine5_R5D_both_15": 2
  },
- "pending": [
-  "seed_fine5_R5D_both_1",
-  "seed_fine5_R5D_both_2",
-  "seed_fine5_R5D_both_3",
-  "seed_fine5_R5D_both_4",
-  "seed_fine5_R5D_both_5",
-  "seed_fine5_R5D_both_6",
-  "seed_fine5_R5D_both_7",
-  "seed_fine5_R5D_both_8",
-  "seed_fine5_R5D_both_9",
-  "seed_fine5_R5D_both_10",
-  "seed_fine5_R5D_both_11",
-  "seed_fine5_R5D_both_12",
-  "seed_fine5_R5D_both_13",
-  "seed_fine5_R5D_both_14",
-  "seed_fine5_R5D_both_15"
- ],
+ "pending": [],
  "done": {
   "R5D_both_fine5_mesh": {
    "rc": 0,
@@ -36,6 +34,10 @@
   "R5D_both_fine5": {
    "rc": 0,
    "minutes": 54.3
+  },
+  "prep_R5D_both_fine5": {
+   "rc": 0,
+   "minutes": 20.0
   }
  },
  "failed": {}
