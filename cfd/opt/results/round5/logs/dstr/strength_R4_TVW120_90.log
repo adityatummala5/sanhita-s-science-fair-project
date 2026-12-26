@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/dentiflow/cfd/strength/crown_fea.py", line 465, in <module>
+    main()
+  File "/workspace/dentiflow/cfd/strength/crown_fea.py", line 396, in main
+    d = design_params(a.design)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/dentiflow/cfd/strength/crown_fea.py", line 65, in design_params
+    raise KeyError(name)
+KeyError: 'R4_TVW120_90'

@@ -1,0 +1,11 @@
+13:16:16 start strength_bare on 3 cores
+13:16:16 start crimp_bare on 3 cores
+13:16:16 start strength_R4_TVW120_90 on 3 cores
+13:16:16 start crimp_R4_TVW120_90 on 3 cores
+13:16:16 start strength_R5D_groove on 3 cores
+13:16:16 start crimp_R5D_groove on 3 cores
+13:16:16 start strength_R5D_scale on 3 cores
+13:16:16 start crimp_R5D_scale on 3 cores
+13:16:16 start strength_R5D_both on 3 cores
+13:16:16 start crimp_R5D_both on 3 cores
+13:16:36 FAILED strength_R4_TVW120_90 rc=1 0.3 min
