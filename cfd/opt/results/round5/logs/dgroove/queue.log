@@ -1,3 +1,7 @@
 13:16:29 start R5D_groove_fine5_mesh on 10 cores
 13:16:29 start R5D_groove_medium_c1 on 20 cores
 13:19:49 done R5D_groove_fine5_mesh rc=0 3.3 min
+13:40:49 done R5D_groove_medium_c1 rc=0 24.3 min
+13:40:49 start R5D_groove_map on 4 cores
+13:41:09 done R5D_groove_map rc=0 0.3 min
+13:41:09 start R5D_groove_fine5 on 28 cores

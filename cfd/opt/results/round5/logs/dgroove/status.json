@@ -1,11 +1,9 @@
 {
- "time": "2026-12-26 13:20:09",
+ "time": "2026-12-26 13:41:29",
  "running": {
-  "R5D_groove_medium_c1": 20
+  "R5D_groove_fine5": 28
  },
  "pending": [
-  "R5D_groove_map",
-  "R5D_groove_fine5",
   "prep_R5D_groove_fine5",
   "seed_fine5_R5D_groove_1",
   "seed_fine5_R5D_groove_2",
@@ -27,6 +25,14 @@
   "R5D_groove_fine5_mesh": {
    "rc": 0,
    "minutes": 3.3
+  },
+  "R5D_groove_medium_c1": {
+   "rc": 0,
+   "minutes": 24.3
+  },
+  "R5D_groove_map": {
+   "rc": 0,
+   "minutes": 0.3
   }
  },
  "failed": {}
