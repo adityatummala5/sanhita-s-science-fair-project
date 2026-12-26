@@ -1,5 +1,5 @@
 {
- "time": "2026-12-26 14:53:17",
+ "time": "2026-12-26 14:57:17",
  "running": {
   "crimp_bare": 3,
   "crimp_R4_TVW120_90": 3,
@@ -7,8 +7,7 @@
   "crimp_R5D_groove": 3,
   "crimp_R5D_scale": 3,
   "strength_R5D_both": 3,
-  "crimp_R5D_both": 3,
-  "strength_R4_TVW120_90_retry": 2
+  "crimp_R5D_both": 3
  },
  "pending": [],
  "done": {
@@ -19,6 +18,10 @@
   "strength_R5D_scale": {
    "rc": 0,
    "minutes": 96.7
+  },
+  "strength_R4_TVW120_90_retry": {
+   "rc": 0,
+   "minutes": 80.3
   }
  },
  "failed": {
