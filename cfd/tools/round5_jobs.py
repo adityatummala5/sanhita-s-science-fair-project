@@ -12,5 +12,18 @@ if sys.argv[1] == "strength":
     print(json.dumps([{"id": f"{m}_{d}", "cores": 2, "after": [],
                        "cmd": f"cd /workspace/dentiflow/cfd && DENTIFLOW_APEX_SNAP_UM=1.0 timeout 9000 ../.venv/bin/python opt/round4_screen.py {m} {d} --round round5 --threads 2"}
                       for m in ("strength", "crimp") for d in names], indent=1))
+elif sys.argv[1] == "denticle-strength":
+    # denticle-shaped struts and the smooth strut they are carved from, on a finer strength mesh that
+    # resolves the grooves (h 10 um, 4 layers), with bare on the same mesh as the reference
+    jobs = []
+    for d in ("bare", "R4_TVW120_90", "R5D_groove", "R5D_scale", "R5D_both"):
+        for m, cmd in (("strength", f"strength/crown_fea.py --design {d} --h 0.010 --nz 4 --threads 4 --out /workspace/fine/strength"),
+                       ("crimp", f"strength/crimp_expand.py --design {d} --h 0.010 --nz 4 --threads 4 --out /workspace/fine/crimp")):
+            src = f"/workspace/fine/strength/{d}_h0.01_nz4/result.json" if m == "strength" else f"/workspace/fine/crimp/{d}/crimp_expand.json"
+            out = f"opt/results/round5/{m}_h10"
+            jobs.append({"id": f"{m}_{d}", "cores": 3, "after": [],
+                         "cmd": f"cd /workspace/dentiflow/cfd && mkdir -p {out} && DENTIFLOW_APEX_SNAP_UM=1.0 CCX_TIMEOUT_S=21600 timeout 25000 "
+                                f"../.venv/bin/python {cmd} && cp {src} {out}/{d}.json"})
+    print(json.dumps(jobs, indent=1))
 else:
     sys.exit(subprocess.run([sys.executable, os.path.join(HERE, "round4_jobs.py"), *sys.argv[1:]]).returncode)

@@ -766,5 +766,63 @@
     0.86
    ]
   }
+ },
+ {
+  "name": "R5D_groove",
+  "batch": "denticle",
+  "params": {},
+  "entry": {
+   "name": "R5D_groove",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 120.0,
+    "thickness_um": 85.0,
+    "width_arm_um": 90.0,
+    "groove_um": 12.0,
+    "refine_um": 3.0
+   },
+   "description": "denticle-shaped TVW120_90: concentric grooves"
+  }
+ },
+ {
+  "name": "R5D_scale",
+  "batch": "denticle",
+  "params": {},
+  "entry": {
+   "name": "R5D_scale",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 120.0,
+    "thickness_um": 85.0,
+    "width_arm_um": 90.0,
+    "scale_um": 15.0,
+    "refine_um": 3.0
+   },
+   "description": "denticle-shaped TVW120_90: overlapping scales"
+  }
+ },
+ {
+  "name": "R5D_both",
+  "batch": "denticle",
+  "params": {},
+  "entry": {
+   "name": "R5D_both",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 120.0,
+    "thickness_um": 85.0,
+    "width_arm_um": 90.0,
+    "groove_um": 12.0,
+    "scale_um": 15.0,
+    "refine_um": 3.0
+   },
+   "description": "denticle-shaped TVW120_90: overlapping scales with concentric grooves"
+  }
  }
 ]
