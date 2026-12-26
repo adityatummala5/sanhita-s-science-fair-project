@@ -1,7 +1,6 @@
 {
- "time": "2026-12-26 13:41:38",
+ "time": "2026-12-26 13:42:38",
  "running": {
-  "strength_R5_101": 2,
   "crimp_R5_115": 2
  },
  "pending": [],
@@ -61,6 +60,10 @@
   "crimp_R5_109": {
    "rc": 0,
    "minutes": 31.0
+  },
+  "strength_R5_101": {
+   "rc": 0,
+   "minutes": 31.3
   }
  },
  "failed": {}
