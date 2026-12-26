@@ -1,0 +1,33 @@
+{
+ "time": "2026-12-26 13:20:04",
+ "running": {
+  "R5D_scale_medium_c1": 20
+ },
+ "pending": [
+  "R5D_scale_map",
+  "R5D_scale_fine5",
+  "prep_R5D_scale_fine5",
+  "seed_fine5_R5D_scale_1",
+  "seed_fine5_R5D_scale_2",
+  "seed_fine5_R5D_scale_3",
+  "seed_fine5_R5D_scale_4",
+  "seed_fine5_R5D_scale_5",
+  "seed_fine5_R5D_scale_6",
+  "seed_fine5_R5D_scale_7",
+  "seed_fine5_R5D_scale_8",
+  "seed_fine5_R5D_scale_9",
+  "seed_fine5_R5D_scale_10",
+  "seed_fine5_R5D_scale_11",
+  "seed_fine5_R5D_scale_12",
+  "seed_fine5_R5D_scale_13",
+  "seed_fine5_R5D_scale_14",
+  "seed_fine5_R5D_scale_15"
+ ],
+ "done": {
+  "R5D_scale_fine5_mesh": {
+   "rc": 0,
+   "minutes": 3.3
+  }
+ },
+ "failed": {}
+}
