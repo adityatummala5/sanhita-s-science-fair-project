@@ -3,3 +3,5 @@
 13:49:51 start crimp_R5_203 on 4 cores
 14:12:51 done strength_R5_203 rc=0 23.0 min
 14:15:11 done crimp_R5_203 rc=0 25.3 min
+15:03:51 done R5_203_medium rc=0 74.0 min
+15:03:51 start prep_R5_203 on 8 cores
