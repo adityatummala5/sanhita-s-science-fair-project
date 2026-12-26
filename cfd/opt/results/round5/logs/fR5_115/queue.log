@@ -1,0 +1,5 @@
+13:49:43 start R5_115_medium on 16 cores
+13:49:43 start strength_R5_115 on 4 cores
+13:49:43 start crimp_R5_115 on 4 cores
+13:50:03 done strength_R5_115 rc=0 0.3 min
+13:50:03 done crimp_R5_115 rc=0 0.3 min
