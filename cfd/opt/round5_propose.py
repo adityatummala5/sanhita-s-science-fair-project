@@ -9,12 +9,17 @@ Platelet model: platelets are linear in the wetted section perimeter (1.4% leave
 designs run), plus a GP on what the line leaves over.
 
     python3 opt/round5_propose.py --q 16 --batch 1        # writes opt/round5_candidates.json (appends)
+Batch 1 searched crowns up to 140 um. From batch 2 crowns stop at 125 um: the crown arc has a 75 um
+centreline radius, so the slot inside it is 150 - w um wide, and a laser kerf is roughly 20 to 50 um.
+
     python3 opt/round5_propose.py --report                # models' errors, predicted trade-off curve
 """
 import argparse, json, os, warnings
 import numpy as np, torch
 warnings.filterwarnings("ignore")
 from scipy.stats import qmc
+from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+from botorch.acquisition.objective import GenericMCObjective
 from botorch.acquisition.multi_objective.logei import qLogNoisyExpectedHypervolumeImprovement
 from botorch.acquisition.multi_objective.objective import GenericMCMultiOutputObjective
 from botorch.models import ModelListGP
@@ -64,16 +69,21 @@ def pool(n=2 ** 14, seed=5):
     return np.unique(x[(a <= w) & (r <= a / 2) & (r <= t - 20)], axis=0)
 
 
-def propose(q, batch):
+def propose(q, batch, w_max, crush_min=None):
     M = Models(); x = pool(); p = M.predict(x)
-    ok = (p["d_crush"][0] > -3) & np.all([p[k][0] < LIMIT + 3 for k in CK[1:]], axis=0)
+    ok = (x[:, 0] <= w_max) & (p["d_crush"][0] > (-3 if crush_min is None else crush_min)) & np.all([p[k][0] < LIMIT + (3 if crush_min is None else 0) for k in CK[1:]], axis=0)
     x = x[ok]; choices = torch.tensor(R.U(x))
     obj = GenericMCMultiOutputObjective(lambda Z, X=None: torch.stack([-(Z[..., 0] + M.line(X)), Z[..., 1]], -1))
     cons = [lambda Z: -Z[..., 1]] + [lambda Z, i=i: Z[..., i] - LIMIT for i in (2, 3, 4, 5)]
     acq = qLogNoisyExpectedHypervolumeImprovement(model=M.model, ref_point=torch.tensor([15.0, 0.0]), X_baseline=torch.tensor(M.Xs),
                                                   objective=obj, constraints=cons, prune_baseline=True)
+    if crush_min is not None:
+        # batches for full flow runs: fewest platelets with a set crush margin over bare
+        cons[0] = lambda Z: crush_min - Z[..., 1]
+        acq = qLogNoisyExpectedImprovement(model=M.model, X_baseline=torch.tensor(M.Xs), constraints=cons, prune_baseline=True,
+                                           objective=GenericMCObjective(lambda Z, X=None: -(Z[..., 0] + M.line(X))))
     # discrete greedy choice; keep picks at least 3 um apart in one variable
-    cand, _ = optimize_acqf_discrete(acq, q=q, choices=choices, unique=True)
+    cand, _ = optimize_acqf_discrete(acq, q=q, choices=choices, unique=True, max_batch_size=512)
     old = json.load(open(OUT)) if os.path.exists(OUT) else []
     X = np.round(R.LO + cand.numpy() * (R.HI - R.LO)); pr = M.predict(X)
     for i, (w, a, t, r) in enumerate(X):
@@ -100,6 +110,8 @@ def report():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--q", type=int, default=16); ap.add_argument("--batch", type=int, default=1)
+    ap.add_argument("--w-max", type=float, default=140, help="widest crown (um); 125 keeps the slot inside a crown at 25 um or more")
+    ap.add_argument("--crush-min", type=float, default=None, help="single objective: fewest platelets with crush at least this %% over bare")
     ap.add_argument("--report", action="store_true"); a = ap.parse_args()
     torch.manual_seed(5)
-    report() if a.report else propose(a.q, a.batch)
+    report() if a.report else propose(a.q, a.batch, a.w_max, a.crush_min)

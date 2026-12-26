@@ -12,6 +12,14 @@ if sys.argv[1] == "strength":
     print(json.dumps([{"id": f"{m}_{d}", "cores": 2, "after": [],
                        "cmd": f"cd /workspace/dentiflow/cfd && DENTIFLOW_APEX_SNAP_UM=1.0 timeout 9000 ../.venv/bin/python opt/round4_screen.py {m} {d} --round round5 --threads 2"}
                       for m in ("strength", "crimp") for d in names], indent=1))
+elif sys.argv[1] == "full+":
+    # full run of one design (round4_jobs.py full) with its crown and crimp tests on the spare cores
+    d = sys.argv[2]
+    jobs = json.loads(subprocess.run([sys.executable, os.path.join(HERE, "round4_jobs.py"), "full", d, *sys.argv[3:]], capture_output=True, text=True, check=True).stdout)
+    jobs += [{"id": f"{m}_{d}", "cores": 4, "after": [],
+              "cmd": f"cd /workspace/dentiflow/cfd && [ -f opt/results/round5/{m}/{d}.json ] || DENTIFLOW_APEX_SNAP_UM=1.0 timeout 9000 ../.venv/bin/python opt/round4_screen.py {m} {d} --round round5 --threads 4"}
+             for m in ("strength", "crimp")]
+    print(json.dumps(jobs, indent=1))
 elif sys.argv[1] == "denticle-strength":
     # denticle-shaped struts and the smooth strut they are carved from, on a finer strength mesh that
     # resolves the grooves (h 10 um, 4 layers), with bare on the same mesh as the reference

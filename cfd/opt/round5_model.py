@@ -79,10 +79,14 @@ def gp(X, y, yvar=None):
     return m
 
 
-def pred(m, X):
+def pred(m, X, chunk=1024):
+    """Posterior mean and SD, in chunks: one call on n points builds an n x n covariance matrix."""
+    X = np.atleast_2d(X); mu, sd = [], []
     with torch.no_grad():
-        p = m.posterior(torch.tensor(np.atleast_2d(X)))
-        return p.mean.squeeze(-1).numpy(), p.variance.sqrt().squeeze(-1).numpy()
+        for i in range(0, len(X), chunk):
+            p = m.posterior(torch.tensor(X[i:i + chunk]))
+            mu.append(p.mean.squeeze(-1).numpy()); sd.append(p.variance.sqrt().squeeze(-1).numpy())
+    return np.concatenate(mu), np.concatenate(sd)
 
 
 def loo(X, y, yvar=None):
