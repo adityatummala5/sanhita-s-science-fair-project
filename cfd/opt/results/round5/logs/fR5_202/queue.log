@@ -1,0 +1,4 @@
+13:49:52 start R5_202_medium on 16 cores
+13:49:52 start strength_R5_202 on 4 cores
+13:49:52 start crimp_R5_202 on 4 cores
+14:13:32 done strength_R5_202 rc=0 23.7 min
