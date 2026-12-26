@@ -11,3 +11,4 @@
 13:16:36 FAILED strength_R4_TVW120_90 rc=1 0.3 min
 13:36:56 start strength_R4_TVW120_90_retry on 2 cores
 14:43:57 done strength_bare rc=0 87.7 min
+14:52:57 done strength_R5D_scale rc=0 96.7 min
