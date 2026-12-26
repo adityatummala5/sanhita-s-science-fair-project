@@ -1,8 +1,7 @@
 {
- "time": "2026-12-26 14:12:51",
+ "time": "2026-12-26 14:15:51",
  "running": {
-  "R5_203_medium": 16,
-  "crimp_R5_203": 4
+  "R5_203_medium": 16
  },
  "pending": [
   "prep_R5_203",
@@ -21,6 +20,10 @@
   "strength_R5_203": {
    "rc": 0,
    "minutes": 23.0
+  },
+  "crimp_R5_203": {
+   "rc": 0,
+   "minutes": 25.3
   }
  },
  "failed": {}
