@@ -2,3 +2,9 @@
     platelets reaching the seed annulus: 2.8e+06/s; parcel weight = 8.0 platelets
       t = 0.18 s  free parcels  39048  adhered     0  aggregated     0  (210 s)
       t = 0.38 s  free parcels  60210  adhered     9  aggregated     2  (730 s)
+      t = 0.58 s  free parcels  71175  adhered    54  aggregated     5  (15472 s)
+      t = 0.78 s  free parcels  76774  adhered   186  aggregated    12  (16207 s)
+      t = 0.98 s  free parcels  79186  adhered   357  aggregated    29  (16930 s)
+      t = 1.18 s  free parcels  77144  adhered   497  aggregated    45  (17710 s)
+      t = 1.38 s  free parcels  75938  adhered   668  aggregated    64  (18492 s)
+      t = 1.58 s  free parcels  80242  adhered   921  aggregated    98  (19291 s)

@@ -37,3 +37,20 @@ cancelled seed_fine5_R5D_both_10
 19:04:02 FAILED seed_fine5_R5D_both_13 rc=-15 248.7 min
 19:04:02 FAILED seed_fine5_R5D_both_14 rc=-15 248.7 min
 19:04:02 FAILED seed_fine5_R5D_both_15 rc=-15 248.7 min
+cancelled seed_fine5_R5D_both_8
+cancelled seed_fine5_R5D_both_5
+cancelled seed_fine5_R5D_both_7
+cancelled seed_fine5_R5D_both_2
+cancelled seed_fine5_R5D_both_4
+cancelled seed_fine5_R5D_both_1
+cancelled seed_fine5_R5D_both_6
+cancelled seed_fine5_R5D_both_3
+20:18:03 FAILED seed_fine5_R5D_both_1 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_2 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_3 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_4 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_5 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_6 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_7 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_8 rc=-15 322.7 min
+queue finished: 5 done, 15 failed
