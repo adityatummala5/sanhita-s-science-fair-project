@@ -1,5 +1,5 @@
 {
- "time": "2026-12-26 14:55:19",
+ "time": "2026-12-26 19:04:42",
  "running": {
   "seed_fine5_R5D_both_1": 2,
   "seed_fine5_R5D_both_2": 2,
@@ -8,14 +8,7 @@
   "seed_fine5_R5D_both_5": 2,
   "seed_fine5_R5D_both_6": 2,
   "seed_fine5_R5D_both_7": 2,
-  "seed_fine5_R5D_both_8": 2,
-  "seed_fine5_R5D_both_9": 2,
-  "seed_fine5_R5D_both_10": 2,
-  "seed_fine5_R5D_both_11": 2,
-  "seed_fine5_R5D_both_12": 2,
-  "seed_fine5_R5D_both_13": 2,
-  "seed_fine5_R5D_both_14": 2,
-  "seed_fine5_R5D_both_15": 2
+  "seed_fine5_R5D_both_8": 2
  },
  "pending": [],
  "done": {
@@ -40,5 +33,34 @@
    "minutes": 20.0
   }
  },
- "failed": {}
+ "failed": {
+  "seed_fine5_R5D_both_9": {
+   "rc": -15,
+   "minutes": 248.7
+  },
+  "seed_fine5_R5D_both_10": {
+   "rc": -15,
+   "minutes": 248.7
+  },
+  "seed_fine5_R5D_both_11": {
+   "rc": -15,
+   "minutes": 248.7
+  },
+  "seed_fine5_R5D_both_12": {
+   "rc": -15,
+   "minutes": 248.7
+  },
+  "seed_fine5_R5D_both_13": {
+   "rc": -15,
+   "minutes": 248.7
+  },
+  "seed_fine5_R5D_both_14": {
+   "rc": -15,
+   "minutes": 248.7
+  },
+  "seed_fine5_R5D_both_15": {
+   "rc": -15,
+   "minutes": 248.7
+  }
+ }
 }

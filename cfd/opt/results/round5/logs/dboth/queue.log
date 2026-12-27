@@ -23,3 +23,17 @@
 14:55:19 start seed_fine5_R5D_both_13 on 2 cores
 14:55:19 start seed_fine5_R5D_both_14 on 2 cores
 14:55:19 start seed_fine5_R5D_both_15 on 2 cores
+cancelled seed_fine5_R5D_both_11
+cancelled seed_fine5_R5D_both_14
+cancelled seed_fine5_R5D_both_9
+cancelled seed_fine5_R5D_both_13
+cancelled seed_fine5_R5D_both_15
+cancelled seed_fine5_R5D_both_12
+cancelled seed_fine5_R5D_both_10
+19:04:02 FAILED seed_fine5_R5D_both_9 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_10 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_11 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_12 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_13 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_14 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_15 rc=-15 248.7 min
