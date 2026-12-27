@@ -1,10 +1,6 @@
 {
- "time": "2026-12-26 20:28:11",
- "running": {
-  "seed_fine5_R5D_scale_1": 2,
-  "seed_fine5_R5D_scale_5": 2,
-  "seed_fine5_R5D_scale_6": 2
- },
+ "time": "2026-12-26 20:28:31",
+ "running": {},
  "pending": [],
  "done": {
   "R5D_scale_fine5_mesh": {
@@ -46,6 +42,18 @@
   "seed_fine5_R5D_scale_7": {
    "rc": 0,
    "minutes": 344.4
+  },
+  "seed_fine5_R5D_scale_1": {
+   "rc": 0,
+   "minutes": 344.8
+  },
+  "seed_fine5_R5D_scale_5": {
+   "rc": 0,
+   "minutes": 344.8
+  },
+  "seed_fine5_R5D_scale_6": {
+   "rc": 0,
+   "minutes": 344.8
   }
  },
  "failed": {

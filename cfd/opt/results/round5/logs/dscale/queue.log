@@ -42,3 +42,7 @@ cancelled seed_fine5_R5D_scale_9
 20:27:31 done seed_fine5_R5D_scale_8 rc=0 343.8 min
 20:27:51 done seed_fine5_R5D_scale_2 rc=0 344.1 min
 20:28:11 done seed_fine5_R5D_scale_7 rc=0 344.4 min
+20:28:31 done seed_fine5_R5D_scale_1 rc=0 344.8 min
+20:28:31 done seed_fine5_R5D_scale_5 rc=0 344.8 min
+20:28:31 done seed_fine5_R5D_scale_6 rc=0 344.8 min
+queue finished: 13 done, 7 failed
