@@ -1,12 +1,6 @@
 {
- "time": "2026-12-26 20:35:41",
- "running": {
-  "seed_fine5_R5D_groove_1": 2,
-  "seed_fine5_R5D_groove_2": 2,
-  "seed_fine5_R5D_groove_5": 2,
-  "seed_fine5_R5D_groove_6": 2,
-  "seed_fine5_R5D_groove_8": 2
- },
+ "time": "2026-12-26 20:36:21",
+ "running": {},
  "pending": [],
  "done": {
   "R5D_groove_fine5_mesh": {
@@ -40,6 +34,26 @@
   "seed_fine5_R5D_groove_7": {
    "rc": 0,
    "minutes": 332.5
+  },
+  "seed_fine5_R5D_groove_1": {
+   "rc": 0,
+   "minutes": 332.9
+  },
+  "seed_fine5_R5D_groove_8": {
+   "rc": 0,
+   "minutes": 332.9
+  },
+  "seed_fine5_R5D_groove_2": {
+   "rc": 0,
+   "minutes": 333.2
+  },
+  "seed_fine5_R5D_groove_5": {
+   "rc": 0,
+   "minutes": 333.2
+  },
+  "seed_fine5_R5D_groove_6": {
+   "rc": 0,
+   "minutes": 333.2
   }
  },
  "failed": {
