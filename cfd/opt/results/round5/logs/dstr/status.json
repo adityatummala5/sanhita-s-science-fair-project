@@ -1,7 +1,6 @@
 {
- "time": "2026-12-26 19:18:52",
+ "time": "2026-12-26 19:19:52",
  "running": {
-  "strength_R5D_groove": 3,
   "crimp_R5D_groove": 3,
   "crimp_R5D_scale": 3
  },
@@ -34,6 +33,10 @@
   "crimp_R5D_both": {
    "rc": 0,
    "minutes": 361.9
+  },
+  "strength_R5D_groove": {
+   "rc": 0,
+   "minutes": 363.6
   }
  },
  "failed": {
