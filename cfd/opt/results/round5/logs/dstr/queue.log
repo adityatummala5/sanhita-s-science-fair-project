@@ -19,3 +19,5 @@
 19:18:12 done crimp_R5D_both rc=0 361.9 min
 19:19:52 done strength_R5D_groove rc=0 363.6 min
 19:29:32 done crimp_R5D_scale rc=0 373.3 min
+19:35:12 done crimp_R5D_groove rc=0 378.9 min
+queue finished: 10 done, 1 failed

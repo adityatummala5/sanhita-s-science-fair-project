@@ -1,8 +1,6 @@
 {
- "time": "2026-12-26 19:29:52",
- "running": {
-  "crimp_R5D_groove": 3
- },
+ "time": "2026-12-26 19:35:12",
+ "running": {},
  "pending": [],
  "done": {
   "strength_bare": {
@@ -40,6 +38,10 @@
   "crimp_R5D_scale": {
    "rc": 0,
    "minutes": 373.3
+  },
+  "crimp_R5D_groove": {
+   "rc": 0,
+   "minutes": 378.9
   }
  },
  "failed": {
