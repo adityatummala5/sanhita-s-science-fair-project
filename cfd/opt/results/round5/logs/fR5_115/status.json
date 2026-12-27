@@ -1,20 +1,15 @@
 {
- "time": "2026-12-26 13:50:23",
+ "time": "2026-12-26 19:12:53",
  "running": {
-  "R5_115_medium": 16
+  "prep_R5_115": 8
  },
  "pending": [
-  "prep_R5_115",
   "fm_R5_115_1",
   "fm_R5_115_2",
   "fm_R5_115_3",
   "fm_R5_115_4",
   "fm_R5_115_5",
-  "fm_R5_115_6",
-  "fm_R5_115_7",
-  "fm_R5_115_8",
-  "fm_R5_115_9",
-  "fm_R5_115_10"
+  "fm_R5_115_6"
  ],
  "done": {
   "strength_R5_115": {
@@ -24,7 +19,16 @@
   "crimp_R5_115": {
    "rc": 0,
    "minutes": 0.3
+  },
+  "R5_115_medium": {
+   "rc": 0,
+   "minutes": 322.8
   }
  },
- "failed": {}
+ "failed": {
+  "fm_R5_115_10": "cancelled",
+  "fm_R5_115_9": "cancelled",
+  "fm_R5_115_7": "cancelled",
+  "fm_R5_115_8": "cancelled"
+ }
 }

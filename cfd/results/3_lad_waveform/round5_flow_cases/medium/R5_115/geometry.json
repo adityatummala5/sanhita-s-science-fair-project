@@ -1,0 +1,50 @@
+{
+  "design": {
+    "name": "R5_115",
+    "type": "faired",
+    "params": {
+      "style": "round",
+      "radius_um": 32.0,
+      "width_um": 139.0,
+      "thickness_um": 62.0,
+      "width_arm_um": 71.0
+    },
+    "description": "round 5 batch 1: crown 139, arm 71, thickness 62, shoulders 32 um"
+  },
+  "triangles": 57858,
+  "watertight": true,
+  "volume_mm3": 0.09074199081640523,
+  "area_mm2": 4.647480465137107,
+  "x_range": [
+    1.253000020980835,
+    3.759999990463257
+  ],
+  "r_min_mm": 1.5379959288684852,
+  "r_max_mm": 1.6000000748748786,
+  "max_protrusion_um": -37.99592886848524,
+  "fairing": {
+    "style": "round",
+    "radius_um": 32.0,
+    "taper_um": 40.0,
+    "edge_thickness_um": 7.0,
+    "fillet_um": 0.0,
+    "fillet_overlap_um": 2.0,
+    "inset_fillet_um": 0.0,
+    "refine_um": 5.0,
+    "width_um": 139.0,
+    "thickness_um": 62.0,
+    "width_arm_um": 71.0,
+    "groove_um": 0.0,
+    "groove_width_um": 30.0,
+    "groove_pos_um": 25.0,
+    "scale_um": 0.0,
+    "scale_n": 10,
+    "scale_bow_um": 35.0
+  },
+  "builder": "widened_sector",
+  "footprint_change_pct": 18.30886343982554,
+  "fragments_removed": 0,
+  "volume_change_vs_cad_bare_pct": -32.54906776862223,
+  "rebuilt_bare_volume_mm3": 0.13809098346477067,
+  "volume_change_pct": -34.28825797337084
+}
