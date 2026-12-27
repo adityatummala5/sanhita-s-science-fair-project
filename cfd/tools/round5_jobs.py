@@ -12,6 +12,20 @@ if sys.argv[1] == "strength":
     print(json.dumps([{"id": f"{m}_{d}", "cores": 2, "after": [],
                        "cmd": f"cd /workspace/dentiflow/cfd && DENTIFLOW_APEX_SNAP_UM=1.0 timeout 9000 ../.venv/bin/python opt/round4_screen.py {m} {d} --round round5 --threads 2"}
                       for m in ("strength", "crimp") for d in names], indent=1))
+elif sys.argv[1] in ("tolerance", "ring-fatigue"):
+    # R5_203 checks with round 4's settings (references: results/4_structural/*_round4, round4 tolerance)
+    run = "cd /workspace/dentiflow/cfd && DENTIFLOW_APEX_SNAP_UM=1.0 "
+    if sys.argv[1] == "tolerance":
+        names = [c["name"] for c in json.load(open(os.path.join(HERE, "../opt/round5_candidates.json"))) if c["batch"] == "tol"]
+        jobs = [{"id": f"{m}_{d}", "cores": 2, "after": [],
+                 "cmd": run + f"CCX_TIMEOUT_S=14400 timeout 30000 ../.venv/bin/python opt/round4_screen.py {m} {d} --round round5 --threads 2"}
+                for m in ("strength", "crimp") for d in names]
+    else:
+        jobs = [{"id": "ring_R5_203", "cores": 4, "after": [],
+                 "cmd": run + "CCX_TIMEOUT_S=36000 timeout 40000 ../.venv/bin/python strength/ring_fea.py --design R5_203 --h 0.04 --nz 2 --threads 4 --out /workspace/ring_runs"},
+                {"id": "fatigue_R5_203", "cores": 2, "after": [],
+                 "cmd": run + "CCX_TIMEOUT_S=14400 timeout 16000 ../.venv/bin/python strength/fatigue.py --design R5_203 --mode vessel --threads 2 --out /workspace/fat_runs"}]
+    print(json.dumps(jobs, indent=1))
 elif sys.argv[1] == "full+":
     # full run of one design (round4_jobs.py full) with its crown and crimp tests on the spare cores
     d = sys.argv[2]
