@@ -14,3 +14,12 @@
 19:07:33 start fm_R5_203_6 on 3 cores
 19:07:33 start fm_R5_203_7 on 3 cores
 19:07:33 start fm_R5_203_8 on 3 cores
+20:23:53 done fm_R5_203_1 rc=0 76.3 min
+20:23:53 done fm_R5_203_2 rc=0 76.3 min
+20:23:53 done fm_R5_203_4 rc=0 76.3 min
+20:23:53 done fm_R5_203_5 rc=0 76.3 min
+20:23:53 done fm_R5_203_6 rc=0 76.3 min
+20:23:53 done fm_R5_203_7 rc=0 76.3 min
+20:23:53 done fm_R5_203_8 rc=0 76.3 min
+20:24:13 done fm_R5_203_3 rc=0 76.7 min
+queue finished: 12 done, 2 failed
