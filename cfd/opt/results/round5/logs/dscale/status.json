@@ -1,5 +1,5 @@
 {
- "time": "2026-12-26 14:44:25",
+ "time": "2026-12-26 19:02:11",
  "running": {
   "seed_fine5_R5D_scale_1": 2,
   "seed_fine5_R5D_scale_2": 2,
@@ -8,14 +8,7 @@
   "seed_fine5_R5D_scale_5": 2,
   "seed_fine5_R5D_scale_6": 2,
   "seed_fine5_R5D_scale_7": 2,
-  "seed_fine5_R5D_scale_8": 2,
-  "seed_fine5_R5D_scale_9": 2,
-  "seed_fine5_R5D_scale_10": 2,
-  "seed_fine5_R5D_scale_11": 2,
-  "seed_fine5_R5D_scale_12": 2,
-  "seed_fine5_R5D_scale_13": 2,
-  "seed_fine5_R5D_scale_14": 2,
-  "seed_fine5_R5D_scale_15": 2
+  "seed_fine5_R5D_scale_8": 2
  },
  "pending": [],
  "done": {
@@ -40,5 +33,34 @@
    "minutes": 21.0
   }
  },
- "failed": {}
+ "failed": {
+  "seed_fine5_R5D_scale_9": {
+   "rc": -15,
+   "minutes": 258.4
+  },
+  "seed_fine5_R5D_scale_10": {
+   "rc": -15,
+   "minutes": 258.4
+  },
+  "seed_fine5_R5D_scale_11": {
+   "rc": -15,
+   "minutes": 258.4
+  },
+  "seed_fine5_R5D_scale_12": {
+   "rc": -15,
+   "minutes": 258.4
+  },
+  "seed_fine5_R5D_scale_13": {
+   "rc": -15,
+   "minutes": 258.4
+  },
+  "seed_fine5_R5D_scale_14": {
+   "rc": -15,
+   "minutes": 258.4
+  },
+  "seed_fine5_R5D_scale_15": {
+   "rc": -15,
+   "minutes": 258.4
+  }
+ }
 }
