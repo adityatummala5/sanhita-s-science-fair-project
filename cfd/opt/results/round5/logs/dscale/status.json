@@ -1,9 +1,8 @@
 {
- "time": "2026-12-26 19:02:11",
+ "time": "2026-12-26 20:27:11",
  "running": {
   "seed_fine5_R5D_scale_1": 2,
   "seed_fine5_R5D_scale_2": 2,
-  "seed_fine5_R5D_scale_3": 2,
   "seed_fine5_R5D_scale_4": 2,
   "seed_fine5_R5D_scale_5": 2,
   "seed_fine5_R5D_scale_6": 2,
@@ -31,6 +30,10 @@
   "prep_R5D_scale_fine5": {
    "rc": 0,
    "minutes": 21.0
+  },
+  "seed_fine5_R5D_scale_3": {
+   "rc": 0,
+   "minutes": 343.4
   }
  },
  "failed": {
