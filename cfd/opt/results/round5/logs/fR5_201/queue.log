@@ -5,3 +5,12 @@
 14:27:24 done crimp_R5_201 rc=0 37.3 min
 15:04:04 done R5_201_medium rc=0 74.0 min
 15:04:04 start prep_R5_201 on 8 cores
+19:08:40 done prep_R5_201 rc=0 244.6 min
+19:08:40 start fm_R5_201_1 on 3 cores
+19:08:40 start fm_R5_201_2 on 3 cores
+19:08:40 start fm_R5_201_3 on 3 cores
+19:08:40 start fm_R5_201_4 on 3 cores
+19:08:40 start fm_R5_201_5 on 3 cores
+19:08:40 start fm_R5_201_6 on 3 cores
+19:08:40 start fm_R5_201_7 on 3 cores
+19:08:40 start fm_R5_201_8 on 3 cores
