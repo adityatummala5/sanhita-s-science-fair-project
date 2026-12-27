@@ -12,3 +12,16 @@
 19:21:13 start fm_R5_115_4 on 3 cores
 19:21:13 start fm_R5_115_5 on 3 cores
 19:21:13 start fm_R5_115_6 on 3 cores
+cancelled fm_R5_115_3
+cancelled fm_R5_115_6
+cancelled fm_R5_115_4
+cancelled fm_R5_115_5
+cancelled fm_R5_115_1
+cancelled fm_R5_115_2
+19:36:13 FAILED fm_R5_115_1 rc=-15 15.0 min
+19:36:13 FAILED fm_R5_115_2 rc=-15 15.0 min
+19:36:13 FAILED fm_R5_115_3 rc=-15 15.0 min
+19:36:13 FAILED fm_R5_115_4 rc=-15 15.0 min
+19:36:13 FAILED fm_R5_115_5 rc=-15 15.0 min
+19:36:13 FAILED fm_R5_115_6 rc=-15 15.0 min
+queue finished: 4 done, 10 failed
