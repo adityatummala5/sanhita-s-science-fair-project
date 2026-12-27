@@ -1,7 +1,6 @@
 {
- "time": "2026-12-26 19:05:52",
+ "time": "2026-12-26 19:15:52",
  "running": {
-  "crimp_R4_TVW120_90": 3,
   "strength_R5D_groove": 3,
   "crimp_R5D_groove": 3,
   "crimp_R5D_scale": 3,
@@ -28,6 +27,10 @@
   "strength_R5D_both": {
    "rc": 0,
    "minutes": 348.9
+  },
+  "crimp_R4_TVW120_90": {
+   "rc": 0,
+   "minutes": 359.6
   }
  },
  "failed": {
