@@ -5,3 +5,10 @@
 13:50:03 done crimp_R5_115 rc=0 0.3 min
 19:12:33 done R5_115_medium rc=0 322.8 min
 19:12:33 start prep_R5_115 on 8 cores
+19:21:13 done prep_R5_115 rc=0 8.7 min
+19:21:13 start fm_R5_115_1 on 3 cores
+19:21:13 start fm_R5_115_2 on 3 cores
+19:21:13 start fm_R5_115_3 on 3 cores
+19:21:13 start fm_R5_115_4 on 3 cores
+19:21:13 start fm_R5_115_5 on 3 cores
+19:21:13 start fm_R5_115_6 on 3 cores
