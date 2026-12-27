@@ -4,6 +4,14 @@ This file collects everything needed to pick up the stent work without rereading
 
 ## Updates since 6 December
 
+### 26 December: optimizer round 5 and denticle-shaped struts
+
+Branch `blob/round5-optimizer-2026-12-26`, not merged. Write-up in `cfd/opt/results/round5/README.md`.
+
+* The optimizer was rerun on the fixed strength model with crown width, arm width, thickness and shoulder radius as variables. Best shape R5_203 (125 µm crowns, 101 µm arms, 74 µm thick, 39 µm shoulders): platelets −35.6% vs bare and −8.2% vs TVW120_90 on the medium mesh (8 seeds), crush +3.4%, passes every strength and crimp rule. Not yet checked on the 5 µm mesh, whole ring, fatigue or tolerance, so TVW120_90 stays the lead until then.
+* Crowns are capped at 125 µm because the slot inside a wider crown is too narrow for a laser cut.
+* Denticle-shaped struts carved into TVW120_90: concentric grooves pass the rules but have 4% more platelets; overlapping scales have about 4% fewer (not significant) but are weaker than bare. Platelets follow wetted area in both, so the texture has no effect of its own at this scale.
+
 ### 18 December: round 4, new lead design TVW120_90
 
 Branch `blob/new-designs-2026-12-18`, merged into `main`. Write-up in `cfd/opt/results/round4/README.md`; exact steps in `docs/REPRODUCE_ROUND4.md`.
