@@ -1,10 +1,9 @@
 {
- "time": "2026-12-27 19:44:02",
+ "time": "2026-12-27 20:40:02",
  "running": {
-  "R5_203_fine5": 28
+  "prep_R5_203_fine5": 20
  },
  "pending": [
-  "prep_R5_203_fine5",
   "seed_fine5_R5_203_1",
   "seed_fine5_R5_203_2",
   "seed_fine5_R5_203_3",
@@ -28,6 +27,10 @@
   "R5_203_map": {
    "rc": 0,
    "minutes": 0.3
+  },
+  "R5_203_fine5": {
+   "rc": 0,
+   "minutes": 55.7
   }
  },
  "failed": {}
