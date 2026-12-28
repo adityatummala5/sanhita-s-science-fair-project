@@ -1,7 +1,6 @@
 {
- "time": "2026-12-27 20:22:13",
+ "time": "2026-12-27 20:23:13",
  "running": {
-  "crimp_R5t_r44": 2,
   "crimp_R5t_w-2.5": 2,
   "crimp_R5t_EP2.5": 2
  },
@@ -72,6 +71,10 @@
    "minutes": 28.3
   },
   "crimp_R5t_r34": {
+   "rc": 0,
+   "minutes": 31.0
+  },
+  "crimp_R5t_r44": {
    "rc": 0,
    "minutes": 31.0
   }
