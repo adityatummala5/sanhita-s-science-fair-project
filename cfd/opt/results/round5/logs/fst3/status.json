@@ -1,8 +1,6 @@
 {
- "time": "2026-12-28 00:29:39",
- "running": {
-  "crimp_R5u_t71": 2
- },
+ "time": "2026-12-28 00:30:19",
+ "running": {},
  "pending": [],
  "done": {
   "strength_R5u_EP2.5": {
@@ -64,6 +62,10 @@
   "crimp_R5u_r39": {
    "rc": 0,
    "minutes": 50.4
+  },
+  "crimp_R5u_t71": {
+   "rc": 0,
+   "minutes": 52.7
   }
  },
  "failed": {}
