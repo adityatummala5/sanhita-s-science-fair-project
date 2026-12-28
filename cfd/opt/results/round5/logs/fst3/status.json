@@ -1,0 +1,29 @@
+{
+ "time": "2026-12-27 23:32:17",
+ "running": {
+  "strength_R5_301": 2,
+  "strength_R5_302": 2,
+  "strength_R5_303": 2,
+  "strength_R5u_c122.5": 2,
+  "strength_R5u_c120": 2,
+  "strength_R5u_t71": 2,
+  "strength_R5u_r39": 2,
+  "crimp_R5_301": 2
+ },
+ "pending": [
+  "crimp_R5_302",
+  "crimp_R5_303",
+  "crimp_R5u_c122.5",
+  "crimp_R5u_c120",
+  "crimp_R5u_t71",
+  "crimp_R5u_r39",
+  "crimp_R5u_EP2.5"
+ ],
+ "done": {
+  "strength_R5u_EP2.5": {
+   "rc": 0,
+   "minutes": 43.3
+  }
+ },
+ "failed": {}
+}
