@@ -1,1 +1,12 @@
     platelet flow mesh: 1,151,978 points (cached flow field)
+    platelets reaching the seed annulus: 2.8e+06/s; parcel weight = 8.0 platelets
+      t = 0.18 s  free parcels  39111  adhered     0  aggregated     0  (378 s)
+      t = 0.38 s  free parcels  60251  adhered     5  aggregated     0  (1202 s)
+      t = 0.58 s  free parcels  71297  adhered    39  aggregated     2  (2213 s)
+      t = 0.78 s  free parcels  76737  adhered   178  aggregated     2  (3372 s)
+      t = 0.98 s  free parcels  78868  adhered   357  aggregated    17  (4671 s)
+      t = 1.18 s  free parcels  76801  adhered   471  aggregated    26  (5923 s)
+      t = 1.38 s  free parcels  76049  adhered   624  aggregated    41  (7008 s)
+      t = 1.58 s  free parcels  80717  adhered   859  aggregated    71  (8370 s)
+      t = 1.78 s  free parcels  80976  adhered  1116  aggregated   110  (9582 s)
+R5_203 2 done
