@@ -46,7 +46,7 @@ Three shapes proposed with predicted crush at least 6% over bare, crown and crim
 
 R5_301 has no flow, platelet, ring or fatigue run. Its platelets are predicted at about −35% vs bare on the medium mesh, about 1 point behind R5_203.
 
-R5_115 (139, 71, 62, 32 µm) was meant to test the platelet model on very thin struts. Its flow is solved, but its seeds were stopped to stay under the day's spending cap.
+R5_115 (139, 71, 62, 32 µm) was meant to test the platelet model on very thin struts. Its flow is solved, but its seeds were stopped to stay under the day's spending cap. Slow-flow area is 1.62 mm² (−52% vs bare). The flow fields were not kept, so platelet seeds would need the medium flow solved again.
 
 ## Denticle-shaped struts
 
