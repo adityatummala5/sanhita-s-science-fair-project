@@ -10,3 +10,9 @@
 23:31:37 start crimp_R5_301 on 2 cores
 23:33:37 done strength_R5u_c120 rc=0 45.3 min
 23:33:37 start crimp_R5_302 on 2 cores
+23:35:37 done strength_R5_302 rc=0 47.3 min
+23:35:37 start crimp_R5_303 on 2 cores
+23:35:57 done strength_R5u_c122.5 rc=0 47.7 min
+23:35:57 start crimp_R5u_c122.5 on 2 cores
+23:36:17 done strength_R5_303 rc=0 48.0 min
+23:36:17 start crimp_R5u_c120 on 2 cores
