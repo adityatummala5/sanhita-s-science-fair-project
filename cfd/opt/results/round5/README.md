@@ -20,7 +20,24 @@ Work by Blobbert (Aditya's agent) on 26 December 2026, branch `blob/round5-optim
 
 The three cannot be told apart on platelets. The models had predicted −39 to −41%, so they were 4 to 6 points too optimistic. After refitting, the best pick with crush at least +3% and crowns up to 125 µm is R5_203 itself (predicted −36%), so the search has converged for these rules. With no crush margin the prediction is about −39%.
 
-Not done for R5_203: the 5 µm mesh check (TVW120_90's advantage fell from 30% to 24% there), whole ring with contact, fatigue, tolerance. Its crush margin is less than half of TVW120_90's.
+### R5_203 checks (27 December)
+
+* 5 µm mesh, 10 seeds (references 15): platelets −32.1% vs bare (95% CI −34.9 to −29.3) and −10.3% vs TVW120_90 (−13.9 to −6.6). Slow-flow area −41% vs bare, against −28% for TVW120_90.
+* Whole ring with contact (40 µm, 2 layers): crimps to 1.1 mm with no contact, closest gap 13.1 µm. Ring crush 184.0 kPa, +0.6% vs bare (182.8), against +5.6% for TVW120_90. Recoil 5.7%.
+* Fatigue (vessel mode): safety factor 2.10 at the worst 0.1% of metal, against 2.23 for bare and 2.19 for TVW120_90.
+* Tolerance (`R5t_*`): every variant crimps to 1.1 mm. Crush falls below bare's with crowns 2.5 µm narrower (−1.4%), 5 µm thinner (−5.0%), shoulders 5 µm larger (−0.9%), crowns and arms both 2.5 µm narrower (−1.9%) and 2.5 µm lost from every face (−16.5%). 5 µm thicker breaks the balloon-pressure rule (+10.4%).
+
+R5_203 has the fewest platelets of any shape checked on the 5 µm mesh, but it has almost no strength margin in the ring and little tolerance.
+
+### Batch 3: a sturdier version (27 December)
+
+Three shapes proposed with predicted crush at least 6% over bare, crown and crimp tests only, plus five off-size versions of R5_301 (`R5u_*`). R5_301 has 125 µm crowns, 86 µm arms, 76 µm thickness and 34 µm shoulders.
+
+| Shape | Crush | Crimp strain | Balloon pressure | Passes every rule |
+|---|---|---|---|---|
+@@ROWS@@
+
+R5_301 has no flow, platelet, ring or fatigue run. Its platelets are predicted at about −35% vs bare on the medium mesh, about 1 point behind R5_203.
 
 R5_115 (139, 71, 62, 32 µm) was meant to test the platelet model on very thin struts. Its flow is solved, but its seeds were stopped to stay under the day's spending cap.
 
