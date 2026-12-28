@@ -1,9 +1,7 @@
 {
- "time": "2026-12-27 19:55:12",
+ "time": "2026-12-27 19:58:12",
  "running": {
-  "crimp_R5t_a106": 2,
   "crimp_R5t_t69": 2,
-  "crimp_R5t_t79": 2,
   "crimp_R5t_r34": 2,
   "crimp_R5t_r44": 2,
   "crimp_R5t_w-2.5": 2,
@@ -62,6 +60,14 @@
   "crimp_R5t_c127.5": {
    "rc": 0,
    "minutes": 25.3
+  },
+  "crimp_R5t_a106": {
+   "rc": 0,
+   "minutes": 27.3
+  },
+  "crimp_R5t_t79": {
+   "rc": 0,
+   "minutes": 26.3
   }
  },
  "failed": {}
