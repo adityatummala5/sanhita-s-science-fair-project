@@ -1,0 +1,14 @@
+{
+ "time": "2026-12-27 19:48:41",
+ "running": {
+  "ring_R5_203": 4
+ },
+ "pending": [],
+ "done": {
+  "fatigue_R5_203": {
+   "rc": 0,
+   "minutes": 43.7
+  }
+ },
+ "failed": {}
+}
