@@ -1,6 +1,6 @@
 # Round 5: optimizer rerun with thickness and arm width, and denticle-shaped struts
 
-Work by Blobbert (Aditya's agent) on 26 December 2026, branch `blob/round5-optimizer-2026-12-26`. Rounds 1 to 3 ran on the strength model with the crown-tip fault and never varied thickness or arm width. Round 4 fixed the model and added both, but its shapes were chosen by hand. This round runs the optimizer on the fixed model with both as variables.
+Work by Blobbert (Aditya's agent) on 26 and 27 December 2026, branch `blob/round5-optimizer-2026-12-26`. Rounds 1 to 3 ran on the strength model with the crown-tip fault and never varied thickness or arm width. Round 4 fixed the model and added both, but its shapes were chosen by hand. This round runs the optimizer on the fixed model with both as variables.
 
 ## Optimizer
 
@@ -35,7 +35,14 @@ Three shapes proposed with predicted crush at least 6% over bare, crown and crim
 
 | Shape | Crush | Crimp strain | Balloon pressure | Passes every rule |
 |---|---|---|---|---|
-@@ROWS@@
+| R5_301 | +6.5% | −0.1% | +6.1% | yes |
+| R5_301, crowns −2.5 µm | +1.8% | +2.1% | +1.6% | yes |
+| R5_301, crowns −5 µm | −2.9% | +0.4% | −2.9% | no |
+| R5_301, thickness −5 µm | −1.5% | +0.7% | −1.8% | no |
+| R5_301, shoulders +5 µm | +2.7% | −0.5% | +2.6% | yes |
+| R5_301, 2.5 µm off every face | −13.3% | −0.6% | −12.7% | no |
+| R5_302 (125, 75, 75, 26) | +6.4% | −2.3% | +6.5% | yes |
+| R5_303 (124, 72, 78, 28) | +6.7% | −5.1% | +7.3% | yes |
 
 R5_301 has no flow, platelet, ring or fatigue run. Its platelets are predicted at about −35% vs bare on the medium mesh, about 1 point behind R5_203.
 
@@ -65,4 +72,4 @@ Strength ran on a finer mesh (h 10 µm, 4 layers) with bare and TVW120_90 repeat
 
 ## Files and cost
 
-`summary_platelets.csv` (from `tools/round5_summary.py`), `strength/`, `crimp/`, `strength_h10/`, `crimp_h10/`, and `logs/`. Job lists are in `tools/round5_jobs.py`; the worker script is `tools/round5_worker.sh`. Seeds are in `results/3_lad_waveform/fixed_model_medium/R5_*` and `mesh_convergence/platelets/fine5/R5D_*`. Seeds marked failed in the logs were cancelled for cost, except `strength_R4_TVW120_90`, which failed on a missing design entry and was rerun. Cost: about $73 of cloud compute.
+`summary_platelets.csv` (from `tools/round5_summary.py`), `strength/`, `crimp/`, `strength_h10/`, `crimp_h10/`, and `logs/`. Job lists are in `tools/round5_jobs.py`; the worker script is `tools/round5_worker.sh`. Seeds are in `results/3_lad_waveform/fixed_model_medium/R5_*` and `mesh_convergence/platelets/fine5/R5D_*`. Seeds marked failed in the logs were cancelled for cost, except `strength_R4_TVW120_90`, which failed on a missing design entry and was rerun. Cost: about $73 of cloud compute on 26 December and about $18 on 27 December.
