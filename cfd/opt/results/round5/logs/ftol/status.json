@@ -1,0 +1,36 @@
+{
+ "time": "2026-12-27 19:28:51",
+ "running": {
+  "strength_R5t_c122.5": 2,
+  "strength_R5t_a106": 2,
+  "strength_R5t_t69": 2,
+  "strength_R5t_t79": 2,
+  "strength_R5t_r34": 2,
+  "strength_R5t_r44": 2,
+  "strength_R5t_w-2.5": 2,
+  "strength_R5t_EP2.5": 2
+ },
+ "pending": [
+  "crimp_R5t_c122.5",
+  "crimp_R5t_c127.5",
+  "crimp_R5t_a96",
+  "crimp_R5t_a106",
+  "crimp_R5t_t69",
+  "crimp_R5t_t79",
+  "crimp_R5t_r34",
+  "crimp_R5t_r44",
+  "crimp_R5t_w-2.5",
+  "crimp_R5t_EP2.5"
+ ],
+ "done": {
+  "strength_R5t_a96": {
+   "rc": 0,
+   "minutes": 23.0
+  },
+  "strength_R5t_c127.5": {
+   "rc": 0,
+   "minutes": 23.7
+  }
+ },
+ "failed": {}
+}

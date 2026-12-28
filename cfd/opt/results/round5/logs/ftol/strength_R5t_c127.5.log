@@ -1,0 +1,61 @@
+/workspace/dentiflow/cfd/../.venv/bin/python strength/crown_fea.py --design R5t_c127.5 --h 0.015 --nz 3 --threads 2 --out /workspace/r4work/strength
+{
+ "design": "R5t_c127.5",
+ "h_mm": 0.015,
+ "nodes": 62503,
+ "elements": 37746,
+ "volume_mm3": 0.011248160051675999,
+ "strut_width_um": 127.5,
+ "strut_width_arm_um": 101.0,
+ "strut_thickness_um": 74.0,
+ "apex_snap_um": 1.0,
+ "nz": 3,
+ "arm_angle_deg": 18.087453889751348,
+ "bbox": [
+  -0.1387134197208257,
+  0.0,
+  1.2586202191979452,
+  0.5235987755982988
+ ],
+ "elastic_runtime_s": 16.598148584365845,
+ "elastic_hoop_stiffness_N_per_mm": 10.86783,
+ "elastic_radial_stiffness_kPa_per_pct": 29.22359804287188,
+ "elastic_peak_vm_per_N": 15419.19183622361,
+ "elastic_p999_vm_per_N": 10977.287948895166,
+ "full_runtime_s": 1375.082552909851,
+ "crimp_force_N": 0.2866359,
+ "expand_force_N": 0.3396166,
+ "u_expand_mm": 0.04908739,
+ "u_released_mm": 0.01876219,
+ "recoil_pct": 5.295256254063435,
+ "crush_force_10pct_N": 0.31091826703692776,
+ "radial_strength_kPa": 154.151822101145,
+ "peak_vm_MPa_by_step": [
+  1643.3613641626816,
+  1663.3707466984022,
+  1810.5617356337066,
+  1811.4628325483661,
+  1765.216252115253,
+  1744.448689199261,
+  1715.777908141033,
+  1692.242503431308,
+  1676.8544203904373,
+  1671.2035282426466,
+  1673.5309535122262
+ ],
+ "peak_peeq_by_step": [
+  0.464731,
+  0.90696,
+  0.91426,
+  0.917574,
+  0.921179,
+  0.927644,
+  0.93862,
+  0.95199,
+  0.964207,
+  0.977448,
+  0.989145
+ ],
+ "fracture_true_strain": 0.371563556432483
+}
+RESULT {"design": "R5t_c127.5", "h_mm": 0.015, "nodes": 62503, "elements": 37746, "volume_mm3": 0.011248160051675999, "strut_width_um": 127.5, "strut_width_arm_um": 101.0, "strut_thickness_um": 74.0, "apex_snap_um": 1.0, "nz": 3, "arm_angle_deg": 18.087453889751348, "bbox": [-0.1387134197208257, 0.0, 1.2586202191979452, 0.5235987755982988], "elastic_runtime_s": 16.598148584365845, "elastic_hoop_stiffness_N_per_mm": 10.86783, "elastic_radial_stiffness_kPa_per_pct": 29.22359804287188, "elastic_peak_vm_per_N": 15419.19183622361, "elastic_p999_vm_per_N": 10977.287948895166, "full_runtime_s": 1375.082552909851, "crimp_force_N": 0.2866359, "expand_force_N": 0.3396166, "u_expand_mm": 0.04908739, "u_released_mm": 0.01876219, "recoil_pct": 5.295256254063435, "crush_force_10pct_N": 0.31091826703692776, "radial_strength_kPa": 154.151822101145, "peak_vm_MPa_by_step": [1643.3613641626816, 1663.3707466984022, 1810.5617356337066, 1811.4628325483661, 1765.216252115253, 1744.448689199261, 1715.777908141033, 1692.242503431308, 1676.8544203904373, 1671.2035282426466, 1673.5309535122262], "peak_peeq_by_step": [0.464731, 0.90696, 0.91426, 0.917574, 0.921179, 0.927644, 0.93862, 0.95199, 0.964207, 0.977448, 0.989145], "fracture_true_strain": 0.371563556432483, "screen_wall_min": 23.46802591085434, "threads": 2, "ccx_timeout_s": 14400.0}
