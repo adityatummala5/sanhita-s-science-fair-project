@@ -1,3 +1,7 @@
 19:05:01 start R5_203_fine5_mesh on 10 cores
 19:05:01 start R5_203_medium_c1 on 20 cores
 19:09:41 done R5_203_fine5_mesh rc=0 4.7 min
+19:43:22 done R5_203_medium_c1 rc=0 38.3 min
+19:43:22 start R5_203_map on 4 cores
+19:43:42 done R5_203_map rc=0 0.3 min
+19:43:42 start R5_203_fine5 on 28 cores
