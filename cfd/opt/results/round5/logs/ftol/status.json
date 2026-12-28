@@ -1,8 +1,6 @@
 {
- "time": "2026-12-27 20:24:33",
- "running": {
-  "crimp_R5t_w-2.5": 2
- },
+ "time": "2026-12-27 20:25:33",
+ "running": {},
  "pending": [],
  "done": {
   "strength_R5t_a96": {
@@ -80,6 +78,10 @@
   "crimp_R5t_EP2.5": {
    "rc": 0,
    "minutes": 29.7
+  },
+  "crimp_R5t_w-2.5": {
+   "rc": 0,
+   "minutes": 31.4
   }
  },
  "failed": {}
