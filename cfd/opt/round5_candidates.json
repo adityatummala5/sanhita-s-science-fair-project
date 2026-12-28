@@ -1188,5 +1188,259 @@
    },
    "description": "tolerance variant of R5_203: EP2.5"
   }
+ },
+ {
+  "name": "R5_301",
+  "batch": 3,
+  "params": {
+   "w": 125.0,
+   "a": 86.0,
+   "t": 76.0,
+   "r": 34.0
+  },
+  "entry": {
+   "name": "R5_301",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34.0,
+    "width_um": 125.0,
+    "thickness_um": 76.0,
+    "width_arm_um": 86.0
+   },
+   "description": "round 5 batch 3: crown 125, arm 86, thickness 76, shoulders 34 um"
+  },
+  "predicted": {
+   "d_crush": [
+    6.4,
+    0.16
+   ],
+   "d_strain": [
+    1.35,
+    0.55
+   ],
+   "d_xstrain": [
+    -0.17,
+    0.42
+   ],
+   "d_press": [
+    6.07,
+    0.15
+   ],
+   "d_metal": [
+    -22.26,
+    0.08
+   ],
+   "d_plt": [
+    -35.3,
+    0.78
+   ]
+  }
+ },
+ {
+  "name": "R5_302",
+  "batch": 3,
+  "params": {
+   "w": 125.0,
+   "a": 75.0,
+   "t": 75.0,
+   "r": 26.0
+  },
+  "entry": {
+   "name": "R5_302",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 26.0,
+    "width_um": 125.0,
+    "thickness_um": 75.0,
+    "width_arm_um": 75.0
+   },
+   "description": "round 5 batch 3: crown 125, arm 75, thickness 75, shoulders 26 um"
+  },
+  "predicted": {
+   "d_crush": [
+    6.08,
+    0.41
+   ],
+   "d_strain": [
+    -3.62,
+    1.85
+   ],
+   "d_xstrain": [
+    -5.74,
+    1.37
+   ],
+   "d_press": [
+    6.39,
+    0.36
+   ],
+   "d_metal": [
+    -24.36,
+    0.18
+   ],
+   "d_plt": [
+    -35.52,
+    1.26
+   ]
+  }
+ },
+ {
+  "name": "R5_303",
+  "batch": 3,
+  "params": {
+   "w": 124.0,
+   "a": 72.0,
+   "t": 78.0,
+   "r": 28.0
+  },
+  "entry": {
+   "name": "R5_303",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 28.0,
+    "width_um": 124.0,
+    "thickness_um": 78.0,
+    "width_arm_um": 72.0
+   },
+   "description": "round 5 batch 3: crown 124, arm 72, thickness 78, shoulders 28 um"
+  },
+  "predicted": {
+   "d_crush": [
+    6.4,
+    0.5
+   ],
+   "d_strain": [
+    -5.62,
+    2.48
+   ],
+   "d_xstrain": [
+    -7.37,
+    1.88
+   ],
+   "d_press": [
+    7.17,
+    0.43
+   ],
+   "d_metal": [
+    -23.04,
+    0.23
+   ],
+   "d_plt": [
+    -34.58,
+    1.36
+   ]
+  }
+ },
+ {
+  "name": "R5u_c122.5",
+  "batch": 3,
+  "params": {
+   "w": 122.5,
+   "a": 86,
+   "t": 76,
+   "r": 34
+  },
+  "entry": {
+   "name": "R5u_c122.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34,
+    "width_um": 122.5,
+    "thickness_um": 76,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: c122.5"
+  }
+ },
+ {
+  "name": "R5u_c120",
+  "batch": 3,
+  "params": {
+   "w": 120,
+   "a": 86,
+   "t": 76,
+   "r": 34
+  },
+  "entry": {
+   "name": "R5u_c120",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34,
+    "width_um": 120,
+    "thickness_um": 76,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: c120"
+  }
+ },
+ {
+  "name": "R5u_t71",
+  "batch": 3,
+  "params": {
+   "w": 125,
+   "a": 86,
+   "t": 71,
+   "r": 34
+  },
+  "entry": {
+   "name": "R5u_t71",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34,
+    "width_um": 125,
+    "thickness_um": 71,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: t71"
+  }
+ },
+ {
+  "name": "R5u_r39",
+  "batch": 3,
+  "params": {
+   "w": 125,
+   "a": 86,
+   "t": 76,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5u_r39",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 125,
+    "thickness_um": 76,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: r39"
+  }
+ },
+ {
+  "name": "R5u_EP2.5",
+  "batch": 3,
+  "params": {
+   "w": 120,
+   "a": 81,
+   "t": 71,
+   "r": 36.5
+  },
+  "entry": {
+   "name": "R5u_EP2.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 36.5,
+    "width_um": 120,
+    "thickness_um": 71,
+    "width_arm_um": 81
+   },
+   "description": "tolerance variant of R5_301: EP2.5"
+  }
  }
 ]
