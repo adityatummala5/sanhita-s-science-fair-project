@@ -1,3 +1,5 @@
 19:04:41 start ring_R5_203 on 4 cores
 19:04:41 start fatigue_R5_203 on 2 cores
 19:48:21 done fatigue_R5_203 rc=0 43.7 min
+22:45:42 done ring_R5_203 rc=0 221.0 min
+queue finished: 2 done, 0 failed
