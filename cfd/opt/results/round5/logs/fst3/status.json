@@ -1,11 +1,8 @@
 {
- "time": "2026-12-27 23:39:17",
+ "time": "2026-12-28 00:26:19",
  "running": {
-  "crimp_R5_301": 2,
   "crimp_R5_302": 2,
-  "crimp_R5_303": 2,
   "crimp_R5u_c122.5": 2,
-  "crimp_R5u_c120": 2,
   "crimp_R5u_t71": 2,
   "crimp_R5u_r39": 2,
   "crimp_R5u_EP2.5": 2
@@ -43,6 +40,18 @@
   "strength_R5u_r39": {
    "rc": 0,
    "minutes": 51.0
+  },
+  "crimp_R5_301": {
+   "rc": 0,
+   "minutes": 54.7
+  },
+  "crimp_R5_303": {
+   "rc": 0,
+   "minutes": 50.7
+  },
+  "crimp_R5u_c120": {
+   "rc": 0,
+   "minutes": 50.0
   }
  },
  "failed": {}
