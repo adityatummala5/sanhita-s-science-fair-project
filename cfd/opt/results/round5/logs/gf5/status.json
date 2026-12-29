@@ -1,10 +1,9 @@
 {
- "time": "2026-12-28 21:06:09",
+ "time": "2026-12-28 21:24:29",
  "running": {
-  "R5_301_medium_c1": 20
+  "R5_301_map": 4
  },
  "pending": [
-  "R5_301_map",
   "R5_301_fine5",
   "prep_R5_301_fine5",
   "seed_fine5_R5_301_1",
@@ -22,6 +21,10 @@
   "R5_301_fine5_mesh": {
    "rc": 0,
    "minutes": 5.0
+  },
+  "R5_301_medium_c1": {
+   "rc": 0,
+   "minutes": 24.0
   }
  },
  "failed": {}
