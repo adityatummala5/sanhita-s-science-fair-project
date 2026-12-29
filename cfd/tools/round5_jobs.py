@@ -21,10 +21,11 @@ elif sys.argv[1] in ("tolerance", "ring-fatigue"):
                  "cmd": run + f"CCX_TIMEOUT_S=14400 timeout 30000 ../.venv/bin/python opt/round4_screen.py {m} {d} --round round5 --threads 2"}
                 for m in ("strength", "crimp") for d in names]
     else:
-        jobs = [{"id": "ring_R5_203", "cores": 4, "after": [],
-                 "cmd": run + "CCX_TIMEOUT_S=36000 timeout 40000 ../.venv/bin/python strength/ring_fea.py --design R5_203 --h 0.04 --nz 2 --threads 4 --out /workspace/ring_runs"},
-                {"id": "fatigue_R5_203", "cores": 2, "after": [],
-                 "cmd": run + "CCX_TIMEOUT_S=14400 timeout 16000 ../.venv/bin/python strength/fatigue.py --design R5_203 --mode vessel --threads 2 --out /workspace/fat_runs"}]
+        d = sys.argv[2] if len(sys.argv) > 2 else "R5_203"
+        jobs = [{"id": f"ring_{d}", "cores": 4, "after": [],
+                 "cmd": run + f"CCX_TIMEOUT_S=36000 timeout 40000 ../.venv/bin/python strength/ring_fea.py --design {d} --h 0.04 --nz 2 --threads 4 --out /workspace/ring_runs"},
+                {"id": f"fatigue_{d}", "cores": 2, "after": [],
+                 "cmd": run + f"CCX_TIMEOUT_S=14400 timeout 16000 ../.venv/bin/python strength/fatigue.py --design {d} --mode vessel --threads 2 --out /workspace/fat_runs"}]
     print(json.dumps(jobs, indent=1))
 elif sys.argv[1] == "full+":
     # full run of one design (round4_jobs.py full) with its crown and crimp tests on the spare cores
