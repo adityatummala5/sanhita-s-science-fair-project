@@ -7,3 +7,14 @@
 21:24:49 start R5_301_fine5 on 28 cores
 23:36:10 done R5_301_fine5 rc=0 131.3 min
 23:36:10 start prep_R5_301_fine5 on 20 cores
+23:53:10 done prep_R5_301_fine5 rc=0 17.0 min
+23:53:10 start seed_fine5_R5_301_1 on 2 cores
+23:53:10 start seed_fine5_R5_301_2 on 2 cores
+23:53:10 start seed_fine5_R5_301_3 on 2 cores
+23:53:10 start seed_fine5_R5_301_4 on 2 cores
+23:53:10 start seed_fine5_R5_301_5 on 2 cores
+23:53:10 start seed_fine5_R5_301_6 on 2 cores
+23:53:10 start seed_fine5_R5_301_7 on 2 cores
+23:53:10 start seed_fine5_R5_301_8 on 2 cores
+23:53:10 start seed_fine5_R5_301_9 on 2 cores
+23:53:10 start seed_fine5_R5_301_10 on 2 cores
