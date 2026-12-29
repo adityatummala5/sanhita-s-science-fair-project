@@ -1,10 +1,6 @@
 {
- "time": "2026-12-29 01:38:31",
- "running": {
-  "seed_fine5_R5_301_3": 2,
-  "seed_fine5_R5_301_9": 2,
-  "seed_fine5_R5_301_10": 2
- },
+ "time": "2026-12-29 01:38:51",
+ "running": {},
  "pending": [],
  "done": {
   "R5_301_fine5_mesh": {
@@ -54,6 +50,18 @@
   "seed_fine5_R5_301_7": {
    "rc": 0,
    "minutes": 105.3
+  },
+  "seed_fine5_R5_301_3": {
+   "rc": 0,
+   "minutes": 105.7
+  },
+  "seed_fine5_R5_301_9": {
+   "rc": 0,
+   "minutes": 105.7
+  },
+  "seed_fine5_R5_301_10": {
+   "rc": 0,
+   "minutes": 105.7
   }
  },
  "failed": {}
