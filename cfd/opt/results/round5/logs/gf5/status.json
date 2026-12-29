@@ -1,0 +1,28 @@
+{
+ "time": "2026-12-28 21:06:09",
+ "running": {
+  "R5_301_medium_c1": 20
+ },
+ "pending": [
+  "R5_301_map",
+  "R5_301_fine5",
+  "prep_R5_301_fine5",
+  "seed_fine5_R5_301_1",
+  "seed_fine5_R5_301_2",
+  "seed_fine5_R5_301_3",
+  "seed_fine5_R5_301_4",
+  "seed_fine5_R5_301_5",
+  "seed_fine5_R5_301_6",
+  "seed_fine5_R5_301_7",
+  "seed_fine5_R5_301_8",
+  "seed_fine5_R5_301_9",
+  "seed_fine5_R5_301_10"
+ ],
+ "done": {
+  "R5_301_fine5_mesh": {
+   "rc": 0,
+   "minutes": 5.0
+  }
+ },
+ "failed": {}
+}
