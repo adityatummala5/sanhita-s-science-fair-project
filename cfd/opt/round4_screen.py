@@ -26,9 +26,9 @@ dz.add_to_config(list(dz_entries.values()))
 
 ap = argparse.ArgumentParser()
 ap.add_argument("mode", choices=["strength", "crimp"]); ap.add_argument("name")
-ap.add_argument("--threads", type=int, default=2); ap.add_argument("--work", default="/workspace/r4work")
+ap.add_argument("--round", default="round4"); ap.add_argument("--threads", type=int, default=2); ap.add_argument("--work", default="/workspace/r4work")
 a = ap.parse_args()
-out = os.path.join(HERE, "results", "round4", a.mode); os.makedirs(out, exist_ok=True)
+out = os.path.join(HERE, "results", a.round, a.mode); os.makedirs(out, exist_ok=True)
 os.makedirs(a.work, exist_ok=True)
 t0 = time.time()
 if a.mode == "strength":

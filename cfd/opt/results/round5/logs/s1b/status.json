@@ -1,0 +1,72 @@
+{
+ "time": "2026-12-26 13:39:06",
+ "running": {},
+ "pending": [],
+ "done": {
+  "strength_R5_112": {
+   "rc": 0,
+   "minutes": 22.7
+  },
+  "strength_R5_108": {
+   "rc": 0,
+   "minutes": 23.0
+  },
+  "strength_R5_106": {
+   "rc": 0,
+   "minutes": 24.3
+  },
+  "strength_R5_116": {
+   "rc": 0,
+   "minutes": 24.7
+  },
+  "crimp_R5_112": {
+   "rc": 0,
+   "minutes": 24.7
+  },
+  "strength_R5_102": {
+   "rc": 0,
+   "minutes": 25.0
+  },
+  "crimp_R5_108": {
+   "rc": 0,
+   "minutes": 25.0
+  },
+  "crimp_R5_114": {
+   "rc": 0,
+   "minutes": 25.0
+  },
+  "strength_R5_114": {
+   "rc": 0,
+   "minutes": 25.3
+  },
+  "strength_R5_104": {
+   "rc": 0,
+   "minutes": 25.7
+  },
+  "crimp_R5_102": {
+   "rc": 0,
+   "minutes": 26.3
+  },
+  "strength_R5_110": {
+   "rc": 0,
+   "minutes": 26.7
+  },
+  "crimp_R5_110": {
+   "rc": 0,
+   "minutes": 27.7
+  },
+  "crimp_R5_104": {
+   "rc": 0,
+   "minutes": 28.3
+  },
+  "crimp_R5_116": {
+   "rc": 0,
+   "minutes": 28.3
+  },
+  "crimp_R5_106": {
+   "rc": 0,
+   "minutes": 28.7
+  }
+ },
+ "failed": {}
+}

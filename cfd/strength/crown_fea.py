@@ -167,7 +167,9 @@ def build_mesh(d, h, nz, msh_path=None):
     """Quadratic tetrahedral mesh of the strut as a height field over its footprint: a 2D
     triangle mesh (gmsh) is extruded in nz layers, each prism split into three tetrahedra with a
     rule that keeps neighbouring faces conforming, and every vertex lifted to z = zeta * H(x, s)."""
-    import gmsh, shapely
+    import gmsh, shapely, sys
+    sys.path.insert(0, os.path.join(CFD, "pipeline"))
+    import geometry as GEO
     F, dom, H, phi = footprint(d)
     grow = profile_fn(d)[1]
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.add(d["name"])
@@ -217,7 +219,13 @@ def build_mesh(d, h, nz, msh_path=None):
         dist = shapely.distance(F.boundary, pts_); inside = shapely.contains(F, pts_) | (dist < 1e-7)
         if grow <= 0:                                        # no fillet: the meshed outline is the footprint
             inside = np.ones_like(inside)
-        return np.maximum(H(np.where(inside, dist, 0.0), np.where(inside, 0.0, dist)), 2e-3)
+        Z = H(np.where(inside, dist, 0.0), np.where(inside, 0.0, dist))
+        q = d.get("params", {}) if d["type"] != "bare" else {}
+        if q.get("groove_um", 0) > 0 or q.get("scale_um", 0) > 0:      # round 5 denticle-shaped struts
+            u = (xy2[:, 0] + RHO) / (DX + 2 * RHO); wc = strut_width(d) * 1e3
+            w = GEO.strut_width_at_u(u, wc, (strut_width_arm(d) or strut_width(d)) * 1e3)
+            Z = Z - GEO.denticle_relief_um(1e3 * dist, u, w, q) / 1e3
+        return np.maximum(Z, 2e-3)
     n2 = len(P2)
     # vertex nodes: layer k of 2D node i has id k*n2 + i
     tets = []

@@ -1,0 +1,68 @@
+{
+ "time": "2026-12-29 01:38:51",
+ "running": {},
+ "pending": [],
+ "done": {
+  "R5_301_fine5_mesh": {
+   "rc": 0,
+   "minutes": 5.0
+  },
+  "R5_301_medium_c1": {
+   "rc": 0,
+   "minutes": 24.0
+  },
+  "R5_301_map": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "R5_301_fine5": {
+   "rc": 0,
+   "minutes": 131.3
+  },
+  "prep_R5_301_fine5": {
+   "rc": 0,
+   "minutes": 17.0
+  },
+  "seed_fine5_R5_301_1": {
+   "rc": 0,
+   "minutes": 105.0
+  },
+  "seed_fine5_R5_301_2": {
+   "rc": 0,
+   "minutes": 105.0
+  },
+  "seed_fine5_R5_301_5": {
+   "rc": 0,
+   "minutes": 105.0
+  },
+  "seed_fine5_R5_301_6": {
+   "rc": 0,
+   "minutes": 105.0
+  },
+  "seed_fine5_R5_301_8": {
+   "rc": 0,
+   "minutes": 105.0
+  },
+  "seed_fine5_R5_301_4": {
+   "rc": 0,
+   "minutes": 105.3
+  },
+  "seed_fine5_R5_301_7": {
+   "rc": 0,
+   "minutes": 105.3
+  },
+  "seed_fine5_R5_301_3": {
+   "rc": 0,
+   "minutes": 105.7
+  },
+  "seed_fine5_R5_301_9": {
+   "rc": 0,
+   "minutes": 105.7
+  },
+  "seed_fine5_R5_301_10": {
+   "rc": 0,
+   "minutes": 105.7
+  }
+ },
+ "failed": {}
+}

@@ -1,0 +1,15 @@
+OpenFOAM backend: docker (opencfd/openfoam-default:2406)
+
+=== R5_203 (faired) ===
+    geometry                 ok  (  15.6 s)  67766 tris, watertight=True, protrusion=-26.0 um
+    blockMesh                ok  (   3.5 s)
+    surfaceFeatureExtract    ok  (   1.2 s)
+    decomposePar.mesh        ok  (   2.2 s)
+    snappyHexMesh            ok  ( 224.6 s)
+    reconstructParMesh       ok  (   5.2 s)
+    transformPoints          ok  (   1.2 s)
+    checkMesh                ok  (   8.3 s)
+    mesh: 1,374,638 cells, checkMesh 1 failed checks
+    meshed only (4.4 min)
+
+Results: /workspace/dentiflow/cfd/results/3_lad_waveform/fine5-pulsatile_lad

@@ -1,0 +1,1446 @@
+[
+ {
+  "name": "R5_101",
+  "batch": 1,
+  "params": {
+   "w": 135.0,
+   "a": 94.0,
+   "t": 61.0,
+   "r": 38.0
+  },
+  "entry": {
+   "name": "R5_101",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 135.0,
+    "thickness_um": 61.0,
+    "width_arm_um": 94.0
+   },
+   "description": "round 5 batch 1: crown 135, arm 94, thickness 61, shoulders 38 um"
+  },
+  "predicted": {
+   "d_crush": [
+    9.57,
+    4.57
+   ],
+   "d_strain": [
+    1.87,
+    3.87
+   ],
+   "d_xstrain": [
+    -0.6,
+    3.2
+   ],
+   "d_press": [
+    8.54,
+    4.18
+   ],
+   "d_metal": [
+    -24.85,
+    3.3
+   ],
+   "d_plt": [
+    -52.59,
+    0.96
+   ]
+  }
+ },
+ {
+  "name": "R5_102",
+  "batch": 1,
+  "params": {
+   "w": 136.0,
+   "a": 74.0,
+   "t": 61.0,
+   "r": 18.0
+  },
+  "entry": {
+   "name": "R5_102",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 18.0,
+    "width_um": 136.0,
+    "thickness_um": 61.0,
+    "width_arm_um": 74.0
+   },
+   "description": "round 5 batch 1: crown 136, arm 74, thickness 61, shoulders 18 um"
+  },
+  "predicted": {
+   "d_crush": [
+    9.84,
+    6.38
+   ],
+   "d_strain": [
+    -0.74,
+    6.69
+   ],
+   "d_xstrain": [
+    -3.21,
+    5.9
+   ],
+   "d_press": [
+    9.7,
+    5.68
+   ],
+   "d_metal": [
+    -23.24,
+    4.25
+   ],
+   "d_plt": [
+    -47.3,
+    0.97
+   ]
+  }
+ },
+ {
+  "name": "R5_103",
+  "batch": 1,
+  "params": {
+   "w": 134.0,
+   "a": 82.0,
+   "t": 60.0,
+   "r": 39.0
+  },
+  "entry": {
+   "name": "R5_103",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39.0,
+    "width_um": 134.0,
+    "thickness_um": 60.0,
+    "width_arm_um": 82.0
+   },
+   "description": "round 5 batch 1: crown 134, arm 82, thickness 60, shoulders 39 um"
+  },
+  "predicted": {
+   "d_crush": [
+    3.6,
+    5.13
+   ],
+   "d_strain": [
+    0.49,
+    4.69
+   ],
+   "d_xstrain": [
+    -2.59,
+    4.0
+   ],
+   "d_press": [
+    3.59,
+    4.72
+   ],
+   "d_metal": [
+    -26.34,
+    3.75
+   ],
+   "d_plt": [
+    -57.31,
+    0.97
+   ]
+  }
+ },
+ {
+  "name": "R5_104",
+  "batch": 1,
+  "params": {
+   "w": 138.0,
+   "a": 76.0,
+   "t": 62.0,
+   "r": 1.0
+  },
+  "entry": {
+   "name": "R5_104",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 1.0,
+    "width_um": 138.0,
+    "thickness_um": 62.0,
+    "width_arm_um": 76.0
+   },
+   "description": "round 5 batch 1: crown 138, arm 76, thickness 62, shoulders 1 um"
+  },
+  "predicted": {
+   "d_crush": [
+    12.24,
+    8.64
+   ],
+   "d_strain": [
+    0.36,
+    6.85
+   ],
+   "d_xstrain": [
+    -3.41,
+    5.92
+   ],
+   "d_press": [
+    12.01,
+    7.77
+   ],
+   "d_metal": [
+    -18.83,
+    5.12
+   ],
+   "d_plt": [
+    -36.86,
+    0.97
+   ]
+  }
+ },
+ {
+  "name": "R5_105",
+  "batch": 1,
+  "params": {
+   "w": 135.0,
+   "a": 101.0,
+   "t": 63.0,
+   "r": 41.0
+  },
+  "entry": {
+   "name": "R5_105",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 41.0,
+    "width_um": 135.0,
+    "thickness_um": 63.0,
+    "width_arm_um": 101.0
+   },
+   "description": "round 5 batch 1: crown 135, arm 101, thickness 63, shoulders 41 um"
+  },
+  "predicted": {
+   "d_crush": [
+    12.79,
+    4.29
+   ],
+   "d_strain": [
+    1.65,
+    5.11
+   ],
+   "d_xstrain": [
+    1.32,
+    4.42
+   ],
+   "d_press": [
+    11.17,
+    3.93
+   ],
+   "d_metal": [
+    -23.3,
+    2.95
+   ],
+   "d_plt": [
+    -50.18,
+    0.93
+   ]
+  }
+ },
+ {
+  "name": "R5_106",
+  "batch": 1,
+  "params": {
+   "w": 138.0,
+   "a": 83.0,
+   "t": 61.0,
+   "r": 37.0
+  },
+  "entry": {
+   "name": "R5_106",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 37.0,
+    "width_um": 138.0,
+    "thickness_um": 61.0,
+    "width_arm_um": 83.0
+   },
+   "description": "round 5 batch 1: crown 138, arm 83, thickness 61, shoulders 37 um"
+  },
+  "predicted": {
+   "d_crush": [
+    12.32,
+    5.54
+   ],
+   "d_strain": [
+    1.08,
+    4.91
+   ],
+   "d_xstrain": [
+    -3.91,
+    4.2
+   ],
+   "d_press": [
+    12.07,
+    5.05
+   ],
+   "d_metal": [
+    -24.51,
+    3.68
+   ],
+   "d_plt": [
+    -53.69,
+    0.97
+   ]
+  }
+ },
+ {
+  "name": "R5_107",
+  "batch": 1,
+  "params": {
+   "w": 129.0,
+   "a": 100.0,
+   "t": 73.0,
+   "r": 50.0
+  },
+  "entry": {
+   "name": "R5_107",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 50.0,
+    "width_um": 129.0,
+    "thickness_um": 73.0,
+    "width_arm_um": 100.0
+   },
+   "description": "round 5 batch 1: crown 129, arm 100, thickness 73, shoulders 50 um"
+  },
+  "predicted": {
+   "d_crush": [
+    7.42,
+    2.77
+   ],
+   "d_strain": [
+    1.26,
+    3.51
+   ],
+   "d_xstrain": [
+    2.77,
+    3.0
+   ],
+   "d_press": [
+    6.37,
+    2.54
+   ],
+   "d_metal": [
+    -21.26,
+    1.77
+   ],
+   "d_plt": [
+    -45.42,
+    0.86
+   ]
+  }
+ },
+ {
+  "name": "R5_108",
+  "batch": 1,
+  "params": {
+   "w": 137.0,
+   "a": 79.0,
+   "t": 61.0,
+   "r": 39.0
+  },
+  "entry": {
+   "name": "R5_108",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39.0,
+    "width_um": 137.0,
+    "thickness_um": 61.0,
+    "width_arm_um": 79.0
+   },
+   "description": "round 5 batch 1: crown 137, arm 79, thickness 61, shoulders 39 um"
+  },
+  "predicted": {
+   "d_crush": [
+    9.07,
+    5.64
+   ],
+   "d_strain": [
+    -0.18,
+    5.68
+   ],
+   "d_xstrain": [
+    -3.91,
+    4.97
+   ],
+   "d_press": [
+    9.22,
+    5.16
+   ],
+   "d_metal": [
+    -25.25,
+    3.78
+   ],
+   "d_plt": [
+    -55.91,
+    0.97
+   ]
+  }
+ },
+ {
+  "name": "R5_109",
+  "batch": 1,
+  "params": {
+   "w": 135.0,
+   "a": 106.0,
+   "t": 64.0,
+   "r": 44.0
+  },
+  "entry": {
+   "name": "R5_109",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 44.0,
+    "width_um": 135.0,
+    "thickness_um": 64.0,
+    "width_arm_um": 106.0
+   },
+   "description": "round 5 batch 1: crown 135, arm 106, thickness 64, shoulders 44 um"
+  },
+  "predicted": {
+   "d_crush": [
+    14.4,
+    4.48
+   ],
+   "d_strain": [
+    3.31,
+    5.94
+   ],
+   "d_xstrain": [
+    4.02,
+    5.21
+   ],
+   "d_press": [
+    12.39,
+    4.1
+   ],
+   "d_metal": [
+    -21.83,
+    2.99
+   ],
+   "d_plt": [
+    -49.35,
+    0.92
+   ]
+  }
+ },
+ {
+  "name": "R5_110",
+  "batch": 1,
+  "params": {
+   "w": 134.0,
+   "a": 102.0,
+   "t": 63.0,
+   "r": 11.0
+  },
+  "entry": {
+   "name": "R5_110",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 11.0,
+    "width_um": 134.0,
+    "thickness_um": 63.0,
+    "width_arm_um": 102.0
+   },
+   "description": "round 5 batch 1: crown 134, arm 102, thickness 63, shoulders 11 um"
+  },
+  "predicted": {
+   "d_crush": [
+    14.26,
+    4.82
+   ],
+   "d_strain": [
+    2.02,
+    5.58
+   ],
+   "d_xstrain": [
+    1.81,
+    4.69
+   ],
+   "d_press": [
+    12.42,
+    4.26
+   ],
+   "d_metal": [
+    -20.78,
+    3.29
+   ],
+   "d_plt": [
+    -35.84,
+    0.92
+   ]
+  }
+ },
+ {
+  "name": "R5_111",
+  "batch": 1,
+  "params": {
+   "w": 127.0,
+   "a": 105.0,
+   "t": 70.0,
+   "r": 27.0
+  },
+  "entry": {
+   "name": "R5_111",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 27.0,
+    "width_um": 127.0,
+    "thickness_um": 70.0,
+    "width_arm_um": 105.0
+   },
+   "description": "round 5 batch 1: crown 127, arm 105, thickness 70, shoulders 27 um"
+  },
+  "predicted": {
+   "d_crush": [
+    10.32,
+    1.15
+   ],
+   "d_strain": [
+    3.34,
+    4.07
+   ],
+   "d_xstrain": [
+    5.61,
+    3.6
+   ],
+   "d_press": [
+    8.22,
+    0.98
+   ],
+   "d_metal": [
+    -20.38,
+    0.91
+   ],
+   "d_plt": [
+    -37.36,
+    0.73
+   ]
+  }
+ },
+ {
+  "name": "R5_112",
+  "batch": 1,
+  "params": {
+   "w": 128.0,
+   "a": 102.0,
+   "t": 77.0,
+   "r": 49.0
+  },
+  "entry": {
+   "name": "R5_112",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 49.0,
+    "width_um": 128.0,
+    "thickness_um": 77.0,
+    "width_arm_um": 102.0
+   },
+   "description": "round 5 batch 1: crown 128, arm 102, thickness 77, shoulders 49 um"
+  },
+  "predicted": {
+   "d_crush": [
+    11.63,
+    2.06
+   ],
+   "d_strain": [
+    1.85,
+    3.54
+   ],
+   "d_xstrain": [
+    3.74,
+    3.1
+   ],
+   "d_press": [
+    10.3,
+    1.86
+   ],
+   "d_metal": [
+    -17.54,
+    1.22
+   ],
+   "d_plt": [
+    -40.1,
+    0.84
+   ]
+  }
+ },
+ {
+  "name": "R5_113",
+  "batch": 1,
+  "params": {
+   "w": 134.0,
+   "a": 75.0,
+   "t": 63.0,
+   "r": 9.0
+  },
+  "entry": {
+   "name": "R5_113",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 9.0,
+    "width_um": 134.0,
+    "thickness_um": 63.0,
+    "width_arm_um": 75.0
+   },
+   "description": "round 5 batch 1: crown 134, arm 75, thickness 63, shoulders 9 um"
+  },
+  "predicted": {
+   "d_crush": [
+    9.89,
+    6.77
+   ],
+   "d_strain": [
+    -0.79,
+    6.46
+   ],
+   "d_xstrain": [
+    -3.22,
+    5.6
+   ],
+   "d_press": [
+    9.42,
+    6.04
+   ],
+   "d_metal": [
+    -21.62,
+    4.42
+   ],
+   "d_plt": [
+    -41.16,
+    0.96
+   ]
+  }
+ },
+ {
+  "name": "R5_114",
+  "batch": 1,
+  "params": {
+   "w": 133.0,
+   "a": 86.0,
+   "t": 60.0,
+   "r": 20.0
+  },
+  "entry": {
+   "name": "R5_114",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 20.0,
+    "width_um": 133.0,
+    "thickness_um": 60.0,
+    "width_arm_um": 86.0
+   },
+   "description": "round 5 batch 1: crown 133, arm 86, thickness 60, shoulders 20 um"
+  },
+  "predicted": {
+   "d_crush": [
+    6.87,
+    4.97
+   ],
+   "d_strain": [
+    1.89,
+    4.1
+   ],
+   "d_xstrain": [
+    -1.38,
+    3.25
+   ],
+   "d_press": [
+    5.94,
+    4.42
+   ],
+   "d_metal": [
+    -24.56,
+    3.72
+   ],
+   "d_plt": [
+    -47.56,
+    0.96
+   ]
+  }
+ },
+ {
+  "name": "R5_115",
+  "batch": 1,
+  "params": {
+   "w": 139.0,
+   "a": 71.0,
+   "t": 62.0,
+   "r": 32.0
+  },
+  "entry": {
+   "name": "R5_115",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 32.0,
+    "width_um": 139.0,
+    "thickness_um": 62.0,
+    "width_arm_um": 71.0
+   },
+   "description": "round 5 batch 1: crown 139, arm 71, thickness 62, shoulders 32 um"
+  },
+  "predicted": {
+   "d_crush": [
+    12.27,
+    6.15
+   ],
+   "d_strain": [
+    -0.67,
+    7.2
+   ],
+   "d_xstrain": [
+    -2.69,
+    6.45
+   ],
+   "d_press": [
+    12.83,
+    5.55
+   ],
+   "d_metal": [
+    -24.2,
+    3.9
+   ],
+   "d_plt": [
+    -52.64,
+    0.97
+   ]
+  }
+ },
+ {
+  "name": "R5_116",
+  "batch": 1,
+  "params": {
+   "w": 132.0,
+   "a": 110.0,
+   "t": 66.0,
+   "r": 44.0
+  },
+  "entry": {
+   "name": "R5_116",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 44.0,
+    "width_um": 132.0,
+    "thickness_um": 66.0,
+    "width_arm_um": 110.0
+   },
+   "description": "round 5 batch 1: crown 132, arm 110, thickness 66, shoulders 44 um"
+  },
+  "predicted": {
+   "d_crush": [
+    11.18,
+    3.69
+   ],
+   "d_strain": [
+    6.41,
+    5.73
+   ],
+   "d_xstrain": [
+    7.83,
+    5.01
+   ],
+   "d_press": [
+    8.98,
+    3.37
+   ],
+   "d_metal": [
+    -21.31,
+    2.56
+   ],
+   "d_plt": [
+    -47.2,
+    0.86
+   ]
+  }
+ },
+ {
+  "name": "R5D_groove",
+  "batch": "denticle",
+  "params": {},
+  "entry": {
+   "name": "R5D_groove",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 120.0,
+    "thickness_um": 85.0,
+    "width_arm_um": 90.0,
+    "groove_um": 12.0,
+    "refine_um": 3.0
+   },
+   "description": "denticle-shaped TVW120_90: concentric grooves"
+  }
+ },
+ {
+  "name": "R5D_scale",
+  "batch": "denticle",
+  "params": {},
+  "entry": {
+   "name": "R5D_scale",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 120.0,
+    "thickness_um": 85.0,
+    "width_arm_um": 90.0,
+    "scale_um": 15.0,
+    "refine_um": 3.0
+   },
+   "description": "denticle-shaped TVW120_90: overlapping scales"
+  }
+ },
+ {
+  "name": "R5D_both",
+  "batch": "denticle",
+  "params": {},
+  "entry": {
+   "name": "R5D_both",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 38.0,
+    "width_um": 120.0,
+    "thickness_um": 85.0,
+    "width_arm_um": 90.0,
+    "groove_um": 12.0,
+    "scale_um": 15.0,
+    "refine_um": 3.0
+   },
+   "description": "denticle-shaped TVW120_90: overlapping scales with concentric grooves"
+  }
+ },
+ {
+  "name": "R5_201",
+  "batch": 2,
+  "params": {
+   "w": 125.0,
+   "a": 88.0,
+   "t": 70.0,
+   "r": 24.0
+  },
+  "entry": {
+   "name": "R5_201",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 24.0,
+    "width_um": 125.0,
+    "thickness_um": 70.0,
+    "width_arm_um": 88.0
+   },
+   "description": "round 5 batch 2: crown 125, arm 88, thickness 70, shoulders 24 um"
+  },
+  "predicted": {
+   "d_crush": [
+    3.58,
+    0.43
+   ],
+   "d_strain": [
+    4.21,
+    1.0
+   ],
+   "d_xstrain": [
+    1.34,
+    0.65
+   ],
+   "d_press": [
+    2.72,
+    0.38
+   ],
+   "d_metal": [
+    -25.73,
+    0.15
+   ],
+   "d_plt": [
+    -40.46,
+    0.86
+   ]
+  }
+ },
+ {
+  "name": "R5_202",
+  "batch": 2,
+  "params": {
+   "w": 125.0,
+   "a": 100.0,
+   "t": 71.0,
+   "r": 30.0
+  },
+  "entry": {
+   "name": "R5_202",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 30.0,
+    "width_um": 125.0,
+    "thickness_um": 71.0,
+    "width_arm_um": 100.0
+   },
+   "description": "round 5 batch 2: crown 125, arm 100, thickness 71, shoulders 30 um"
+  },
+  "predicted": {
+   "d_crush": [
+    4.7,
+    0.19
+   ],
+   "d_strain": [
+    6.84,
+    0.83
+   ],
+   "d_xstrain": [
+    4.39,
+    0.62
+   ],
+   "d_press": [
+    3.24,
+    0.16
+   ],
+   "d_metal": [
+    -22.72,
+    0.1
+   ],
+   "d_plt": [
+    -39.45,
+    0.76
+   ]
+  }
+ },
+ {
+  "name": "R5_203",
+  "batch": 2,
+  "params": {
+   "w": 125.0,
+   "a": 101.0,
+   "t": 74.0,
+   "r": 39.0
+  },
+  "entry": {
+   "name": "R5_203",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39.0,
+    "width_um": 125.0,
+    "thickness_um": 74.0,
+    "width_arm_um": 101.0
+   },
+   "description": "round 5 batch 2: crown 125, arm 101, thickness 74, shoulders 39 um"
+  },
+  "predicted": {
+   "d_crush": [
+    3.22,
+    0.23
+   ],
+   "d_strain": [
+    5.59,
+    0.64
+   ],
+   "d_xstrain": [
+    4.43,
+    0.51
+   ],
+   "d_press": [
+    2.21,
+    0.2
+   ],
+   "d_metal": [
+    -21.75,
+    0.1
+   ],
+   "d_plt": [
+    -40.03,
+    0.78
+   ]
+  }
+ },
+ {
+  "name": "R5t_c122.5",
+  "batch": "tol",
+  "params": {
+   "w": 122.5,
+   "a": 101,
+   "t": 74,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5t_c122.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 122.5,
+    "thickness_um": 74,
+    "width_arm_um": 101
+   },
+   "description": "tolerance variant of R5_203: c122.5"
+  }
+ },
+ {
+  "name": "R5t_c127.5",
+  "batch": "tol",
+  "params": {
+   "w": 127.5,
+   "a": 101,
+   "t": 74,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5t_c127.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 127.5,
+    "thickness_um": 74,
+    "width_arm_um": 101
+   },
+   "description": "tolerance variant of R5_203: c127.5"
+  }
+ },
+ {
+  "name": "R5t_a96",
+  "batch": "tol",
+  "params": {
+   "w": 125,
+   "a": 96,
+   "t": 74,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5t_a96",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 125,
+    "thickness_um": 74,
+    "width_arm_um": 96
+   },
+   "description": "tolerance variant of R5_203: a96"
+  }
+ },
+ {
+  "name": "R5t_a106",
+  "batch": "tol",
+  "params": {
+   "w": 125,
+   "a": 106,
+   "t": 74,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5t_a106",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 125,
+    "thickness_um": 74,
+    "width_arm_um": 106
+   },
+   "description": "tolerance variant of R5_203: a106"
+  }
+ },
+ {
+  "name": "R5t_t69",
+  "batch": "tol",
+  "params": {
+   "w": 125,
+   "a": 101,
+   "t": 69,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5t_t69",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 125,
+    "thickness_um": 69,
+    "width_arm_um": 101
+   },
+   "description": "tolerance variant of R5_203: t69"
+  }
+ },
+ {
+  "name": "R5t_t79",
+  "batch": "tol",
+  "params": {
+   "w": 125,
+   "a": 101,
+   "t": 79,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5t_t79",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 125,
+    "thickness_um": 79,
+    "width_arm_um": 101
+   },
+   "description": "tolerance variant of R5_203: t79"
+  }
+ },
+ {
+  "name": "R5t_r34",
+  "batch": "tol",
+  "params": {
+   "w": 125,
+   "a": 101,
+   "t": 74,
+   "r": 34
+  },
+  "entry": {
+   "name": "R5t_r34",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34,
+    "width_um": 125,
+    "thickness_um": 74,
+    "width_arm_um": 101
+   },
+   "description": "tolerance variant of R5_203: r34"
+  }
+ },
+ {
+  "name": "R5t_r44",
+  "batch": "tol",
+  "params": {
+   "w": 125,
+   "a": 101,
+   "t": 74,
+   "r": 44
+  },
+  "entry": {
+   "name": "R5t_r44",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 44,
+    "width_um": 125,
+    "thickness_um": 74,
+    "width_arm_um": 101
+   },
+   "description": "tolerance variant of R5_203: r44"
+  }
+ },
+ {
+  "name": "R5t_w-2.5",
+  "batch": "tol",
+  "params": {
+   "w": 122.5,
+   "a": 98.5,
+   "t": 74,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5t_w-2.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 122.5,
+    "thickness_um": 74,
+    "width_arm_um": 98.5
+   },
+   "description": "tolerance variant of R5_203: w-2.5"
+  }
+ },
+ {
+  "name": "R5t_EP2.5",
+  "batch": "tol",
+  "params": {
+   "w": 120,
+   "a": 96,
+   "t": 69,
+   "r": 41.5
+  },
+  "entry": {
+   "name": "R5t_EP2.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 41.5,
+    "width_um": 120,
+    "thickness_um": 69,
+    "width_arm_um": 96
+   },
+   "description": "tolerance variant of R5_203: EP2.5"
+  }
+ },
+ {
+  "name": "R5_301",
+  "batch": 3,
+  "params": {
+   "w": 125.0,
+   "a": 86.0,
+   "t": 76.0,
+   "r": 34.0
+  },
+  "entry": {
+   "name": "R5_301",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34.0,
+    "width_um": 125.0,
+    "thickness_um": 76.0,
+    "width_arm_um": 86.0
+   },
+   "description": "round 5 batch 3: crown 125, arm 86, thickness 76, shoulders 34 um"
+  },
+  "predicted": {
+   "d_crush": [
+    6.4,
+    0.16
+   ],
+   "d_strain": [
+    1.35,
+    0.55
+   ],
+   "d_xstrain": [
+    -0.17,
+    0.42
+   ],
+   "d_press": [
+    6.07,
+    0.15
+   ],
+   "d_metal": [
+    -22.26,
+    0.08
+   ],
+   "d_plt": [
+    -35.3,
+    0.78
+   ]
+  }
+ },
+ {
+  "name": "R5_302",
+  "batch": 3,
+  "params": {
+   "w": 125.0,
+   "a": 75.0,
+   "t": 75.0,
+   "r": 26.0
+  },
+  "entry": {
+   "name": "R5_302",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 26.0,
+    "width_um": 125.0,
+    "thickness_um": 75.0,
+    "width_arm_um": 75.0
+   },
+   "description": "round 5 batch 3: crown 125, arm 75, thickness 75, shoulders 26 um"
+  },
+  "predicted": {
+   "d_crush": [
+    6.08,
+    0.41
+   ],
+   "d_strain": [
+    -3.62,
+    1.85
+   ],
+   "d_xstrain": [
+    -5.74,
+    1.37
+   ],
+   "d_press": [
+    6.39,
+    0.36
+   ],
+   "d_metal": [
+    -24.36,
+    0.18
+   ],
+   "d_plt": [
+    -35.52,
+    1.26
+   ]
+  }
+ },
+ {
+  "name": "R5_303",
+  "batch": 3,
+  "params": {
+   "w": 124.0,
+   "a": 72.0,
+   "t": 78.0,
+   "r": 28.0
+  },
+  "entry": {
+   "name": "R5_303",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 28.0,
+    "width_um": 124.0,
+    "thickness_um": 78.0,
+    "width_arm_um": 72.0
+   },
+   "description": "round 5 batch 3: crown 124, arm 72, thickness 78, shoulders 28 um"
+  },
+  "predicted": {
+   "d_crush": [
+    6.4,
+    0.5
+   ],
+   "d_strain": [
+    -5.62,
+    2.48
+   ],
+   "d_xstrain": [
+    -7.37,
+    1.88
+   ],
+   "d_press": [
+    7.17,
+    0.43
+   ],
+   "d_metal": [
+    -23.04,
+    0.23
+   ],
+   "d_plt": [
+    -34.58,
+    1.36
+   ]
+  }
+ },
+ {
+  "name": "R5u_c122.5",
+  "batch": 3,
+  "params": {
+   "w": 122.5,
+   "a": 86,
+   "t": 76,
+   "r": 34
+  },
+  "entry": {
+   "name": "R5u_c122.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34,
+    "width_um": 122.5,
+    "thickness_um": 76,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: c122.5"
+  }
+ },
+ {
+  "name": "R5u_c120",
+  "batch": 3,
+  "params": {
+   "w": 120,
+   "a": 86,
+   "t": 76,
+   "r": 34
+  },
+  "entry": {
+   "name": "R5u_c120",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34,
+    "width_um": 120,
+    "thickness_um": 76,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: c120"
+  }
+ },
+ {
+  "name": "R5u_t71",
+  "batch": 3,
+  "params": {
+   "w": 125,
+   "a": 86,
+   "t": 71,
+   "r": 34
+  },
+  "entry": {
+   "name": "R5u_t71",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 34,
+    "width_um": 125,
+    "thickness_um": 71,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: t71"
+  }
+ },
+ {
+  "name": "R5u_r39",
+  "batch": 3,
+  "params": {
+   "w": 125,
+   "a": 86,
+   "t": 76,
+   "r": 39
+  },
+  "entry": {
+   "name": "R5u_r39",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 39,
+    "width_um": 125,
+    "thickness_um": 76,
+    "width_arm_um": 86
+   },
+   "description": "tolerance variant of R5_301: r39"
+  }
+ },
+ {
+  "name": "R5u_EP2.5",
+  "batch": 3,
+  "params": {
+   "w": 120,
+   "a": 81,
+   "t": 71,
+   "r": 36.5
+  },
+  "entry": {
+   "name": "R5u_EP2.5",
+   "type": "faired",
+   "params": {
+    "style": "round",
+    "radius_um": 36.5,
+    "width_um": 120,
+    "thickness_um": 71,
+    "width_arm_um": 81
+   },
+   "description": "tolerance variant of R5_301: EP2.5"
+  }
+ }
+]

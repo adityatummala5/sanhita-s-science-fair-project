@@ -1,0 +1,53 @@
+{
+ "time": "2026-12-26 19:35:12",
+ "running": {},
+ "pending": [],
+ "done": {
+  "strength_bare": {
+   "rc": 0,
+   "minutes": 87.7
+  },
+  "strength_R5D_scale": {
+   "rc": 0,
+   "minutes": 96.7
+  },
+  "strength_R4_TVW120_90_retry": {
+   "rc": 0,
+   "minutes": 80.3
+  },
+  "crimp_bare": {
+   "rc": 0,
+   "minutes": 102.7
+  },
+  "strength_R5D_both": {
+   "rc": 0,
+   "minutes": 348.9
+  },
+  "crimp_R4_TVW120_90": {
+   "rc": 0,
+   "minutes": 359.6
+  },
+  "crimp_R5D_both": {
+   "rc": 0,
+   "minutes": 361.9
+  },
+  "strength_R5D_groove": {
+   "rc": 0,
+   "minutes": 363.6
+  },
+  "crimp_R5D_scale": {
+   "rc": 0,
+   "minutes": 373.3
+  },
+  "crimp_R5D_groove": {
+   "rc": 0,
+   "minutes": 378.9
+  }
+ },
+ "failed": {
+  "strength_R4_TVW120_90": {
+   "rc": 1,
+   "minutes": 0.3
+  }
+ }
+}

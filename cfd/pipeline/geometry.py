@@ -330,6 +330,13 @@ class FairingParams:
                                   # 10 um inside the artery wall, so the strut protrudes thickness_um - 10 um
     width_arm_um: float = 0.0     # round 4: > 0 makes the width vary along each ring, width_um at the crowns
                                   # and width_arm_um at the middle of every arm (see strut_width_at_x)
+    # round 5, shark-denticle relief carved into the luminal face (see denticle_relief_um); 0 = smooth
+    groove_um: float = 0.0        # depth of a groove running parallel to each strut edge
+    groove_width_um: float = 30.0
+    groove_pos_um: float = 25.0   # distance of the groove's middle from the strut edge
+    scale_um: float = 0.0         # height of the step at the trailing edge of each overlapping scale
+    scale_n: int = 10             # scales per ring length (about 111 um each)
+    scale_bow_um: float = 35.0    # how far a scale's trailing edge sweeps back from its tip to the strut edge
 
     def fillet_thickness(self, d_out_mm: np.ndarray, t_wall_mm: float) -> np.ndarray:
         """Strut thickness (from the abluminal face) of the base fillet at distance d_out outside
@@ -368,6 +375,33 @@ class FairingParams:
         raise ValueError(f"unknown fairing style {self.style}")
 
 
+SCALE_DROP_UM = 8.0      # axial length of the drop behind each scale
+
+
+def denticle_relief_um(d_um, u, w_um, q: dict):
+    """Depth (um) carved out of the luminal face for a denticle-shaped strut (round 5), at distance d_um
+    from the strut edge, fractional ring position u (0 to 1, apex to apex) and local strut width w_um.
+      grooves: a cosine groove at a fixed distance from each edge, so on every crown the grooves are
+        concentric arcs; they leave two side ridges and a middle keel, a denticle's three riblets.
+      scales: the crown of each scale climbs downstream by scale_um and drops at a trailing edge that
+        points downstream (swept back toward the strut edges), like overlapping denticles.
+    Metal is only removed, so the strut is never thicker than the smooth one it is based on."""
+    d_um, u, w_um = (np.asarray(v, dtype=float) for v in (d_um, u, w_um))
+    out = np.zeros(np.broadcast(d_um, u, w_um).shape)
+    g, gw = q.get("groove_um", 0.0), q.get("groove_width_um", 30.0)
+    if g > 0:
+        z = np.clip(np.abs(d_um - q.get("groove_pos_um", 25.0)) / (gw / 2), 0.0, 1.0)
+        out = out + g * 0.5 * (1.0 + np.cos(np.pi * z))
+    h = q.get("scale_um", 0.0)
+    if h > 0:
+        n = q.get("scale_n", 10); L = 1e3 * RING_LEN_MM / n
+        c = np.clip(1.0 - d_um / (w_um / 2), 0.0, 1.0)                 # 0 centreline, 1 strut edge
+        xi = np.mod(u * n + q.get("scale_bow_um", 35.0) / L * c ** 2, 1.0)
+        f = 1.0 - SCALE_DROP_UM / L
+        out = out + h * np.where(xi < f, 1.0 - xi / f, (xi - f) / (1.0 - f))
+    return out
+
+
 def inset_fillet_thickness(d_mm, rf_mm: float, t_wall_mm: float) -> np.ndarray:
     """Upper bound on strut thickness from an inset base fillet of radius rf: t_wall at the edge
     (flush with the artery wall), a concave quarter circle up to t_wall + rf at d = rf, and no
@@ -387,7 +421,8 @@ def faired_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Wind
     (0 = abluminal, 1 = luminal) and T(d) the new local thickness as a function of the
     in-plane distance d to the strut edge. The abluminal face and footprint are unchanged.
     A width other than the nominal 100 um goes to widened_sector instead."""
-    if abs(p.width_um - W_NOMINAL_UM) > 1e-9 or abs(p.thickness_um - 100.0) > 1e-9 or p.width_arm_um > 0:
+    if abs(p.width_um - W_NOMINAL_UM) > 1e-9 or abs(p.thickness_um - 100.0) > 1e-9 or p.width_arm_um > 0 \
+            or p.groove_um > 0 or p.scale_um > 0:
         return widened_sector(stent_stl, bare, p, win)
     # strut edges from a padded window, so the sector's cut lines are not mistaken for edges
     pad = Window(win.x0 - 0.3, win.x1 + 0.3, win.theta0_deg - 20.0, win.theta1_deg + 20.0)
@@ -453,12 +488,16 @@ def strut_width_at_u(u, w_crown_um: float, w_arm_um: float):
     return np.where((u < 0.0) | (u > 1.0), w_crown_um, w)
 
 
-def strut_width_at_x(x_mm, w_crown_um: float, w_arm_um: float):
-    """strut_width_at_u at axial position x (mm) of the CFD geometry (stent fr.stl rings)."""
+def ring_u(x_mm):
+    """Fractional ring position u (0 left crown apex, 1 right) of axial position x (mm) of stent fr.stl."""
     x = np.asarray(x_mm, dtype=float)
     k = np.floor((x - RING_X0_MM) / RING_PITCH_MM)
-    u = (x - RING_X0_MM - k * RING_PITCH_MM) / RING_LEN_MM
-    return strut_width_at_u(u, w_crown_um, w_arm_um)
+    return (x - RING_X0_MM - k * RING_PITCH_MM) / RING_LEN_MM
+
+
+def strut_width_at_x(x_mm, w_crown_um: float, w_arm_um: float):
+    """strut_width_at_u at axial position x (mm) of the CFD geometry (stent fr.stl rings)."""
+    return strut_width_at_u(ring_u(x_mm), w_crown_um, w_arm_um)
 
 
 def level_set_polygon(xs, ys, f):
@@ -545,7 +584,11 @@ def widened_sector(stent_stl: str, bare: StentResult, p: FairingParams, win: Win
         v = np.array(v, dtype=np.float64)
         x, s, zeta = v[:, 0], v[:, 1], np.clip(v[:, 2] / depth_mm, 0.0, 1.0)
         d, _ = tree.query(np.c_[x, s])
-        r = R_ABLUMINAL - zeta * p.thickness(d, t_full)
+        T = p.thickness(d, t_full)
+        if p.groove_um > 0 or p.scale_um > 0:
+            w = strut_width_at_x(x, p.width_um, p.width_arm_um or p.width_um)
+            T = T - denticle_relief_um(1e3 * d, ring_u(x), w, p.__dict__) / 1e3
+        r = R_ABLUMINAL - zeta * T
         th = s / R_LUMINAL
         return np.c_[x, r * np.cos(th), r * np.sin(th)]
 

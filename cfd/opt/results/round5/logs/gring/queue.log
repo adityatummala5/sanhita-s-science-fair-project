@@ -1,0 +1,5 @@
+21:00:18 start ring_R5_301 on 4 cores
+21:00:18 start fatigue_R5_301 on 2 cores
+21:32:58 done fatigue_R5_301 rc=0 32.7 min
+00:39:39 done ring_R5_301 rc=0 219.3 min
+queue finished: 2 done, 0 failed

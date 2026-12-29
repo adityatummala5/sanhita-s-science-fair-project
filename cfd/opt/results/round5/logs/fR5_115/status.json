@@ -1,0 +1,53 @@
+{
+ "time": "2026-12-26 19:36:13",
+ "running": {},
+ "pending": [],
+ "done": {
+  "strength_R5_115": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "crimp_R5_115": {
+   "rc": 0,
+   "minutes": 0.3
+  },
+  "R5_115_medium": {
+   "rc": 0,
+   "minutes": 322.8
+  },
+  "prep_R5_115": {
+   "rc": 0,
+   "minutes": 8.7
+  }
+ },
+ "failed": {
+  "fm_R5_115_10": "cancelled",
+  "fm_R5_115_9": "cancelled",
+  "fm_R5_115_7": "cancelled",
+  "fm_R5_115_8": "cancelled",
+  "fm_R5_115_1": {
+   "rc": -15,
+   "minutes": 15.0
+  },
+  "fm_R5_115_2": {
+   "rc": -15,
+   "minutes": 15.0
+  },
+  "fm_R5_115_3": {
+   "rc": -15,
+   "minutes": 15.0
+  },
+  "fm_R5_115_4": {
+   "rc": -15,
+   "minutes": 15.0
+  },
+  "fm_R5_115_5": {
+   "rc": -15,
+   "minutes": 15.0
+  },
+  "fm_R5_115_6": {
+   "rc": -15,
+   "minutes": 15.0
+  }
+ }
+}

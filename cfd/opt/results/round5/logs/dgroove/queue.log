@@ -1,0 +1,48 @@
+13:16:29 start R5D_groove_fine5_mesh on 10 cores
+13:16:29 start R5D_groove_medium_c1 on 20 cores
+13:19:49 done R5D_groove_fine5_mesh rc=0 3.3 min
+13:40:49 done R5D_groove_medium_c1 rc=0 24.3 min
+13:40:49 start R5D_groove_map on 4 cores
+13:41:09 done R5D_groove_map rc=0 0.3 min
+13:41:09 start R5D_groove_fine5 on 28 cores
+14:42:49 done R5D_groove_fine5 rc=0 61.7 min
+14:42:49 start prep_R5D_groove_fine5 on 20 cores
+15:03:09 done prep_R5D_groove_fine5 rc=0 20.3 min
+15:03:09 start seed_fine5_R5D_groove_1 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_2 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_3 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_4 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_5 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_6 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_7 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_8 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_9 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_10 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_11 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_12 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_13 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_14 on 2 cores
+15:03:09 start seed_fine5_R5D_groove_15 on 2 cores
+cancelled seed_fine5_R5D_groove_15
+cancelled seed_fine5_R5D_groove_11
+cancelled seed_fine5_R5D_groove_12
+cancelled seed_fine5_R5D_groove_14
+cancelled seed_fine5_R5D_groove_10
+cancelled seed_fine5_R5D_groove_13
+cancelled seed_fine5_R5D_groove_9
+19:02:40 FAILED seed_fine5_R5D_groove_9 rc=-15 239.5 min
+19:02:40 FAILED seed_fine5_R5D_groove_10 rc=-15 239.5 min
+19:02:40 FAILED seed_fine5_R5D_groove_11 rc=-15 239.5 min
+19:02:40 FAILED seed_fine5_R5D_groove_12 rc=-15 239.5 min
+19:02:40 FAILED seed_fine5_R5D_groove_13 rc=-15 239.5 min
+19:02:40 FAILED seed_fine5_R5D_groove_14 rc=-15 239.5 min
+19:02:40 FAILED seed_fine5_R5D_groove_15 rc=-15 239.5 min
+20:35:41 done seed_fine5_R5D_groove_3 rc=0 332.5 min
+20:35:41 done seed_fine5_R5D_groove_4 rc=0 332.5 min
+20:35:41 done seed_fine5_R5D_groove_7 rc=0 332.5 min
+20:36:01 done seed_fine5_R5D_groove_1 rc=0 332.9 min
+20:36:01 done seed_fine5_R5D_groove_8 rc=0 332.9 min
+20:36:21 done seed_fine5_R5D_groove_2 rc=0 333.2 min
+20:36:21 done seed_fine5_R5D_groove_5 rc=0 333.2 min
+20:36:21 done seed_fine5_R5D_groove_6 rc=0 333.2 min
+queue finished: 13 done, 7 failed

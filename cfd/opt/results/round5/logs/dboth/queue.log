@@ -1,0 +1,56 @@
+13:16:19 start R5D_both_fine5_mesh on 10 cores
+13:16:19 start R5D_both_medium_c1 on 20 cores
+13:19:39 done R5D_both_fine5_mesh rc=0 3.3 min
+13:40:39 done R5D_both_medium_c1 rc=0 24.3 min
+13:40:39 start R5D_both_map on 4 cores
+13:40:59 done R5D_both_map rc=0 0.3 min
+13:40:59 start R5D_both_fine5 on 28 cores
+14:35:19 done R5D_both_fine5 rc=0 54.3 min
+14:35:19 start prep_R5D_both_fine5 on 20 cores
+14:55:19 done prep_R5D_both_fine5 rc=0 20.0 min
+14:55:19 start seed_fine5_R5D_both_1 on 2 cores
+14:55:19 start seed_fine5_R5D_both_2 on 2 cores
+14:55:19 start seed_fine5_R5D_both_3 on 2 cores
+14:55:19 start seed_fine5_R5D_both_4 on 2 cores
+14:55:19 start seed_fine5_R5D_both_5 on 2 cores
+14:55:19 start seed_fine5_R5D_both_6 on 2 cores
+14:55:19 start seed_fine5_R5D_both_7 on 2 cores
+14:55:19 start seed_fine5_R5D_both_8 on 2 cores
+14:55:19 start seed_fine5_R5D_both_9 on 2 cores
+14:55:19 start seed_fine5_R5D_both_10 on 2 cores
+14:55:19 start seed_fine5_R5D_both_11 on 2 cores
+14:55:19 start seed_fine5_R5D_both_12 on 2 cores
+14:55:19 start seed_fine5_R5D_both_13 on 2 cores
+14:55:19 start seed_fine5_R5D_both_14 on 2 cores
+14:55:19 start seed_fine5_R5D_both_15 on 2 cores
+cancelled seed_fine5_R5D_both_11
+cancelled seed_fine5_R5D_both_14
+cancelled seed_fine5_R5D_both_9
+cancelled seed_fine5_R5D_both_13
+cancelled seed_fine5_R5D_both_15
+cancelled seed_fine5_R5D_both_12
+cancelled seed_fine5_R5D_both_10
+19:04:02 FAILED seed_fine5_R5D_both_9 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_10 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_11 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_12 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_13 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_14 rc=-15 248.7 min
+19:04:02 FAILED seed_fine5_R5D_both_15 rc=-15 248.7 min
+cancelled seed_fine5_R5D_both_8
+cancelled seed_fine5_R5D_both_5
+cancelled seed_fine5_R5D_both_7
+cancelled seed_fine5_R5D_both_2
+cancelled seed_fine5_R5D_both_4
+cancelled seed_fine5_R5D_both_1
+cancelled seed_fine5_R5D_both_6
+cancelled seed_fine5_R5D_both_3
+20:18:03 FAILED seed_fine5_R5D_both_1 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_2 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_3 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_4 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_5 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_6 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_7 rc=-15 322.7 min
+20:18:03 FAILED seed_fine5_R5D_both_8 rc=-15 322.7 min
+queue finished: 5 done, 15 failed
