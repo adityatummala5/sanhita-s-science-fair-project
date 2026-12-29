@@ -1,6 +1,6 @@
 # Round 5: optimizer rerun with thickness and arm width, and denticle-shaped struts
 
-Work by Blobbert (Aditya's agent) on 26 and 27 December 2026, branch `blob/round5-optimizer-2026-12-26`. Rounds 1 to 3 ran on the strength model with the crown-tip fault and never varied thickness or arm width. Round 4 fixed the model and added both, but its shapes were chosen by hand. This round runs the optimizer on the fixed model with both as variables.
+Work by Blobbert (Aditya's agent) on 26 to 28 December 2026, branch `blob/round5-optimizer-2026-12-26`. Rounds 1 to 3 ran on the strength model with the crown-tip fault and never varied thickness or arm width. Round 4 fixed the model and added both, but its shapes were chosen by hand. This round runs the optimizer on the fixed model with both as variables.
 
 ## Optimizer
 
@@ -44,7 +44,19 @@ Three shapes proposed with predicted crush at least 6% over bare, crown and crim
 | R5_302 (125, 75, 75, 26) | +6.4% | −2.3% | +6.5% | yes |
 | R5_303 (124, 72, 78, 28) | +6.7% | −5.1% | +7.3% | yes |
 
-R5_301 has no flow, platelet, ring or fatigue run. Its platelets are predicted at about −35% vs bare on the medium mesh, about 1 point behind R5_203.
+### R5_301 checks (28 December)
+
+* 5 µm mesh, 10 seeds (references 15): platelets −28.8% vs bare (95% CI −31.4 to −26.2) and −5.9% vs TVW120_90 (−9.2 to −2.5, p = 0.002). Slow-flow area −35% vs bare. It has 4.9% more platelets than R5_203 (p = 0.045), where the model had predicted about 1 point of difference. It was not run on the medium mesh.
+* Whole ring with contact: crimps to 1.1 mm with no contact, closest gap 11.5 µm. Ring crush 188.6 kPa, +3.1% vs bare. Recoil 6.0%.
+* Fatigue: safety factor 2.19 at the worst 0.1% of metal, the same as TVW120_90.
+
+| 5 µm mesh and ring | TVW120_90 | R5_301 | R5_203 |
+|---|---|---|---|
+| Platelets vs bare | −24.4% | −28.8% | −32.1% |
+| Ring crush vs bare | +5.6% | +3.1% | +0.6% |
+| Crown crush vs bare | +8.8% | +6.5% | +3.4% |
+
+The three shapes trade platelets against strength. R5_301 is the recommended compromise. The robustness checks TVW120_90 has (hyperemia, Newtonian blood, embedding depth) have not been run on it.
 
 R5_115 (139, 71, 62, 32 µm) was meant to test the platelet model on very thin struts. Its flow is solved, but its seeds were stopped to stay under the day's spending cap. Slow-flow area is 1.62 mm² (−52% vs bare). The flow fields were not kept, so platelet seeds would need the medium flow solved again.
 
@@ -72,4 +84,4 @@ Strength ran on a finer mesh (h 10 µm, 4 layers) with bare and TVW120_90 repeat
 
 ## Files and cost
 
-`summary_platelets.csv` (from `tools/round5_summary.py`), `strength/`, `crimp/`, `strength_h10/`, `crimp_h10/`, and `logs/`. Job lists are in `tools/round5_jobs.py`; the worker script is `tools/round5_worker.sh`. Seeds are in `results/3_lad_waveform/fixed_model_medium/R5_*` and `mesh_convergence/platelets/fine5/R5D_*`. Seeds marked failed in the logs were cancelled for cost, except `strength_R4_TVW120_90`, which failed on a missing design entry and was rerun. Cost: about $73 of cloud compute on 26 December and about $18 on 27 December.
+`summary_platelets.csv` (from `tools/round5_summary.py`), `strength/`, `crimp/`, `strength_h10/`, `crimp_h10/`, and `logs/`. Job lists are in `tools/round5_jobs.py`; the worker script is `tools/round5_worker.sh`. Seeds are in `results/3_lad_waveform/fixed_model_medium/R5_*` and `mesh_convergence/platelets/fine5/R5D_*`. Seeds marked failed in the logs were cancelled for cost, except `strength_R4_TVW120_90`, which failed on a missing design entry and was rerun. Cost: about $73 of cloud compute on 26 December and about $18 on 27 December and about $16 on 28 December.

@@ -7,7 +7,7 @@ import numpy as np
 from scipy import stats
 L = "results/3_lad_waveform/"
 SETS = {"medium": (L + "fixed_model_medium/{}", ["R5_201", "R5_202", "R5_203", "R5_115"], ["bare", "R2_big_round", "R4_TVW120_90"]),
-        "fine5": (L + "mesh_convergence/platelets/fine5/{}", ["R5D_groove", "R5D_scale", "R5D_both", "R5_201", "R5_202", "R5_203", "R5_206"], ["bare", "R2_big_round", "R4_TVW120_90"])}
+        "fine5": (L + "mesh_convergence/platelets/fine5/{}", ["R5D_groove", "R5D_scale", "R5D_both", "R5_201", "R5_202", "R5_203", "R5_301"], ["bare", "R2_big_round", "R4_TVW120_90"])}
 
 
 def seeds(p):
